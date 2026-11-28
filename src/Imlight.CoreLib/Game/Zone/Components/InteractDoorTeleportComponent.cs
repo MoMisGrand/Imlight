@@ -102,7 +102,9 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
         var name = go.m_objectName.ToString();
         if (GetTeleportNames().Contains(name)
             || HasTransportName(name)
-            || IsBareTeleporter(go)) {
+            || IsBareTeleporter(go)
+            || IsBareDoor(go)
+            || QuestsGating(go).Count > 0) {
             return true;
         }
 
@@ -383,7 +385,7 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
         teleport = null;
         var here = Entity.Zone?.ZonePath;
         if (string.IsNullOrEmpty(here) || Entity.Template is not GameObjectTemplate template || !IsBareTeleporter(template)
-            || TryResolveTeleport(out _)) {
+            || EventAnsweredHere(template) || TryResolveTeleport(out _)) {
             return false;
         }
 
@@ -465,10 +467,133 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
     private static bool IsBareTeleporter(GameObjectTemplate template) {
         var name = template.m_objectName.ToString();
         // "Portal" too: the Sand Sea's AR-PortalFromSandSea (AR-PreMR-MAIN-002) names no destination either (2026-11-28).
-        if (!name.Contains("Teleport", StringComparison.OrdinalIgnoreCase) && !name.Contains("Portal", StringComparison.OrdinalIgnoreCase)) {
+        // And "Exit": Khrysalis's cave exits (KR-AbyssalCave-Exit, KR-GhostDog-Exit ...) and MooShu's MS_NEW_*Exit name
+        // none and led nowhere (teleport check, 2026-11-28).
+        if (!name.Contains("Teleport", StringComparison.OrdinalIgnoreCase) && !name.Contains("Portal", StringComparison.OrdinalIgnoreCase)
+            && !name.Contains("Exit", StringComparison.OrdinalIgnoreCase)) {
             return false;
         }
 
+        // Options that post a quest event no step on the server uses still do nothing here (Istar's lamp).
+        return HasOnlyBareOptions(template) || DoesNothingHere(template);
+    }
+
+    /// <summary>
+    /// The quests whose steps an object's bare interact options wait on (ReqHasGoal), when every option is bare (no
+    /// results, no event, no step tags, no state) and no "use" step names the object. Such an object does nothing of
+    /// its own: it is the way into the quest's next place. Dumoozid's lamp in the Clean Room (MR-MagicLamp) waits on
+    /// MR-CARA-MAIN-018's first step, whose next step is entering Dumoozid's Lamp; it showed no Press X at all
+    /// (2026-11-28).
+    /// </summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<ulong, HashSet<string>> s_gatingQuests = new();
+
+    internal static HashSet<string> QuestsGating(GameObjectTemplate template)
+        => s_gatingQuests.GetOrAdd(template.m_templateID, _ => {
+            var quests = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (HasOnlyBareOptions(template)) {
+                foreach (var option in template.m_behaviors?.OfType<InteractableBehaviorTemplate>()
+                             .SelectMany(behavior => behavior.m_interactOptions ?? []).OfType<InteractStateOptionTemplate>() ?? []) {
+                    CollectGoalQuests(option.m_requirements, quests);
+                }
+            }
+
+            // The server's types cannot read a plain option's requirements (the lamp's option is a plain one), so the
+            // object's picture links it too: a "go to" step showing this object's icon is reached through it. Such an
+            // object may post a quest event with a step tag (Istar's lamp, MR-MagicLamp-Istar) that no step on the server
+            // uses; as long as its options change nothing here and no "use" step names it, it is that way.
+            if (template.m_sIcon is { Length: > 0 } icon && WayStepsByPicture().TryGetValue(icon, out var byPicture)
+                && DoesNothingHere(template)) {
+                quests.UnionWith(byPicture);
+            }
+
+            return quests;
+        });
+
+    private static Dictionary<string, HashSet<string>> s_wayStepsByPicture;
+
+    // Quest button picture of a "go to" step -> the quests with such a step.
+    private static Dictionary<string, HashSet<string>> WayStepsByPicture() {
+        if (s_wayStepsByPicture is { } known) {
+            return known;
+        }
+
+        var byPicture = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var quest in Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetAllQuests()) {
+            foreach (var goal in quest.m_goals ?? []) {
+                if (goal is WaypointGoalTemplate && goal.m_displayImage1 is { Length: > 0 } picture) {
+                    if (!byPicture.TryGetValue(picture, out var set)) {
+                        byPicture[picture] = set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    }
+                    set.Add(quest.m_questName);
+                }
+            }
+        }
+
+        return s_wayStepsByPicture = byPicture;
+    }
+
+    private static void CollectGoalQuests(RequirementList list, HashSet<string> quests) {
+        foreach (var requirement in list?.m_requirements ?? []) {
+            if (requirement is ReqHasGoal { m_applyNOT: false } goal && !string.IsNullOrEmpty((string) goal.m_questName)) {
+                quests.Add(Imlight.CoreLib.WizardData.QuestCodeAliases.Resolve(goal.m_questName) ?? (string) goal.m_questName);
+            }
+            else if (requirement is RequirementList nested) {
+                CollectGoalQuests(nested, quests);
+            }
+        }
+    }
+
+    /// <summary>
+    /// A door, hatch or trap door with only bare options: it leads into the next room of the place when the wizard's step
+    /// is there (TryQuestStepTeleport), and does nothing otherwise. The Cabal Safehouse's trap door
+    /// (WC-DoorInFloor-CabalSafthouse) is the way down to WC_Firecat_CabalSafehouse02 for WC-midMR-MAIN-002, and gave no
+    /// Press X (2026-11-28).
+    /// </summary>
+    private static bool IsBareDoor(GameObjectTemplate template) {
+        var name = template.m_objectName.ToString();
+        return (name.Contains("Door", StringComparison.OrdinalIgnoreCase) || name.Contains("Hatch", StringComparison.OrdinalIgnoreCase))
+            && HasOnlyBareOptions(template);
+    }
+
+    // Whether zone b is another room of the place zone a is in: one's name is the other's and a suffix
+    // ("WC_Firecat_CabalSafehouse" and "WC_Firecat_CabalSafehouse02"), in the same folder.
+    private static bool IsRoomOfSamePlace(string a, string b) {
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b) || string.Equals(a, b, StringComparison.OrdinalIgnoreCase)
+            || a.LastIndexOf('/') < 0 || b.LastIndexOf('/') < 0
+            || !string.Equals(a[..a.LastIndexOf('/')], b[..b.LastIndexOf('/')], StringComparison.OrdinalIgnoreCase)) {
+            return false;
+        }
+
+        var aLeaf = a[(a.LastIndexOf('/') + 1)..];
+        var bLeaf = b[(b.LastIndexOf('/') + 1)..];
+        return bLeaf.StartsWith(aLeaf, StringComparison.OrdinalIgnoreCase) || aLeaf.StartsWith(bLeaf, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Whether a trigger of this zone answers the quest event the object's options post: then the object's own event does
+    // the work (Avalon's Deep Water teleporter, through InteractObjectStateComponent) and the door rules stay out of it.
+    private bool EventAnsweredHere(GameObjectTemplate template) {
+        var events = template.m_behaviors?.OfType<InteractableBehaviorTemplate>()
+            .SelectMany(behavior => behavior.m_interactOptions ?? []).Select(option => (string) option?.m_questEvent)
+            .Where(name => !string.IsNullOrEmpty(name)).ToHashSet(StringComparer.Ordinal) ?? [];
+        if (events.Count == 0 || Entity.Zone?.TriggersByName is not { } triggers) {
+            return false;
+        }
+
+        return triggers.Values.Any(trigger => trigger?.m_fireEvents?.Any(e => events.Contains((string) e)) == true);
+    }
+
+    // Options that change no state and run no results, on an object no "use" step of the server's quests names.
+    private static bool DoesNothingHere(GameObjectTemplate template) {
+        var options = template.m_behaviors?.OfType<InteractableBehaviorTemplate>()
+            .SelectMany(behavior => behavior.m_interactOptions ?? []).Where(option => option is not null).ToList() ?? [];
+
+        return options.Count > 0
+            && options.All(option => option is not InteractStateOptionTemplate { m_results.m_results.Count: > 0 }
+                && string.IsNullOrEmpty((option as InteractStateOptionTemplate)?.m_enterState.ToString()))
+            && !InteractQuestSelectComponent.UsageGoalsOf(template).Any();
+    }
+
+    private static bool HasOnlyBareOptions(GameObjectTemplate template) {
         var options = template.m_behaviors?.OfType<InteractableBehaviorTemplate>()
             .SelectMany(behavior => behavior.m_interactOptions ?? []).Where(option => option is not null).ToList() ?? [];
 
@@ -488,17 +613,45 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
     private bool TryQuestStepTeleport(Wizard wizard, out ResTeleport teleport) {
         teleport = null;
         if (wizard?.QuestBehavior?.CurrentQuestInstances is not { } quests
-            || Entity.Template is not GameObjectTemplate template || !IsBareTeleporter(template)
+            || Entity.Template is not GameObjectTemplate template
             || PlacedName is not { Length: > 0 } placed) {
+            return false;
+        }
+
+        var gating = QuestsGating(template);
+        var door = IsBareDoor(template);
+        if (!IsBareTeleporter(template) && gating.Count == 0 && !door || EventAnsweredHere(template)) {
+            return false;
+        }
+
+        // A plain door leads into another room of this place when the wizard's step under way is there.
+        if (door && !IsBareTeleporter(template) && gating.Count == 0) {
+            var here = Entity.Zone?.ZonePath;
+            foreach (var quest in quests.ToList()) {
+                var questTemplate = Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetQuestByName(quest.QuestName);
+                foreach (var goal in questTemplate?.m_goals ?? []) {
+                    if (goal?.m_goalName is { } goalName && quest.IsGoalActive(goalName)
+                        && IsRoomOfSamePlace(here, goal.m_destinationZone)) {
+                        teleport = new ResTeleport { m_destinationZone = goal.m_destinationZone, m_destinationLoc = "" };
+                        Logger.Information("Door {0} in {1}: no destination in the data; {2}'s step {3} is in {4}, another room of this place.",
+                            Logger.Args(placed, here, quest.QuestName, goalName, goal.m_destinationZone));
+
+                        return true;
+                    }
+                }
+            }
+
             return false;
         }
 
         var tag = StripInstance(placed);
         foreach (var quest in quests.ToList()) {
             var questTemplate = Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetQuestByName(quest.QuestName);
-            var shows = questTemplate?.m_startResults?.m_results?.OfType<ResAddDynaMod>().Any(mod =>
-                string.Equals(StripInstance((string) mod.m_dynaModClientTag), tag, StringComparison.OrdinalIgnoreCase)
-                && (mod.m_bShowsObject || !string.IsNullOrEmpty((string) mod.m_dynaModState))) == true;
+            // The quest shows the object when it starts, or the object's own option waits on one of the quest's steps.
+            var shows = gating.Contains(quest.QuestName)
+                || questTemplate?.m_startResults?.m_results?.OfType<ResAddDynaMod>().Any(mod =>
+                    string.Equals(StripInstance((string) mod.m_dynaModClientTag), tag, StringComparison.OrdinalIgnoreCase)
+                    && (mod.m_bShowsObject || !string.IsNullOrEmpty((string) mod.m_dynaModState))) == true;
             if (!shows) {
                 continue;
             }

@@ -36,8 +36,13 @@ internal static class QuestSpotGoals {
     }
 
     internal static (float X, float Y)[] SpotsFor(QuestTemplate quest, GoalTemplate goal, string zone) {
-        if (quest is null || goal is not WaypointGoalTemplate { m_zoneEntry: true } waypoint
-            || !string.IsNullOrEmpty(waypoint.m_proximityTag)
+        // A step finishes here by its spot when it is a zone-entry step with no place of its own, or when the place its
+        // proximity tag names is not in the zone file at all: such a step had no way to finish (quest check, 2026-11-28),
+        // so reaching where the game's quest arrow points finishes it instead.
+        if (quest is null || goal is not WaypointGoalTemplate waypoint
+            || (string.IsNullOrEmpty(waypoint.m_proximityTag)
+                ? !waypoint.m_zoneEntry
+                : Imlight.CoreLib.Game.Zone.Components.VolumeComponent.ZoneHasVolumeFor(zone, waypoint.m_proximityTag))
             || !MatchesZone(waypoint, zone)) {
             return [];
         }

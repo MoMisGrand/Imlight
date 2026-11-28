@@ -181,7 +181,14 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
                 continue;
             }
 
-            SendQuestResumeMessage(qTemplate, qInstance);
+            // One quest whose data the server cannot send must not keep every quest after it out of the quest book.
+            try {
+                SendQuestResumeMessage(qTemplate, qInstance);
+            }
+            catch (Exception e) {
+                Logger.Warning("Quest '{0}' of {1} could not be sent to the quest book; the others still are. {2}",
+                    Logger.Args(qInstance.QuestName, wizard.CharId, e.Message));
+            }
         }
     }
 
@@ -1846,7 +1853,8 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     }
 
     private void ExecuteResults(ResultList results, string questName) {
-        if (results.m_results.Count == 0) {
+        // A step or quest with no results list (rebuilt quests often have none) has nothing to run.
+        if (results?.m_results is not { Count: > 0 }) {
             return;
         }
 
@@ -2529,6 +2537,8 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         }
 
         Logger.Information("Quest complete: {0} quest '{1}'.", Logger.Args(wizard.CharId, questInstance.QuestName));
+        // The NPC's follow-on offer puts the quest that needs this one first (InteractQuestOfferComponent).
+        Imlight.CoreLib.Game.Zone.Components.InteractQuestOfferComponent.NoteCompleted(wizard.CharId, questInstance.QuestName);
 
         // The quest's fixed reward is given below, so a repair of it at login is not needed.
         QuestRewardRepair.MarkDone(wizard, questInstance.QuestName);
@@ -2618,13 +2628,36 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     private static Tuple<int, List<QuestTemplate>> s_autoStartQuests = Tuple.Create(-1, (List<QuestTemplate>) null);
 
 
+    // A quest no NPC gives that needs another quest done first (a chain's next link), and is not a dungeon's or an
+    // encounter's (those start in their place).
+    private static bool IsGiverlessChainQuest(QuestTemplate quest) {
+        try {
+            // Story quests only: a side, daily or event quest whose giver the data lacks must not fill the quest book.
+            return quest is not EncounterTemplate
+                && !System.Text.RegularExpressions.Regex.IsMatch(quest.m_questName.ToString() ?? "", "SIDE|DAILY|WEEKLY|BONUS|FACT|EVENT|-W404-|-ENC-",
+                    System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                && !DungeonQuestIndex.IsDungeonQuest(quest.m_questName)
+                && QuestMadlibs.GiverTemplateOf(quest) == 0
+                && QuestOptions.GiverOf(quest.m_questName) == 0
+                && Imlight.CoreLib.Game.Tools.QuestGuide.NeededQuests(quest.m_requirements).Any();
+        }
+        catch {
+            return false;
+        }
+    }
+
     private void TryAutoStartQuests(Wizard wizard) {
         // Listed again after the Manager's Quest Editor changed quests (one may now start by itself).
         var autoStart = s_autoStartQuests;
         if (autoStart.Item1 != QuestOptions.Version || autoStart.Item2 is null) {
+            // Also every quest no NPC gives (no giver in the data or the Manager) that follows on from another quest: the
+            // pre-world quests (WC-PreKR-C01-001 after Azteca, and the like) start on live when the quest before them ends,
+            // and here nobody offered them, so players had to give them to themselves (2026-11-28).
             s_autoStartQuests = autoStart = Tuple.Create(QuestOptions.Version, QuestTemplateCollection.GetAllQuests()
-                .Where(q => q?.m_requirements is not null && q.m_clientTags?.Any(t => (string) t == AUTO_START_TAG) == true)
+                .Where(q => q?.m_requirements is not null
+                    && (q.m_clientTags?.Any(t => (string) t == AUTO_START_TAG) == true || IsGiverlessChainQuest(q)))
                 .ToList());
+            Logger.Information("Quests that start by themselves: {0}.", Logger.Args(autoStart.Item2.Count));
         }
 
         foreach (var template in autoStart.Item2) {
@@ -2789,6 +2822,16 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             : adjectivesPerMob is { Length: > 0 }
                 ? Enumerable.Range(0, adjectivesPerMob.Length).Count(MobCounts)
                 : defeatedMobAdjectives.Count(adjective => goalMobAdjectives.Contains(adjective));
+
+        // A step that names no creature at all can never be matched: the newer worlds' quests (Darkmoor, Lemuria, Novus,
+        // Wallaru, Karamelle and on) are not in the game's files, and their rebuilt steps carry no adjectives, so 504
+        // defeat steps stayed at 0 for good (quest check, 2026-11-28). Each creature beaten in the step's own zone counts.
+        if (matchCount == 0 && goalMobAdjectives.Count == 0 && StepIsHere(goalTemplate, wizard.Zone)) {
+            matchCount = Math.Max(1, adjectivesPerMob?.Length ?? 0);
+            Logger.Information("Quest {0} step {1} names no creature; {2} beaten in {3} count for it.",
+                Logger.Args(qInstance.QuestName, goalTemplate.m_goalName, matchCount, wizard.Zone));
+        }
+
         if (matchCount == 0) {
             return;
         }
@@ -2831,9 +2874,22 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         }
     }
 
+    /// <summary>Whether the wizard is in the step's zone (or the step names none).</summary>
+    private static bool StepIsHere(GoalTemplate goal, string zone) {
+        string stepZone = goal?.m_destinationZone;
+        if (string.IsNullOrEmpty(stepZone)) {
+            return true;
+        }
+
+        return !string.IsNullOrEmpty(zone)
+            && (string.Equals(stepZone, zone, StringComparison.OrdinalIgnoreCase)
+                || zone.StartsWith(stepZone + "/", StringComparison.OrdinalIgnoreCase));
+    }
+
     private string GetPatronIconFromGoal(GoalTemplate gTemplate) {
-        var qTemplate = CachedQuestTemplates
-            .FirstOrDefault(q => q.m_goals.Contains(gTemplate));
+        // A quest with no goals list (a rebuilt or broken file) must not stop the whole quest list from being sent at login.
+        var qTemplate = (CachedQuestTemplates ?? [])
+            .FirstOrDefault(q => q?.m_goals?.Contains(gTemplate) == true);
         if (qTemplate == null) {
             return "";
         }

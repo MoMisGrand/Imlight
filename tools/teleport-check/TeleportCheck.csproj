@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Lists every teleport trigger in the game's zone files and says where the server would send a player through it,
+       so teleporters that go nowhere or to the wrong spot can be found all at once. See Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Imlight.CoreLib\Imlight.CoreLib.csproj" />
+  </ItemGroup>
+</Project>

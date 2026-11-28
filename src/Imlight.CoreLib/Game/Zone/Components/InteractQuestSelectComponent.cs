@@ -79,7 +79,7 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
     public static bool ShouldAttachToEntity(CoreTemplate template)
         => template is GameObjectTemplate gameObjectTemplate
         && (HasBehavior(template, "WizardSelectBehavior") || IsNamedByAnyUsageGoal(gameObjectTemplate)
-            || UsageGoals.HasPictureOf(gameObjectTemplate));
+            || UsageGoals.HasPictureOf(gameObjectTemplate) || UnnamedUsageGoals.Fits(gameObjectTemplate));
 
     public IEnumerable<ServiceOptionBase> GetServiceOptions(Wizard playerCharacter) {
         if (playerCharacter?.QuestBehavior?.CurrentQuestInstances == null) {
@@ -140,7 +140,8 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
             goalList.Add(goal);
         }
 
-        foreach (var (questName, goal) in StandInGoalsOf(gameObjectTemplate, Entity.Zone?.ZonePath)) {
+        foreach (var (questName, goal) in StandInGoalsOf(gameObjectTemplate, Entity.Zone?.ZonePath)
+                     .Concat(UnnamedUsageGoals.Of(gameObjectTemplate, Entity.Zone?.ZonePath))) {
             if (!_usageGoalsByQuest.TryGetValue(questName, out var goalList)) {
                 goalList = [];
                 _usageGoalsByQuest[questName] = goalList;
@@ -212,6 +213,81 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
             }
 
             yield return (quest, goal);
+        }
+    }
+
+    /// <summary>
+    /// "Use" steps that name no object at all (no client tags, no adjectives), matched by name: the step's counter text
+    /// is the object's English name ("Circuit Rune", "Attunement Stone", "Bucket"). The newer worlds' quests are not in
+    /// the game's files, and their rebuilt steps carry only that text, so 250 steps had nothing that could be used (quest
+    /// check, 2026-11-28). Only objects in the step's own zone count.
+    /// </summary>
+    internal static class UnnamedUsageGoals {
+        private static Dictionary<string, List<(string Quest, GoalTemplate Goal)>> s_byName;
+        private static readonly object s_lock = new();
+
+        private static Dictionary<string, List<(string Quest, GoalTemplate Goal)>> ByName() {
+            lock (s_lock) {
+                if (s_byName is not null) {
+                    return s_byName;
+                }
+
+                var byName = new Dictionary<string, List<(string, GoalTemplate)>>(StringComparer.Ordinal);
+                foreach (var quest in QuestTemplateCollection.GetAllQuests()) {
+                    foreach (var goal in quest.m_goals ?? []) {
+                        if (goal is null || goal.m_goalType != GOAL_TYPE.GOAL_TYPE_USAGE || (goal.m_clientTags?.Count ?? 0) > 0
+                            || goal is ScavengeGoalTemplate { m_itemAdjectives.Count: > 0 }
+                            || Key(goal.m_tallyCounter?.m_descriptor) is not { } key) {
+                            continue;
+                        }
+
+                        if (!byName.TryGetValue(key, out var list)) {
+                            byName[key] = list = [];
+                        }
+                        list.Add((quest.m_questName, goal));
+                    }
+                }
+
+                return s_byName = byName;
+            }
+        }
+
+        // Letters and digits only, lower case, without a plural "s" ("Crevices" and "Crevice" are one name).
+        private static string Key(string text) {
+            if (string.IsNullOrWhiteSpace(text)) {
+                return null;
+            }
+
+            var key = new string([.. text.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant)]);
+            if (key.EndsWith("es", StringComparison.Ordinal) && key.Length > 5) {
+                key = key[..^2];
+            }
+            else if (key.EndsWith('s') && key.Length > 4) {
+                key = key[..^1];
+            }
+
+            return key.Length >= 4 ? key : null;
+        }
+
+        private static string NameKey(GameObjectTemplate template) {
+            string display = template?.m_displayName;
+            return string.IsNullOrEmpty(display) ? null : Key(Imlight.CoreLib.Shared.Resources.Locale.GetEnglishName(display));
+        }
+
+        internal static bool Fits(GameObjectTemplate template)
+            => NameKey(template) is { } key && ByName().ContainsKey(key);
+
+        internal static IEnumerable<(string Quest, GoalTemplate Goal)> Of(GameObjectTemplate template, string zone) {
+            if (string.IsNullOrEmpty(zone) || NameKey(template) is not { } key || !ByName().TryGetValue(key, out var goals)) {
+                yield break;
+            }
+
+            foreach (var (quest, goal) in goals) {
+                string stepZone = goal.m_destinationZone;
+                if (string.IsNullOrEmpty(stepZone) || string.Equals(stepZone, zone, StringComparison.OrdinalIgnoreCase)) {
+                    yield return (quest, goal);
+                }
+            }
         }
     }
 

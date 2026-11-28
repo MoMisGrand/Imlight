@@ -127,10 +127,10 @@ internal class DynaModService(SessionActor sessionActor) : MessageService(sessio
     private void ReceiveAddDynaMod(CHARACTER_103_PROTOCOL.MSG_ADDDYNAMOD message) {
         var wizard = GetActiveWizard();
 
-        if (message.DynaMod is null) {
-            Logger.Error("Received MSG_ADDDYNAMOD with null DynaMod data for wizard {0}",
-                Logger.Args(wizard.CharId));
-                
+        if (message.DynaMod is null || wizard is null) {
+            Logger.Error("Received MSG_ADDDYNAMOD with no {0} (wizard {1}); nothing changes.",
+                Logger.Args(message.DynaMod is null ? "dynamod" : "active wizard", wizard?.CharId));
+
             return;
         }
 
@@ -209,8 +209,9 @@ internal class DynaModService(SessionActor sessionActor) : MessageService(sessio
     // objects such as the arena gates are otherwise never applied. Live sends it to the owner. The zone's objects that
     // carry the tag take the state for this player too.
     private void SendObjectLook(string zoneName, string clientTag, string state, bool toClient) {
-        if (toClient && !IsDeferredHide(clientTag, zoneName, state, GetActiveWizard().Zone)) {
-            SendOneMod(GetActiveWizard(), new Dynamod { ZoneName = zoneName, ClientTag = clientTag, ModState = state });
+        var wizard = GetActiveWizard();
+        if (toClient && wizard is not null && !IsDeferredHide(clientTag, zoneName, state, wizard.Zone)) {
+            SendOneMod(wizard, new Dynamod { ZoneName = zoneName, ClientTag = clientTag, ModState = state });
         }
 
         // Broadcast the state change to the zone.

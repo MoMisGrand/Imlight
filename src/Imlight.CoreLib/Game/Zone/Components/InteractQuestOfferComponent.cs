@@ -332,9 +332,68 @@ internal sealed class InteractQuestOfferComponent(ZoneEntity entity)
             }
         }
 
+        // The story first: right after a quest ends the NPC offers the first quest it has, and that was the first by title.
+        // Ambrose offered a Commons side quest (WC-COMMONS-SIDE-004) after WC-midMR-MAIN-001 instead of the next main
+        // quest, so the story looked stuck (2026-11-28). Main quests come before side, daily and weekly ones; among them the
+        // ones that follow on from a quest the wizard finished; then by title.
+        if (state.AvailableQuests.Count > 1) {
+            // Before all: the quest that needs the one the wizard finished last. Ione Virga offered a spell quest
+            // (AR-POL-SPEL-001-Storm) instead of AR-midMR-MAIN-001, which needs the quest just handed in to her.
+            s_lastCompleted.TryGetValue(wizard.CharId, out var justDone);
+            var ordered = state.AvailableQuests
+                .OrderBy(q => Needs(q, justDone) ? 0 : 1)
+                .ThenBy(q => IsSideQuest(q.m_questName) ? 1 : 0)
+                .ThenBy(q => FollowsOnFromDone(q, wizard) ? 0 : 1)
+                .ThenBy(q => (string) q.m_questTitle, StringComparer.Ordinal)
+                .ToList();
+            state.AvailableQuests.Clear();
+            state.AvailableQuests.AddRange(ordered);
+        }
+
         _cachedPlayerStates[playerId] = state;
 
         return state;
+    }
+
+    // Each wizard's most recently completed quest (QuestService notes it).
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<ulong, string> s_lastCompleted = new();
+
+    internal static void NoteCompleted(ulong charId, string questName) {
+        if (!string.IsNullOrEmpty(questName)) {
+            s_lastCompleted[charId] = questName;
+        }
+    }
+
+    private static bool Needs(QuestTemplate quest, string done) {
+        if (string.IsNullOrEmpty(done) || quest?.m_requirements is null) {
+            return false;
+        }
+
+        try {
+            return Imlight.CoreLib.Game.Tools.QuestGuide.NeededQuests(quest.m_requirements)
+                .Any(q => string.Equals(q, done, StringComparison.OrdinalIgnoreCase));
+        }
+        catch {
+            return false;
+        }
+    }
+
+    // Side, daily, weekly, event, spell, pet, crafting and badge quests, by the words in their codes
+    // ("WC-COMMONS-SIDE-004", "AR-POL-SPEL-001-Storm", "DM-SPELL-BALANCE-180").
+    private static bool IsSideQuest(string code)
+        => !string.IsNullOrEmpty(code)
+           && System.Text.RegularExpressions.Regex.IsMatch(code, "SIDE|DAILY|WEEKLY|BONUS|FACT|EVENT|-W404-|SPEL|CRAFT|-PET|BADGE",
+               System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    // Whether the quest needs a quest the wizard has finished: it is the next one of a chain.
+    private static bool FollowsOnFromDone(QuestTemplate quest, Wizard wizard) {
+        try {
+            return quest.m_requirements is not null
+                && Imlight.CoreLib.Game.Tools.QuestGuide.NeededQuests(quest.m_requirements).Any(wizard.HasCompletedQuest);
+        }
+        catch {
+            return false;
+        }
     }
 
     private void HandleQuestOffer(IActorRef playerActor, QuestTemplate quest, Wizard playerCharacter, bool chained) {

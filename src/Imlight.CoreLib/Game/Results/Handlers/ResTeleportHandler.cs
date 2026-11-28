@@ -53,15 +53,18 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
         var destinationZone = Result.m_destinationZone;
         var destinationLocation = Result.m_destinationLoc;
 
+        // Only a way that names no destination (neither here nor in the stored teleports) is sent on to the quest's room: a
+        // door with its own destination goes there. Replacing real destinations sent every door of a building to the
+        // wizard's quest zone: the Thieves' Vault's way out went to the Aggrobah palace (2026-11-28).
         if (context is GenericResultContext { TriggerName: { } triggerName }
+            && string.IsNullOrEmpty(destinationZone)
+            && StoredTeleport(context) is null
             && context.GetZonePath() is { } forwardZone
             && forwardZone.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)
             && TryDungeonForwardGate(playerObj.m_characterId, forwardZone, triggerName)
             && ActiveDungeonRoom(context.GetPlayerRef(), forwardZone, playerObj.m_characterId) is { } activeRoom) {
-            // Watched (Niduus 2026-11-28): this one replaces a destination the data already gives.
-            Logger.Information("Dungeon room (A): trigger {0} in {1} goes forward to {2} ({3}) for {4}, in place of its own {5} ({6}).",
-                Logger.Args(triggerName, forwardZone, activeRoom.Zone, activeRoom.Location, playerObj.m_characterId,
-                    string.IsNullOrEmpty(destinationZone) ? "none" : destinationZone, destinationLocation));
+            Logger.Information("Dungeon room (A): trigger {0} in {1} names no destination; it goes forward to {2} ({3}) for {4}.",
+                Logger.Args(triggerName, forwardZone, activeRoom.Zone, activeRoom.Location, playerObj.m_characterId));
             destinationZone = activeRoom.Zone;
             destinationLocation = activeRoom.Location;
         }
@@ -112,8 +115,25 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                 return true;
             }
 
-            // The exits of a house zone name no destination, so the player leaves to the hub of the house's world.
-            if (!HouseExits.TryResolve(context.GetZonePath(), out destinationZone, out destinationLocation)) {
+            // A teleport that belongs to a quest (its name carries the quest's code, or its requirements wait on the quest's
+            // steps) goes where that quest goes on: the zone of the wizard's step now under way. On live KingsIsle's server
+            // knows each such trigger's place; 168 triggers in the game's zones name none at all, and Ravenwood's tower
+            // teleports for the school quests, MooShu's plague raid steps and more left the wizard standing (teleport
+            // check, 2026-11-28).
+            if (string.IsNullOrEmpty(destinationZone)
+                && context is GenericResultContext { TriggerName: { Length: > 0 } questTrigger }
+                && QuestTriggerZone(context, questTrigger) is { } questZone) {
+                destinationZone = questZone.Zone;
+                destinationLocation = "";
+                Logger.Information("Teleport: trigger {0} in {1} names no destination; it belongs to {2}, whose step is in {3}.",
+                    Logger.Args(questTrigger, context.GetZonePath(), questZone.Quest, destinationZone));
+            }
+
+            // The exits of a house zone name no destination, so the player leaves to the hub of the house's world. Not
+            // reached once a rule above found the destination: it overwrote it, so the dungeon-room rule (B) never took
+            // anyone forward and those triggers counted as the way out (2026-11-28).
+            if (string.IsNullOrEmpty(destinationZone)
+                && !HouseExits.TryResolve(context.GetZonePath(), out destinationZone, out destinationLocation)) {
                 // A dungeon's exit that names none takes the player back to where they were before the dungeon (their
                 // session knows whether this zone is an instance and where that was). Some exits are not called Exit:
                 // the Besieged Ship's is Teleport_2_Bale and the Hungry Lizard's "Teleport location", and they name no
@@ -281,6 +301,104 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
         return later.Contains(triggerName);
     }
 
+    // Zone path -> trigger name -> the quests its requirements name (ReqHasGoal, ReqHasQuest, ReqHasEntry), read once.
+    private static readonly ConcurrentDictionary<string, Dictionary<string, HashSet<string>>> s_triggerQuests = new(StringComparer.OrdinalIgnoreCase);
+
+    private static readonly System.Text.RegularExpressions.Regex s_questCode =
+        new(@"[A-Z]{2,4}(?:-[A-Za-z0-9]+){1,4}", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private static Dictionary<string, HashSet<string>> TriggerQuests(string zone) => s_triggerQuests.GetOrAdd(zone, z => {
+        var byTrigger = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        try {
+            if (ResourceManager.TryLoadArchive(z, out var wad) && wad.OpenFile("triggers.xml")?.ToArray() is { } bytes
+                && new BindSerializer().Deserialize<WizZoneTriggers>(bytes, 1, out var triggers) && triggers?.m_triggers is not null) {
+                foreach (var trigger in triggers.m_triggers.Where(t => t is not null && !string.IsNullOrEmpty(t.m_triggerName))) {
+                    var quests = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    CollectQuests(trigger.m_requirements, quests);
+                    if (quests.Count > 0) {
+                        byTrigger[(string) trigger.m_triggerName] = quests;
+                    }
+                }
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: could not read the trigger quests of {0}: {1}", Logger.Args(z, e.Message));
+        }
+
+        return byTrigger;
+    });
+
+    private static void CollectQuests(RequirementList list, HashSet<string> quests) {
+        foreach (var requirement in list?.m_requirements ?? []) {
+            string quest = requirement switch {
+                ReqHasGoal { m_applyNOT: false } goal => (string) goal.m_questName,
+                ReqHasQuest { m_applyNOT: false } has => (string) has.m_questName,
+                ReqHasEntry { m_applyNOT: false } entry => (string) entry.m_questName,
+                _ => null,
+            };
+            if (!string.IsNullOrEmpty(quest)) {
+                quests.Add(Imlight.CoreLib.WizardData.QuestCodeAliases.Resolve(quest) ?? quest);
+            }
+
+            if (requirement is RequirementList nested) {
+                CollectQuests(nested, quests);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The quest a destination-less teleport belongs to and the zone of the wizard's step of it now under way, when that
+    /// is another zone: the quest its requirements wait on, or the quest whose code its name carries ("Teleport
+    /// WC-BAL-C02-001"; a shortened code such as "WC-LIFE-C02" names the quests starting with it). Null otherwise.
+    /// </summary>
+    private static (string Quest, string Zone)? QuestTriggerZone(IResultContext context, string triggerName) {
+        try {
+            var zone = context.GetZonePath();
+            if (string.IsNullOrEmpty(zone) || context.GetPlayerRef() is not { } playerRef) {
+                return null;
+            }
+
+            var linked = TriggerQuests(zone).TryGetValue(triggerName, out var fromRequirements)
+                ? new HashSet<string>(fromRequirements, StringComparer.OrdinalIgnoreCase)
+                : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var codes = s_questCode.Matches(triggerName).Select(m => m.Value).Where(c => c.Count(ch => ch == '-') >= 2).ToList();
+            if (linked.Count == 0 && codes.Count == 0) {
+                return null;
+            }
+
+            var wizard = playerRef.Ask<CHARACTER_103_PROTOCOL.MSG_CHARACTER>(new CHARACTER_103_PROTOCOL.MSG_QUERYACTIVEWIZARD(),
+                TimeSpan.FromMilliseconds(750)).Result?.Wizard;
+            foreach (var instance in wizard?.QuestBehavior?.CurrentQuestInstances?.ToList() ?? []) {
+                if (!linked.Contains(instance.QuestName)
+                    && !codes.Any(code => instance.QuestName.StartsWith(code, StringComparison.OrdinalIgnoreCase))) {
+                    continue;
+                }
+
+                var quest = QuestTemplateCollection.GetQuestByName(instance.QuestName);
+                var goals = quest?.m_goals ?? [];
+                for (var index = 0; index < goals.Count; index++) {
+                    if (goals[index]?.m_goalName is not { } goalName || !instance.IsGoalActive(goalName)) {
+                        continue;
+                    }
+
+                    var stepZone = Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(quest, index + 1)?.Zone;
+                    if (string.IsNullOrEmpty(stepZone)) {
+                        stepZone = goals[index].m_destinationZone;
+                    }
+
+                    if (!string.IsNullOrEmpty(stepZone) && !string.Equals(stepZone, zone, StringComparison.OrdinalIgnoreCase)) {
+                        return (instance.QuestName, stepZone);
+                    }
+                }
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: no quest step for trigger {0}: {1}", Logger.Args(triggerName, e.Message));
+        }
+
+        return null;
+    }
+
     private sealed record DungeonRoomTarget(string Zone, string Location);
 
     private static readonly ConcurrentDictionary<(ulong CharacterId, string Zone, string Trigger), DateTime> s_forwardEvents = new();
@@ -370,7 +488,26 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
 
         var aParent = a[..a.LastIndexOf('/')];
         var bParent = b[..b.LastIndexOf('/')];
-        return aParent.Equals(bParent, StringComparison.OrdinalIgnoreCase);
+        if (!aParent.Equals(bParent, StringComparison.OrdinalIgnoreCase)) {
+            return false;
+        }
+
+        // One folder holds every building of a world, so the rooms of one dungeon are also told by the area in their
+        // names: MR_Z07_AliChamber and MR_Z07_Trap are one (Thieves' Den), MR_Z07_ThievesVault and MR_Z02_PalaceMain not.
+        return string.Equals(AreaOf(a[(a.LastIndexOf('/') + 1)..]), AreaOf(b[(b.LastIndexOf('/') + 1)..]), StringComparison.OrdinalIgnoreCase);
+    }
+
+    // "MR_Z07_AliChamber" -> "MR_Z07": the world prefix and the zone number, when the name has them; else the name without
+    // its last part ("DS_Chasm_Gauntlet_4Room2" -> "DS_Chasm_Gauntlet").
+    private static string AreaOf(string leaf) {
+        leaf ??= "";
+        var match = System.Text.RegularExpressions.Regex.Match(leaf, @"^([A-Za-z]+_Z\d+)(?:[_A-Za-z]|$)");
+        if (match.Success) {
+            return match.Groups[1].Value;
+        }
+
+        var last = leaf.LastIndexOf('_');
+        return last > 0 ? leaf[..last] : leaf;
     }
 
     /// <summary>

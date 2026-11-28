@@ -149,6 +149,44 @@ internal sealed class VolumeComponent(ZoneEntity entity) : ZoneEntityComponent(e
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, HashSet<string>> s_zoneVolumeNames
         = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The names of a zone's volumes (volumes.xml), read once; empty when the file cannot be read.</summary>
+    internal static HashSet<string> ZoneVolumeNames(string zonePath) => s_zoneVolumeNames.GetOrAdd(zonePath ?? "", zone => {
+        var found = new HashSet<string>(StringComparer.Ordinal);
+        try {
+            if (zone.Length > 0 && ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("volumes.xml")?.ToArray() is { } bytes
+                && new BindSerializer().Deserialize<WizZoneVolumes>(bytes, 1, out var volumes) && volumes?.m_volumes is not null) {
+                foreach (var volume in volumes.m_volumes.Where(v => v is not null && !string.IsNullOrEmpty(v.m_volumeName))) {
+                    found.Add((string) volume.m_volumeName);
+                }
+            }
+        }
+        catch (Exception ex) {
+            Logger.Debug("Volumes: could not read the volumes of {0}: {1}", Logger.Args(zone, ex.Message));
+        }
+
+        return found;
+    });
+
+    /// <summary>
+    /// Whether the zone file has a volume a step's proximity tag can finish at: the named volume, a copy of it (" (1)"),
+    /// or the one renamed volume with a suffix (IsRenamedGoalVolume). A zone whose volumes cannot be read counts as having
+    /// it, so nothing else takes over there.
+    /// </summary>
+    internal static bool ZoneHasVolumeFor(string zonePath, string proximityTag) {
+        if (string.IsNullOrEmpty(proximityTag)) {
+            return true;
+        }
+
+        var names = ZoneVolumeNames(zonePath);
+        if (names.Count == 0) {
+            return true;
+        }
+
+        var wanted = proximityTag.StartsWith("Enter_", StringComparison.Ordinal) ? proximityTag["Enter_".Length..] : proximityTag;
+        return names.Any(n => n == wanted || n == proximityTag || WithoutCopyNumber(n) == wanted)
+            || names.Count(n => n.StartsWith(wanted + "_", StringComparison.Ordinal)) == 1;
+    }
+
     /// <summary>
     /// Whether this volume is the step's volume under a later name: the step names a volume its zone does not have, and
     /// this is the zone's one volume called that name and a suffix. Thieves' Den's "Activator Volume MR-CATE-MAIN-013" is
@@ -167,22 +205,7 @@ internal sealed class VolumeComponent(ZoneEntity entity) : ZoneEntityComponent(e
             return false;
         }
 
-        var names = s_zoneVolumeNames.GetOrAdd(zonePath, zone => {
-            var found = new HashSet<string>(StringComparer.Ordinal);
-            try {
-                if (ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("volumes.xml")?.ToArray() is { } bytes
-                    && new BindSerializer().Deserialize<WizZoneVolumes>(bytes, 1, out var volumes) && volumes?.m_volumes is not null) {
-                    foreach (var volume in volumes.m_volumes.Where(v => v is not null && !string.IsNullOrEmpty(v.m_volumeName))) {
-                        found.Add((string) volume.m_volumeName);
-                    }
-                }
-            }
-            catch (Exception ex) {
-                Logger.Debug("Volumes: could not read the volumes of {0}: {1}", Logger.Args(zone, ex.Message));
-            }
-
-            return found;
-        });
+        var names = ZoneVolumeNames(zonePath);
 
         if (names.Any(n => n == wanted || WithoutCopyNumber(n) == wanted)) {
             return false;
