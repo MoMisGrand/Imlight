@@ -374,3 +374,11 @@ src/Imlight.Setup/Assets/patch-notes.json
 # Ultimus's AI keys (Ahziael's Ultimus AI Chat page): kept only on the PC that runs the server, never in the repo.
 ultimus-ai-keys.json
 **/Config/ultimus-ai-keys.json
+
+# Pages saved by hand from Wizard101 Central (kept on this PC only), downloads and tool output.
+tools/wizard404-quests/central/
+tools/wizard404-quests/out/
+tools/wizard404-quests/raw/
+tools/wizard404-quests/raw_zones/
+tools/quest-rebuild/cache/
+tools/quest-rebuild/out/

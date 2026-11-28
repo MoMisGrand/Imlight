@@ -54,7 +54,8 @@
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_npcAdjectives": [
-        "EM_Troll_Hologram_A_01.AdjRef"
+        "EM_Troll_Hologram_A_01.AdjRef",
+        "EM_Troll_Hologram_A.AdjRef"
       ],
       "m_bountyTotal": 2,
       "m_bountyType": "BT_MOB_KILL",

@@ -407,6 +407,15 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
             }
         }
 
+        // A teleporter whose name names a place goes there: Rubal Wastes' MR-Portal_Chronoverge is the portal to
+        // MR_Z10_Chronoverge, and took the wizard back to the Caravan they came from (MR-CARA-MAIN-021, 2026-11-28).
+        if (Imlight.CoreLib.Game.Results.Handlers.ResTeleportHandler.NamedPlaceInArea(here, template.m_objectName.ToString()) is { } named) {
+            teleport = new ResTeleport { m_destinationZone = named, m_destinationLoc = "" };
+            Logger.Information("Teleporter {0} in {1}: no destination in the data; its name names {2}.",
+                Logger.Args(PlacedName, here, named));
+            return true;
+        }
+
         // Else the zone the wizard came from.
         var back = wizard?.PreviousZone;
         if (!string.IsNullOrEmpty(back) && !string.Equals(back, here, StringComparison.OrdinalIgnoreCase)) {

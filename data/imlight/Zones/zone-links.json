@@ -1,0 +1,3147 @@
+{
+ "Links": {
+  "Ahmarra/AH_Z00_BaleFlotilla": [
+   "Ahmarra/AH_Z01_WesternSea",
+   "Ahmarra/AH_Z05_EasternSea",
+   "Ahmarra/Interiors/AH_Z00I01_BesiegedShip",
+   "Ahmarra/Interiors/AH_Z00I02_HijackedShip",
+   "Ahmarra/Interiors/AH_Z00I03_DangerousWhirlpool",
+   "Ahmarra/Interiors/AH_Z00I04_BirdNest",
+   "Ahmarra/Interiors/AH_Z00I05_MockUp",
+   "Ahmarra/Interiors/AH_Z00I06_TrooperTransport",
+   "Ahmarra/Interiors/AH_Z00_ProvisionShip",
+   "Ahmarra/Interiors/AH_Z00_ShellionShip",
+   "Ahmarra/Interiors/AH_Z00_ShipHold_01",
+   "Ahmarra/Interiors/AH_Z00_ShipHold_02",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Arcanum/AR_Z01_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z02_LowerDecks",
+   "Arcanum/Interiors/AR_Crafting_WORLD",
+   "Arcanum/Interiors/AR_ShadowTricksterLair_01",
+   "Arcanum/Interiors/AR_UnformedWorld",
+   "Arcanum/Interiors/AR_Z01_ArbitersArena",
+   "Arcanum/Interiors/AR_Z01_ArbitersArena02",
+   "Arcanum/Interiors/AR_Z01_ArbitersArena03",
+   "Arcanum/Interiors/AR_Z01_AstalSchool",
+   "Arcanum/Interiors/AR_Z01_BalanceSchool",
+   "Arcanum/Interiors/AR_Z01_CursedRepository",
+   "Arcanum/Interiors/AR_Z01_DeadArchive",
+   "Arcanum/Interiors/AR_Z01_DeathSchool",
+   "Arcanum/Interiors/AR_Z01_DrockDock_NoShip",
+   "Arcanum/Interiors/AR_Z01_FireSchool",
+   "Arcanum/Interiors/AR_Z01_I01_DryDock",
+   "Arcanum/Interiors/AR_Z01_IceSchool",
+   "Arcanum/Interiors/AR_Z01_Infirmary",
+   "Arcanum/Interiors/AR_Z01_LifeSchool",
+   "Arcanum/Interiors/AR_Z01_LiminalSpace",
+   "Arcanum/Interiors/AR_Z01_Magicks_Hall",
+   "Arcanum/Interiors/AR_Z01_MusicologyOffice",
+   "Arcanum/Interiors/AR_Z01_MusicologyStudio",
+   "Arcanum/Interiors/AR_Z01_MythSchool",
+   "Arcanum/Interiors/AR_Z01_OldOnesOffice",
+   "Arcanum/Interiors/AR_Z01_OldOnesOffice02",
+   "Arcanum/Interiors/AR_Z01_OldOnesOffice03",
+   "Arcanum/Interiors/AR_Z01_RecoveryRoom",
+   "Arcanum/Interiors/AR_Z01_SchismReadingRoom",
+   "Arcanum/Interiors/AR_Z01_ShadowSchool",
+   "Arcanum/Interiors/AR_Z01_StormSchool",
+   "Arcanum/Interiors/AR_Z01_SybilsMemory",
+   "Arcanum/Interiors/AR_Z01_TheBridge",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Housing_AR_Dormroom/Interior",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Arcanum/AR_Z02_LowerDecks": [
+   "Arcanum/AR_Z01_Hub",
+   "Arcanum/Interiors/AR_Z01_TheBridge",
+   "Arcanum/Interiors/AR_Z02_Brig",
+   "Arcanum/Interiors/AR_Z02_EnergyCorridor",
+   "Arcanum/Interiors/AR_Z02_LumiHostageRoom",
+   "Arcanum/Interiors/AR_Z02_PowerCore",
+   "Arcanum/Interiors/AR_Z02_WindgineRoom"
+  ],
+  "Arcanum/Interiors/AR_Dunes": [
+   "Arcanum/Interiors/AR_Z01_DeathSchool"
+  ],
+  "Arcanum/Interiors/AR_UnformedWorld": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_ArbitersArena03": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_AstalSchool": [
+   "Arcanum/AR_Z01_Hub",
+   "Arcanum/Interiors/AR_Z01_AstralPlane_Repeat"
+  ],
+  "Arcanum/Interiors/AR_Z01_CursedRepository": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_DeadArchive": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_DeathSchool": [
+   "Arcanum/AR_Z01_Hub",
+   "Arcanum/Interiors/AR_Dunes"
+  ],
+  "Arcanum/Interiors/AR_Z01_Infirmary": [
+   "Arcanum/AR_Z01_Hub",
+   "Arcanum/Interiors/AR_Z01_AstralPlane"
+  ],
+  "Arcanum/Interiors/AR_Z01_Magicks_Hall": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_OldOnesOffice03": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_ShadowSchool": [
+   "Arcanum/AR_Z01_Hub",
+   "Darkmoor/Interiors/DM_Z04I07_ShadowSchool",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01"
+  ],
+  "Arcanum/Interiors/AR_Z01_SybilsMemory": [
+   "Arcanum/AR_Z01_Hub"
+  ],
+  "Arcanum/Interiors/AR_Z01_TheBridge": [
+   "Arcanum/AR_Z01_Hub",
+   "Arcanum/AR_Z02_LowerDecks"
+  ],
+  "Arcanum/Interiors/AR_Z02_PowerCore": [
+   "Arcanum/AR_Z02_LowerDecks"
+  ],
+  "Arcanum/Interiors/AR_Z02_WindgineRoom": [
+   "Arcanum/AR_Z02_LowerDecks"
+  ],
+  "Avalon/AV_Z00_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z01_AbbeyRoad",
+   "Avalon/AV_Z02_HighRoad",
+   "Avalon/Interiors/AV_Z00_FairyCircle_Cave",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Avalon/AV_Z02_HighRoad": [
+   "Avalon/AV_Z00_Hub",
+   "Avalon/AV_Z03_CaerLyon",
+   "Avalon/Interiors/AV_Z02_FireSpitter",
+   "Avalon/Interiors/AV_Z02_ForlonTower",
+   "Avalon/Interiors/AV_Z02_JabberwockLair",
+   "Avalon/Interiors/AV_Z02_LonelyTower",
+   "Avalon/Interiors/AV_Z02_MemoryHollow",
+   "Avalon/Interiors/AV_Z02_TowerHarlequin",
+   "Avalon/Interiors/AV_Z02_TowerRedThorn",
+   "Avalon/Interiors/AV_Z02_VortigernsTower",
+   "Avalon/Interiors/AV_Z02_Well",
+   "Avalon/Interiors/PageEvent/AV_LandingZone"
+  ],
+  "Avalon/AV_Z03_CaerLyon": [
+   "Avalon/AV_Z02_HighRoad",
+   "Avalon/AV_Z04_TheWild",
+   "Avalon/AV_Z07_OuterYard",
+   "Avalon/Interiors/AV_Z03_Archive",
+   "Avalon/Interiors/AV_Z03_ArchnalHideout",
+   "Avalon/Interiors/AV_Z03_EstateAmber",
+   "Avalon/Interiors/AV_Z03_EstateLogres",
+   "Avalon/Interiors/AV_Z03_Froudling01",
+   "Avalon/Interiors/AV_Z03_Froudling02",
+   "Avalon/Interiors/AV_Z03_HarvestHouse",
+   "Avalon/Interiors/AV_Z03_Tower01",
+   "Avalon/Interiors/AV_Z03_TowerBoss",
+   "Avalon/Interiors/AV_Z03_TowerDarkKnight",
+   "Avalon/Interiors/AV_Z03_TowerMalgrins",
+   "Avalon/Interiors/AV_Z03_TowerRuined",
+   "Avalon/Interiors/AV_Z03_WILD_C16"
+  ],
+  "Avalon/AV_Z04_TheWild": [
+   "Avalon/AV_Z03_CaerLyon",
+   "Avalon/AV_Z05_TheWyrd",
+   "Avalon/Interiors/AV_Z04_Cave01",
+   "Avalon/Interiors/AV_Z04_Cave02",
+   "Avalon/Interiors/AV_Z04_ChateauFuzzlewort",
+   "Avalon/Interiors/AV_Z04_FrozenLake",
+   "Avalon/Interiors/AV_Z04_HrefnaCave",
+   "Avalon/Interiors/AV_Z04_TowerBlueDahlia",
+   "Avalon/Interiors/AV_Z04_TowerDreadKeep",
+   "Avalon/Interiors/AV_Z04_WOwlGarden"
+  ],
+  "Avalon/AV_Z05_TheWyrd": [
+   "Avalon/AV_Z04_TheWild",
+   "Avalon/AV_Z06_DunDara",
+   "Avalon/Interiors/AV_Z05_CaveOfNight",
+   "Avalon/Interiors/AV_Z05_IndigoGiant",
+   "Avalon/Interiors/AV_Z05_LostAbbey",
+   "Avalon/Interiors/AV_Z05_TombNameless",
+   "Avalon/Interiors/AV_Z05_TowerChromatic",
+   "Avalon/Interiors/AV_Z05_TowerFroudling01",
+   "Avalon/Interiors/AV_Z05_TowerFroudling02",
+   "Avalon/Interiors/AV_Z05_TowerFroundling3"
+  ],
+  "Avalon/AV_Z06_DunDara": [
+   "Avalon/AV_Z05_TheWyrd",
+   "Avalon/Interiors/AV_Z06_Cave01",
+   "Avalon/Interiors/AV_Z06_Cave02",
+   "Avalon/Interiors/AV_Z06_CharnelHouse",
+   "Avalon/Interiors/AV_Z06_HauntedHouse",
+   "Avalon/Interiors/AV_Z06_TowerBelleRegard"
+  ],
+  "Avalon/AV_Z07_OuterYard": [
+   "Avalon/AV_Z03_CaerLyon",
+   "Avalon/AV_Z08_LakeShore",
+   "Avalon/AV_Z13_KeepOfGanelon",
+   "Avalon/Interiors/AV_Z07_Library",
+   "Avalon/Interiors/AV_Z07_TowerBroken",
+   "Avalon/Interiors/AV_Z07_TowerOverlook",
+   "Avalon/Interiors/AV_Z07_TowerPrison",
+   "Avalon/Interiors/AV_Z07_TowerSworn",
+   "Avalon/Interiors/AV_Z07_Well"
+  ],
+  "Avalon/AV_Z08_LakeShore": [
+   "Avalon/AV_Z07_OuterYard",
+   "Avalon/AV_Z09_DeepWater",
+   "Avalon/Interiors/AV_Z08_BogWitch",
+   "Avalon/Interiors/AV_Z08_FreezersRoaming_01",
+   "Avalon/Interiors/AV_Z08_TowerDolorous"
+  ],
+  "Avalon/AV_Z09_DeepWater": [
+   "Avalon/AV_Z08_LakeShore",
+   "Avalon/AV_Z10_Catacombs",
+   "Avalon/Interiors/AV_Z09_Cave01",
+   "Avalon/Interiors/AV_Z09_Cave02",
+   "Avalon/Interiors/AV_Z09_Cave03",
+   "Avalon/Interiors/AV_Z09_Cave04",
+   "Avalon/Interiors/AV_Z09_Cave05"
+  ],
+  "Avalon/AV_Z12_GhostAvalon": [
+   "Avalon/AV_Z11_CrystalCaves",
+   "Avalon/Interiors/AV_Z12_TombOfArtorius"
+  ],
+  "Avalon/AV_Z13_KeepOfGanelon": [
+   "Avalon/AV_Z07_OuterYard",
+   "Avalon/AV_Z14_RestoredKeep",
+   "Avalon/Interiors/AV_Z13_CrystalCave_Int"
+  ],
+  "Avalon/Interiors/AV_Z00_FairyCircle_Cave": [
+   "Avalon/AV_Z00_Hub"
+  ],
+  "Avalon/Interiors/AV_Z02_FireSpitter": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z02_ForlonTower": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z02_JabberwockLair": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z02_MemoryHollow": [
+   "Avalon/AV_Z02_HighRoad",
+   "Avalon/Interiors/AV_Z02_MemoryHollow_02"
+  ],
+  "Avalon/Interiors/AV_Z02_TowerHarlequin": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z02_TowerRedThorn": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z02_Well": [
+   "Avalon/AV_Z02_HighRoad"
+  ],
+  "Avalon/Interiors/AV_Z03_Archive": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_ArchnalHideout": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_Froudling01": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_Froudling02": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_HarvestHouse": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_Tower01": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_TowerBoss": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_TowerDarkKnight": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_TowerMalgrins": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_TowerRuined": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z03_WILD_C16": [
+   "Avalon/AV_Z03_CaerLyon"
+  ],
+  "Avalon/Interiors/AV_Z04_Cave01": [
+   "Avalon/AV_Z04_TheWild"
+  ],
+  "Avalon/Interiors/AV_Z04_Cave02": [
+   "Avalon/AV_Z04_TheWild"
+  ],
+  "Avalon/Interiors/AV_Z04_FrozenLake": [
+   "Avalon/AV_Z04_TheWild"
+  ],
+  "Avalon/Interiors/AV_Z04_TowerBlueDahlia": [
+   "Avalon/AV_Z04_TheWild"
+  ],
+  "Avalon/Interiors/AV_Z04_TowerDreadKeep": [
+   "Avalon/AV_Z04_TheWild"
+  ],
+  "Avalon/Interiors/AV_Z04_WhiteOwlTower": [
+   "Avalon/AV_Z04_TheWild",
+   "Avalon/Interiors/AV_Z04_WOwlGarden"
+  ],
+  "Avalon/Interiors/AV_Z05_IndigoGiant": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z05_LostAbbey": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z05_TombNameless": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z05_TowerFroudling01": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z05_TowerFroudling02": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z05_TowerFroundling3": [
+   "Avalon/AV_Z05_TheWyrd"
+  ],
+  "Avalon/Interiors/AV_Z06_Cave01": [
+   "Avalon/AV_Z06_DunDara"
+  ],
+  "Avalon/Interiors/AV_Z06_TowerBelleRegard": [
+   "Avalon/AV_Z06_DunDara"
+  ],
+  "Avalon/Interiors/AV_Z07_TowerBroken": [
+   "Avalon/AV_Z07_OuterYard"
+  ],
+  "Avalon/Interiors/AV_Z07_TowerOverlook": [
+   "Avalon/AV_Z07_OuterYard"
+  ],
+  "Avalon/Interiors/AV_Z07_TowerPrison": [
+   "Avalon/AV_Z07_OuterYard"
+  ],
+  "Avalon/Interiors/AV_Z07_TowerSworn": [
+   "Avalon/AV_Z07_OuterYard"
+  ],
+  "Avalon/Interiors/AV_Z08_BogWitch": [
+   "Avalon/AV_Z08_LakeShore"
+  ],
+  "Avalon/Interiors/AV_Z08_FreezersRoaming_01": [
+   "Avalon/AV_Z08_LakeShore",
+   "Avalon/Interiors/AV_Z08_FreezersRoaming_02"
+  ],
+  "Avalon/Interiors/AV_Z08_TowerDolorous": [
+   "Avalon/AV_Z08_LakeShore"
+  ],
+  "Avalon/Interiors/AV_Z09_Cave01": [
+   "Avalon/AV_Z09_DeepWater"
+  ],
+  "Avalon/Interiors/AV_Z09_Cave02": [
+   "Avalon/AV_Z09_DeepWater"
+  ],
+  "Avalon/Interiors/AV_Z09_Cave03": [
+   "Avalon/AV_Z09_DeepWater"
+  ],
+  "Avalon/Interiors/AV_Z09_Cave04": [
+   "Avalon/AV_Z09_DeepWater"
+  ],
+  "Avalon/Interiors/AV_Z10_CptnChamber": [
+   "Avalon/AV_Z10_Catacombs"
+  ],
+  "Avalon/Interiors/AV_Z13_CrystalCave_Int": [
+   "Avalon/AV_Z13_KeepOfGanelon"
+  ],
+  "Avalon/Interiors/PageEvent/AV_LandingZone": [
+   "Avalon/AV_Z02_HighRoad",
+   "Avalon/Interiors/PageEvent/AV_TrashMobs"
+  ],
+  "Azteca/AZ_Z01_ThreePoints": [
+   "Azteca/AZ_Z00_Zocalo",
+   "Azteca/AZ_Z02_Cenote",
+   "Azteca/Interiors/AZ_SkelKey_Pyramid_01",
+   "Azteca/Interiors/AZ_Z00_TeocalliSacredWar",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room01",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room05",
+   "Azteca/Interiors/AZ_Z01_JuraPalace_Room01",
+   "Azteca/Interiors/AZ_Z01_Weave_Ice_Room1",
+   "Azteca/Interiors/AZ_Z01_Weave_Storm_Room1"
+  ],
+  "Azteca/AZ_Z02_Cenote": [
+   "Azteca/AZ_Z01_ThreePoints",
+   "Azteca/Interiors/AZ_Z02_AzureChamber",
+   "Azteca/Interiors/AZ_Z02_GlimmeringChamber",
+   "Azteca/Interiors/AZ_Z02_House02",
+   "Azteca/Interiors/AZ_Z02_Mine01",
+   "Azteca/Interiors/AZ_Z02_Mine02",
+   "Azteca/Interiors/AZ_Z02_Mine03",
+   "Azteca/Interiors/AZ_Z02_Mine04",
+   "Azteca/Interiors/AZ_Z02_RuinedDen",
+   "Azteca/Interiors/AZ_Z02_Tomb01",
+   "Azteca/Interiors/AZ_Z02_Tomb02",
+   "Azteca/Interiors/AZ_Z02_Weave_Death_Room1",
+   "Azteca/Interiors/AZ_Z02_WhiteFirePyramid"
+  ],
+  "Azteca/AZ_Z03_MangroveMarsh": [
+   "Azteca/AZ_Z00_Zocalo",
+   "Azteca/AZ_Z04_SaltmeadowSwamp",
+   "Azteca/Interiors/AZ_Z03_Actun",
+   "Azteca/Interiors/AZ_Z03_Clearing01",
+   "Azteca/Interiors/AZ_Z03_FallingCavern",
+   "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room01",
+   "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room02",
+   "Azteca/Interiors/AZ_Z03_JaguarDen",
+   "Azteca/Interiors/AZ_Z03_Tomb01",
+   "Azteca/Interiors/AZ_Z03_Tomb02",
+   "Azteca/Interiors/AZ_Z03_Tomb03",
+   "Azteca/Interiors/AZ_Z03_Tomb04",
+   "Azteca/Interiors/AZ_Z03_Tomb05",
+   "Azteca/Interiors/AZ_Z03_Weave_Myth_Room1",
+   "Azteca/Interiors/AZ_Z04_SwampCavern"
+  ],
+  "Azteca/AZ_Z04_SaltmeadowSwamp": [
+   "Azteca/AZ_Z03_MangroveMarsh",
+   "Azteca/Interiors/AZ_Z04_CaveByRiver",
+   "Azteca/Interiors/AZ_Z04_Clearing01",
+   "Azteca/Interiors/AZ_Z04_Clearing02",
+   "Azteca/Interiors/AZ_Z04_DeadTreeCavern",
+   "Azteca/Interiors/AZ_Z04_MonquistanShipHold",
+   "Azteca/Interiors/AZ_Z04_PyramidStormEye_Room01",
+   "Azteca/Interiors/AZ_Z04_TreeOfSecrets01",
+   "Azteca/Interiors/AZ_Z04_TreeOfSecrets02",
+   "Azteca/Interiors/AZ_Z04_TreeOfSecrets03"
+  ],
+  "Azteca/AZ_Z06_CloudburstIsland": [
+   "Azteca/AZ_Z05_ZultunDock",
+   "Azteca/AZ_Z07_TierraDeBrea",
+   "Azteca/AZ_Z09_AltoAlto",
+   "Azteca/Interiors/AZ_Z06_Cave01",
+   "Azteca/Interiors/AZ_Z06_Cave02",
+   "Azteca/Interiors/AZ_Z06_Clearing01",
+   "Azteca/Interiors/AZ_Z06_Clearing02",
+   "Azteca/Interiors/AZ_Z06_HouseOfFlowers",
+   "Azteca/Interiors/AZ_Z06_WhirlpoolCave"
+  ],
+  "Azteca/AZ_Z09_AltoAlto": [
+   "Azteca/AZ_Z06_CloudburstIsland",
+   "Azteca/AZ_Z10_FloatingMountains",
+   "Azteca/Interiors/AZ_Z09_Calmecac_Room01",
+   "Azteca/Interiors/AZ_Z09_FeatherPalace",
+   "Azteca/Interiors/AZ_Z09_Weave_Life_Room1",
+   "Azteca/Interiors/AZ_Z09_XolotlTower01",
+   "Azteca/Interiors/AZ_Z09_XolotlTower02"
+  ],
+  "Azteca/AZ_Z10_FloatingMountains": [
+   "Azteca/AZ_Z09_AltoAlto",
+   "Azteca/AZ_Z11_TwinGiants",
+   "Azteca/Interiors/AZ_Z10_Cave01",
+   "Azteca/Interiors/AZ_Z10_FireCave",
+   "Azteca/Interiors/AZ_Z10_SevenStabs",
+   "Azteca/Interiors/AZ_Z10_TurqoiseCave",
+   "Azteca/Interiors/AZ_Z10_Well"
+  ],
+  "Azteca/AZ_Z11_TwinGiants": [
+   "Azteca/AZ_Z10_FloatingMountains",
+   "Azteca/AZ_Z12_Xibalba",
+   "Azteca/Interiors/AZ_Z11_Butterfly_Shrine",
+   "Azteca/Interiors/AZ_Z11_Cave01",
+   "Azteca/Interiors/AZ_Z11_Cave02",
+   "Azteca/Interiors/AZ_Z11_Cave03",
+   "Azteca/Interiors/AZ_Z11_Cave04",
+   "Azteca/Interiors/AZ_Z11_Cave05",
+   "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room01",
+   "Azteca/Interiors/AZ_Z11_Weave_Fire_Room1",
+   "Azteca/Interiors/PageEvent/AZ_LandingZone"
+  ],
+  "Azteca/AZ_Z12_Xibalba": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z00_CryingSkyShrine": [
+   "Azteca/AZ_Z00_Zocalo"
+  ],
+  "Azteca/Interiors/AZ_Z00_HungryLizard": [
+   "Azteca/AZ_Z00_Zocalo"
+  ],
+  "Azteca/Interiors/AZ_Z00_TeocalliSacredWar": [
+   "Azteca/AZ_Z01_ThreePoints"
+  ],
+  "Azteca/Interiors/AZ_Z00_YacatesHouse": [
+   "Azteca/AZ_Z00_Zocalo"
+  ],
+  "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room01": [
+   "Azteca/AZ_Z01_ThreePoints",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room02"
+  ],
+  "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room02": [
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room01",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room03"
+  ],
+  "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room03": [
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room02",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room04"
+  ],
+  "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room05": [
+   "Azteca/AZ_Z01_ThreePoints",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room06"
+  ],
+  "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room07": [
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room06",
+   "Azteca/Interiors/AZ_Z01_BlackSunPyramid_SkeletonKey1"
+  ],
+  "Azteca/Interiors/AZ_Z01_JuraPalace_Room02": [
+   "Azteca/Interiors/AZ_Z01_JuraPalace_Room01"
+  ],
+  "Azteca/Interiors/AZ_Z01_Weave_Ice_Room1": [
+   "Azteca/AZ_Z01_ThreePoints"
+  ],
+  "Azteca/Interiors/AZ_Z01_Weave_Storm_Room1": [
+   "Azteca/AZ_Z01_ThreePoints",
+   "Azteca/Interiors/AZ_Z01_Weave_Storm_Room2"
+  ],
+  "Azteca/Interiors/AZ_Z02_GlimmeringChamber": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_House02": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_Mine01": [
+   "Azteca/AZ_Z02_Cenote",
+   "Azteca/Interiors/AZ_Z02_Mine01_02"
+  ],
+  "Azteca/Interiors/AZ_Z02_Mine01_04": [
+   "Azteca/AZ_Z02_Cenote",
+   "Azteca/Interiors/AZ_Z02_Mine01_03"
+  ],
+  "Azteca/Interiors/AZ_Z02_Mine02": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_Mine03": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_Mine04": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_RuinedDen": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_Tomb01": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z02_Weave_Death_Room1": [
+   "Azteca/AZ_Z02_Cenote",
+   "Azteca/Interiors/AZ_Z02_Weave_Death_Room2"
+  ],
+  "Azteca/Interiors/AZ_Z02_WhiteFirePyramid": [
+   "Azteca/AZ_Z02_Cenote"
+  ],
+  "Azteca/Interiors/AZ_Z03_Clearing01": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_FallingCavern": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room01": [
+   "Azteca/AZ_Z03_MangroveMarsh",
+   "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room03"
+  ],
+  "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room04": [
+   "Azteca/Interiors/AZ_Z03_HallOfPlumage_Room03"
+  ],
+  "Azteca/Interiors/AZ_Z03_JaguarDen": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Tomb01": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Tomb02": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Tomb03": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Tomb04": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Tomb05": [
+   "Azteca/AZ_Z03_MangroveMarsh"
+  ],
+  "Azteca/Interiors/AZ_Z03_Weave_Myth_Room1": [
+   "Azteca/AZ_Z03_MangroveMarsh",
+   "Azteca/Interiors/AZ_Z03_Weave_Myth_Room2"
+  ],
+  "Azteca/Interiors/AZ_Z04_CaveByRiver": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_Clearing01": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_Clearing02": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_DeadTreeCavern": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_MonquistanShipHold": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_PyramidStormEye_Room01": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp",
+   "Azteca/Interiors/AZ_Z04_PyramidStormEye_Room02"
+  ],
+  "Azteca/Interiors/AZ_Z04_PyramidStormEye_Room03": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_TreeOfSecrets01": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_TreeOfSecrets02": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z04_TreeOfSecrets03": [
+   "Azteca/AZ_Z04_SaltmeadowSwamp"
+  ],
+  "Azteca/Interiors/AZ_Z05_CharredTower": [
+   "Azteca/AZ_Z05_ZultunDock"
+  ],
+  "Azteca/Interiors/AZ_Z05_Clearing01": [
+   "Azteca/AZ_Z05_ZultunDock"
+  ],
+  "Azteca/Interiors/AZ_Z05_Tower01": [
+   "Azteca/AZ_Z05_ZultunDock"
+  ],
+  "Azteca/Interiors/AZ_Z05_Tower02": [
+   "Azteca/AZ_Z05_ZultunDock"
+  ],
+  "Azteca/Interiors/AZ_Z05_Weave_Balance_Room1": [
+   "Azteca/AZ_Z05_ZultunDock"
+  ],
+  "Azteca/Interiors/AZ_Z06_Cave01": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z06_Cave02": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z06_Clearing01": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z06_Clearing02": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z06_HouseOfFlowers": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z06_WhirlpoolCave": [
+   "Azteca/AZ_Z06_CloudburstIsland"
+  ],
+  "Azteca/Interiors/AZ_Z09_Calmecac_Room01": [
+   "Azteca/AZ_Z09_AltoAlto",
+   "Azteca/Interiors/AZ_Z09_FeatherPalace"
+  ],
+  "Azteca/Interiors/AZ_Z09_Weave_Life_Room1": [
+   "Azteca/AZ_Z09_AltoAlto",
+   "Azteca/Interiors/AZ_Z09_Weave_Life_Room2"
+  ],
+  "Azteca/Interiors/AZ_Z09_XolotlTower01": [
+   "Azteca/AZ_Z09_AltoAlto"
+  ],
+  "Azteca/Interiors/AZ_Z09_XolotlTower02": [
+   "Azteca/AZ_Z09_AltoAlto"
+  ],
+  "Azteca/Interiors/AZ_Z10_Cave01": [
+   "Azteca/AZ_Z10_FloatingMountains"
+  ],
+  "Azteca/Interiors/AZ_Z10_FireCave": [
+   "Azteca/AZ_Z10_FloatingMountains"
+  ],
+  "Azteca/Interiors/AZ_Z10_SevenStabs": [
+   "Azteca/AZ_Z10_FloatingMountains"
+  ],
+  "Azteca/Interiors/AZ_Z10_TurqoiseCave": [
+   "Azteca/AZ_Z10_FloatingMountains"
+  ],
+  "Azteca/Interiors/AZ_Z10_Well": [
+   "Azteca/AZ_Z10_FloatingMountains"
+  ],
+  "Azteca/Interiors/AZ_Z11_Butterfly_Shrine": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_Cave01": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_Cave02": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_Cave03": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_Cave04": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_Cave05": [
+   "Azteca/AZ_Z11_TwinGiants"
+  ],
+  "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room01": [
+   "Azteca/AZ_Z11_TwinGiants",
+   "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room02"
+  ],
+  "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room02": [
+   "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room01",
+   "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room03"
+  ],
+  "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room03": [
+   "Azteca/AZ_Z11_TwinGiants",
+   "Azteca/Interiors/AZ_Z11_PyramidFallingStar_Room02"
+  ],
+  "Azteca/Interiors/AZ_Z11_Weave_Fire_Room1": [
+   "Azteca/AZ_Z11_TwinGiants",
+   "Azteca/Interiors/AZ_Z11_Weave_Fire_Room2"
+  ],
+  "Azteca/Interiors/PageEvent/AZ_LandingZone": [
+   "Azteca/Interiors/PageEvent/AZ_TrashMobs"
+  ],
+  "Celestia/CL_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Z01_Survey_Camp",
+   "Celestia/CL_Z03_District_Of_The_Stars",
+   "Celestia/CL_Z05_The_Floating_Land",
+   "Celestia/CL_Z06_StormHaven",
+   "Celestia/CL_Z08_Temple_Of_The_Moon/MoonC1",
+   "Celestia/CL_Z09_Science_Center",
+   "Celestia/CL_Z10_Kingdom_Of_The_Crabs",
+   "Celestia/CL_Z11_Temple_Of_The_Sun",
+   "Celestia/CL_Z12_Test_of_the_Spheres/StarRoom",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/Interiors/WC_Krampus_LandingZone",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Celestia/CL_Z01_Survey_Camp": [
+   "Celestia/CL_Hub",
+   "Celestia/CL_Z02_Crab_Realm",
+   "Celestia/Interiors/CL_Z01i1_Survey_Camp"
+  ],
+  "Celestia/CL_Z03_District_Of_The_Stars": [
+   "Celestia/CL_Hub",
+   "Celestia/CL_Z04_Temple_Of_The_Stars",
+   "Celestia/Interiors/CL_Z03i1_District_of_the_Stars",
+   "Celestia/Interiors/CL_Z03i2_District_of_the_Stars",
+   "Celestia/Interiors/CL_Z03i3_District_of_the_Stars",
+   "Celestia/Interiors/CL_Z03i4_District_of_the_Stars"
+  ],
+  "Celestia/CL_Z12_Test_of_the_Spheres/StarRoom": [
+   "Celestia/CL_Hub",
+   "Celestia/Interiors/CL_Z12i1_Test_Of_The_Spheres"
+  ],
+  "Darkmoor/Interiors/DM_Z04I07_ShadowSchool": [
+   "Arcanum/Interiors/AR_Z01_ShadowSchool",
+   "Darkmoor/DM_Z04_BlackLagoon"
+  ],
+  "DragonSpire/DS_A1_Knowledge/DS_A1Z1_WizardTower": [
+   "DragonSpire/DS_A1_Knowledge/DS_A1Hub_Library",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T1",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T10",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T11",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T12_PrisonOfTheVoid_01",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T2",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T3",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_ToK_T4"
+  ],
+  "DragonSpire/DS_A1_Knowledge/DS_A1Z2_ConquestPlaza": [
+   "DragonSpire/DS_A1_Knowledge/DS_A1Hub_Library",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_Gauntlet_7Room",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_T1",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_T2",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_T3",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_T5",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Plaza_T6",
+   "DragonSpire/DS_A2_Battle/DS_A2Hub_Necropolis",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_VulcusForge"
+  ],
+  "DragonSpire/DS_A1_Knowledge/DS_A1Z3_GrandChasm": [
+   "DragonSpire/DS_A1_Knowledge/DS_A1Hub_Library",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_3Room",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_3Room2",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_4Room",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_4Room2",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_5Room",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_Gauntlet_8Room",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_Chasm_HallOfTime",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_GrandChasm_T1",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_GrandChasm_T15",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_GrandChasm_T2",
+   "DragonSpire/DS_A1_Knowledge/Interiors/DS_GrandChasm_T3"
+  ],
+  "DragonSpire/DS_A2_Battle/DS_A2Hub_Necropolis": [
+   "DragonSpire/DS_A1_Knowledge/DS_A1Z2_ConquestPlaza",
+   "DragonSpire/DS_A2_Battle/DS_A2Z1_Hatchery",
+   "DragonSpire/DS_A2_Battle/DS_A2Z2_Arena",
+   "DragonSpire/DS_A2_Battle/DS_A2Z3_Detention",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Crypt3",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Crypt4",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Gauntlet_3Room01",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Gauntlet_5Room",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Gauntlet_5Room2",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_Gauntlet_5Room3",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Necropolis_SanctumOfPreciousRocks",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_NethellnaxGrave",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_SnowlessHall",
+   "DragonSpire/DS_Hub_Cathedral"
+  ],
+  "DragonSpire/DS_A2_Battle/DS_A2Z1_Hatchery": [
+   "DragonSpire/DS_A2_Battle/DS_A2Hub_Necropolis",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_Gauntlet_8Room",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_T1",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_T2",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_T3",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_T4",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Hatchery_T5"
+  ],
+  "DragonSpire/DS_A2_Battle/DS_A2Z2_Arena": [
+   "DragonSpire/DS_A2_Battle/DS_A2Hub_Necropolis",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Arena_CL_Preview",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Arena_Gauntlet_6Room",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Arena_T2",
+   "DragonSpire/DS_A2_Battle/Interiors/DS_Arena_T3",
+   "DragonSpire/DS_A3_Kings/DS_A3Hub_Academy"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3Hub_Academy": [
+   "DragonSpire/DS_A2_Battle/DS_A2Z2_Arena",
+   "DragonSpire/DS_A3_Kings/DS_A3Z1_CrystalGrove",
+   "DragonSpire/DS_A3_Kings/DS_A3Z2_Amphitheatre",
+   "DragonSpire/DS_A3_Kings/DS_A3_FlightPath",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T10",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_School_Fire",
+   "DragonSpire/DS_Hub_Cathedral"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3Z1_CrystalGrove": [
+   "DragonSpire/DS_A3_Kings/DS_A3Hub_Academy",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_CrystalGrove_Gauntlet_7Room",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_ChamberOfTrials_01",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_HallOfBetrayal",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_PhotomongerOffice",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T1",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T2",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T3",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T4",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T5",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T6",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T8",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_T9",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Crystal_TowerOfVariousRituals"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3Z2_Amphitheatre": [
+   "DragonSpire/DS_A3_Kings/DS_A3Hub_Academy",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_Gauntlet_7Room",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T1",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T2",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T4",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T5",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T6",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T7",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Amphitheatre_T8",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_Spell_Fire_180"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_LandingZone": [
+   "DragonSpire/DS_A3_Kings/DS_A3Hub_Academy",
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano1_2",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_MAW_Brandon"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano2": [
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano_Cave1",
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano_Cave2",
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano_Elevator_Down",
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_Volcano_Elevator_Up",
+   "DragonSpire/DS_A3_Kings/Interiors/DS_MalistaireLair"
+  ],
+  "DragonSpire/DS_A3_Kings/DS_A3_FlightPath": [
+   "DragonSpire/DS_A3_Kings/DS_A3Z3_Volcano/DS_LandingZone"
+  ],
+  "Empyrea/EM_Z00_Aeriel_HUB": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z01_Jungle",
+   "Empyrea/EM_Z02_Zanadu",
+   "Empyrea/EM_Z03_OuterAthanor",
+   "Empyrea/EM_Z04_InnerAthanor",
+   "Empyrea/EM_Z05_Sepidious",
+   "Empyrea/EM_Z06_NimbusHanger",
+   "Empyrea/EM_Z10_PortAero",
+   "Empyrea/EM_Z12_LandingZone",
+   "Empyrea/EM_Z14_ChaosJungle",
+   "Empyrea/EM_Z15_Nexus",
+   "Empyrea/EM_Z16_Husk",
+   "Empyrea/Interiors/EM_Z00_ArkHold",
+   "Empyrea/Interiors/EM_Z01_BeastmanCave",
+   "Empyrea/Interiors/EM_Z01_TrollRallyCave",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "G14_SB/SB_Z01_KimbaalungVillage": [
+   "G14_SB/SB_Z02_PagodaRoom01",
+   "G14_SB/SB_Z05_CaveSystem",
+   "Krokotopia/KT_Hub"
+  ],
+  "Housing_KT_Apartment/HOUSE_KT_HubApartment_INT": [
+   "Krokotopia/KT_Hub"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Calixco": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Dromel": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Hoods": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Sayameez": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Serpentine": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Housing_MR_Dormroom/Interiors/MR_Faction_Tabbi": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Khrysalis/Interiors/KM_ShrimpHideout_01": [
+   "Khrysalis/Interiors/KM_ShrimpHideout_02",
+   "Khrysalis/KR_Z00_Hub"
+  ],
+  "Khrysalis/Interiors/KR_Z000_Tymen_WhiteFlame": [
+   "Khrysalis/KR_Z00_Hub"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I03_Bastion_TowerofSilence": [
+   "Khrysalis/Interiors/KR_Z00_I00_BenightedBurrow"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I04_Bastion_BlindTower": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I05_Bastion_BrokenTower": [
+   "Khrysalis/KR_Z00_Hub"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I07_Mausoleum_Room01": [
+   "Khrysalis/Interiors/KR_Z00_I07_Mausoleum",
+   "Khrysalis/Interiors/KR_Z00_I07_Mausoleum_Room02"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I07_Mausoleum_Room02": [
+   "Khrysalis/Interiors/KR_Z00_I07_Mausoleum"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I07_Mausoleum_Room03": [
+   "Khrysalis/Interiors/KR_Z00_I07_Mausoleum"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I07_Mausoleum_Room04": [
+   "Khrysalis/Interiors/KR_Z00_I07_Mausoleum"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I09_GoldenVault": [
+   "Khrysalis/Interiors/KR_Z00_I08_ThroneRoom"
+  ],
+  "Khrysalis/Interiors/KR_Z00_I10_Book_Discarditory": [
+   "Khrysalis/KR_Z00_Hub"
+  ],
+  "Khrysalis/Interiors/KR_Z00_TwoFaced": [
+   "Khrysalis/KR_Z00_Hub"
+  ],
+  "Khrysalis/Interiors/KR_Z01_DoomMask": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z01_LimeBright": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z01_QuietOne": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z01_WarRoom": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z01_ZanzaQuarters": [
+   "Khrysalis/KR_Z01_SilentMarket"
+  ],
+  "Khrysalis/Interiors/KR_Z02_ButternutTower": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_DetentionBlock": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_Grotto": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_HiddenCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_Honeymill": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_I02_HornetTower": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_I07_Treasure": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_I08_QueenCine": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_I09_ThroneRoom": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_I10_WaterCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_KhazriCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MandibleCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01": [
+   "Arcanum/Interiors/AR_Z01_ShadowSchool",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_02",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_A",
+   "Khrysalis/KR_Tutorial_Tower",
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_02": [
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_03"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_03": [
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_02"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_A": [
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_B"
+  ],
+  "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_B": [
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_A"
+  ],
+  "Khrysalis/Interiors/KR_Z02_StingersCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z02_VespaCave": [
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/Interiors/KR_Z03_AsphodelMeadow": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_Cave_01": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_Clearing_01": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_DeathsHead_Cave_Int": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_GardeningQuest": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_I05_UmbraTent": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_RagweedMeadow": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_ReverenceCave": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_ShadowedCave_01": [
+   "Khrysalis/Interiors/KR_Z03_ShadowedCave_02",
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_UlleksTent": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_WeaponTent_Int": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z03_WorldRazer_Tent": [
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I02_DragonflyNest": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_01": [
+   "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_02",
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_02": [
+   "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_01",
+   "Khrysalis/Interiors/KR_Z04_I03_CanyonWatchTower"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I03_CanyonWatchTower": [
+   "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_02",
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I04_WinterHaloCave_01": [
+   "Khrysalis/Interiors/KR_Z04_I05_WinterHaloCave_02",
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I05_WinterHaloCave_02": [
+   "Khrysalis/Interiors/KR_Z04_I04_WinterHaloCave_01",
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I06_DyingSunTower": [
+   "Khrysalis/Interiors/KR_Z04_I06_DyingSunTower_01"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I06_DyingSunTower_01": [
+   "Khrysalis/Interiors/KR_Z04_I06_DyingSunTower",
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I07_AbyssalCave": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I08_WampyCave": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I09_ChiroCave": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_I10_UgorCave": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z04_Overlook": [
+   "Khrysalis/KR_Z04_TyrianGorge"
+  ],
+  "Khrysalis/Interiors/KR_Z05_BeachCave01": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I02_MetaChamber": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I03_TrainingHall": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I04_MessHall": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I06_Barracks": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I08_InteroChamber": [
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I09_ChamberOfWeapons": [
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I11_Keep": [
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep",
+   "Khrysalis/Interiors/KR_Z05_I11_Keep_02"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I11_Keep_01": [
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep",
+   "Khrysalis/Interiors/KR_Z05_I11_Keep_02"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I11_Keep_02": [
+   "Khrysalis/Interiors/KR_Z05_I11_Keep",
+   "Khrysalis/Interiors/KR_Z05_I11_Keep_01"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I11_Keep_03": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I12_ManeBarracks": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_I13_HornedBarracks": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_Keep_04": [
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep"
+  ],
+  "Khrysalis/Interiors/KR_Z05_PhantomBarracks": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z05_SaqqaraBird": [
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I01_BeastControl": [
+   "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_01",
+   "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_02",
+   "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_03",
+   "Khrysalis/KR_Z06_CrescentBeach",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_01": [
+   "Khrysalis/Interiors/KR_Z06_I01_BeastControl"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_02": [
+   "Khrysalis/Interiors/KR_Z06_I01_BeastControl"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I01_BeastTopside_03": [
+   "Khrysalis/Interiors/KR_Z06_I01_BeastControl"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I01_Hermitcave02": [
+   "Khrysalis/Interiors/KR_Z06_I01_Hermitcave"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I02_AntLionWarren": [
+   "Khrysalis/Interiors/KR_Z06_I02_AntLionWarren02",
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I02_AntLionWarren02": [
+   "Khrysalis/Interiors/KR_Z06_I02_AntLionWarren"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I04_UmbraGuardTent": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I05_UmbraTentSm01": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I06_UmbraTentSm02": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I07_UmbraTentSm03": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I09_BeachCave01": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I10_BeachCave02": [
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z06_I11_BeachCave03": [
+   "Khrysalis/Interiors/KR_Z06_I12_BeachCave04",
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I01_ZodiacCave": [
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I02_AstrolabeCave": [
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I03_ReceptionCave": [
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I06_PhoenixBot": [
+   "Khrysalis/Interiors/KR_Z07_I07_PhoenixTop",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I09_SerpBot": [
+   "Khrysalis/Interiors/KR_Z07_I11_SerpCave",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I12_StagBot": [
+   "Khrysalis/Interiors/KR_Z07_I13_StagTop",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I13_StagTop": [
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I15_CrabBot": [
+   "Khrysalis/Interiors/KR_Z07_I17_CrabCave",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z07_I17_CrabCave": [
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/Interiors/KR_Z08_I07_Dreamroom2": [
+   "Khrysalis/KR_Z08_RadianceReborn"
+  ],
+  "Khrysalis/Interiors/KR_Z08_I08_Dreamroom3": [
+   "Khrysalis/KR_Z08_RadianceReborn"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I02_NadezhaHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I04_SeaTowerBot": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I06_DeadLeafBot": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I10_GarrisonBot": [
+   "Khrysalis/Interiors/KR_Z09_I11_GarrisonTop",
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I11_GarrisonTop": [
+   "Khrysalis/Interiors/KR_Z09_I10_GarrisonBot"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I12_LostLightMain": [
+   "Khrysalis/Interiors/KR_Z09_I13_ObeliskChamber",
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I13_ObeliskChamber": [
+   "Khrysalis/Interiors/KR_Z09_I12_LostLightMain"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I14_TroikaPalacePatronGate": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I14_TroikaPalaceSoothsayerGate": [
+   "Khrysalis/Interiors/KR_Z09_I19_TroikaPalaceDungeon",
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I14_TroikaPalaceWSGate": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I16_ZoraksHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I20_MunitionsRoom": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I21_VaziviaHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I22_GarrisonArmory": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I23_TorrekHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I24_RozimundHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I25_ZharelliaHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z09_I26_ZoudicaHouseLG": [
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I01_BurrowTent": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I05_AlluviumCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I05_DryGulchCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I05_MetasomaCave01": [
+   "Khrysalis/Interiors/KR_Z10_I05_MetasomaCave02",
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I05_TreeBeardCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I06_WBugCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I09_SolarArcChambBalance": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I10_SolarArcChambDeath": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I11_SolarArcChambStorm": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I12_SolarArcChambMyth": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I13_SolarArcChambIce": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I14_SolarArcChambFire": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I15_SolarArcChambLife": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I16_SolarArcChambShadow": [
+   "Khrysalis/Interiors/KR_Z10_I08_SolarArcMain"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I17_BloodStoneCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z10_I18_FoodCave": [
+   "Khrysalis/KR_Z10_KondhaDesert"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I01_BlackHole": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I02_RecluseChamber": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I03_WarpTowerBot": [
+   "Khrysalis/Interiors/KR_Z11_I04_WarpTowerTop",
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I04_WarpTowerTop": [
+   "Khrysalis/Interiors/KR_Z11_I03_WarpTowerBot"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I05_WeftTowerBot": [
+   "Khrysalis/Interiors/KR_Z11_I06_WeftTowerTop",
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I08_MagiHouseChamb01": [
+   "Khrysalis/Interiors/KR_Z11_I07_MagiHouseMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I09_MagiHouseChamb02": [
+   "Khrysalis/Interiors/KR_Z11_I07_MagiHouseMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I10_MagiHouseChamb03": [
+   "Khrysalis/Interiors/KR_Z11_I07_MagiHouseMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I12_MagiHouseChamb05": [
+   "Khrysalis/Interiors/KR_Z11_I07_MagiHouseMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I14_PalFangsChamb01": [
+   "Khrysalis/Interiors/KR_Z11_I13_PalFangsMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I15_PalFangsChamb02": [
+   "Khrysalis/Interiors/KR_Z11_I13_PalFangsMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I16_PalFangsChamb03": [
+   "Khrysalis/Interiors/KR_Z11_I13_PalFangsMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I17_PalFangsChamb04": [
+   "Khrysalis/Interiors/KR_Z11_I13_PalFangsMain"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I19_BarbCell": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I20_InteroRoom": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I21_MutationChamb01": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I22_MutationChamb02": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I23_TransformChamb": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/Interiors/KR_Z11_I24_Cave01": [
+   "Khrysalis/KR_Z11_TheHive"
+  ],
+  "Khrysalis/KR_Tutorial_Tower": [
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01"
+  ],
+  "Khrysalis/KR_Z01_SilentMarket": [
+   "Khrysalis/Interiors/KR_Z00_I04_Bastion_BlindTower",
+   "Khrysalis/Interiors/KR_Z01_DoomMask",
+   "Khrysalis/Interiors/KR_Z01_LimeBright",
+   "Khrysalis/Interiors/KR_Z01_QuietOne",
+   "Khrysalis/Interiors/KR_Z01_WarRoom",
+   "Khrysalis/Interiors/KR_Z01_ZanzaQuarters",
+   "Khrysalis/KR_Z00_Hub",
+   "Khrysalis/KR_Z04_TyrianGorge",
+   "Khrysalis/KR_Z07_RuinedAlcazar",
+   "Khrysalis/KR_Z08_RadianceReborn",
+   "Khrysalis/KR_Z09_MantisCity"
+  ],
+  "Khrysalis/KR_Z02_MoonCliffs": [
+   "Khrysalis/Interiors/KR_Z02_ButternutTower",
+   "Khrysalis/Interiors/KR_Z02_CavedInCave",
+   "Khrysalis/Interiors/KR_Z02_DetentionBlock",
+   "Khrysalis/Interiors/KR_Z02_Grotto",
+   "Khrysalis/Interiors/KR_Z02_HiddenCave",
+   "Khrysalis/Interiors/KR_Z02_Honeymill",
+   "Khrysalis/Interiors/KR_Z02_I02_HornetTower",
+   "Khrysalis/Interiors/KR_Z02_I04_BeeHouseA",
+   "Khrysalis/Interiors/KR_Z02_I07_Treasure",
+   "Khrysalis/Interiors/KR_Z02_I08_QueenCine",
+   "Khrysalis/Interiors/KR_Z02_I09_ThroneRoom",
+   "Khrysalis/Interiors/KR_Z02_I10_WaterCave",
+   "Khrysalis/Interiors/KR_Z02_KhazriCave",
+   "Khrysalis/Interiors/KR_Z02_MandibleCave",
+   "Khrysalis/Interiors/KR_Z02_MoonCliffs_Int01_01",
+   "Khrysalis/Interiors/KR_Z02_StingersCave",
+   "Khrysalis/Interiors/KR_Z02_VespaCave",
+   "Khrysalis/KR_Z00_Hub",
+   "Khrysalis/KR_Z03_LastWood"
+  ],
+  "Khrysalis/KR_Z03_LastWood": [
+   "Khrysalis/Interiors/KR_Z03_AsphodelMeadow",
+   "Khrysalis/Interiors/KR_Z03_Cave_01",
+   "Khrysalis/Interiors/KR_Z03_Clearing_01",
+   "Khrysalis/Interiors/KR_Z03_DeathsHead_Cave_Int",
+   "Khrysalis/Interiors/KR_Z03_Foothold",
+   "Khrysalis/Interiors/KR_Z03_GardeningQuest",
+   "Khrysalis/Interiors/KR_Z03_GlassShop",
+   "Khrysalis/Interiors/KR_Z03_I05_UmbraTent",
+   "Khrysalis/Interiors/KR_Z03_RagweedMeadow",
+   "Khrysalis/Interiors/KR_Z03_ReverenceCave",
+   "Khrysalis/Interiors/KR_Z03_SKB_LightbaneLair_Landing",
+   "Khrysalis/Interiors/KR_Z03_ShadowedCave_01",
+   "Khrysalis/Interiors/KR_Z03_UlleksTent",
+   "Khrysalis/Interiors/KR_Z03_WeaponTent_Int",
+   "Khrysalis/Interiors/KR_Z03_WorldRazer_Tent",
+   "Khrysalis/KR_Z02_MoonCliffs"
+  ],
+  "Khrysalis/KR_Z04_TyrianGorge": [
+   "Khrysalis/Interiors/KR_Z04_I02_DragonflyNest",
+   "Khrysalis/Interiors/KR_Z04_I03CanyonWatchTower_01",
+   "Khrysalis/Interiors/KR_Z04_I04_WinterHaloCave_01",
+   "Khrysalis/Interiors/KR_Z04_I06_DyingSunTower_01",
+   "Khrysalis/Interiors/KR_Z04_I07_AbyssalCave",
+   "Khrysalis/Interiors/KR_Z04_I08_WampyCave",
+   "Khrysalis/Interiors/KR_Z04_I09_ChiroCave",
+   "Khrysalis/Interiors/KR_Z04_I10_UgorCave",
+   "Khrysalis/Interiors/KR_Z04_Overlook",
+   "Khrysalis/KR_Z01_SilentMarket",
+   "Khrysalis/KR_Z05_FortRachias"
+  ],
+  "Khrysalis/KR_Z05_FortRachias": [
+   "Khrysalis/Interiors/KR_Z05_BeachCave01",
+   "Khrysalis/Interiors/KR_Z05_I02_MetaChamber",
+   "Khrysalis/Interiors/KR_Z05_I03_TrainingHall",
+   "Khrysalis/Interiors/KR_Z05_I04_MessHall",
+   "Khrysalis/Interiors/KR_Z05_I06_Barracks",
+   "Khrysalis/Interiors/KR_Z05_I10_CentralKeep",
+   "Khrysalis/Interiors/KR_Z05_I11_Keep_03",
+   "Khrysalis/Interiors/KR_Z05_I12_ManeBarracks",
+   "Khrysalis/Interiors/KR_Z05_I13_HornedBarracks",
+   "Khrysalis/Interiors/KR_Z05_PhantomBarracks",
+   "Khrysalis/Interiors/KR_Z05_SaqqaraBird",
+   "Khrysalis/KR_Z04_TyrianGorge",
+   "Khrysalis/KR_Z06_CrescentBeach"
+  ],
+  "Khrysalis/KR_Z06_CrescentBeach": [
+   "Khrysalis/Interiors/KR_Z06_I01_BeastControl",
+   "Khrysalis/Interiors/KR_Z06_I01_Hermitcave",
+   "Khrysalis/Interiors/KR_Z06_I02_AntLionWarren",
+   "Khrysalis/Interiors/KR_Z06_I03_UmbraTentLarge",
+   "Khrysalis/Interiors/KR_Z06_I04_UmbraGuardTent",
+   "Khrysalis/Interiors/KR_Z06_I05_UmbraTentSm01",
+   "Khrysalis/Interiors/KR_Z06_I06_UmbraTentSm02",
+   "Khrysalis/Interiors/KR_Z06_I07_UmbraTentSm03",
+   "Khrysalis/Interiors/KR_Z06_I09_BeachCave01",
+   "Khrysalis/Interiors/KR_Z06_I10_BeachCave02",
+   "Khrysalis/Interiors/KR_Z06_I11_BeachCave03",
+   "Khrysalis/KR_Z05_FortRachias",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Khrysalis/KR_Z07_RuinedAlcazar": [
+   "Khrysalis/Interiors/KR_Z07_I01_ZodiacCave",
+   "Khrysalis/Interiors/KR_Z07_I02_AstrolabeCave",
+   "Khrysalis/Interiors/KR_Z07_I03_ReceptionCave",
+   "Khrysalis/Interiors/KR_Z07_I06_PhoenixBot",
+   "Khrysalis/Interiors/KR_Z07_I09_SerpBot",
+   "Khrysalis/Interiors/KR_Z07_I12_StagBot",
+   "Khrysalis/Interiors/KR_Z07_I15_CrabBot",
+   "Khrysalis/KR_Z01_SilentMarket",
+   "Khrysalis/KR_Z08_RadianceReborn"
+  ],
+  "Khrysalis/KR_Z08_RadianceReborn": [
+   "Khrysalis/Interiors/KR_Z08_I02_PheonixTower",
+   "Khrysalis/Interiors/KR_Z08_I03_SerpentTower",
+   "Khrysalis/Interiors/KR_Z08_I04_StagTower",
+   "Khrysalis/Interiors/KR_Z08_I05_CrabTower",
+   "Khrysalis/Interiors/KR_Z08_I06_Dreamroom1",
+   "Khrysalis/Interiors/KR_Z08_I07_Dreamroom2",
+   "Khrysalis/Interiors/KR_Z08_I08_Dreamroom3",
+   "Khrysalis/KR_Z07_RuinedAlcazar"
+  ],
+  "Krokotopia/Interiors/KT_School": [
+   "G14_HS/HS_Z01_ZigazagUpper",
+   "Krokotopia/KT_Hub_Sphinx"
+  ],
+  "Krokotopia/KT_Hub": [
+   "G14_SB/SB_Z01_KimbaalungVillage",
+   "Housing_KT_Apartment/HOUSE_KT_HubApartment_INT",
+   "Krokotopia/Interiors/KT_Library",
+   "Krokotopia/Interiors/KT_Shop01",
+   "Krokotopia/Interiors/KT_Shop02",
+   "Krokotopia/Interiors/KT_Shop03",
+   "Krokotopia/Interiors/KT_Shop04",
+   "Krokotopia/Interiors/KT_Shop05",
+   "Krokotopia/Interiors/KT_ShopSecret",
+   "Krokotopia/KT_Hub_Crypt",
+   "Krokotopia/KT_Hub_Sphinx",
+   "Krokotopia/KT_Pyramid/KT_AltarOfKings",
+   "Krokotopia/KT_Selenopolis/KT_Z04_Selenopolis",
+   "Krokotopia/KT_Tomb/KT_WellOfSpirits",
+   "Krokotopia/KT_WorldTeleporter"
+  ],
+  "Krokotopia/KT_Hub_Crypt": [
+   "G14_SB/SB_Z01_KimbaalungVillage",
+   "Krokotopia/KT_Hub",
+   "Krokotopia/KT_Tomb/KT_WellOfSpirits"
+  ],
+  "Krokotopia/KT_Hub_Sphinx": [
+   "G14_SB/SB_Z01_KimbaalungVillage",
+   "Krokotopia/Interiors/KT_School",
+   "Krokotopia/Interiors/KT_School_Instanced",
+   "Krokotopia/Interiors/KT_ShopSphinx",
+   "Krokotopia/KT_Hub",
+   "Krokotopia/KT_Krokosphinx/KT_EntranceHall",
+   "Krokotopia/KT_Tomb/KT_WellOfSpirits"
+  ],
+  "Krokotopia/KT_Krokosphinx/KT_Arena": [
+   "Krokotopia/Interiors/KT_PageEvent_LandingRoom",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T1",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T2",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T3",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T4",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T5",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T6",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T7",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Arena_T8",
+   "Krokotopia/KT_Krokosphinx/KT_EntranceHall"
+  ],
+  "Krokotopia/KT_Krokosphinx/KT_Retreat": [
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Retreat_T1",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Retreat_T2",
+   "Krokotopia/KT_Krokosphinx/Interiors/KT_Retreat_T4",
+   "Krokotopia/KT_Krokosphinx/KT_EntranceHall"
+  ],
+  "Krokotopia/KT_Pyramid/KT_PalaceOfFire": [
+   "Krokotopia/Interiors/KT_KrokonominautLair",
+   "Krokotopia/KT_Pyramid/Interiors/KT_Chamber_ChamberOfAshes",
+   "Krokotopia/KT_Pyramid/Interiors/KT_PalaceOfFire_T1",
+   "Krokotopia/KT_Pyramid/Interiors/KT_PalaceOfFire_T2",
+   "Krokotopia/KT_Pyramid/Interiors/KT_PalaceOfFire_T3",
+   "Krokotopia/KT_Pyramid/Interiors/KT_PalaceOfFire_T4",
+   "Krokotopia/KT_Pyramid/KT_AltarOfKings",
+   "Krokotopia/KT_Pyramid/KT_ThroneRoom"
+  ],
+  "Krokotopia/KT_Tomb/KT_Barracks": [
+   "Krokotopia/KT_Tomb/Interiors/KT_Barracks_T1",
+   "Krokotopia/KT_Tomb/Interiors/KT_Barracks_T2",
+   "Krokotopia/KT_Tomb/Interiors/KT_Barracks_T4",
+   "Krokotopia/KT_Tomb/KT_KaranahnPalace",
+   "Krokotopia/KT_Tomb/KT_WellOfSpirits"
+  ],
+  "Krokotopia/KT_Tomb/KT_DjeseritTomb": [
+   "Krokotopia/KT_Tomb/Interiors/KT_DjeseritTomb_T1",
+   "Krokotopia/KT_Tomb/Interiors/KT_Djeserit_CL_Preview",
+   "Krokotopia/KT_Tomb/Interiors/KT_TombOfSutekh",
+   "Krokotopia/KT_Tomb/KT_WellOfSpirits"
+  ],
+  "Lemuria/LM_Z00_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/Interiors/LM_Z00_I01_HierarchsSanctum",
+   "Lemuria/Interiors/LM_Z00_I01_Vertical",
+   "Lemuria/Interiors/LM_Z00_I04_SanctumOfPurpose",
+   "Lemuria/Interiors/LM_Z00_I04_SanctumofLifeforce",
+   "Lemuria/Interiors/LM_Z00_I04_SanctumofMana",
+   "Lemuria/Interiors/LM_Z00_I07_HallofHeroesOuter",
+   "Lemuria/Interiors/LM_Z00_I09_OldOnesComplex",
+   "Lemuria/Interiors/LM_Z00_I13_ShrineTatteredUnity",
+   "Lemuria/Interiors/LM_Z00_SanctumOfDiscord",
+   "Lemuria/LM_Z01_WildLands",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Marleybone/Interiors/MB_PreAZ_HalleysTowerInt": [
+   "Marleybone/MB_PreAZ_HalleysTower"
+  ],
+  "Marleybone/MB_BigBen/MB_BigBen": [
+   "Marleybone/MB_BigBen/MB_Museum",
+   "Marleybone/MB_BigBen/MB_Museum_Instance"
+  ],
+  "Marleybone/MB_BigBen/MB_CounterweightEast": [
+   "Marleybone/MB_BigBen/MB_Museum",
+   "Marleybone/MB_BigBen/MB_Museum_Instance"
+  ],
+  "Marleybone/MB_BigBen/MB_CounterweightWest": [
+   "Marleybone/MB_BigBen/MB_Museum",
+   "Marleybone/MB_BigBen/MB_Museum_Instance"
+  ],
+  "Marleybone/MB_BigBen/MB_Museum": [
+   "Marleybone/MB_BigBen/MB_BigBen",
+   "Marleybone/MB_BigBen/MB_CounterweightEast",
+   "Marleybone/MB_BigBen/MB_CounterweightWest",
+   "Marleybone/MB_Hub",
+   "Marleybone/MB_PreAZ_HalleysTower"
+  ],
+  "Marleybone/MB_Hub": [
+   "Marleybone/G14_Gauntlet/MB_Z01_BarkinghamCourtyard",
+   "Marleybone/Interiors/MB_AdasLab",
+   "Marleybone/Interiors/MB_ArchieFanClub",
+   "Marleybone/Interiors/MB_Event_Maestro/MB_Z00_TelepgraphBox",
+   "Marleybone/Interiors/MB_Gauntlet/MB_Gauntlet1/MB_Gauntlet1_01",
+   "Marleybone/Interiors/MB_GravulumLab",
+   "Marleybone/Interiors/MB_HiramLodge",
+   "Marleybone/Interiors/MB_MuseumStorage_A",
+   "Marleybone/Interiors/MB_PlunkettHouse",
+   "Marleybone/Interiors/MB_PostOffice1",
+   "Marleybone/Interiors/MB_PostOffice2",
+   "Marleybone/Interiors/MB_PostOffice3",
+   "Marleybone/Interiors/MB_PostOffice4",
+   "Marleybone/Interiors/MB_Pubs",
+   "Marleybone/Interiors/MB_QuatermaneTower",
+   "Marleybone/Interiors/MB_ScotlandYard",
+   "Marleybone/Interiors/MB_SecretClub",
+   "Marleybone/Interiors/MB_SherlockHolmesHouse_Instance",
+   "Marleybone/Interiors/MB_SherlockHolmes_House",
+   "Marleybone/Interiors/MB_Shop_Athames",
+   "Marleybone/Interiors/MB_Shop_Decks",
+   "Marleybone/Interiors/MB_Shop_Hats",
+   "Marleybone/Interiors/MB_Shop_House",
+   "Marleybone/Interiors/MB_Shop_Rings",
+   "Marleybone/Interiors/MB_Shop_Robes",
+   "Marleybone/Interiors/MB_Shop_Shoes",
+   "Marleybone/Interiors/MB_Shop_Wands",
+   "Marleybone/Interiors/MB_SpiralGeographicOffices",
+   "Marleybone/Interiors/MB_WinterizedHall",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Marleybone/MB_BigBen/MB_Museum",
+   "Marleybone/MB_BigBen/MB_Museum_Instance",
+   "Marleybone/MB_Station/MB_Station_Hub"
+  ],
+  "Marleybone/MB_ScotlandYard/MB_KatzLab": [
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KatzLab_T5",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KatzLab_T6",
+   "Marleybone/MB_ScotlandYard/MB_Roof"
+  ],
+  "Marleybone/MB_ScotlandYard/MB_KnightsCourt": [
+   "Marleybone/Interiors/MB_OLStashHouse",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KC_GRAV_02",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T2",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T3",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T4",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T6",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T8",
+   "Marleybone/MB_ScotlandYard/Interiors/MB_KnightsCourt_T9",
+   "Marleybone/MB_ScotlandYard/MB_Roof"
+  ],
+  "Marleybone/MB_Station/MB_ChelseaCourt": [
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_LD",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_T3",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_T6",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_T8",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_T9",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_W1",
+   "Marleybone/MB_Station/Interiors/MB_ChelseaCourt_W2",
+   "Marleybone/MB_Station/Interiors/MB_HydePark_T8",
+   "Marleybone/MB_Station/MB_FlightFromCourt"
+  ],
+  "Marleybone/MB_Station/MB_FlightFromCourt": [
+   "Marleybone/MB_Station/MB_Station_Hub"
+  ],
+  "Marleybone/MB_Station/MB_FlightFromHydePark": [
+   "Marleybone/MB_Station/MB_Station_Hub"
+  ],
+  "Marleybone/MB_Station/MB_FlightFromIronworks": [
+   "Marleybone/MB_Station/MB_Station_Hub"
+  ],
+  "Marleybone/MB_Station/MB_FlightToCourt": [
+   "Marleybone/MB_Station/MB_ChelseaCourt"
+  ],
+  "Marleybone/MB_Station/MB_FlightToHydePark": [
+   "Marleybone/MB_Station/MB_HydePark"
+  ],
+  "Marleybone/MB_Station/MB_FlightToIronworks": [
+   "Marleybone/MB_Station/MB_Ironworks",
+   "Marleybone/MB_Station/MB_Station_Hub"
+  ],
+  "Marleybone/MB_Station/MB_Ironworks": [
+   "Marleybone/MB_Station/Interiors/MB_Ironworks_T1",
+   "Marleybone/MB_Station/Interiors/MB_Ironworks_T5",
+   "Marleybone/MB_Station/Interiors/MB_Ironworks_T8",
+   "Marleybone/MB_Station/MB_FlightFromIronworks"
+  ],
+  "Mirage/Interiors/MR_Z00_CleanRoom": [
+   "Mirage/Interiors/MR_Z08_DumoozidLamp",
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_DumoozidsTent": [
+   "Mirage/Interiors/MR_Z00_CleanRoom",
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_GhulturesNest": [
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_HideyHole": [
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_ScaledDemonDen": [
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_SnakeCave": [
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z00_UlnarCrypt": [
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/Interiors/MR_Z01_Barracks": [
+   "Mirage/MR_Z01_AlkaliBarrows"
+  ],
+  "Mirage/Interiors/MR_Z01_ForbiddenVault": [
+   "Mirage/MR_Z01_AlkaliBarrows"
+  ],
+  "Mirage/Interiors/MR_Z01_ImportantCave": [
+   "Mirage/MR_Z01_AlkaliBarrows"
+  ],
+  "Mirage/Interiors/MR_Z01_OverlordsOssuary": [
+   "Mirage/MR_Z01_AlkaliBarrows"
+  ],
+  "Mirage/Interiors/MR_Z01_TombForgotten": [
+   "Mirage/MR_Z01_AlkaliBarrows"
+  ],
+  "Mirage/Interiors/MR_Z02_Alley01": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_Alley02": [
+   "Mirage/Interiors/MR_Z02_Alley03",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_Alley03": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_FourPoints": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_GreyGhostOffice": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_NorthGate": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_Palace": [
+   "Mirage/Interiors/MR_Z02_PalaceMain",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_PalaceMain": [
+   "Mirage/Interiors/MR_Z02_PalaceTreasureVault02",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_PalaceTreasureVault": [
+   "Mirage/Interiors/MR_Z02_SmugglingTunnel",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_PalaceTreasureVault02": [
+   "Mirage/Interiors/MR_Z02_PalaceMain"
+  ],
+  "Mirage/Interiors/MR_Z02_QuietBungalow": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_SmugglingTunnel": [
+   "Mirage/Interiors/MR_Z02_PalaceTreasureVault",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_Stash": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_SultFoyer": [
+   "Mirage/Interiors/MR_Z02_SultOffice",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_SultOffice": [
+   "Mirage/Interiors/MR_Z02_SultFoyer"
+  ],
+  "Mirage/Interiors/MR_Z02_TheRoost": [
+   "Mirage/Interiors/MR_Z02_TheRoost02",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_TheRoost02": [
+   "Mirage/Interiors/MR_Z02_MagicCarpetRide",
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_ThuggieHideaway": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_ThuggieLair": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_ThuggieSalon": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_VizierApt": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_Warehouse01": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z02_YahyaOffice": [
+   "Mirage/MR_Z02_Aggrobah"
+  ],
+  "Mirage/Interiors/MR_Z03_BuriedGardens": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_CavernOfTheWurm": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_FemoralTomb": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_GhostMaze": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_JezzeritMonastery": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_LordsRetreat": [
+   "Mirage/Interiors/MR_Z03_TabbiManor"
+  ],
+  "Mirage/Interiors/MR_Z03_TraitorsCave": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z03_VassalManse": [
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z04_BaronsAudienceChamber": [
+   "Mirage/Interiors/MR_Z04_CalixcoManor"
+  ],
+  "Mirage/Interiors/MR_Z04_BaronsRetreat": [
+   "Mirage/Interiors/MR_Z04_CalixcoManor"
+  ],
+  "Mirage/Interiors/MR_Z04_ChestCavity": [
+   "Mirage/MR_Z04_RubalWastes"
+  ],
+  "Mirage/Interiors/MR_Z04_HallsOfConfusion": [
+   "Mirage/Interiors/MR_Z04_TowerOfBabble"
+  ],
+  "Mirage/Interiors/MR_Z04_MonguRefuge": [
+   "Mirage/MR_Z04_RubalWastes"
+  ],
+  "Mirage/Interiors/MR_Z04_NepetaMine_Cave01": [
+   "Mirage/Interiors/MR_Z04_NepetaMine_Cave02",
+   "Mirage/MR_Z04_RubalWastes"
+  ],
+  "Mirage/Interiors/MR_Z04_QhaysHideaway": [
+   "Mirage/MR_Z04_RubalWastes"
+  ],
+  "Mirage/Interiors/MR_Z05_ArchitectHouse": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_CatstanArchives": [
+   "Mirage/Interiors/MR_Z05_CatstanRuins"
+  ],
+  "Mirage/Interiors/MR_Z05_ConstractorDepot": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_Gatehouse": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_KobraKaiDojo_Room01": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_OfficersClub": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_SnakishPass": [
+   "Mirage/Interiors/MR_Z05_CatstanRuins",
+   "Mirage/Interiors/MR_Z05_TetrusPrison"
+  ],
+  "Mirage/Interiors/MR_Z05_TetrusSolitaryBlock": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z05_VipersDen": [
+   "Mirage/MR_Z05_Istanboa"
+  ],
+  "Mirage/Interiors/MR_Z06_DeepFreeze": [
+   "Mirage/Interiors/MR_Z06_DeepFreeze_02",
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z06_DeepFreeze_02": [
+   "Mirage/Interiors/MR_Z06_DeepFreeze_03",
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z06_DeepFreeze_03": [
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z06_RebelHQ": [
+   "Mirage/Interiors/MR_Z06_RebelHQ_02",
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z06_RebelHQ_02": [
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z06_RotwangLab": [
+   "Mirage/MR_Z06_YakhalMountain"
+  ],
+  "Mirage/Interiors/MR_Z07_AliChamber": [
+   "Mirage/MR_Z07_ThievesDen"
+  ],
+  "Mirage/Interiors/MR_Z07_SerpentSocialClub": [
+   "Mirage/MR_Z07_ThievesDen"
+  ],
+  "Mirage/Interiors/MR_Z07_ThievesVault": [
+   "Mirage/MR_Z07_ThievesDen"
+  ],
+  "Mirage/Interiors/MR_Z07_UnderDen": [
+   "Mirage/Interiors/MR_Z07_Trap",
+   "Mirage/MR_Z07_ThievesDen"
+  ],
+  "Mirage/Interiors/MR_Z08_DumoozidLamp": [
+   "Mirage/MR_Z08_EeremPalace"
+  ],
+  "Mirage/Interiors/MR_Z08_EeremGardens": [
+   "Mirage/Interiors/MR_Z08_EerkalaCourt",
+   "Mirage/MR_Z08_EeremPalace"
+  ],
+  "Mirage/Interiors/MR_Z08_EerkalaCourt": [
+   "Mirage/Interiors/MR_Z08_EeremGardens"
+  ],
+  "Mirage/Interiors/MR_Z09_ChronocleChamber": [
+   "Mirage/Interiors/MR_Z09_TimelessTower"
+  ],
+  "Mirage/Interiors/MR_Z09_HouseOfScrolls": [
+   "Mirage/MR_Z09_ZruvanGrotto",
+   "Mirage/MR_Z09_ZruvanGrotto_Ancient"
+  ],
+  "Mirage/Interiors/MR_Z09_TimelessCenter": [
+   "Mirage/Interiors/MR_Z09_ChronocleChamber",
+   "Mirage/Interiors/MR_Z09_TimelessTower"
+  ],
+  "Mirage/Interiors/MR_Z09_TimelessTower": [
+   "Mirage/Interiors/MR_Z09_TimelessCenter",
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/Interiors/MR_Z10_ChapterHall": [
+   "Mirage/MR_Z10_Chronoverge"
+  ],
+  "Mirage/MR_Z00_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/Interiors/MR_Z00_CleanRoom",
+   "Mirage/Interiors/MR_Z00_DumoozidsTent",
+   "Mirage/Interiors/MR_Z00_GhulturesNest",
+   "Mirage/Interiors/MR_Z00_HideyHole",
+   "Mirage/Interiors/MR_Z00_ScaledDemonDen",
+   "Mirage/Interiors/MR_Z00_SnakeCave",
+   "Mirage/Interiors/MR_Z00_UlnarCrypt",
+   "Mirage/Interiors/MR_Z04_MottomanTreasureCave",
+   "Mirage/MR_Z01_AlkaliBarrows",
+   "Mirage/MR_Z02_Aggrobah",
+   "Mirage/MR_Z03_CaterwaulCanyon",
+   "Mirage/MR_Z04_RubalWastes",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Mirage/MR_Z02_Aggrobah": [
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Calixco",
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Dromel",
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Hoods",
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Sayameez",
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Serpentine",
+   "Housing_MR_Dormroom/Interiors/MR_Faction_Tabbi",
+   "Mirage/Interiors/MR_Z02_Alley01",
+   "Mirage/Interiors/MR_Z02_Alley02",
+   "Mirage/Interiors/MR_Z02_FourPoints",
+   "Mirage/Interiors/MR_Z02_GreyGhostOffice",
+   "Mirage/Interiors/MR_Z02_IndraHouse",
+   "Mirage/Interiors/MR_Z02_NorthGate",
+   "Mirage/Interiors/MR_Z02_Palace",
+   "Mirage/Interiors/MR_Z02_PalaceMain",
+   "Mirage/Interiors/MR_Z02_QuietBungalow",
+   "Mirage/Interiors/MR_Z02_SkeletonKeyLanding",
+   "Mirage/Interiors/MR_Z02_SmugglingTunnel",
+   "Mirage/Interiors/MR_Z02_Stash",
+   "Mirage/Interiors/MR_Z02_SultFoyer",
+   "Mirage/Interiors/MR_Z02_TheRoost",
+   "Mirage/Interiors/MR_Z02_TheRoost02",
+   "Mirage/Interiors/MR_Z02_ThuggieHideaway",
+   "Mirage/Interiors/MR_Z02_ThuggieLair",
+   "Mirage/Interiors/MR_Z02_ThuggieSalon",
+   "Mirage/Interiors/MR_Z02_VizierApt",
+   "Mirage/Interiors/MR_Z02_Warehouse01",
+   "Mirage/Interiors/MR_Z02_YahyaOffice",
+   "Mirage/MR_Z00_Hub"
+  ],
+  "Mirage/MR_Z04_RubalWastes": [
+   "Mirage/Interiors/MR_Z04_CalixcoManor",
+   "Mirage/Interiors/MR_Z04_ChestCavity",
+   "Mirage/Interiors/MR_Z04_MonguRefuge",
+   "Mirage/Interiors/MR_Z04_NepetaMine_Cave01",
+   "Mirage/Interiors/MR_Z04_QhaysHideaway",
+   "Mirage/Interiors/MR_Z04_TowerOfBabble",
+   "Mirage/MR_Z00_Hub",
+   "Mirage/MR_Z05_Istanboa",
+   "Mirage/MR_Z06_YakhalMountain",
+   "Mirage/MR_Z10_Chronoverge"
+  ],
+  "Mirage/MR_Z08_EeremPalace": [
+   "Mirage/Interiors/MR_Z00_CleanRoom",
+   "Mirage/Interiors/MR_Z08_EeremGardens"
+  ],
+  "Mirage/MR_Z09_ZruvanGrotto": [
+   "Mirage/Interiors/MR_Z09_HouseOfScrolls",
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "Mirage/MR_Z09_ZruvanGrotto_Ancient": [
+   "Mirage/Interiors/MR_Z09_HouseOfScrolls",
+   "Mirage/Interiors/MR_Z09_TimelessTower",
+   "Mirage/MR_Z03_CaterwaulCanyon"
+  ],
+  "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int01": [
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int02",
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int03",
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int04",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int02": [
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int01"
+  ],
+  "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int03": [
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int01"
+  ],
+  "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int04": [
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int01"
+  ],
+  "MonthlyEvents/ME_Fantastic_Voyage/Z01_KalypsoEngineRoom": [
+   "MonthlyEvents/ME_Fantastic_Voyage/Z02_KalypsoDeck",
+   "MonthlyEvents/ME_Fantastic_Voyage/Z03_DataBeach",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_Fantastic_Voyage/Z02_KalypsoDeck": [
+   "MonthlyEvents/ME_Fantastic_Voyage/Z01_KalypsoEngineRoom"
+  ],
+  "MonthlyEvents/ME_Fantastic_Voyage/Z03_DataBeach": [
+   "MonthlyEvents/ME_Fantastic_Voyage/Z04_DataCavern"
+  ],
+  "MonthlyEvents/ME_Fantastic_Voyage/Z04_DataCavern": [
+   "MonthlyEvents/ME_Fantastic_Voyage/Z05_DataBeach_02"
+  ],
+  "MonthlyEvents/ME_Fantastic_Voyage/Z05_DataBeach_02": [],
+  "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01": [
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_02",
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_03",
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_04",
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_05",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_02": [
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01"
+  ],
+  "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_03": [
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01"
+  ],
+  "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_04": [
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01"
+  ],
+  "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_05": [
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01"
+  ],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Exterior": [
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_01",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_01": [
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Exterior",
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_03"
+  ],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_02": [],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_03": [
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_01",
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_04"
+  ],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_04": [
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_03",
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_05"
+  ],
+  "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_05": [
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Room_04",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int01": [
+   "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int02",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int02": [
+   "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int01",
+   "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int03"
+  ],
+  "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int03": [
+   "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int02"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_02",
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_03",
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_04",
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_05",
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_06",
+   "WizardCity/WC_Hub"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_02": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_03": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_04": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_05": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01"
+  ],
+  "MonthlyEvents/ME_SpiralCup/Spiral_Cup_06": [
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01",
+   "WizardCity/WC_Hub"
+  ],
+  "MooShu/MS_Death/Interiors/MS_Death1_T5_SpiritWorld": [
+   "MooShu/MS_Death/Interiors/MS_Death3_SpiritWorld",
+   "MooShu/MS_Death/MS_Death_Zone1_BurialGround"
+  ],
+  "MooShu/MS_Death/Interiors/MS_Death3_SpiritWorld": [
+   "MooShu/MS_Death/MS_Death_Zone3_AncientTree"
+  ],
+  "MooShu/MS_Death/MS_Death_Zone1_BurialGround": [
+   "MooShu/Interiors/MS_PageEvent_LandingRoom",
+   "MooShu/MS_Death/Interiors/MS_Death1_T1",
+   "MooShu/MS_Death/Interiors/MS_Death1_T2",
+   "MooShu/MS_Death/Interiors/MS_Death1_T3",
+   "MooShu/MS_Death/Interiors/MS_Death1_T4",
+   "MooShu/MS_Death/Interiors/MS_Death1_T5_SpiritWorld",
+   "MooShu/MS_Death/Interiors/MS_Death1_T6",
+   "MooShu/MS_Death/MS_Death_Hub_RuinedTemple"
+  ],
+  "MooShu/MS_Death/MS_Death_Zone2_HauntedVillage": [
+   "MooShu/MS_Death/Interiors/MS_CL_Preview",
+   "MooShu/MS_Death/Interiors/MS_Death2_Dojo1A",
+   "MooShu/MS_Death/Interiors/MS_Death2_HouseOfGhosts",
+   "MooShu/MS_Death/Interiors/MS_Death2_T3",
+   "MooShu/MS_Death/Interiors/MS_Death2_T5",
+   "MooShu/MS_Death/MS_Death_Hub_RuinedTemple"
+  ],
+  "MooShu/MS_Death/MS_Death_Zone3_AncientTree": [
+   "MooShu/MS_Death/Interiors/MS_Death3_SpiritWorld",
+   "MooShu/MS_Death/Interiors/MS_Death3_T2",
+   "MooShu/MS_Death/Interiors/MS_Death3_T4",
+   "MooShu/MS_Death/Interiors/MS_Death3_T5",
+   "MooShu/MS_Death/MS_Death_Hub_RuinedTemple"
+  ],
+  "MooShu/MS_Hub": [
+   "MooShu/Interiors/MS_Emperor_Palace",
+   "MooShu/Interiors/MS_GardenDojo_T1",
+   "MooShu/Interiors/MS_GardenDojo_T2",
+   "MooShu/Interiors/MS_GardenDojo_T3",
+   "MooShu/Interiors/MS_MaestroEvent/MS_Z00_LandingZone",
+   "MooShu/Interiors/MS_RockDojoT2",
+   "MooShu/Interiors/MS_ShopAccessories",
+   "MooShu/Interiors/MS_ShopClothing",
+   "MooShu/Interiors/MS_ShopHouse",
+   "MooShu/Interiors/MS_ShopJewelry",
+   "MooShu/Interiors/MS_ShopWeapon",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "MooShu/Interiors/MS_WEAVE_BAL_FailedOni",
+   "MooShu/Interiors/MS_WaterDojoT1",
+   "MooShu/Interiors/MS_WaterDojot1_Common",
+   "MooShu/MS_Catmandu",
+   "MooShu/MS_War/MS_War_RuinedVillage_Hub"
+  ],
+  "MooShu/MS_Plague/Interiors/MS_Plague2_PalaceInterior": [
+   "MooShu/MS_Plague/MS_Plague_Hub_FarmVillage",
+   "MooShu/MS_Plague/MS_Plague_Zone3_CliffsidePalace"
+  ],
+  "MooShu/MS_Plague/MS_Plague_Hub_FarmVillage": [
+   "MooShu/Interiors/MS_Master_Sin_Pagoda",
+   "MooShu/Interiors/MS_WaterDojot1_Common",
+   "MooShu/MS_Plague/MS_Plague_Zone1_WaterfallCave",
+   "MooShu/MS_Plague/MS_Plague_Zone2_RiverVillage",
+   "MooShu/MS_Plague/MS_Plague_Zone3_CliffsidePalace"
+  ],
+  "MooShu/MS_Plague/MS_Plague_Zone1_WaterfallCave": [
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T1",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T2",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T3",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T5",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T6",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T7",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T8",
+   "MooShu/MS_Plague/Interiors/MS_Plague1_T9",
+   "MooShu/MS_Plague/Interiors/MS_Plague_SkeletonKey_T1",
+   "MooShu/MS_Plague/MS_Plague_Hub_FarmVillage"
+  ],
+  "MooShu/MS_Plague/MS_Plague_Zone2_RiverVillage": [
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T1",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T2",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T2_Part2",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T3",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T4",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T5",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T6",
+   "MooShu/MS_Plague/Interiors/MS_Plague2_T7",
+   "MooShu/MS_Plague/MS_Plague_Hub_FarmVillage"
+  ],
+  "MooShu/MS_Plague/MS_Plague_Zone3_CliffsidePalace": [
+   "MooShu/MS_Plague/Interiors/MS_Plague2_PalaceInterior",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_Dojo1",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_T1",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_T2",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_T3",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_T4",
+   "MooShu/MS_Plague/Interiors/MS_Plague3_T5",
+   "MooShu/MS_Plague/MS_Plague_Hub_FarmVillage"
+  ],
+  "MooShu/MS_War/Interiors/MS_War2_T1": [
+   "MooShu/MS_War/MS_War_BattlefieldA",
+   "MooShu/MS_War/MS_War_RuinedVillage_Hub"
+  ],
+  "Novus/NV_Z01_Conatus": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/Interiors/NV_Z01_BoothsLair",
+   "Novus/Interiors/NV_Z01_ConferenceTent",
+   "Novus/Interiors/NV_Z01_DuelingTent",
+   "Novus/Interiors/NV_Z01_TentAntechamber",
+   "Novus/Interiors/NV_Z01_TentOfTime",
+   "Novus/NV_Z02_StoneOfHeaven",
+   "Novus/NV_Z03_PuertoNuovo_VA",
+   "Novus/NV_Z04_NewVicorgia",
+   "Novus/NV_Z05_LaVilleRose",
+   "Novus/NV_Z06_NucleusGallery",
+   "Novus/NV_Z07_DoomMoon",
+   "Novus/NV_Z08_DaseinEstate",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Polaris/Interiors/PL_Z00_FirstPrecinct": [
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z00_MidnightInn_Hall": [
+   "Polaris/Interiors/PL_Z00_MidnightInn"
+  ],
+  "Polaris/Interiors/PL_Z00_OperaHouse": [
+   "Polaris/Interiors/PL_Z00_Operahouse_Dressingroom"
+  ],
+  "Polaris/Interiors/PL_Z00_Operahouse_Dressingroom": [
+   "Polaris/Interiors/PL_Z00_OperaHouse",
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z00_Palace": [
+   "Polaris/Interiors/PL_Z00_Palace_02",
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z00_Palace_02": [
+   "Polaris/Interiors/PL_Z00_Palace",
+   "Polaris/Interiors/PL_Z00_Palace_03"
+  ],
+  "Polaris/Interiors/PL_Z00_Palace_04": [
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z00__ImperialRecords": [
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z01_I03_HeadQuarters_A": [
+   "Polaris/Interiors/PL_Z01_I03_HeadQuarters_B",
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/PL_Z01_I03_HeadQuarters_B": [
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/PL_Z01_SeaSkimmer": [
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/PL_Z01_TorcidosOffice": [
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/PL_Z02_BabaYagaStatuary": [
+   "Polaris/Interiors/PL_Z02_BabaYagaStatuary02",
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_BabaYagaStatuary02": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_BridgeControl": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_BullhemothCave": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_Detolli": [
+   "Polaris/Interiors/PL_Z02_Detolli02",
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_Detolli02": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_MadnessMountian_A": [
+   "Polaris/Interiors/PL_Z02_OldOnesLab",
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_MammothCave01": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_ScaryMonsterLair": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z02_Snowbeard": [
+   "Polaris/PL_Z02_ForlornTaig"
+  ],
+  "Polaris/Interiors/PL_Z03I01_SunlessTempleBot": [
+   "Polaris/Interiors/PL_Z03I04_SunlessShrineEnt"
+  ],
+  "Polaris/Interiors/PL_Z03I02_SunlessTempleMid": [
+   "Polaris/Interiors/PL_Z03I04_SunlessShrineEnt"
+  ],
+  "Polaris/Interiors/PL_Z03I03_SunlessTempleTop": [
+   "Polaris/Interiors/PL_Z03I04_SunlessShrineEnt"
+  ],
+  "Polaris/Interiors/PL_Z03I04_SunlessShrineEnt": [
+   "Polaris/Interiors/PL_Z03I01_SunlessTempleBot",
+   "Polaris/Interiors/PL_Z03I02_SunlessTempleMid",
+   "Polaris/Interiors/PL_Z03I03_SunlessTempleTop",
+   "Polaris/Interiors/PL_Z03I05_AuroracleChamber",
+   "Polaris/PL_Z03_IcefallPassage"
+  ],
+  "Polaris/Interiors/PL_Z03I05_AuroracleChamber": [
+   "Polaris/Interiors/PL_Z03I04_SunlessShrineEnt"
+  ],
+  "Polaris/Interiors/PL_Z03_MommothCave02": [
+   "Polaris/PL_Z03_IcefallPassage"
+  ],
+  "Polaris/Interiors/PL_Z04_BeastMaster01": [
+   "Polaris/Interiors/PL_Z04_BeastMaster02",
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/Interiors/PL_Z04_Cave01": [
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/Interiors/PL_Z04_MayorsHouse": [
+   "Polaris/Interiors/PL_Z04_MayorsHouse02",
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/Interiors/PL_Z04_MayorsHouse02": [
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/Interiors/PL_Z04_SecretCabalHideout": [
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/Interiors/PL_Z05_MammothCave03": [
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z05_MineDocks": [
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z05_MineLiftChamber": [
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z05_MineLiftChamber_B": [
+   "Polaris/Interiors/PL_Z05_MineLiftChamber",
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z05_PebbleTrough": [
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z05_PitBossLair": [
+   "Polaris/Interiors/PL_Z05_PitBossLair_B",
+   "Polaris/PL_Z05_FrigidMine"
+  ],
+  "Polaris/Interiors/PL_Z06_ColdSteel01": [
+   "Polaris/Interiors/PL_Z06_GolemGarden"
+  ],
+  "Polaris/Interiors/PL_Z06_KambataUnderwater": [
+   "Polaris/Interiors/PL_Z06_KambataUnderwater02",
+   "Polaris/PL_Z06_KatabaIceblock"
+  ],
+  "Polaris/Interiors/PL_Z06_KambataUnderwater02": [
+   "Polaris/Interiors/PL_Z06_GolemGarden"
+  ],
+  "Polaris/Interiors/PL_Z06_RasputinsLaboratory": [
+   "Polaris/Interiors/PL_Z06_GolemGarden",
+   "Polaris/Interiors/PL_Z06_TitanPod"
+  ],
+  "Polaris/Interiors/PL_Z06_TitanPod": [
+   "Polaris/Interiors/PL_Z06_Kalypso_BelowDeck",
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Polaris/Interiors/PL_Z07_BreathingCave_01": [
+   "Polaris/Interiors/PL_Z07_BreathingCave_02",
+   "Polaris/PL_Z07_BorealisPeaks"
+  ],
+  "Polaris/Interiors/Z01_CellblockB_01": [
+   "Polaris/Interiors/Z01_CellblockB_02",
+   "Polaris/Interiors/Z01_I06_Basstille"
+  ],
+  "Polaris/Interiors/Z01_CustomsStorage": [
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/Z01_I01_PirateShip01": [
+   "Polaris/Interiors/Z01_I01_PirateShip02",
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/Z01_I01_PirateShip02": [
+   "Polaris/Interiors/Z01_I01_PirateShip01",
+   "Polaris/Interiors/Z01_I01_PirateShip03"
+  ],
+  "Polaris/Interiors/Z01_I01_PirateShip03": [
+   "Polaris/Interiors/Z01_I01_PirateShip02",
+   "Polaris/PL_Z01_Harbor"
+  ],
+  "Polaris/Interiors/Z01_I06b_Cellblock": [
+   "Polaris/Interiors/Z01_I07_CellblockA",
+   "Polaris/Interiors/Z01_I10_ProcessingWard"
+  ],
+  "Polaris/Interiors/Z01_I09_CellblockC": [
+   "Polaris/Interiors/Z01_I06_Basstille"
+  ],
+  "Polaris/Interiors/Z01_I10_ProcessingWard": [
+   "Polaris/Interiors/Z01_I06_Basstille",
+   "Polaris/Interiors/Z01_I06b_Cellblock"
+  ],
+  "Polaris/Interiors/Z03_AlornasCave": [
+   "Polaris/PL_Z03_IcefallPassage"
+  ],
+  "Polaris/Interiors/Z03_GroffsCave": [
+   "Polaris/PL_Z03_IcefallPassage"
+  ],
+  "Polaris/PL_Z00_Walruskberg": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/Interiors/PL_Z00_ClovisHeadquarters",
+   "Polaris/Interiors/PL_Z00_FirstPrecinct",
+   "Polaris/Interiors/PL_Z00_I05_TowerBot",
+   "Polaris/Interiors/PL_Z00_I14_Barracks_A",
+   "Polaris/Interiors/PL_Z00_LeonsHouse",
+   "Polaris/Interiors/PL_Z00_MidnightInn",
+   "Polaris/Interiors/PL_Z00_OperaHouse_02",
+   "Polaris/Interiors/PL_Z00_Operahouse_Dressingroom",
+   "Polaris/Interiors/PL_Z00_Palace",
+   "Polaris/Interiors/PL_Z00_Palace_04B",
+   "Polaris/Interiors/PL_Z00_Shop01",
+   "Polaris/Interiors/PL_Z00_TikiTavern",
+   "Polaris/Interiors/PL_Z00__ImperialRecords",
+   "Polaris/PL_Z01_Harbor",
+   "Polaris/PL_Z02_ForlornTaig",
+   "Wallaru/WL_Z01_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Polaris/PL_Z01_Harbor": [
+   "Polaris/Interiors/PL_Z01_I03_HeadQuarters_A",
+   "Polaris/Interiors/PL_Z01_SeaSkimmer",
+   "Polaris/Interiors/PL_Z01_TorcidosOffice",
+   "Polaris/Interiors/Z01_CustomsStorage",
+   "Polaris/Interiors/Z01_I01_PirateShip01",
+   "Polaris/Interiors/Z01_I02_LaNettoyage",
+   "Polaris/Interiors/Z01_I06_Basstille",
+   "Polaris/PL_Z00_Walruskberg",
+   "Polaris/PL_Z06_KatabaIceblock",
+   "WizardCity/Interiors/WC_Krampus_LandingZone"
+  ],
+  "Polaris/PL_Z02_ForlornTaig": [
+   "Polaris/Interiors/PL_Z02_BabaYagaHut_Int",
+   "Polaris/Interiors/PL_Z02_BabaYagaStatuary",
+   "Polaris/Interiors/PL_Z02_BridgeControl",
+   "Polaris/Interiors/PL_Z02_BullhemothCave",
+   "Polaris/Interiors/PL_Z02_Detolli",
+   "Polaris/Interiors/PL_Z02_MadnessMountian_A",
+   "Polaris/Interiors/PL_Z02_MammothCave01",
+   "Polaris/Interiors/PL_Z02_ScaryMonsterLair",
+   "Polaris/Interiors/PL_Z02_Snowbeard",
+   "Polaris/PL_Z00_Walruskberg",
+   "Polaris/PL_Z04_UrvilleStation"
+  ],
+  "Polaris/PL_Z06_KatabaIceblock": [
+   "Polaris/Interiors/PL_Z06_KambataUnderwater",
+   "Polaris/PL_Z00_Walruskberg"
+  ],
+  "Wallaru/WL_Z01_Hub": [
+   "Ahmarra/AH_Z00_BaleFlotilla",
+   "Arcanum/AR_Z01_Hub",
+   "Avalon/AV_Z00_Hub",
+   "Azteca/AZ_Z00_Zocalo",
+   "Celestia/CL_Hub",
+   "Darkmoor/DM_Z00_OutsidersCamp",
+   "DragonSpire/DS_Hub_Cathedral",
+   "Empyrea/EM_Z00_Aeriel_HUB",
+   "Grizzleheim/GH_MainHub",
+   "Karamelle/KM_Z00_HUB",
+   "Khrysalis/KR_Z00_Hub",
+   "Krokotopia/KT_WorldTeleporter",
+   "Lemuria/LM_Z00_Hub",
+   "Marleybone/Interiors/MB_WolfminsterAbbey",
+   "Mirage/MR_Z00_Hub",
+   "MooShu/Interiors/MS_Teleport_Chamber",
+   "Novus/NV_Z01_Conatus",
+   "Polaris/PL_Z00_Walruskberg",
+   "Wallaru/Interiors/WL_Z01_I00_PrimeMinister",
+   "Wallaru/Interiors/WL_Z01_I01_Bank",
+   "Wallaru/Interiors/WL_Z01_I02_Courthouse",
+   "Wallaru/Interiors/WL_Z01_I03_HallOfJudgement",
+   "Wallaru/Interiors/WL_Z01_I03_MarleyboneEmbassy",
+   "Wallaru/Interiors/WL_Z01_I05_MonquistanEmbassy",
+   "Wallaru/Interiors/WL_Z01_I06_SupplyStore",
+   "Wallaru/Interiors/WL_Z01_I07_GroceryStore",
+   "Wallaru/Interiors/WL_Z01_I08_BoomerangDepot",
+   "Wallaru/Interiors/WL_Z01_I09_DundarasAlley",
+   "Wallaru/Interiors/WL_Z01_I10_DundarasTunnel",
+   "Wallaru/Interiors/WL_Z01_I13_WitnessAlley",
+   "Wallaru/Interiors/WL_Z01_I14_IceShop",
+   "Wallaru/Interiors/WL_Z01_I15_BanditAlley",
+   "Wallaru/Interiors/WL_Z01_JuggernautCrabTheater",
+   "Wallaru/WL_Z02_Outback",
+   "WizardCity/WC_Ravenwood_Teleporter",
+   "Wysteria/PA_Hub",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "WizardCity/AZ_Arena": [],
+  "WizardCity/Interiors/WC_AltarChamber": [
+   "WizardCity/Interiors/WC_RootSystem",
+   "WizardCity/WC_Ravenwood_Teleporter"
+  ],
+  "WizardCity/Interiors/WC_Headmaster_CabinetOfWonders": [
+   "WizardCity/Interiors/WC_Headmistress_House",
+   "WizardCity/WC_Ravenwood_Graduation"
+  ],
+  "WizardCity/Interiors/WC_Headmistress_House": [
+   "WizardCity/Interiors/WC_Headmaster_CabinetOfWonders",
+   "WizardCity/Interiors/WC_Headmaster_Tower",
+   "WizardCity/Interiors/WC_Spiral_Cinematic",
+   "WizardCity/WC_Hub"
+  ],
+  "WizardCity/Interiors/WC_Krampus_LandingZone": [
+   "Celestia/CL_Hub",
+   "Polaris/PL_Z01_Harbor",
+   "WizardCity/Interiors/WC_Krampus_Outside_Gold",
+   "WizardCity/Interiors/WC_Krampus_Outside_Stone",
+   "WizardCity/Interiors/WC_Krampus_Outside_Wood",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Ravenwood",
+   "WizardCity/WC_Streets/WC_Colossus"
+  ],
+  "WizardCity/Interiors/WC_Krampus_Outside_Gold": [
+   "WizardCity/Interiors/WC_Krampus_LandingZone",
+   "WizardCity/WC_Hub"
+  ],
+  "WizardCity/Interiors/WC_Library": [
+   "WizardCity/Interiors/WC_LibraryBookStacks",
+   "WizardCity/WC_Duel_Arena",
+   "WizardCity/WC_Hub"
+  ],
+  "WizardCity/Interiors/WC_SchoolLife_C02": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerBal_C02a": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerBal_C02c": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerBal__C02b": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerFire_C02": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerIce_C02": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerMyth_C02": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/Interiors/WC_TowerStorm_C03": [
+   "WizardCity/WC_Ravenwood"
+  ],
+  "WizardCity/KR_IsleOfArachnis": [
+   "WizardCity/Interiors/WC_TowerIce"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L01": [],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L04": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L05"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L07": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L08"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L10": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L11"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L13": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L14"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L16": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L17"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L19": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L20"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L22": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L23"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L25": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L26"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Balance_L28": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Balance_L29"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L01": [],
+  "WizardCity/TreasureTower/WC_TT01_Life_L04": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L05"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L07": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L08"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L10": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L11"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L13": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L14"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L16": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L17"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L19": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L20"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L22": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L23"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L25": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L26"
+  ],
+  "WizardCity/TreasureTower/WC_TT01_Life_L28": [
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/TreasureTower/WC_TT01_Life_L29"
+  ],
+  "WizardCity/Tutorial_Duel_Arena": [],
+  "WizardCity/Tutorial_Duel_Arena_2": [],
+  "WizardCity/Tutorial_Duel_Arena_3": [
+   "WizardCity/WC_Streets/WC_Unicorn"
+  ],
+  "WizardCity/WC_Duel_Arena": [
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_HedgeMaze",
+   "WizardCity/WC_Streets/WC_Unicorn"
+  ],
+  "WizardCity/WC_Duel_Arena_New": [],
+  "WizardCity/WC_Golem_Tower": [
+   "WizardCity/Interiors/WC_Fire_Cave",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Streets/WC_Drains/Z00_Drains_HUB",
+   "WizardCity/WC_Streets/WC_Golem_Tower/WC_Golem_Tower_1"
+  ],
+  "WizardCity/WC_Hub": [
+   "Housing_CastleToursApt/Housing_CastleToursApt_Int",
+   "MonthlyEvents/ME_Accursed_Play/TheaterGauntlet_G01_Int01",
+   "MonthlyEvents/ME_Fantastic_Voyage/Z01_KalypsoEngineRoom",
+   "MonthlyEvents/ME_Grand_Tourney/AV_Gauntlet_01_01",
+   "MonthlyEvents/ME_GreatClock/ME_GreatClock_Exterior",
+   "MonthlyEvents/ME_Sinbad/ME_Sinbad_Int01",
+   "MonthlyEvents/ME_SpiralCup/Spiral_Cup_01",
+   "WizardCity/Interiors/WC_CastleTours",
+   "WizardCity/Interiors/WC_Headmaster_Tower",
+   "WizardCity/Interiors/WC_Headmistress_House",
+   "WizardCity/Interiors/WC_Library",
+   "WizardCity/Interiors/WC_Spiral_Cinematic",
+   "WizardCity/WC_Golem_Tower",
+   "WizardCity/WC_NightSide",
+   "WizardCity/WC_Ravenwood",
+   "WizardCity/WC_Ravenwood_Lite",
+   "WizardCity/WC_Shop_Area",
+   "WizardCity/WC_Streets/Interiors/WC_PET_Park",
+   "WizardCity/WC_Streets/WC_Unicorn"
+  ],
+  "WizardCity/WC_NightSide": [
+   "G14_DM/DM_Z01_CastleDarkmoor",
+   "WizardCity/Interiors/WC_SchoolDeath",
+   "WizardCity/Interiors/WC_TowerDeath",
+   "WizardCity/Interiors/WC_TowerDeath_C02_002",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Streets/WC_Sunken_City"
+  ],
+  "WizardCity/WC_Ravenwood": [
+   "Holiday/Halloween/Gauntlet_Easy/Level1",
+   "Holiday/Halloween/Gauntlet_Hard/Level1",
+   "Holiday/Halloween/Gauntlet_Medium/Level1",
+   "WizardCity/Interiors/WC_Housing_Dorm_Interior",
+   "WizardCity/Interiors/WC_Krampus_LandingZone",
+   "WizardCity/Interiors/WC_SchoolFire",
+   "WizardCity/Interiors/WC_SchoolFrost",
+   "WizardCity/Interiors/WC_SchoolLife",
+   "WizardCity/Interiors/WC_SchoolLife_C02",
+   "WizardCity/Interiors/WC_SchoolMyth",
+   "WizardCity/Interiors/WC_SchoolStorm",
+   "WizardCity/Interiors/WC_TowerBal_C02a",
+   "WizardCity/Interiors/WC_TowerBal_C02c",
+   "WizardCity/Interiors/WC_TowerBal__C02b",
+   "WizardCity/Interiors/WC_TowerFire",
+   "WizardCity/Interiors/WC_TowerFire_C02",
+   "WizardCity/Interiors/WC_TowerIce",
+   "WizardCity/Interiors/WC_TowerIce_C02",
+   "WizardCity/Interiors/WC_TowerLife",
+   "WizardCity/Interiors/WC_TowerMyth",
+   "WizardCity/Interiors/WC_TowerMyth_C02",
+   "WizardCity/Interiors/WC_TowerMyth_Main",
+   "WizardCity/Interiors/WC_TowerStorm",
+   "WizardCity/Interiors/WC_TowerStorm_C03",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Ravenwood_Teleporter"
+  ],
+  "WizardCity/WC_Ravenwood_Graduation": [
+   "WizardCity/WC_Ravenwood_Teleporter"
+  ],
+  "WizardCity/WC_Shop_Area": [
+   "WizardCity/Interiors/WC_PartyRoom",
+   "WizardCity/Interiors/WC_ShopDye",
+   "WizardCity/Interiors/WC_Shop_Amulets",
+   "WizardCity/Interiors/WC_Shop_Athames",
+   "WizardCity/Interiors/WC_Shop_Boots",
+   "WizardCity/Interiors/WC_Shop_Decks",
+   "WizardCity/Interiors/WC_Shop_Hat",
+   "WizardCity/Interiors/WC_Shop_House",
+   "WizardCity/Interiors/WC_Shop_Jeweler",
+   "WizardCity/Interiors/WC_Shop_Makeup",
+   "WizardCity/Interiors/WC_Shop_Pets",
+   "WizardCity/Interiors/WC_Shop_Rings",
+   "WizardCity/Interiors/WC_Shop_Robes",
+   "WizardCity/Interiors/WC_Shop_Wands",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Streets/WC_Colossus",
+   "WizardCity/WC_Streets/WC_OldeTown"
+  ],
+  "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z00_TelegraphBox": [
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z01__Falmeas_Dorm_Ice",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z02_Ice_Tower",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z03_GammaTower",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z04_Fire_School",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z05_Fire_Tower01",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z06_Falmeas_Dorm_Fire",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z07_Fire_Tower02",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z08_Fire_Tower02_Basement",
+   "WizardCity/WC_Streets/WC_OldeTown"
+  ],
+  "WizardCity/WC_Streets/Interiors/WC_Triton_H2": [
+   "WizardCity/WC_Streets/WC_Triton"
+  ],
+  "WizardCity/WC_Streets/WC_Cyclops": [
+   "Aquila/AQ_Z00_Hub",
+   "WizardCity/WC_Streets/Interiors/WC_Cyclops_H1",
+   "WizardCity/WC_Streets/Interiors/WC_Cyclops_T1",
+   "WizardCity/WC_Streets/Interiors/WC_Cyclops_T2",
+   "WizardCity/WC_Streets/WC_DarkCave",
+   "WizardCity/WC_Streets/WC_OldeTown"
+  ],
+  "WizardCity/WC_Streets/WC_Firecat": [
+   "WizardCity/WC_Streets/Interiors/WC_FireCat_BerniceAndLarryHouse",
+   "WizardCity/WC_Streets/Interiors/WC_FireCat_HideoutMauler",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_CabalSafehouse",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_H1",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_H2",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_T1",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_T2",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_T3",
+   "WizardCity/WC_Streets/Interiors/WC_Firecat_Theatre",
+   "WizardCity/WC_Streets/WC_DarkCave",
+   "WizardCity/WC_Streets/WC_OldeTown"
+  ],
+  "WizardCity/WC_Streets/WC_HauntedCave": [
+   "WizardCity/WC_Streets/Interiors/WC_HauntedCave_T1",
+   "WizardCity/WC_Streets/Interiors/WC_HauntedCave_T2",
+   "WizardCity/WC_Streets/WC_Triton"
+  ],
+  "WizardCity/WC_Streets/WC_OldeTown": [
+   "GrizzleheimLite/GH_GrizzleheimHubLite",
+   "Housing_WizardCommonsApt/House_WizardCommonsApt_Int",
+   "WizardCity/WC_Shop_Area",
+   "WizardCity/WC_Streets/Interiors/WC_Event_Maestro/WC_Z00_TelegraphBox",
+   "WizardCity/WC_Streets/Interiors/WC_OldeTown_AuctionHouse",
+   "WizardCity/WC_Streets/Interiors/WC_OldeTown_T1",
+   "WizardCity/WC_Streets/Interiors/WC_OldeTown_T2",
+   "WizardCity/WC_Streets/Interiors/WC_OldeTwon_H1",
+   "WizardCity/WC_Streets/WC_Cyclops",
+   "WizardCity/WC_Streets/WC_Drains/Z04_OldeTownDrains",
+   "WizardCity/WC_Streets/WC_Firecat",
+   "WizardCity/WC_Streets/WC_Triton"
+  ],
+  "WizardCity/WC_Streets/WC_Triton": [
+   "WizardCity/WC_Streets/Interiors/WC_PageEvent_LandingRoom",
+   "WizardCity/WC_Streets/Interiors/WC_RottenRobHideout",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_H2",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_H3",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_HideoutPetes",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_T1",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_T2",
+   "WizardCity/WC_Streets/Interiors/WC_Triton_T3",
+   "WizardCity/WC_Streets/WC_HauntedCave",
+   "WizardCity/WC_Streets/WC_OldeTown",
+   "WizardCity/WC_Streets/WC_Triton_Underwater/WC_Triton_Underwater"
+  ],
+  "WizardCity/WC_Streets/WC_Unicorn": [
+   "WizardCity/WC_Duel_Arena",
+   "WizardCity/WC_Hub",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_H1",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_H2",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_H3",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_H4",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_HedgeMaze",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_T1",
+   "WizardCity/WC_Streets/Interiors/WC_Unicorn_T2"
+  ],
+  "Zafaria/Interiors/ZF_Z01_I01_Safari_Lodge_Dormitory": [
+   "Zafaria/ZF_Z01_Baobab_Crown"
+  ],
+  "Zafaria/Interiors/ZF_Z03_I03_Snaketongues_Hut": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_CavePainting": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I01_Queens_Cave": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I02_Nemean_Rock_Cave": [
+   "Zafaria/Interiors/ZF_Z04_I03_Top_of_the_Rock",
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I04_Spirit_Cave_01": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I05_Spirit_Cave_02": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I06_Cave_01": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z04_I07_Jatas_Cave_01": [
+   "Zafaria/ZF_Z03_Savannah"
+  ],
+  "Zafaria/Interiors/ZF_Z05_I05_Jungle_Clearing_01": [
+   "Zafaria/ZF_Z05_Zamunda_Outskirts"
+  ],
+  "Zafaria/Interiors/ZF_Z06_I01_Barracks": [
+   "Zafaria/ZF_Z06_Zamunda"
+  ],
+  "Zafaria/Interiors/ZF_Z06_I02_Kings_Court03": [
+   "Zafaria/ZF_Z06_Zamunda"
+  ],
+  "Zafaria/Interiors/ZF_Z06_I03_Magicians_House": [
+   "Zafaria/ZF_Z06_Zamunda"
+  ],
+  "Zafaria/Interiors/ZF_Z06_I04_Kings_Tomb": [
+   "Zafaria/Interiors/ZF_Z06_I04_Kings_Tomb_Anteroom"
+  ],
+  "Zafaria/Interiors/ZF_Z08_I01_Stone_Town_Barge": [
+   "Zafaria/ZF_Z08_Waterfront"
+  ],
+  "Zafaria/Interiors/ZF_Z08_I02_Belloqs_Tent": [
+   "Zafaria/ZF_Z08_Waterfront"
+  ],
+  "Zafaria/Interiors/ZF_Z08_I03_Black_Palace": [
+   "Zafaria/ZF_Z08_Waterfront"
+  ],
+  "Zafaria/Interiors/ZF_Z09_I03_Barge_from_Stone_Town": [
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/Interiors/ZF_Z09_I04_Overseers_Tower": [
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/Interiors/ZF_Z09_I06_Jungle_Clearing": [
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/Interiors/ZF_Z09_Ogun_Daggertooth_Shack": [
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/Interiors/ZF_Z09_Oya_Redstorm_Cave": [
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/Interiors/ZF_Z10_Crypt_Of_Ages": [
+   "Zafaria/ZF_Z10_Elephant_Graveyard"
+  ],
+  "Zafaria/Interiors/ZF_Z10_I02_Didos_Mausoleum": [
+   "Zafaria/ZF_Z10_Elephant_Graveyard"
+  ],
+  "Zafaria/Interiors/ZF_Z10_I03_Drum_House": [
+   "Zafaria/ZF_Z10_Elephant_Graveyard"
+  ],
+  "Zafaria/ZF_Z03_Savannah": [
+   "Zafaria/Interiors/ZF_Z03_I01_Blackhoofs_Hut",
+   "Zafaria/Interiors/ZF_Z03_I02_Redbands_Hut",
+   "Zafaria/Interiors/ZF_Z03_I03_Snaketongues_Hut",
+   "Zafaria/Interiors/ZF_Z04_CavePainting",
+   "Zafaria/Interiors/ZF_Z04_I01_Queens_Cave",
+   "Zafaria/Interiors/ZF_Z04_I02_Nemean_Rock_Cave",
+   "Zafaria/Interiors/ZF_Z04_I04_Spirit_Cave_01",
+   "Zafaria/Interiors/ZF_Z04_I05_Spirit_Cave_02",
+   "Zafaria/Interiors/ZF_Z04_I06_Cave_01",
+   "Zafaria/Interiors/ZF_Z04_I07_Jatas_Cave_01",
+   "Zafaria/Interiors/ZF_Z04_I08_Wakanda_Cave",
+   "Zafaria/Interiors/ZF_Z04_I09_Kiathi_Nighthunter_Cave",
+   "Zafaria/ZF_Z00_Hub"
+  ],
+  "Zafaria/ZF_Z05_Zamunda_Outskirts": [
+   "Zafaria/Interiors/ZF_Z05_I05_Jungle_Clearing_01",
+   "Zafaria/Interiors/ZF_Z05_I05_Jungle_Clearing_02",
+   "Zafaria/Interiors/ZF_Z05_I05_Jungle_Clearing_03",
+   "Zafaria/Interiors/ZF_Z05_I05_Jungle_Clearing_04",
+   "Zafaria/ZF_Z00_Hub",
+   "Zafaria/ZF_Z06_Zamunda"
+  ],
+  "Zafaria/ZF_Z06_Zamunda": [
+   "Zafaria/Interiors/ZF_Z06_I01_Barracks",
+   "Zafaria/Interiors/ZF_Z06_I02_Kings_Court03",
+   "Zafaria/Interiors/ZF_Z06_I03_Magicians_House",
+   "Zafaria/Interiors/ZF_Z06_I04_Kings_Tomb_Anteroom",
+   "Zafaria/ZF_Z05_Zamunda_Outskirts"
+  ],
+  "Zafaria/ZF_Z10_Elephant_Graveyard": [
+   "Zafaria/Interiors/ZF_Z10_Crypt_Of_Ages",
+   "Zafaria/Interiors/ZF_Z10_I01_Little_Mausoleum",
+   "Zafaria/Interiors/ZF_Z10_I02_Didos_Mausoleum",
+   "Zafaria/Interiors/ZF_Z10_I03_Drum_House",
+   "Zafaria/Interiors/ZF_Z10_I04_Little_Mausoleum_02",
+   "Zafaria/Interiors/ZF_Z10_I05_Little_Mausoleum_03",
+   "Zafaria/Interiors/ZF_Z10_I06_Little_Mausoleum_04",
+   "Zafaria/ZF_Z09_Drum_Jungle"
+  ],
+  "Zafaria/ZF_Z11_Mirror_Lake": [
+   "Zafaria/ZF_Z00_Hub",
+   "Zafaria/ZF_Z12_Shining_Mountain"
+  ]
+ },
+ "_about": "Which zones each zone connects to in the live game (Wizard404 zone data, relationships.connected_to), for doors that name no destination (Game/World/ZoneLinks.cs)."
+}

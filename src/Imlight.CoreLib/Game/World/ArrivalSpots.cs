@@ -39,7 +39,7 @@ internal static class ArrivalSpots {
     // Zone path -> the zone's named locations (empty when the zone file cannot be read).
     private static readonly ConcurrentDictionary<string, Spot[]> s_spots = new(StringComparer.OrdinalIgnoreCase);
 
-    private static readonly string[] s_prefixes = ["LocationFrom_", "LocationFrom", "From_", "From"];
+    private static readonly string[] s_prefixes = ["Target location-From", "Target location From", "TargetLocation-From", "LocationFrom_", "LocationFrom", "From_", "From"];
     private static readonly string[] s_teleportPrefixes = ["TeleportTo_", "TeleportTo", "TeleTo_", "TeleTo", "To_"];
 
     /// <summary>The named locations of a zone, read from its file once.</summary>

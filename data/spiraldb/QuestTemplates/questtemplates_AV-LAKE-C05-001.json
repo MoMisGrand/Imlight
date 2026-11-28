@@ -55,7 +55,8 @@
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_npcAdjectives": [
-        "AV-Wyrm-WhiteDragon-R12-01.AdjRef"
+        "AV-Wyrm-WhiteDragon-R12-01.AdjRef",
+        "AV-Wyrm-BlackDragon-R12-01.AdjRef"
       ],
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",

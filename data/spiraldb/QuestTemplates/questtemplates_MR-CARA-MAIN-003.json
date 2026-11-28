@@ -17,7 +17,8 @@
         "MR_Ghoulture_Hunter_A_01.AdjRef",
         "MR_Ghoulture_Hunter_A_02.AdjRef",
         "MR_Minion_Ghoulture_Hunter_A_01.AdjRef",
-        "MR_Minion_Ghoulture_Hunter_A_02.AdjRef"
+        "MR_Minion_Ghoulture_Hunter_A_02.AdjRef",
+        "Ghulture"
       ],
       "m_bountyTotal": 4,
       "m_bountyType": "BT_MOB_KILL",

@@ -16,7 +16,8 @@
       "m_npcAdjectives": [
         "ZF-NPC-LionWarrior-Female-Ghostmane-R10.AdjRef",
         "ZF-NPC-LionWarrior-Male-Ghostmane-R10.AdjRef",
-        "ZF-NPC-Spearfang-Slasher-R11.AdjRef"
+        "ZF-NPC-Spearfang-Slasher-R11.AdjRef",
+        "Spearfang_Slasher"
       ],
       "m_bountyTotal": 3,
       "m_bountyType": "BT_MOB_KILL",

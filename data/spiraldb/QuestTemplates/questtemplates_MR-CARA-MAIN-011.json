@@ -14,7 +14,8 @@
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_npcAdjectives": [
-        "MR_Cactus_Bear_A_01.AdjRef"
+        "MR_Cactus_Bear_A_01.AdjRef",
+        "MR_Cactus_Bear_A.AdjRef"
       ],
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",

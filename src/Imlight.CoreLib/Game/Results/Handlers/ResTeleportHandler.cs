@@ -62,7 +62,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
             && context.GetZonePath() is { } forwardZone
             && forwardZone.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)
             && TryDungeonForwardGate(playerObj.m_characterId, forwardZone, triggerName)
-            && ActiveDungeonRoom(context.GetPlayerRef(), forwardZone, playerObj.m_characterId) is { } activeRoom) {
+            && ActiveDungeonRoom(context.GetPlayerRef(), forwardZone, playerObj.m_characterId, triggerName) is { } activeRoom) {
             Logger.Information("Dungeon room (A): trigger {0} in {1} names no destination; it goes forward to {2} ({3}) for {4}.",
                 Logger.Args(triggerName, forwardZone, activeRoom.Zone, activeRoom.Location, playerObj.m_characterId));
             destinationZone = activeRoom.Zone;
@@ -120,6 +120,19 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
             // knows each such trigger's place; 168 triggers in the game's zones name none at all, and Ravenwood's tower
             // teleports for the school quests, MooShu's plague raid steps and more left the wizard standing (teleport
             // check, 2026-11-28).
+            // A way whose name names a place of its own area goes there, whatever quest the wizard is on: Zruvan Grotto's
+            // "Teleport location-ToScrollkeeper" is the House of Scrolls' door, the Chronocle Chamber's
+            // "...-ToTimelessTower" its way back to the Timeless Tower. Only when exactly one place of the area fits
+            // (2026-11-28).
+            if (string.IsNullOrEmpty(destinationZone)
+                && context is GenericResultContext { TriggerName: { Length: > 0 } namedTrigger }
+                && NamedPlaceInArea(context.GetZonePath(), namedTrigger) is { } namedZone) {
+                destinationZone = namedZone;
+                destinationLocation = "";
+                Logger.Information("Teleport: trigger {0} in {1} names no destination; its name names {2} of the same area.",
+                    Logger.Args(namedTrigger, context.GetZonePath(), namedZone));
+            }
+
             if (string.IsNullOrEmpty(destinationZone)
                 && context is GenericResultContext { TriggerName: { Length: > 0 } questTrigger }
                 && QuestTriggerZone(context, questTrigger) is { } questZone) {
@@ -362,14 +375,19 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                 ? new HashSet<string>(fromRequirements, StringComparer.OrdinalIgnoreCase)
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var codes = s_questCode.Matches(triggerName).Select(m => m.Value).Where(c => c.Count(ch => ch == '-') >= 2).ToList();
-            if (linked.Count == 0 && codes.Count == 0) {
+            // A way that names no quest still leads to a step of the wizard's in a place of this same area: Zruvan Grotto's
+            // "Teleport location-ToScrollkeeper" is the door to the House of Scrolls (MR_Z09_HouseOfScrolls) for
+            // MR-CARA-ENC-002 and left the wizard standing (2026-11-28).
+            // Outdoors only: inside an interior a way that names nothing is its way out, and must stay that.
+            var anyQuestInArea = linked.Count == 0 && codes.Count == 0;
+            if (anyQuestInArea && zone.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)) {
                 return null;
             }
 
             var wizard = playerRef.Ask<CHARACTER_103_PROTOCOL.MSG_CHARACTER>(new CHARACTER_103_PROTOCOL.MSG_QUERYACTIVEWIZARD(),
                 TimeSpan.FromMilliseconds(750)).Result?.Wizard;
             foreach (var instance in wizard?.QuestBehavior?.CurrentQuestInstances?.ToList() ?? []) {
-                if (!linked.Contains(instance.QuestName)
+                if (!anyQuestInArea && !linked.Contains(instance.QuestName)
                     && !codes.Any(code => instance.QuestName.StartsWith(code, StringComparison.OrdinalIgnoreCase))) {
                     continue;
                 }
@@ -386,8 +404,22 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                         stepZone = goals[index].m_destinationZone;
                     }
 
-                    if (!string.IsNullOrEmpty(stepZone) && !string.Equals(stepZone, zone, StringComparison.OrdinalIgnoreCase)) {
+                    // A way that names no quest goes to a step's place only when its own name names that place
+                    // ("ToScrollkeeper" and MR_Z09_HouseOfScrolls): with two quests in the area it took the first one's
+                    // step instead (MR-CARA-MAIN-020's Chronocle Chamber, 2026-11-28).
+                    // Or the step's zone is one of this zone's connections in the live game (ZoneLinks): the Aeriel hub's
+                    // nameless "Teleport location (1)" is the way to the Jungle that EM-AERI-S-MAIN-003 goes on in.
+                    if (!string.IsNullOrEmpty(stepZone) && !string.Equals(stepZone, zone, StringComparison.OrdinalIgnoreCase)
+                        && (!anyQuestInArea
+                            || SameArea(zone, stepZone) && NameNamesPlace(triggerName, stepZone)
+                            || Imlight.CoreLib.Game.World.ZoneLinks.Of(zone).Contains(stepZone, StringComparer.OrdinalIgnoreCase))) {
                         return (instance.QuestName, stepZone);
+                    }
+
+                    // The step is one place further: the connection of this zone that leads there. Crusher's Cave
+                    // (EM_Z01_CrushersLair) is inside the Jungle, and the Aeriel hub's gate leads to the Jungle (2026-11-28).
+                    if (anyQuestInArea && !string.IsNullOrEmpty(stepZone) && WayTowards(zone, stepZone) is { } nextZone) {
+                        return (instance.QuestName, nextZone);
                     }
                 }
             }
@@ -425,7 +457,30 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
         return true;
     }
 
-    private static DungeonRoomTarget ActiveDungeonRoom(IActorRef playerActor, string currentZone, ulong charId) {
+    /// <summary>
+    /// Whether a way that names no destination is a way on to the quest's room rather than the way out: the room is
+    /// another room of this place by name (WC_Firecat_CabalSafehouse and ..._CabalSafehouse02), the way carries a quest
+    /// code, or the zone turns the way on only partway through. The Chronocle Chamber's "ToTimelessTower" is its way out
+    /// and took the wizard on to the House of Scrolls, a building of the same area (2026-11-28).
+    /// </summary>
+    private static bool LooksLikeWayOn(string currentZone, string destination, string triggerName) {
+        if (string.IsNullOrEmpty(triggerName)) {
+            return true;
+        }
+
+        static string Place(string zone) {
+            var leaf = zone[(zone.LastIndexOf('/') + 1)..];
+            return System.Text.RegularExpressions.Regex.Replace(leaf, @"(_?Room)?_?\d+$", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        }
+
+        var here = Place(currentZone);
+        var there = Place(destination);
+        return there.StartsWith(here, StringComparison.OrdinalIgnoreCase) || here.StartsWith(there, StringComparison.OrdinalIgnoreCase)
+            || s_questCode.Matches(triggerName).Any(m => m.Value.Count(ch => ch == '-') >= 2)
+            || TurnedOnLater(currentZone, triggerName);
+    }
+
+    private static DungeonRoomTarget ActiveDungeonRoom(IActorRef playerActor, string currentZone, ulong charId, string triggerName = null) {
         if (playerActor is null
             || string.IsNullOrEmpty(currentZone)
             || !currentZone.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)) {
@@ -461,7 +516,8 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                     if (string.IsNullOrEmpty(destination)
                         || string.Equals(destination, currentZone, StringComparison.OrdinalIgnoreCase)
                         || !destination.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)
-                        || !SameDungeonFamily(currentZone, destination)) {
+                        || !SameDungeonFamily(currentZone, destination)
+                        || !LooksLikeWayOn(currentZone, destination, triggerName)) {
                         continue;
                     }
 
@@ -495,6 +551,97 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
         // One folder holds every building of a world, so the rooms of one dungeon are also told by the area in their
         // names: MR_Z07_AliChamber and MR_Z07_Trap are one (Thieves' Den), MR_Z07_ThievesVault and MR_Z02_PalaceMain not.
         return string.Equals(AreaOf(a[(a.LastIndexOf('/') + 1)..]), AreaOf(b[(b.LastIndexOf('/') + 1)..]), StringComparison.OrdinalIgnoreCase);
+    }
+
+    // The one zone of this zone's area (same world, same "XX_Znn" part) that the way's name names; null when none or more
+    // than one fits.
+    internal static string NamedPlaceInArea(string zone, string triggerName) {
+        if (string.IsNullOrEmpty(zone)) {
+            return null;
+        }
+
+        // The zone's connections in the live game (ZoneLinks) decide when they are known: its only connection, or the one of
+        // them the name names. No guess outside them.
+        if (Imlight.CoreLib.Game.World.ZoneLinks.Knows(zone)) {
+            var linked = Imlight.CoreLib.Game.World.ZoneLinks.Of(zone)
+                .Where(code => !string.Equals(code, zone, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            return linked.Count == 1 ? linked[0] : Best(linked);
+        }
+
+        var world = zone.Split('/')[0];
+        var others = Imlight.CoreLib.Game.World.ZoneNames.All
+            .Where(z => !string.Equals(z.Code, zone, StringComparison.OrdinalIgnoreCase))
+            .Select(z => z.Code).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        // The places of this area first; with none, the world's outdoor zones ("...-CaterwaulCanyons" from Zruvan Grotto).
+        return Best(others.Where(code => SameArea(zone, code)))
+            ?? Best(others.Where(code => code.StartsWith(world + "/", StringComparison.OrdinalIgnoreCase)
+                && !code.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase)));
+
+        // The one place the most words of the name fit ("ToTimelessTower": Timeless Tower over Timeless Center).
+        string Best(IEnumerable<string> codes) {
+            var scored = codes.Select(code => (Code: code, Score: NameWordsIn(triggerName, code))).Where(s => s.Score > 0).ToList();
+            if (scored.Count == 0) {
+                return null;
+            }
+
+            var top = scored.Max(s => s.Score);
+            var best = scored.Where(s => s.Score == top).ToList();
+            return best.Count == 1 ? best[0].Code : null;
+        }
+    }
+
+    // How many of a way's name words (5 letters or more, not "teleport", "location", "trigger") are in a place's name, by
+    // their first six letters.
+    private static int NameWordsIn(string triggerName, string zone) {
+        var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
+        return System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
+            .Select(m => m.Value.ToLowerInvariant())
+            .Where(w => w.Length >= 5 && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume"))
+            .Select(w => w.EndsWith('s') && w.Length > 5 ? w[..^1] : w)
+            .Count(w => place.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal));
+    }
+
+    // The one connection of this zone that leads on to the target: a connection whose own connections hold it, else the
+    // one outdoor connection of the target's area (the zone a building or cave of that area is in). Null otherwise.
+    private static string WayTowards(string zone, string target) {
+        var links = Imlight.CoreLib.Game.World.ZoneLinks.Of(zone)
+            .Where(code => !string.Equals(code, zone, StringComparison.OrdinalIgnoreCase)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (links.Count == 0) {
+            return null;
+        }
+
+        var via = links.Where(code => Imlight.CoreLib.Game.World.ZoneLinks.Of(code).Contains(target, StringComparer.OrdinalIgnoreCase)).ToList();
+        if (via.Count == 1) {
+            return via[0];
+        }
+
+        var outdoors = links.Where(code => !code.Contains("/Interiors/", StringComparison.OrdinalIgnoreCase) && SameArea(code, target)).ToList();
+        return outdoors.Count == 1 ? outdoors[0] : null;
+    }
+
+    // Whether a way's name names a place: one of its words (5 letters or more, not "teleport", "location", "trigger") is in
+    // the place's name, by its first six letters ("Scrollkeeper" and "HouseOfScrolls").
+    private static bool NameNamesPlace(string triggerName, string zone) {
+        var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
+        var words = System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
+            .Select(m => m.Value.ToLowerInvariant())
+            .Where(w => w.Length >= 5 && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume"));
+
+        return words.Any(w => place.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal));
+    }
+
+    // Same world and same area by name ("Mirage/MR_Z09_ZruvanGrotto" and "Mirage/Interiors/MR_Z09_HouseOfScrolls"), whatever
+    // the folder.
+    private static bool SameArea(string a, string b) {
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)
+            || !string.Equals(a.Split('/')[0], b.Split('/')[0], StringComparison.OrdinalIgnoreCase)) {
+            return false;
+        }
+
+        var areaA = AreaOf(a[(a.LastIndexOf('/') + 1)..]);
+        var areaB = AreaOf(b[(b.LastIndexOf('/') + 1)..]);
+        return areaA.Contains("_Z", StringComparison.OrdinalIgnoreCase) && string.Equals(areaA, areaB, StringComparison.OrdinalIgnoreCase);
     }
 
     // "MR_Z07_AliChamber" -> "MR_Z07": the world prefix and the zone number, when the name has them; else the name without

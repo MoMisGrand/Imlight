@@ -164,7 +164,10 @@ internal sealed class InteractPersonaGoalComponent(ZoneEntity entity)
 
         try {
             var state = component.GetOrUpdatePlayerState(wizard);
-            if (!state.HasActiveGoal || state.ActiveGoal is null) return null;
+            // Only an NPC to talk to moves to the arrow's spot. An object to use stays where the zone places it: the
+            // Winch Vine (EM-Winch01, EM-AERI-J-MAIN-006) went 470 away from where the wizard sees it, and its Press X
+            // never showed (2026-11-28).
+            if (!state.HasActiveGoal || state.ActiveGoal is not PersonaGoalTemplate) return null;
             var questName = wizard.QuestBehavior.CurrentQuestInstances
                 .FirstOrDefault(q => q.ID == state.ActiveQuestId)?.QuestName;
             var quest = questName is null ? null : QuestTemplateCollection.GetQuestByName(questName);

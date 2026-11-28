@@ -323,6 +323,24 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
             }
 
             var gap = MathF.Sqrt(((floor.X - at.X) * (floor.X - at.X)) + ((floor.Y - at.Y) * (floor.Y - at.Y)));
+
+            // The nearest floor can be a patch nobody gets onto. The game's own walk map, from the zone's start, says how close
+            // a wizard really comes: the Winch Vine (EM-Winch01, EM-AERI-J-MAIN-006) stands 300 from some floor but about 520
+            // from where the way in ends, and showed no Press X (2026-11-28).
+            if (Imlight.CoreLib.Game.World.ArrivalSpots.Spots(zone).FirstOrDefault(s => s.Name == "Start") is { } start
+                && Imlight.CoreLib.Game.Zone.Core.ZoneNav.Route(zone, new System.Numerics.Vector3(start.X, start.Y, start.Z),
+                    new System.Numerics.Vector3(at.X, at.Y, at.Z)) is { Count: > 1 } walk) {
+                var closest = walk.Take(walk.Count - 1)
+                    .Select(p => MathF.Sqrt(((p.X - at.X) * (p.X - at.X)) + ((p.Y - at.Y) * (p.Y - at.Y)))).Min();
+                // The walk map is the creatures' coarse paths: a way that passes far from an object near the floor says
+                // little (pumpkins 41 from the floor, 405 from the path), so it only counts up to 2.5 times the floor gap.
+                if (closest > gap && closest <= FLOOR_REACH_MAX && closest <= gap * 2.5f) {
+                    Logger.Debug("Object reach: {0}: the way in ends {1:0} from it (nearest floor {2:0}).",
+                        Logger.Args(Entity.Info?.m_zoneTag, closest, gap));
+                    gap = closest;
+                }
+            }
+
             var reach = gap + FLOOR_REACH_MARGIN;
             if (reach <= _interactionRadius || gap > FLOOR_REACH_MAX) {
                 return 0;

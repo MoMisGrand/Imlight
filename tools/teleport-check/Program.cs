@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Every teleport trigger in the game's zone files, and where the server sends a player through it (2026-11-28).
  *
  * Players kept finding teleporters that sent them nowhere, outside, to a zone's start or back onto the pad they used.
@@ -156,6 +156,7 @@ internal static class Program {
         }
 
         rows.AddRange(CheckObjects(game, server, zones, stored, extraText));
+        ExactLinks(rows, zones, outDir);
 
         using (var csv = new StreamWriter(Path.Combine(outDir, "teleports.csv"), false, new UTF8Encoding(true))) {
             csv.WriteLine("zone,trigger,source,destZone,destLoc,verdict,note");
@@ -359,6 +360,61 @@ internal static class Program {
         return rows;
     }
 
+    /// <summary>
+    /// Where a destination-less way leads, from the game's own data only:
+    ///   from-spot  another zone has an arrival spot named for this zone ("From_PrincessHovel" in Yakhal Mountain for the
+    ///              Princess's Hovel), so a way out of this zone lands there;
+    ///   way-in     another zone's way names this zone as its destination, so this zone's way is the way back to it.
+    /// A way gets a place only when exactly one zone qualifies. Writes exact-links.csv and prints the counts.
+    /// </summary>
+    private static void ExactLinks(List<Row> rows, Dictionary<string, ZoneFiles> zones, string outDir) {
+        // Zone -> the zones with a spot named for it.
+        var fromSpots = new Dictionary<string, List<(string Zone, string Spot)>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var target in zones.Values) {
+            foreach (var spot in target.Spots) {
+                if (FromKey(spot.Name) is not { Length: >= 4 } key) {
+                    continue;
+                }
+
+                foreach (var source in zones.Values) {
+                    if (source == target || !string.Equals(source.Path.Split('/')[0], target.Path.Split('/')[0], StringComparison.OrdinalIgnoreCase)) {
+                        continue;
+                    }
+
+                    var leaf = Norm(Regex.Replace(Leaf(source.Path), @"^[A-Za-z]{2,3}_Z\d+[A-Za-z]?\d*_?(I\d+_)?", ""));
+                    if (leaf.Length >= 4 && (leaf == key || leaf == key + "s" || key == leaf + "s")) {
+                        if (!fromSpots.TryGetValue(source.Path, out var list)) {
+                            fromSpots[source.Path] = list = [];
+                        }
+                        list.Add((target.Path, spot.Name));
+                    }
+                }
+            }
+        }
+
+        // Zone -> the zones whose ways lead into it.
+        var waysIn = rows.Where(r => !string.IsNullOrEmpty(r.DestZone) && !string.Equals(r.DestZone, r.Zone, StringComparison.OrdinalIgnoreCase))
+            .GroupBy(r => r.DestZone, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.Select(r => r.Zone).Distinct(StringComparer.OrdinalIgnoreCase).ToList(), StringComparer.OrdinalIgnoreCase);
+
+        var noDest = rows.Where(r => r.Verdict == "no-dest").ToList();
+        int byFrom = 0, byWayIn = 0;
+        using var csv = new StreamWriter(Path.Combine(outDir, "exact-links.csv"), false, new UTF8Encoding(true));
+        csv.WriteLine("zone,way,how,destZone,destSpot,ruleBefore");
+        foreach (var r in noDest) {
+            if (fromSpots.TryGetValue(r.Zone, out var spots) && spots.Select(s => s.Zone).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 1) {
+                byFrom++;
+                csv.WriteLine(string.Join(",", new[] { r.Zone, r.Trigger, "from-spot", spots[0].Zone, spots[0].Spot, r.Note }.Select(Csv)));
+            }
+            else if (waysIn.TryGetValue(r.Zone, out var sources) && sources.Count == 1) {
+                byWayIn++;
+                csv.WriteLine(string.Join(",", new[] { r.Zone, r.Trigger, "way-in", sources[0], "", r.Note }.Select(Csv)));
+            }
+        }
+
+        Console.WriteLine($"Exact links for {noDest.Count} destination-less ways: {byFrom} by a spot named for their zone, {byWayIn} by the one way into their zone.");
+    }
+
     private static readonly HashSet<(string, string)> QuestLinked = [];
 
     private static bool NamesQuest(RequirementList list)
@@ -380,7 +436,7 @@ internal static class Program {
     }
 
     private static string FromKey(string spot) {
-        foreach (var p in new[] { "LocationFrom_", "LocationFrom", "From_", "From" }) {
+        foreach (var p in new[] { "Target location-From", "Target location From", "TargetLocation-From", "LocationFrom_", "LocationFrom", "From_", "From" }) {
             if (spot.StartsWith(p, StringComparison.OrdinalIgnoreCase)) {
                 return Norm(spot[p.Length..]);
             }

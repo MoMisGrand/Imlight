@@ -507,7 +507,8 @@ internal static class Program {
 
                 if (a is null || b is null) {
                     if (a is not null && i < theirGoals.Count && theirGoals[i] is { } atPlace) {
-                        notes.Add($"step {i + 1} ({S(a.m_goalName)}): not the game's step {S(atPlace.m_goalName)} ({atPlace.GetType().Name} {S(atPlace.m_goalTitle)}); left alone");
+                        notes.Add($"step {i + 1} ({S(a.m_goalName)}): not the game's step {S(atPlace.m_goalName)} ({atPlace.GetType().Name} {S(atPlace.m_goalTitle)}); left alone"
+                            + $" [ours {a.GetType().Name} '{S(a.m_goalTitle)}' target {HasTarget(a)}, game target {HasTarget(atPlace)}, same {SameTarget(a, atPlace)}]");
                         Count("step left alone");
                     }
 
@@ -515,6 +516,15 @@ internal static class Program {
                 }
 
                 var stepName = S(a.m_goalName);
+
+                // The game's own ID of the step (StringHash of its name): the quest arrow (poi.dat) and "arrived" checks find
+                // the step by it. Without it the server paired steps by number, and a game quest that numbers its steps out
+                // of order (EM-AERI-J-MAIN-006 has "Goal 17" between Goal 5 and Goal 6) gave a step the next step's spot:
+                // arriving back in the Beastman Stockade waited for a spot behind the drawbridge that step opens (2026-11-28).
+                if (a.m_goalNameID == 0 && S(b.m_goalName).Length > 0) {
+                    a.m_goalNameID = Imcodec.Cryptography.StringHash.Compute(S(b.m_goalName));
+                    Count("step ids");
+                }
 
                 // The events a step finishes on (a quest object's use posts them: the Brazier of Dawn's EVENT-UsedBrazier).
                 if ((a.m_genericEvents?.Count ?? 0) == 0 && (b.m_genericEvents?.Count ?? 0) > 0) {
@@ -535,10 +545,16 @@ internal static class Program {
                     Count("step volume");
                 }
 
-                // A dialog the copy already shows (as the step's completion lines) is not shown a second time.
-                var gameResults = (b.m_completeResults?.m_results ?? []).Where(r => r is not null && !RewardResults.Contains(r.GetType().Name)
-                    && !(r is ResActorDialog ad && (ad.m_dialog?.m_dialogEntries ?? []).OfType<NPCDialogEntry>()
-                        .Any(e => ourSounds.Contains(SoundKey(S(e.m_soundFile)))))).ToList();
+                // The game's scenes play where the game puts them. Wizard404 gives a quest's lines without their step, so the
+                // copy had them elsewhere (Crusher's lines in EM-AERI-S-MAIN-003 all at the talk step, none on entering her
+                // cave), and the scene was left out as "already shown" (2026-11-28). Now the game's scene is added and the
+                // same lines (by their sound) leave the copy's dialog lists, so nothing plays twice.
+                var gameResults = (b.m_completeResults?.m_results ?? []).Where(r => r is not null && !RewardResults.Contains(r.GetType().Name)).ToList();
+                var moved = TakeLinesOut(ours, gameResults);
+                if (moved > 0) {
+                    notes.Add($"step {stepName}: {moved} dialog lines moved to where the game plays them");
+                    Count("dialog lines moved");
+                }
                 // Merged with what the copy already has: Xibalba's obsidian stones (AZ-COMET-C01-001) kept their ghost event
                 // but never got the game's ResModifyTriggerObject that breaks the stone (2026-11-28).
                 a.m_completeResults ??= new ResultList();
@@ -564,11 +580,15 @@ internal static class Program {
                     }
                 }
 
-                if (a is BountyGoalTemplate ba && b is BountyGoalTemplate bb
-                    && (ba.m_npcAdjectives?.Count ?? 0) == 0 && (bb.m_npcAdjectives?.Count ?? 0) > 0) {
-                    ba.m_npcAdjectives = bb.m_npcAdjectives;
-                    notes.Add($"step {stepName}: creatures {string.Join(", ", bb.m_npcAdjectives.Select(x => S(x)))}");
-                    Count("defeat step creatures");
+                if (a is BountyGoalTemplate ba && b is BountyGoalTemplate bb && (bb.m_npcAdjectives?.Count ?? 0) > 0) {
+                    // The game's creature names next to the copy's own, so the fight counts by either.
+                    ba.m_npcAdjectives ??= [];
+                    var add = bb.m_npcAdjectives.Where(x => !ba.m_npcAdjectives.Any(y => S(y) == S(x))).ToList();
+                    if (add.Count > 0) {
+                        ba.m_npcAdjectives.AddRange(add);
+                        notes.Add($"step {stepName}: creatures {string.Join(", ", add.Select(x => S(x)))}");
+                        Count("defeat step creatures");
+                    }
                 }
             }
 
@@ -581,12 +601,13 @@ internal static class Program {
                          ("start", ours.m_startResults ??= new ResultList(), theirs.m_startResults),
                          ("end", ours.m_endResults ??= new ResultList(), theirs.m_endResults) }) {
                 mine.m_results ??= [];
-                foreach (var r in gameList?.m_results ?? []) {
-                    if (r is null || RewardResults.Contains(r.GetType().Name)
-                        || (r is ResActorDialog ad && (ad.m_dialog?.m_dialogEntries ?? []).OfType<NPCDialogEntry>()
-                            .Any(e => ourSounds.Contains(SoundKey(S(e.m_soundFile)))))) {
-                        continue;
-                    }
+                var gameEnds = (gameList?.m_results ?? []).Where(r => r is not null && !RewardResults.Contains(r.GetType().Name)).ToList();
+                if (TakeLinesOut(ours, gameEnds) is var movedEnd and > 0) {
+                    notes.Add($"{label}: {movedEnd} dialog lines moved to where the game plays them");
+                    Count("dialog lines moved");
+                }
+
+                foreach (var r in gameEnds) {
 
                     var id = Describe(r);
                     if (mine.m_results.Any(m => m is not null && Describe(m) == id)) {
@@ -630,6 +651,15 @@ internal static class Program {
     private static bool SamePlaceStep(GoalTemplate a, GoalTemplate b) {
         if (a is null || b is null || a.GetType() != b.GetType()) {
             return false;
+        }
+
+        // A defeat step at the same place, with the same title in the same zone, is that step even when the creature is
+        // named differently: Wizard404 names the NPC (EM-JUNG-NPC01), the game its creature (EM_Beastman_WarriorF_B_Boss_01),
+        // so Crusher's fight was left alone and its scene never moved there (EM-AERI-S-MAIN-003, 2026-11-28). Only defeat
+        // steps: for a "use" step another name is another object (Xibalba's stones).
+        if (a is BountyGoalTemplate && S(a.m_goalTitle).Length > 0 && S(a.m_goalTitle) == S(b.m_goalTitle)
+            && S(a.m_destinationZone).Length > 0 && string.Equals(S(a.m_destinationZone), S(b.m_destinationZone), StringComparison.OrdinalIgnoreCase)) {
+            return true;
         }
 
         // Both name what they are about and it differs: another step, whatever the titles say.
@@ -687,6 +717,41 @@ internal static class Program {
         ResPostEvent p => $"{nameof(ResPostEvent)} {S(p.m_eventName)}",
         _ => r.GetType().Name + " " + JsonSerializer.Serialize<Result>(r, SpiralJsonOptions.Options).GetHashCode().ToString("x"),
     };
+
+    /// <summary>
+    /// Takes the lines the game's scenes (ResActorDialog among <paramref name="gameResults"/>) say out of the copy's own
+    /// dialog lists (the quest's and its steps'), matched by their sound; dialogs left empty go too. Returns how many.
+    /// The copy's results are not touched: a scene already there stays.
+    /// </summary>
+    private static int TakeLinesOut(QuestTemplate ours, IEnumerable<Result> gameResults) {
+        var sounds = gameResults.OfType<ResActorDialog>().Where(r => r.m_dialog is not null)
+            .SelectMany(r => r.m_dialog.m_dialogEntries ?? []).OfType<NPCDialogEntry>()
+            .Select(e => SoundKey(S(e.m_soundFile))).Where(k => k.Length > 0).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (sounds.Count == 0) {
+            return 0;
+        }
+
+        var removed = 0;
+        void From(ActorDialogListBase list) {
+            if (list is not ActorDialogList adl || adl.m_dialogs is null) {
+                return;
+            }
+
+            foreach (var d in adl.m_dialogs.Where(d => d?.m_dialogEntries is not null)) {
+                removed += d.m_dialogEntries.RemoveAll(e => e is NPCDialogEntry n && sounds.Contains(SoundKey(S(n.m_soundFile))));
+            }
+            adl.m_dialogs.RemoveAll(d => d is null || d.m_dialogEntries is not { Count: > 0 });
+        }
+
+        From(ours.m_dialogList);
+        foreach (var g in ours.m_goals ?? []) {
+            if (g is not null) {
+                From(g.m_dialogList);
+            }
+        }
+
+        return removed;
+    }
 
     /// <summary>Every NPC dialog line of a quest: its own dialogs, its steps' dialogs and the dialogs its results show.</summary>
     private static IEnumerable<NPCDialogEntry> Entries(QuestTemplate quest) {

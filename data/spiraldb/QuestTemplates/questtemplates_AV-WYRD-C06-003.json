@@ -14,7 +14,8 @@
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_npcAdjectives": [
-        "AV-SirMalory-R12-01.AdjRef"
+        "AV-SirMalory-R12-01.AdjRef",
+        "AV-Malory-R12-01.AdjRef"
       ],
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",

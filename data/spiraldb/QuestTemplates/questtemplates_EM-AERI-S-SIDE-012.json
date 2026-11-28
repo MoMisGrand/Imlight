@@ -62,7 +62,8 @@
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_npcAdjectives": [
-        "EM_MonkeySpider_Hunter_A_01.AdjRef"
+        "EM_MonkeySpider_Hunter_A_01.AdjRef",
+        "EM_MonkeySpider_Hunter_A.AdjRef"
       ],
       "m_bountyTotal": 5,
       "m_bountyType": "BT_MOB_KILL",
