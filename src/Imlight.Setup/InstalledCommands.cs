@@ -447,6 +447,26 @@ internal static class InstalledCommands {
         key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
     }
 
+    /// <summary>
+    /// The folder Ahziael was installed in, as listed under Settings, Apps, when that install is still there.
+    /// Running the setup download again then updates it, even when it was put on another drive.
+    /// </summary>
+    internal static string? RegisteredInstallFolder() {
+        if (!OperatingSystem.IsWindows()) {
+            return null;
+        }
+
+        try {
+            using var key = Registry.CurrentUser.OpenSubKey(UNINSTALL_KEY);
+            var folder = key?.GetValue("InstallLocation") as string;
+
+            return folder is not null && File.Exists(Path.Combine(folder, InstallInfo.FILE_NAME)) ? folder : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException) {
+            return null;
+        }
+    }
+
     // ---------------------------------------------------------------------
     // Shared
     // ---------------------------------------------------------------------

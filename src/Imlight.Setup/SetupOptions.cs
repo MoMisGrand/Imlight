@@ -82,6 +82,13 @@ internal sealed class SetupOptions {
     /// <summary>If true, setup never stops to ask anything.</summary>
     public bool Unattended { get; private set; }
 
+    /// <summary>True when --dir named the install folder, so setup does not ask where to install.</summary>
+    public bool InstallFolderGiven { get; private set; }
+
+    // Whether the command line named the server source or branch, so a saved choice does not replace them.
+    private bool _sourceGiven;
+    private bool _branchGiven;
+
     internal const string USAGE = """
         Usage: ImlightSetup [options]
 
@@ -109,20 +116,18 @@ internal sealed class SetupOptions {
 
     internal static SetupOptions Parse(string[] args) {
         var options = new SetupOptions();
-        var sourceGiven = false;
-        var branchGiven = false;
         for (var i = 0; i < args.Length; i++) {
             string Next() => i + 1 < args.Length
                 ? args[++i]
                 : throw new SetupException($"{args[i]} needs a value.\n\n{USAGE}");
 
             switch (args[i].ToLowerInvariant()) {
-                case "--dir": options.InstallFolder = Path.GetFullPath(Next()); break;
+                case "--dir": options.InstallFolder = Path.GetFullPath(Next()); options.InstallFolderGiven = true; break;
                 case "--game": options.GameFolder = Next(); break;
                 case "--type-dump": options.TypeDump = Path.GetFullPath(Next()); break;
-                case "--repo": options.Repository = Next(); sourceGiven = true; break;
-                case "--branch": options.Branch = Next(); branchGiven = true; break;
-                case "--source-folder": options.UseFolder(Path.GetFullPath(Next())); sourceGiven = true; break;
+                case "--repo": options.Repository = Next(); options._sourceGiven = true; break;
+                case "--branch": options.Branch = Next(); options._branchGiven = true; break;
+                case "--source-folder": options.UseFolder(Path.GetFullPath(Next())); options._sourceGiven = true; break;
                 case "--admin-password": options.AdminPassword = Next(); break;
                 case "--yes": options.Unattended = true; break;
                 case "--start": options.Mode = SetupMode.Start; break;
@@ -143,25 +148,52 @@ internal sealed class SetupOptions {
             }
         }
 
-        // The choice saved in the app, unless the command line names another source.
-        if (!sourceGiven) {
-            var saved = ServerSource.Load(options.InstallFolder);
-            if (saved.Kind == ServerSourceKind.GitHub) {
-                options.Repository = saved.Repository;
-                options.Branch = branchGiven ? options.Branch : saved.Branch;
-            }
-            else if (saved.Kind == ServerSourceKind.Folder && saved.Folder is { } folder) {
-                // Only installing needs the folder; the app still opens when it was moved or deleted.
-                try {
-                    options.UseFolder(folder);
-                }
-                catch (SetupException ex) {
-                    options.SourceProblem = ex.Message;
-                }
-            }
-        }
+        options.UseSavedSource();
 
         return options;
+    }
+
+    /// <summary>
+    /// Installs into another folder than the default one (the setup question "Install folder").
+    /// The server source saved in that folder, if any, is used from then on, unless the command line named one.
+    /// </summary>
+    internal void ChangeInstallFolder(string folder) {
+        InstallFolder = Path.GetFullPath(folder);
+        InstallFolderGiven = true;
+        if (!_sourceGiven) {
+            Repository = Edition.DEFAULT_REPOSITORY;
+            LocalCheckout = null;
+            BuiltServer = null;
+            SourceProblem = null;
+        }
+
+        if (!_branchGiven) {
+            Branch = ServerSource.DEFAULT_BRANCH;
+        }
+
+        UseSavedSource();
+    }
+
+    // The choice saved in the app, unless the command line names another source.
+    private void UseSavedSource() {
+        if (_sourceGiven) {
+            return;
+        }
+
+        var saved = ServerSource.Load(InstallFolder);
+        if (saved.Kind == ServerSourceKind.GitHub) {
+            Repository = saved.Repository;
+            Branch = _branchGiven ? Branch : saved.Branch;
+        }
+        else if (saved.Kind == ServerSourceKind.Folder && saved.Folder is { } folder) {
+            // Only installing needs the folder; the app still opens when it was moved or deleted.
+            try {
+                UseFolder(folder);
+            }
+            catch (SetupException ex) {
+                SourceProblem = ex.Message;
+            }
+        }
     }
 
     private void UseFolder(string folder) {
@@ -189,7 +221,8 @@ internal sealed class SetupOptions {
     }
 
     /// <summary>
-    /// The folder this program runs from when it is an installed Imlight.exe, otherwise %LOCALAPPDATA%\ImlightServer.
+    /// The folder this program runs from when it is an installed Imlight.exe, otherwise the folder Ahziael is already
+    /// installed in (it may be on another drive), otherwise %LOCALAPPDATA%\ImlightManager.
     /// </summary>
     private static string DefaultInstallFolder() {
         var ownFolder = Environment.ProcessPath is { } self ? Path.GetDirectoryName(self) : null;
@@ -197,6 +230,15 @@ internal sealed class SetupOptions {
             return ownFolder;
         }
 
+        if (InstalledCommands.RegisteredInstallFolder() is { } registered) {
+            return registered;
+        }
+
+        return UsualInstallFolder();
+    }
+
+    /// <summary>The usual install folder, %LOCALAPPDATA%\ImlightManager.</summary>
+    internal static string UsualInstallFolder() {
         return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Edition.INSTALL_FOLDER_NAME);
     }
 
