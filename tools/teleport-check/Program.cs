@@ -50,6 +50,9 @@ internal static class Program {
                 Console.WriteLine($"== {n} id {t?.m_templateID} name {t?.m_objectName}");
                 foreach (var b in t?.m_behaviors ?? []) {
                     Console.WriteLine($"  behavior {b?.GetType().Name}");
+                    if (b is CollisionBehaviorTemplate cb) {
+                        Console.WriteLine($"    collision clickable='{cb.m_clickableCollisionFilename}' solid='{cb.m_solidCollisionFilename}' disabled={cb.m_bDisableCollision}");
+                    }
                     if (b is InteractableBehaviorTemplate ib) {
                         foreach (var o in ib.m_interactOptions ?? []) {
                             Console.WriteLine($"    option {o?.GetType().Name} event='{o?.m_questEvent}' tags={o?.m_goalTags?.Count}");

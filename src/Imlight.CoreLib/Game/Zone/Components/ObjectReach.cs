@@ -102,7 +102,15 @@ internal static class ObjectReach {
                     radius = MathF.Sqrt((halfLength * halfLength) + (halfWidth * halfWidth));
                 }
                 else {
+                    // A sphere or cylinder writes its radius as <radius value=...> or on its own element
+                    // (<cylinder radius="421.8" length="500"/>); read either. The Vine Barrier of EM-AERI-J-ENC-002 is a
+                    // 422-wide cylinder whose radius read as 0, so it had no shape and was only offered within 300 of its
+                    // anchor, never from its face (2026-11-28).
                     radius = Number(primitive.Element("radius"), "value");
+                    if (radius <= 0) {
+                        radius = new[] { "cylinder", "sphere", "capsule", "tube" }
+                            .Select(name => Number(primitive.Element(name), "radius")).FirstOrDefault(r => r > 0);
+                    }
                 }
 
                 if (radius > 0) {

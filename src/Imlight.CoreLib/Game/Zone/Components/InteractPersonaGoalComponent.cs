@@ -168,6 +168,9 @@ internal sealed class InteractPersonaGoalComponent(ZoneEntity entity)
             // Winch Vine (EM-Winch01, EM-AERI-J-MAIN-006) went 470 away from where the wizard sees it, and its Press X
             // never showed (2026-11-28).
             if (!state.HasActiveGoal || state.ActiveGoal is not PersonaGoalTemplate) return null;
+            // And only when this very object is the one the talk step names, in its zone: a talk step of another quest
+            // moved the Vine Barrier (EM-Vine_Blocker, EM-AERI-J-ENC-002) away from where it stands (2026-11-28).
+            if (!IsActiveTargetInZone(entity, wizard)) return null;
             var questName = wizard.QuestBehavior.CurrentQuestInstances
                 .FirstOrDefault(q => q.ID == state.ActiveQuestId)?.QuestName;
             var quest = questName is null ? null : QuestTemplateCollection.GetQuestByName(questName);
