@@ -139,6 +139,10 @@ internal static class Program {
         }
 
         Console.WriteLine(Edition.NAME + " Setup");
+        if (!options.Unattended && !options.InstallFolderGiven && !File.Exists(Path.Combine(options.InstallFolder, InstallInfo.FILE_NAME))) {
+            AskInstallFolder(options);
+        }
+
         Console.WriteLine($"This installs an Imlight server from {options.SourceName} into {options.InstallFolder}.");
         Console.WriteLine("If Imlight is already there, it is updated and your settings and characters are kept.");
         if (!options.Unattended && !Prompt.YesNo("Continue?", true)) {
@@ -229,6 +233,57 @@ internal static class Program {
         WaitForKey(options);
 
         return 0;
+    }
+
+    /// <summary>
+    /// Lets a new install go into another folder, for players whose main drive is too small (a player asked, 2026-11-28).
+    /// Updates, shortcuts and the app all keep using the folder picked here.
+    /// </summary>
+    private static void AskInstallFolder(SetupOptions options) {
+        Console.WriteLine();
+        Console.WriteLine($"{Edition.NAME} will be installed in {options.InstallFolder}{FreeSpaceText(options.InstallFolder)}.");
+        Console.WriteLine("It takes a few GB. To put it on another drive, type a folder (for example D:\\Ahziael) and press Enter.");
+        Console.WriteLine("To keep the folder above, just press Enter.");
+        while (true) {
+            Console.Write("Install folder: ");
+            var answer = (Console.ReadLine() ?? "").Trim().Trim('"').Trim();
+            if (answer.Length == 0) {
+                return;
+            }
+
+            if (!Path.IsPathFullyQualified(answer)) {
+                Console.WriteLine("Type the whole folder, starting with the drive letter, for example D:\\Ahziael.");
+                continue;
+            }
+
+            try {
+                var folder = Path.GetFullPath(answer);
+                if (Path.GetPathRoot(folder) is { } root && string.Equals(folder.TrimEnd('\\', '/'), root.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)) {
+                    folder = Path.Combine(folder, "Ahziael");
+                }
+
+                Directory.CreateDirectory(folder);
+                options.ChangeInstallFolder(folder);
+                Console.WriteLine($"{Edition.NAME} will be installed in {folder}{FreeSpaceText(folder)}.");
+
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) {
+                Console.WriteLine($"That folder can't be used ({ex.Message}). Try another one.");
+            }
+        }
+    }
+
+    // ", with 120 GB free on D:\" for the setup question, or nothing when the drive can't be read.
+    private static string FreeSpaceText(string folder) {
+        try {
+            var drive = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(folder))!);
+
+            return $", with {drive.AvailableFreeSpace / (1024.0 * 1024 * 1024):0.#} GB free on {drive.Name}";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException) {
+            return "";
+        }
     }
 
     /// <summary>
