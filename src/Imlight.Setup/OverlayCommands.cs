@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,8 +26,7 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Where the overlay's command and cheat buttons send what they run (Niduus, 2026-11-11: "I want the cheat buttons and
-/// to link the cheats in the buttons but only for that client only"). No username or password: it goes over the
+/// Where the overlay's command and cheat buttons send what they run. No username or password: it goes over the
 /// overlay's own connection to the server the game was started on (<see cref="OverlayHost.Link"/>), for the wizard in
 /// the game window the button sits on. The server links that window to its wizard by itself when the PC has one game
 /// window and one wizard in the game; otherwise the window shows a code once and the player types ".link code" in that

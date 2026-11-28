@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,13 +34,12 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's mini server (Niduus, 2026-11-12: "Can we create a Solo Quester called Ultimus? ... a fork of current QT. It's
-/// own mini server, logs, logic and reasoning"). Forked from the Quest Team's (Game/QuestTeam/QuestTeamBrain). The game
-/// server starts it as a second copy of Imlight.Director with --ultimus while [Ultimus] Enabled is on, and kills it when
-/// it is turned off. It keeps Ultimus's books in logs/ultimus: what it does (ultimus.txt), the quest log, how long each
-/// quest is expected to take, the issues Ahziael announces, a plain-text debug report for each issue (debug/), and what
-/// it learned from its mistakes (learned.jsonl). Ultimus itself plays inside the game server (UltimusDirector), through a
-/// pretend game, so the server's own quest code runs as for a player.
+/// Ultimus's mini server. Forked from the Quest Team's (Game/QuestTeam/QuestTeamBrain). The game server starts it as a
+/// second copy of Imlight.Director with --ultimus while [Ultimus] Enabled is on, and kills it when it is turned off. It
+/// keeps Ultimus's books in logs/ultimus: what it does (ultimus.txt), the quest log, how long each quest is expected to
+/// take, the issues Ahziael announces, a plain-text debug report for each issue (debug/), and what it learned from its
+/// mistakes (learned.jsonl). Ultimus itself plays inside the game server (UltimusDirector), through a pretend game, so the
+/// server's own quest code runs as for a player.
 /// </summary>
 public static class UltimusBrain {
 
@@ -66,8 +65,7 @@ public static class UltimusBrain {
         public string Title { get; set; } = "";
         public string World { get; set; } = "";
         public string Text { get; set; } = "";
-        // What a player would do and see at that step (Niduus, 2026-11-12: "with expected behavior noted ... so I can
-        // find the intended behavior in a human stance").
+        // What a player would do and see at that step.
         public string Expected { get; set; } = "";
         // Where each wizard was and what it held when it happened.
         public List<string> Seen { get; set; } = [];
@@ -261,8 +259,7 @@ public static class UltimusBrain {
                 }
 
                 // A first time at a quest: the fastest time on the whole ladder (Ultimus, the TCO7, the Kitharas Family) is the one
-                // to beat (Niduus, 2026-11-16: "read EVERYTHING he's done thus far and try to preform better"; 2026-11-20: they all
-                // learn from each other, Ultimus too). Before the ladder knew it, a TCO7 member had Ultimus's time.
+                // to beat. Before the ladder knew it, a TCO7 member had Ultimus's time.
                 var (his, whose) = learned ? (0, "") : UltimusLadder.Best(code);
                 if (his <= 0 && !learned && UltimusSeat.Current.IsTeamBot && UltimusSeconds(code) is var ultimus and > 0) {
                     (his, whose) = (ultimus, "Ultimus");
@@ -412,8 +409,7 @@ public static class UltimusBrain {
 
     // A plain-text report for one issue, everything in one place: what happened, what a player would do and see, where
     // Ultimus was, the quest's and step's codes and the game data behind them, and the log that led up to it. Made so a
-    // quest can be debugged from the file alone (Niduus, 2026-11-12: "incorporate you into him so you can also run quest
-    // debugs from that Quester").
+    // quest can be debugged from the file alone.
     private static string WriteReport(Issue issue) {
         try {
             var folder = Path.Combine(UltimusWire.Folder, UltimusWire.DEBUG_FOLDER);
@@ -461,8 +457,7 @@ public static class UltimusBrain {
         }
     }
 
-    // A mistake Ultimus made and what it does about it next time, one JSON line each (Niduus, 2026-11-12: "Both
-    // documenting mistakes for future learning").
+    // A mistake Ultimus made and what it does about it next time, one JSON line each.
     private static void Learned(UltimusRequest request) {
         try {
             var line = JsonSerializer.Serialize(new { at = DateTime.UtcNow, kind = request.Kind ?? "", quest = request.Quest ?? "", step = request.Step ?? "",

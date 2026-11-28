@@ -8,13 +8,12 @@ using Imlight.CoreLib.Game.States;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// What a quest object looks like once a wizard has used it for their goal (Niduus, 2026-10-31: the Cave Escape bubbles
-/// and the Cyclops tower's Crystal Ball stayed after "Goal Complete"). Many quest objects only carry a plain interact
+/// What a quest object looks like once a wizard has used it for their goal. Many quest objects only carry a plain interact
 /// option with a goal tag and a quest event, and the game changes them for the wizard through the object's state set: its
 /// start state has a single way out, played through its transition (Bubble_On_IDLE to Bubble_Off_END by Bubble_Xplod_PASS,
 /// Active_IDLE to Off_END by Xplod_PASS). That way out is the used look. Objects whose state sets are shared by creatures
-/// and plain toggles (levers, chests, braziers) keep their look: their way out leads back, unless its name says the
-/// object is gone.
+/// and plain toggles (levers, chests, braziers) keep their look: their way out leads back, unless its name says the object
+/// is gone.
 /// </summary>
 internal static class UsedQuestObjects {
 

@@ -1,5 +1,5 @@
 /*
- * Player minions and Sap (Niduus, 2026-10-29: "Implement Minion system along with their "sap" mechanic").
+ * Player minions and Sap.
  *
  * What the game files say (Root.wad Spells/*.xml, read 2026-10-29):
  *   Summon      kSummonCreature, m_effectParam = the creature (Animate, Fire Elemental, Cyclops ...; X-pip ones pick it by
@@ -16,7 +16,7 @@
  * The rules here, each one a [Minions] setting that applies right away:
  *   SapNeedsMinion   a Sap card with no minion to sacrifice does nothing: it plays as a pass and costs no pips.
  *   OnePerWizard     a wizard has one minion at a time: summoning a new one sends the old one away and the new one
- *                    takes its circle (CombatDuelComponent.Minions.cs; it used to play as a pass, Niduus 2026-11-12).
+ *                    takes its circle (CombatDuelComponent.Minions.cs).
  *   LeaveWithOwner   a minion a wizard's card summoned leaves the battle when its wizard is defeated or leaves (flees, logs out).
  *   Taunt            Taunt and Pacify on one's own side change whom the enemies attack.
  */

@@ -18,12 +18,10 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Ultimus section of the side bar (Niduus, 2026-11-12: "Can we create a Solo Quester called Ultimus? ... a fork of
-/// current QT. It's own mini server, logs, logic and reasoning"). Forked from the Quest Team section
-/// (ManagerWindow.QuestTeam.cs). One Balance wizard named Ultimus plays the Main Story alone; the server runs it only while
+/// The Ultimus section of the side bar. Forked from the Quest Team section (ManagerWindow.QuestTeam.cs). One Balance wizard
+/// named Ultimus plays the Main Story alone; the server runs it only while
 /// [Ultimus] Enabled is on, and its little program writes everything in Server\logs\ultimus, which these tabs read. Its
-/// page shows its gear, stats, deck and quest (Niduus, 2026-11-13), and each issue has a debug report a quest can be fixed
-/// from.
+/// page shows its gear, stats, deck and quest, and each issue has a debug report a quest can be fixed from.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -36,7 +34,7 @@ internal sealed partial class ManagerWindow {
 
     private readonly TextBlock _ultState = new() { TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold };
     // A red note when a door did not take Ultimus (or the Quest Team) since you last looked: its tries are written down, ready
-    // to send (Niduus, 2026-11-14).
+    // to send.
     private readonly TextBlock _ultDoorText = new() {
         TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold, Foreground = new SolidColorBrush(Color.Parse("#E5484D")),
     };
@@ -90,8 +88,8 @@ internal sealed partial class ManagerWindow {
         return _ultDoorNote;
     }
 
-    // A red note when the watchdog stopped him: two hours with no step done and no XP (Niduus, 2026-11-14, approved). The
-    // server pauses him (paused.txt starting "Watchdog:") and writes watchdog-stop.txt with where and what he was doing.
+    // A red note when the watchdog stopped him: two hours with no step done and no XP. The server pauses him (paused.txt
+    // starting "Watchdog:") and writes watchdog-stop.txt with where and what he was doing.
     private readonly TextBlock _ultWatchdogText = new() {
         TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold, Foreground = new SolidColorBrush(Color.Parse("#E5484D")),
     };
@@ -165,32 +163,32 @@ internal sealed partial class ManagerWindow {
     private readonly TextBlock _ultDoing = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _ultToday = new() { TextWrapping = TextWrapping.Wrap };
 
-    // The friends page (Niduus, 2026-11-14, approved): the players Ultimus has met and talked with.
+    // The friends page: the players Ultimus has met and talked with.
     private readonly SelectableTextBlock _ultFriends = new() { TextWrapping = TextWrapping.Wrap };
-    // "Mute AI for this player" (Niduus, 2026-11-15): the friends by id, in the picker's order.
+    // "Mute AI for this player": the friends by id, in the picker's order.
     private readonly ComboBox _ultMuteWho = new() { Width = 260, PlaceholderText = "Pick a player" };
     private List<(string Id, string Name)> _ultMuteIds = [];
     // The one-line AI summary at the top of the Ultimus page.
     private readonly TextBlock _ultAiSummary = new() { TextWrapping = TextWrapping.Wrap };
     private DateTime _ultFriendsRead = DateTime.MinValue;
     private readonly TextBlock _ultQuest = new() { TextWrapping = TextWrapping.Wrap };
-    // Quest CURR/END in the world's story and the time to the next world (Niduus, 2026-11-15).
+    // Quest CURR/END in the world's story and the time to the next world.
     private readonly TextBlock _ultStory = new() { TextWrapping = TextWrapping.Wrap };
-    // Steps he set aside and asked help for, each with a "Retry now" button (Niduus, 2026-11-14).
+    // Steps he set aside and asked help for, each with a "Retry now" button.
     private readonly StackPanel _ultHelp = new() { Spacing = 6, IsVisible = false };
     private string _ultHelpKey = "";
     private readonly StackPanel _ultMembers = new() { Spacing = 6 };
-    // Its stats, gear, deck and quest, the same sheet as the Quest Team's (Niduus, 2026-11-13); with one Ultimus the picker hides.
+    // Its stats, gear, deck and quest, the same sheet as the Quest Team's; with one Ultimus the picker hides.
     private readonly WizardSheet _ultSheet = new("Turn Ultimus on and start the server; once it is playing, its stats, gear, deck and quest show here.");
     private readonly ToggleSwitch _ultEnabled = new() { OnContent = "On", OffContent = "Off" };
-    // The nightly auto-coach (Niduus, 2026-11-14: a toggle, off by default): [Ultimus] AutoCoach.
+    // The nightly auto-coach: [Ultimus] AutoCoach.
     private readonly ToggleSwitch _ultAutoCoach = new() { OnContent = "On", OffContent = "Off" };
     private readonly ToggleSwitch _ultParty = new() { OnContent = "On", OffContent = "Off" };
     private readonly ToggleSwitch _ultTeaching = new() { OnContent = "On", OffContent = "Off" };
     private readonly ToggleSwitch _ultHelper = new() { OnContent = "On", OffContent = "Off" };
     private readonly ToggleSwitch _ultEmotes = new() { OnContent = "On", OffContent = "Off" };
 
-    // The guardrails' per-rule locks (Niduus, 2026-11-14): a locked rule is left alone by his daily review (self-tuning.txt).
+    // The guardrails' per-rule locks: a locked rule is left alone by his daily review (self-tuning.txt).
     private static readonly (string Rule, string Name, string Help)[] s_ultTunable = [
         ("Quest.ReadyHealth", "Health he wants before a step", "How full his health must be before he starts a step (he heals first below it)."),
         ("Battle.HealAt", "When he heals in battle", "At or below this share of health he heals himself in a battle."),
@@ -216,7 +214,7 @@ internal sealed partial class ManagerWindow {
     private TextBox? _ultProgressBox;
     private string _ultProgressText = "";
     private string _ultLogText = "";
-    // Ultimus Thoughts (Niduus, 2026-11-13): only its THOUGHT lines, in brown; and the bots' mistakes book.
+    // Ultimus Thoughts: only its THOUGHT lines, in brown; and the bots' mistakes book.
     private SelectableTextBlock? _ultThoughtsBox;
     private ScrollViewer? _ultThoughtsScroll;
     private string _ultThoughtsText = "";
@@ -252,8 +250,7 @@ internal sealed partial class ManagerWindow {
     private string UltimusSharedFolder => Path.Combine(_manager.LogFolder, ULTIMUS_FOLDER);
 
     // ---------------------------------------------------------------------
-    // Whose page this is (Niduus, 2026-11-16: "Each Member gets their own sub-page in the TCO7 section. Each page is a
-    // complete mirror of Ultimus' page"): the Ultimus pages show Ultimus, or the TCO7 member whose page is open.
+    // Whose page this is: the Ultimus pages show Ultimus, or the TCO7 member whose page is open.
     // ---------------------------------------------------------------------
 
     /// <summary>
@@ -280,7 +277,7 @@ internal sealed partial class ManagerWindow {
 
     private static readonly UltSeat s_ultimusSeat = new("Ultimus", "Balance", ULTIMUS_FOLDER, "Ultimus");
 
-    /// <summary>The Calling of 7 (Niduus, 2026-11-16), one per school, in the server's order.</summary>
+    /// <summary>The Calling of 7, one per school, in the server's order.</summary>
     private static readonly UltSeat[] s_tco7Seats = [
         new("Tulkar", "Ice", "tco7/tulkar", "TCO7-Tulkar"), new("Cyndr", "Fire", "tco7/cyndr", "TCO7-Cyndr"),
         new("Kurrent", "Storm", "tco7/kurrent", "TCO7-Kurrent"), new("Mythis", "Myth", "tco7/mythis", "TCO7-Mythis"),
@@ -289,8 +286,8 @@ internal sealed partial class ManagerWindow {
     ];
 
     /// <summary>
-    /// The Kitharas Family (Niduus, 2026-11-20): twenty more, each like a TCO7 member, schools picked at random once (in the
-    /// server's order; the key is its switch in [Kitharas] and its own section [Kitharas-&lt;Key&gt;]).
+    /// The Kitharas Family: twenty more, each like a TCO7 member, schools picked at random once (in the server's order; the
+    /// key is its switch in [Kitharas] and its own section [Kitharas-&lt;Key&gt;]).
     /// </summary>
     private static readonly UltSeat[] s_kitharasSeats = [
         Kin("KitharasMoon", "Kitharas Moon", "moon", "Ice"), Kin("KitharasHart", "Kitharas Hart", "hart", "Ice"),
@@ -525,7 +522,7 @@ internal sealed partial class ManagerWindow {
         return Task.CompletedTask;
     }
 
-    // One line at the top of the Ultimus page: which AI, today's online answers, paused or not (Niduus, 2026-11-15).
+    // One line at the top of the Ultimus page: which AI, today's online answers, paused or not.
     private void ShowUltimusAiSummary() {
         var provider = UltimusAiProviders.Find(_manager.GetSetting("Ultimus", "AIProvider"));
         var chat = _manager.GetSwitch("Ultimus", "LocalAI");
@@ -656,8 +653,8 @@ internal sealed partial class ManagerWindow {
         Say("Paused. Ultimus stands where it is and stays logged in (a battle it is in still finishes). Click again to resume.");
     }
 
-    // Pause and explain (Niduus, 2026-11-14): the server pauses him and writes his whole plan (where he is, his goals, his
-    // next move and how much he trusts it, his mood, his last thoughts) to explain.txt, which opens here.
+    // Pause and explain: the server pauses him and writes his whole plan (where he is, his goals, his next move and how
+    // much he trusts it, his mood, his last thoughts) to explain.txt, which opens here.
     private async Task ExplainUltimusAsync() {
         Directory.CreateDirectory(UltimusFolder);
         var answer = Path.Combine(UltimusFolder, "explain.txt");
@@ -720,7 +717,7 @@ internal sealed partial class ManagerWindow {
             return;
         }
 
-        // AI chat answers each player got today (Niduus, 2026-11-15, "all"), against [Ultimus] AIPerPlayer.
+        // AI chat answers each player got today, against [Ultimus] AIPerPlayer.
         var aiToday = new Dictionary<string, int>();
         try {
             var today = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
@@ -784,8 +781,7 @@ internal sealed partial class ManagerWindow {
         _ultFriends.Text = text.ToString().TrimEnd();
     }
 
-    // Back to story (the guardrails, Niduus 2026-11-14): he drops any side trip, a pause is lifted, and he plans again toward
-    // his story quest.
+    // Back to story (the guardrails): he drops any side trip, a pause is lifted, and he plans again toward his story quest.
     private async Task BackToStoryAsync() {
         Directory.CreateDirectory(UltimusFolder);
         await File.WriteAllTextAsync(Path.Combine(UltimusFolder, "back-to-story-request.txt"), DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
@@ -909,7 +905,7 @@ internal sealed partial class ManagerWindow {
             "Run read-ahead now checks every story world at once). " +
             "He never skips a step: he keeps trying it as a player would until it is fixed. The full reports are below.",
             Row(Action(Plain("Copy the list"), () => CopyAsync(UltimusBrokenText())), Action(Plain("Run read-ahead now"), async () => {
-                // Every story world at once (Niduus, 2026-11-14): the server runs its quest check fresh, then files what it finds.
+                // Every story world at once: the server runs its quest check fresh, then files what it finds.
                 Directory.CreateDirectory(UltimusFolder);
                 await File.WriteAllTextAsync(Path.Combine(UltimusFolder, "read-ahead-request.txt"), DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture));
                 Say(InstalledCommands.IsServerRunning(_manager.InstallFolder) && _ultEnabled.IsChecked == true
@@ -984,8 +980,8 @@ internal sealed partial class ManagerWindow {
         return UltimusIssuesText([issue]);
     }
 
-    // "Fixed it" (Niduus, 2026-11-14): tells Ultimus to try the quest again at once from a clean slate (fixed-request.txt),
-    // and hides it from the list until it is reported again (fixed-quests.txt keeps when it was marked).
+    // "Fixed it": tells Ultimus to try the quest again at once from a clean slate (fixed-request.txt), and hides it from
+    // the list until it is reported again (fixed-quests.txt keeps when it was marked).
     private Control FixedItButton(string quest, string title) {
         var row = Row(Action(Plain("Fixed it"), async () => {
             Directory.CreateDirectory(UltimusFolder);
@@ -1379,7 +1375,7 @@ internal sealed partial class ManagerWindow {
                                        $"{UltimusIssueKind(last.Kind).ToLowerInvariant()}, {(last.Title.Length > 0 ? last.Title : "the Ultimus")}. {last.Text}";
             }
 
-            // Milestones (a world finished, a level up, badly stuck, a self-test), shown when no issue is (Niduus, 2026-11-14).
+            // Milestones (a world finished, a level up, badly stuck, a self-test), shown when no issue is.
             var milestone = fresh.Count == 0 ? NewUltimusMilestone() : null;
             _ultBannerMilestone = milestone is not null;
             if (milestone is not null) {
@@ -1397,7 +1393,7 @@ internal sealed partial class ManagerWindow {
             ShowUltimusSolutions();
         }
 
-        // The week's stuck time and the locked ways ahead (Niduus, 2026-11-15).
+        // The week's stuck time and the locked ways ahead.
         if (_ultStuckWeek.IsEffectivelyVisible || _ultStuckWeek.Text is null or "") {
             ShowUltimusStuckWeek();
         }
@@ -1452,7 +1448,7 @@ internal sealed partial class ManagerWindow {
         }
 
         // The top of his check of the story's "click these things" steps (written after an update): the steps worth a look,
-        // shown under his progress so it is seen without opening files (Niduus, 2026-11-14).
+        // shown under his progress so it is seen without opening files.
         string UseStepsTop() {
             var text = ReadAllOf(Path.Combine(UltimusFolder, "use-steps.txt"), 64 * 1024);
             if (text.Length == 0) {
@@ -1479,9 +1475,9 @@ internal sealed partial class ManagerWindow {
         }
     }
 
-    // Log colours, the same as the Quest Team's (Niduus, 2026-11-12), plus pink for something abnormal it noticed: white normal; yellow minor (does not hold the quest back); orange notable (could
-    // stop a quest finishing); red critical (stops or stopped the story, fix it now); cyan a command Ahziael ran for them,
-    // with the reason. The server tags each line with the word (UltimusLink.Note), so a copied log still says it.
+    // Log colours, the same as the Quest Team's, plus pink for something abnormal it noticed: white normal; yellow minor (does not hold the quest back); orange notable (could stop a quest
+    // finishing); red critical (stops or stopped the story, fix it now); cyan a command Ahziael ran for them, with the reason. The server tags each line with the word (UltimusLink.Note), so a
+    // copied log still says it.
     private static readonly (string Tag, string Color, string Meaning)[] s_ultLogLevels = [
         ("CRITICAL", "#FF5A5A", "Red: critical, stops or stopped the story, fix it now"),
         ("NOTABLE", "#FFA040", "Orange: notable, could stop a quest from finishing"),
@@ -1699,7 +1695,7 @@ internal sealed partial class ManagerWindow {
         _ultStory.Text = storyLine.Length == 0 ? "Story: where they are in the world's story shows once they are playing."
             : "Story: " + string.Join(", ", new[] { storyWorld, storyLine, storyEstimate }.Where(t => t.Length > 0)) + "."
               + (storySlow.Length > 0 ? $" Careful: {storySlow}." : "");
-        // Red when the quest now takes much longer than their usual pace (Niduus, 2026-11-15).
+        // Red when the quest now takes much longer than their usual pace.
         _ultStory.Foreground = storySlow.Length > 0 ? ManagerTheme.Accent("Create") : ManagerTheme.TEXT_BRUSH;
 
         foreach (var node in status["members"] as JsonArray ?? []) {
@@ -1713,7 +1709,7 @@ internal sealed partial class ManagerWindow {
                              $"health {(string?) member["health"]}  ·  {(int?) member["gold"] ?? 0} gold  ·  {(int?) member["training"] ?? 0} training points" +
                              ((bool?) member["battle"] == true ? "  ·  in a battle" : "") +
                              ((string?) member["state"] is { } state && state != "playing" ? $"  ·  {state}" : "");
-            // His training plan: what his own fights say to save training points for, and why (Niduus, 2026-11-15).
+            // His training plan: what his own fights say to save training points for, and why.
             ShowTrainingRow(card.Training, member);
         }
 
@@ -1760,16 +1756,13 @@ internal sealed partial class ManagerWindow {
         return card;
     }
 
-    // Niduus, 2026-11-13: "Shout out to discord user gese11 for sharing to me the bot concept".
     private static Control UltimusThanks() => new TextBlock {
         Text = "Shout out to Discord user gese11 for sharing the bot concept with Niduus.",
         TextWrapping = TextWrapping.Wrap, FontStyle = FontStyle.Italic, Foreground = MUTED, FontSize = ManagerTheme.FONT_SMALL,
     };
 
-    // Every Ultimus log in one text (Niduus, 2026-11-14: "get me a universal copy for all of Ultimus' logs with proper
-    // indents in them to identify which logs are from which"): a heading per log, then each of its lines indented and
-    // tagged with the log's short name.
-    // Every log in full, oldest line first, for a coach to read from a saved file (no chat paste limit).
+    // Every Ultimus log in one text: a heading per log, then each of its lines indented and tagged with the log's
+    // short name. Every log in full, oldest line first, for a coach to read from a saved file (no chat paste limit).
     private string UltimusJointText() {
         var bots = Path.Combine(_manager.LogFolder, "bots");
         var text = new StringBuilder();
@@ -1811,9 +1804,8 @@ internal sealed partial class ManagerWindow {
         return files;
     }
 
-    // "Save for coach" (Niduus, 2026-11-14: "Have all the logs be able to be saved as independent files or as a joint
-    // file"): a folder he picks gets a dated folder with every log as its own file, his thoughts on their own, and one
-    // joint file, ready to attach in the chat.
+    // "Save for coach": a folder he picks gets a dated folder with every log as its own file, his thoughts on their
+    // own, and one joint file, ready to attach in the chat.
     private async Task SaveUltimusForCoachAsync() {
         var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions {
             Title = "Pick where to save Ultimus's logs", AllowMultiple = false,

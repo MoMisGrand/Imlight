@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,7 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How a solo wizard splits its cards between hits and support, learned from its own fights (Niduus, 2026-11-21: "Ultimus is
-/// to train spells and to learn how combat works in wiz to utilize his solo aspects. Have him weed out his deck so he's got
-/// primarily hits in main with support along with support in TC's. Have him learn, that is the whole point of him").
+/// How a solo wizard splits its cards between hits and support, learned from its own fights.
 /// <list type="bullet">
 /// <item>MainHits: the share of his main deck that is hits (BotCards.SoloShares), 50% to 75%, starting at 60%. A fight he
 /// lost because it ran long (he ran out of hits before it fell) moves it up; a fight a big hit ended moves it down a little,

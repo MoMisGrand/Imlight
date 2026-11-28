@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,10 +34,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.petform` (Niduus, 2026-10-23: "Play as your pet"): the wizard takes the look of the pet they wear, the way a
-/// transformation elixir works. A pet template names its model by race (PetItemBehaviorTemplate.m_eRace), and
-/// Races.xml holds every pet race; the colors and pattern pick the pet's textures, as on the summoned pet
-/// (PetFactory.GetPetLook). Typed again, it turns back.
+/// `.petform`: the wizard takes the look of the pet they wear, the way a transformation elixir works. A pet
+/// template names its model by race (PetItemBehaviorTemplate.m_eRace), and Races.xml holds every pet race; the
+/// colors and pattern pick the pet's textures, as on the summoned pet (PetFactory.GetPetLook). Typed again, it
+/// turns back.
 /// </summary>
 internal class CommandPetFormProtocol : CommandProtocol {
 
@@ -198,9 +198,9 @@ internal class CommandPetFormProtocol : CommandProtocol {
 
         look = found;
         // The race alone gave the race's first texture: pets that share a race (a Black Cat and a Fire Cat) all
-        // showed the same one, and a pet stitched at Zeke showed its own kind (Niduus, 2026-10-23: "sometimes uses
-        // the wrong model"). The game paints a transformation's colors and pattern the way it paints the summoned
-        // pet (ClientTransformationEffect::ApplyEffectToBody), so they carry the pet's own textures.
+        // showed the same one, and a pet stitched at Zeke showed its own kind. The game paints a transformation's
+        // colors and pattern the way it paints the summoned pet (ClientTransformationEffect::ApplyEffectToBody),
+        // so they carry the pet's own textures.
         effect = new TransformationEffect {
             m_sRace = look.Race.ToString(),
             m_eGender = look.Gender,

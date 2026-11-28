@@ -34,7 +34,7 @@
  * - The blobs are sent when the window is opened and whenever a client that cannot apply a patch asks for one.
  * - An item keeps its global id in the attic, so it comes back as the same item. Only furniture of a supported family
  *   goes in, because the attic keeps no state beyond the template, the colour and what a vault holds.
- * - A vault keeps what it holds in the attic item, and one that holds anything is not deleted (Niduus, 2026-10-23).
+ * A vault keeps what it holds in the attic item, and one that holds anything is not deleted.
  *
  * TODO:
  * - Does the live server list the attic blobs when the player enters the game, or only when the window opens?

@@ -1,6 +1,6 @@
 /*
- * Reactions (Niduus, 2026-11-03: the cheat list for his own Malistaire, "Are these programmed?"): the blocks that list
- * needed and no block did yet. Like every cheat, each works in a player's cheats and a creature's alike (BossCheats.cs).
+ * Reactions: the blocks that list needed and no block did yet. Like every cheat, each works in a player's cheats and a
+ * creature's alike (BossCheats.cs).
  *
  *   SpellEffectSchool   only a spell whose charms, wards, auras or bubble are of this school ("Universal": Balanceblade,
  *                       Hex, Tower Shield and the like). "Whenever a Universal Blade is cast".
@@ -108,7 +108,7 @@ public partial class CombatResolver {
 
         switch (step.Do.ToLowerInvariant()) {
             case "dispel": {
-                // "He will give that player a dispel of their school and weaved school" (Niduus, 2026-11-03).
+                // "He will give that player a dispel of their school and weaved school".
                 var casts = new List<BossCheats.CheatAction>();
                 foreach (var target in On("Caster").Where(t => t is { IsAlive: true, AddedToDuel: true })) {
                     foreach (var school in DispelSchools(target, step.School)) {
@@ -133,8 +133,8 @@ public partial class CombatResolver {
                 return true;
             }
             case "removeglobal": {
-                // "Whenever a global is casted, Malistaire will remove it" (Niduus, 2026-11-03). The game is shown its own
-                // remove-global spell, so the bubble goes there too; the server's bubble goes either way.
+                // "Whenever a global is casted, Malistaire will remove it". The game is shown its own remove-global spell,
+                // so the bubble goes there too; the server's bubble goes either way.
                 var bubbles = _duel.m_duelModifier?.m_battlefieldEffects;
                 if (bubbles is null || bubbles.Count == 0) {
                     return true;
@@ -153,8 +153,8 @@ public partial class CombatResolver {
                 return true;
             }
             case "kick": {
-                // "He will kick that wizard out of the duel and lock his spot" (Niduus, 2026-11-03). Taken out once the round
-                // has played out, so the game finishes showing it first.
+                // "He will kick that wizard out of the duel and lock his spot". Taken out once the round has played out, so
+                // the game finishes showing it first.
                 foreach (var target in On("Caster").Where(t => t is { Occupied: true, AddedToDuel: true } && t.ParticipantObject is not null && t != boss)) {
                     if (_kicks.Any(k => k.Circle == target)) {
                         continue;

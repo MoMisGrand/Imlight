@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.World;
 
 /// <summary>
-/// Sellers moved out of the bazaar (Niduus, 2026-10-19). Hao in the Pet Pavilion sells every snack of rank 8 or
-/// higher, and `.hall vendors` gives one piece of furniture per seller: one per reagent kind (spellements included)
-/// and one per jewel shape and pin. Wherever one is placed in a house its seller stands on it, like the trainer
-/// tomes (<see cref="HouseTrainers"/>). Doctor Purreau in the Pet Pavilion sells every pet elixir (Niduus, 2026-10-23).
-/// Everything they sell costs <see cref="Price"/> gold.
+/// Sellers moved out of the bazaar. Hao in the Pet Pavilion sells every snack of rank 8 or higher, and `.hall vendors`
+/// gives one piece of furniture per seller: one per reagent kind (spellements included) and one per jewel shape and
+/// pin. Wherever one is placed in a house its seller stands on it, like the trainer tomes (<see
+/// cref="HouseTrainers"/>). Doctor Purreau in the Pet Pavilion sells every pet elixir. Everything they sell costs <see
+/// cref="Price"/> gold.
 /// </summary>
 internal static class HouseVendors {
 
@@ -91,14 +91,14 @@ internal static class HouseVendors {
     private static uint s_snackVendorId => ConfigurationManager.GetValue("HallVendors.SnackVendorId", 641800u);
     // Doctor Purreau (WC-PARK-NPC05, "Purreau's Potions and More"). The game's own shop for him is a recipe shop
     // (WizShoppingBehavior m_furnitureShop 3, the ShoppingRecipeWindow) listing his m_recipeList: the Next Hatch Free,
-    // Purreau's Potion #9 and Hatching Elixir recipes, the Hatchmaking Kiosk, the Hatchery tapestry and pet snacks
-    // (Niduus, 2026-10-23: "Purreau's shop isn't using the right UI"). A bought recipe goes into the recipe book
-    // for crafting ([Crafting] RecipeShopGivesItem gives what it makes instead).
+    // Purreau's Potion #9 and Hatching Elixir recipes, the Hatchmaking Kiosk, the Hatchery tapestry and pet snacks. A
+    // bought recipe goes into the recipe book for crafting ([Crafting] RecipeShopGivesItem gives what it makes
+    // instead).
     private static uint s_petElixirVendorId => ConfigurationManager.GetValue("HallVendors.PetElixirVendorId", 175495u);
     private static uint s_reagentNpcId => ConfigurationManager.GetValue("HallVendors.ReagentSellerNpc", 136831u);
     private static uint s_jewelNpcId => ConfigurationManager.GetValue("HallVendors.JewelSellerNpc", 1233878u);
     // A real snack shop (Sa'eed). The game picks a shop's window from its shop type, so each seller borrows the
-    // shop type and title of a real shop of its kind (Niduus: Hao opened as an empty robe shop).
+    // shop type and title of a real shop of its kind.
     private static uint s_snackShopNpcId => ConfigurationManager.GetValue("HallVendors.SnackShopNpc", 227094u);
 
     private static readonly Lazy<List<uint>> s_snacks = new(() => [.. TemplatesIn<PetSnackItemTemplate>(SNACK_FOLDER)
@@ -349,7 +349,7 @@ internal static class HouseVendors {
             }
 
             // One template that does not load (an elixir whose result list holds a ReqHasExpansion) stopped the
-            // whole list: Doctor Purreau had 8 of his 13 elixirs (Niduus, 2026-10-23). It is skipped instead.
+            // whole list: Doctor Purreau had 8 of his 13 elixirs. It is skipped instead.
             try {
                 if (CoreObjectFactory.GetCoreTemplate(location.m_id) is T template) {
                     found.Add((location.m_id, template));

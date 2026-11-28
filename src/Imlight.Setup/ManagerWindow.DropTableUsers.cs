@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -47,9 +47,8 @@ internal sealed record DropTableUser(string Name, string Kind, string Where) {
 }
 
 /// <summary>
-/// Which creatures, bosses and quests use each drop table (Niduus, 2026-10-30: "become transparent about drop tables
-/// about from which mob/boss when searched"): the server's drop-table-users.json (written each start beside ids.csv)
-/// plus your own customs and boss changes, read fresh each search so a save shows at once.
+/// Which creatures, bosses and quests use each drop table: the server's drop-table-users.json (written each start
+/// beside ids.csv) plus your own customs and boss changes, read fresh each search so a save shows at once.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -223,8 +222,8 @@ internal sealed partial class ManagerWindow {
 
     private void RenderDropResults() {
         _customDropResults.Children.Clear();
-        // An empty box lists the tables too (Niduus, 2026-10-25: "have them all generate search results if left empty").
-        // The words also find a table by who drops it, so "Malistaire" lists the tables Malistaire drops.
+        // An empty box lists the tables too. The words also find a table by who drops it, so "Malistaire" lists the
+        // tables Malistaire drops.
         var query = _customDropSearch.Text ?? "";
         var users = AllDropUsers();
         List<DropTableUser>? UsersOf(DropTableInfo table) => users.TryGetValue(table.Name, out var list) ? list : null;

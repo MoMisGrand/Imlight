@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,10 @@ namespace Imlight.CoreLib.Game;
 
 /// <summary>
 /// Which accounts may come back into each game server, kept in login-keys.json next to the server so they outlive a
-/// restart of the whole server (an update that changed the server's program: Niduus, 2026-10-28). A game that lost its
-/// connection tries to come back by itself; with its account listed here, the restarted server lets it in and puts the
-/// wizard back where they were saved, instead of sending them to the login screen. The keys themselves are not stored:
-/// a key is worked out again from the account (SessionKey.GenerateHash).
+/// restart of the whole server. A game that lost its connection tries to come back by itself; with its account listed
+/// here, the restarted server lets it in and puts the wizard back where they were saved, instead of sending them to
+/// the login screen. The keys themselves are not stored: a key is worked out again from the account
+/// (SessionKey.GenerateHash).
 /// </summary>
 internal static class KeptLoginKeys {
 

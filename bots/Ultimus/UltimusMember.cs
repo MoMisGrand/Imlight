@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -78,9 +78,9 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
     internal sealed record WhisperMenuChatText(string Text, ulong CharId);
 
     /// <summary>
-    /// A typed line, said nearby or whispered (Niduus, 2026-11-14: "He is free to use text chat this time"). It goes through
-    /// the game's own chat rules for his account: when typed chat would hide it (menu chat only, or a word the filter turns
-    /// red) it is said as a Menu Chat line with its own words instead, so it is never lost or shown as "...".
+    /// A typed line, said nearby or whispered. It goes through the game's own chat rules for his account: when typed chat
+    /// would hide it (menu chat only, or a word the filter turns red) it is said as a Menu Chat line with its own words
+    /// instead, so it is never lost or shown as "...".
     /// </summary>
     internal sealed record SayText(string Text);
     // The game's Commons button (to this world's hub), as a player presses it.
@@ -120,7 +120,7 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
     /// <summary>Sells these backpack items to the shopkeeper, one by one, as a player does at a shop.</summary>
     internal sealed record Sell(ulong NpcGlobalId, List<ulong> Items, string What);
 
-    // The backpack's Quick Sell, anywhere (Niduus, 2026-11-15: "Let him quicksell when his bag is full and no shop is nearby. - Yes").
+    // The backpack's Quick Sell, anywhere.
     internal sealed record QuickSell(List<ulong> Items, string What);
     /// <summary>Buys an item at the Bazaar (its Bazaar id), as a player does.</summary>
     internal sealed record BuyAtBazaar(ulong NpcGlobalId, ulong BazaarId, string What);
@@ -290,9 +290,9 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
                 return;
             }
 
-            // Every walk stays on the legal ground (Niduus, 2026-11-14: "MAke sure he respects the world/games boundaries"):
-            // a leg over a wall or the Minimap's black is cut where the floor ends, whatever planned it.
-            // A walk on the game's own walk map climbs its stairs, which our floor map shows as wall: taken as planned.
+            // Every walk stays on the legal ground: a leg over a wall or the Minimap's black is cut where the floor ends,
+            // whatever planned it. A walk on the game's own walk map climbs its stairs, which our floor map shows as wall:
+            // taken as planned.
             var cut = false;
             var legal = m.GameMap ? m.Points : OverlayQuestPath.Legal(View.Zone, View.X, View.Y, m.Points, out cut);
             if (cut && DateTime.UtcNow - _cutSaid > TimeSpan.FromSeconds(30)) {
@@ -376,9 +376,9 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
         Receive<Invite>(m => Send(new GAME_5_PROTOCOL.MSG_PARTYREQUESTINVITE {
             SourceCharacterID = _member.CharId, SourceGlobalID = View.GlobalId, TargetCharacterID = m.CharId, TargetGlobalID = m.GlobalId,
         }));
-        // Party mode (Niduus, 2026-11-14, approved; before, he turned every invitation down): a real player's invitation is
-        // taken when he is in no group yet, and he goes along with them (UltimusDirector.Party.cs). The Quest Team's and
-        // the bots' are turned down, and every one when party mode is off, so the inviter's game shows the no at once.
+        // Party mode: a real player's invitation is taken when he is in no group yet, and he goes along with them
+        // (UltimusDirector.Party.cs). The Quest Team's and the bots' are turned down, and every one when party mode is off,
+        // so the inviter's game shows the no at once.
         Receive<GAME_5_PROTOCOL.MSG_PARTYREQUESTJOIN>(m => {
             var inviter = (ulong) m.CharacterID;
             var real = inviter != 0 && !UltimusRoster.IsMember(inviter) && !QuestTeam.QuestTeamRoster.IsMember(inviter);
@@ -425,11 +425,10 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
                 Timers.StartSingleTimer($"click-{_clicks++}", new ClickNow(m.Each[i].Move), TimeSpan.FromSeconds(Math.Max(0.05, m.Each[i].AfterSeconds)));
             }
         });
-        // Never hopped by the server (Niduus, 2026-11-14: "I don't want Ahziael to move Ultimus"): he walks.
+        // Never hopped by the server: he walks.
         Receive<Hop>(m => Note($"does not hop to ({m.X:0}, {m.Y:0}) ({m.Why}): he walks."));
-        // Niduus, 2026-11-14: "I don't want Ahziael to move Ultimus. I want Ultimus to search and find his way". The server
-        // never moves him: being sent to his step's area or carried through an exit is refused here, and "Recall" is the
-        // Commons button a player presses (he walks on from the hub).
+        // The server never moves him: being sent to his step's area or carried through an exit is refused here, and
+        // "Recall" is the Commons button a player presses (he walks on from the hub).
         Receive<GoToStep>(_ => Note("is not sent to his step's area: he finds his own way."));
         Receive<ThroughExit>(m => Note($"is not carried to {m.To}: he finds his own way."));
         Receive<Recall>(_ => {
@@ -601,8 +600,8 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
             string quest = m.QuestName;
             // Only the main story: a side quest or a side world's quest is left (its goal is the Main Story above all).
             var template = QuestTemplateCollection.GetQuestByName(quest);
-            // Niduus, 2026-11-13: a main quest is taken even when it is not the story (the game may not let it be left),
-            // then ignored unless the story needs it.
+            // A main quest is taken even when it is not the story (the game may not let it be left), then ignored unless
+            // the story needs it.
             if (template is null || !BotStory.Takes(template) || !UltimusPlanner.IsMainStoryWorld(template)) {
                 Note($"is offered {UltimusText.Title(quest)}; leaves it (not the Main Story)");
                 Send(new QUEST_MESSAGES_52_PROTOCOL.MSG_DECLINEQUEST { QuestName = quest });
@@ -617,7 +616,7 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
             Timers.StartSingleTimer("offer-" + quest, new AcceptOffer(m.MobileID, quest), TimeSpan.FromSeconds(0.7));
         });
         Receive<WIZARD_12_PROTOCOL.MSG_ACTORDIALOG>(OnDialog);
-        // A cutscene: he watches it to the end instead of walking off (Niduus, 2026-11-14, approved: patience with cutscenes).
+        // A cutscene: he watches it to the end instead of walking off.
         Receive<GAME_5_PROTOCOL.MSG_PLAYCINEMATIC>(_ => Cutscene());
         Receive<CHARACTER_103_PROTOCOL.MSG_PLAYCINEMATICACTOR>(_ => Cutscene());
         Receive<WIZARD_12_PROTOCOL.MSG_SPELLTRAINCOMPLETE>(m => {
@@ -799,8 +798,7 @@ internal sealed class UltimusMember : ReceiveActor, IWithTimers {
         Timers.StartPeriodicTimer(TICK, new Tick(), TimeSpan.FromSeconds(TICK_SECONDS));
 
         // A moment after arriving, before the first step: the area's walls, ground and paths are read first, as a player's
-        // game loads them behind the loading screen (Niduus, 2026-11-13: "take a moment after each zone transfer for those
-        // collisions to be recognized"). The Director gives no orders until it is "playing".
+        // game loads them behind the loading screen. The Director gives no orders until it is "playing".
         View.State = "arriving";
         var self = Self;
         var zone = View.Zone;

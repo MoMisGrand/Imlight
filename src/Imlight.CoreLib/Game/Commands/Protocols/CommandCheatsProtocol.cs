@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,8 +26,8 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// `.cheats` lists the player cheats you have and whether each is on (the same as `.cheat list`); `.cheat on <name>` and
-/// `.cheat off <name>` switch one the server owner lets players switch (Niduus, 2026-10-28). Chat starting with a dot
-/// never shows to anyone else.
+/// `.cheat off <name>` switch one the server owner lets players switch. Chat starting with a dot never shows to anyone
+/// else.
 /// </summary>
 internal class CommandCheatsProtocol : CommandProtocol {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * ITEM HISTORY
  * ========================================================================
  *
- * PURPOSE:
- * Niduus, 2026-10-28: "some items are disappearing in inventories, make safety protocols". Every item that leaves a
- * wizard for good (thrown away, sold, used up, run out, placed in a house, or found nowhere for a new item) gets a
- * record first, with a full copy of the item, in the ItemBackups collection. A record can give the item back.
+ * PURPOSE: Every item that leaves a wizard for good (thrown away, sold, used up, run out, placed in a house, or
+ * found nowhere for a new item) gets a record first, with a full copy of the item, in the ItemBackups collection. A
+ * record can give the item back.
  *
  * The server also appends one line per record to item-history.jsonl next to the server, which Ahziael's Home card
  * "Lost and removed items" reads. Its "Give back" button writes the record's id to item-restore-requests.txt;
@@ -149,7 +148,7 @@ public static class ItemHistory {
 
     /// <summary>
     /// Writes a record with a copy of each item, all in one save, so a big Sell More does not wait on a save
-    /// per item (Niduus, 2026-10-28). Never throws.
+    /// per item. Never throws.
     /// </summary>
     public static void RecordMany(ulong charId, IReadOnlyCollection<WizClientObjectItem> items, ItemRecordKind kind, string reason) {
         var backups = items.Where(item => item is not null)

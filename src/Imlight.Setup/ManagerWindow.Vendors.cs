@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,10 +33,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Vendors &amp; Trainers tab (Niduus, 2026-10-25: "add to manager quests, vendor and trainer searches"): every shop
-/// keeper and trainer of the game, with where it stands, what it sells (items, recipes, treasure cards) and what it
-/// teaches, searchable by every one of those, listed in full when nothing is typed. The server writes the list
-/// (vendors.json in the ID lookup folder); item and spell names come from the ID lookup.
+/// The Vendors &amp; Trainers tab: every shop keeper and trainer of the game, with where it stands, what it sells
+/// (items, recipes, treasure cards) and what it teaches, searchable by every one of those, listed in full when nothing
+/// is typed. The server writes the list (vendors.json in the ID lookup folder); item and spell names come from the ID
+/// lookup.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

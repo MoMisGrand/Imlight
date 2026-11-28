@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -154,7 +154,7 @@ internal static class InstalledCommands {
             return;
         }
 
-        // Never while another update step is busy with the Pending folder (one update at a time, Niduus 2026-11-13).
+        // Never while another update step is busy with the Pending folder (one update at a time).
         using var updateLock = UpdateLock.TryTake(installFolder, "Starting the server");
         if (updateLock is null) {
             Console.WriteLine("An Ahziael update is still being prepared, so the server starts as it was. The update goes in after.");
@@ -322,8 +322,8 @@ internal static class InstalledCommands {
             return Fail("Close the Imlight server window first, then run Uninstall again.");
         }
 
-        // Everything made on this PC goes into a backup outside this folder first (Niduus, 2026-11-12: "preserve a
-        // servers custom data to avoid a total wipe"), so reinstalling can bring it all back.
+        // Everything made on this PC goes into a backup outside this folder first, so reinstalling can bring it
+        // all back.
         try {
             var backup = ServerBackup.Make(installFolder, ServerBackup.BEFORE_UNINSTALL);
             Console.WriteLine($"Saved a backup of your settings, customs, overlay, add-ons, accounts and characters to {backup}.");

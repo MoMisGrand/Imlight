@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * TEAM UP BOARD
  * ========================================================================
  *
- * PURPOSE:
- * Team Up (Niduus, 2026-10-24: everything rated 5 and up in, "Team Up kiosk: join a team for a dungeon with one
- * click"). A player at a dungeon sigil presses Team Up! and asks for a team; other players see it in the Join a Team
- * window (the kiosk, or .teamup) and join with one click. When the team is full, everyone pressed Ready, or the wait
- * runs out with at least two, the whole team goes into one fresh copy of the dungeon, owned by the player who asked.
+ * PURPOSE: Team Up. A player at a dungeon sigil presses Team Up! and asks for a team; other players see it in the
+ * Join a Team window (the kiosk, or.teamup) and join with one click. When the team is full, everyone pressed Ready,
+ * or the wait runs out with at least two, the whole team goes into one fresh copy of the dungeon, owned by the
+ * player who asked.
  *
  * USAGE EXAMPLE:
  * TeamUpBoard.Request(owner, sigil, size, farming, mode, min, max);   // MSG_REQUESTTEAMUP

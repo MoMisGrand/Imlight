@@ -1,7 +1,5 @@
 /*
- * The automatic check of cheat steps (Niduus, 2026-11-04: "add automated checks to cheats for player and boss in the
- * case something is to have intended actions instead of open actions ... the client can't exactly show some animations
- * and requires actions to display certain things").
+ * The automatic check of cheat steps.
  *
  * The game works each round out itself from the spells it is shown cast: what the server changes with no spell (an
  * "open" change) the game never sees, so a removed shield stays drawn, an added damage over time never ticks on screen

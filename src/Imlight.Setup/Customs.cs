@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -280,9 +280,8 @@ internal sealed record CustomArea(string File, string Zone, string Variant, stri
 }
 
 /// <summary>
-/// A vendor or trainer of the Customs tab (Niduus, 2026-10-23: "custom Vendors/Trainer in the Custom section"), one
-/// entry of spiraldb-extra/Customs/VendorsTrainers.json. The server's CustomNpcs.cs reads the file, and ZoneObjects.cs
-/// watches it and puts each NPC in its zone at once.
+/// A vendor or trainer of the Customs tab, one entry of spiraldb-extra/Customs/VendorsTrainers.json. The server's
+/// CustomNpcs.cs reads the file, and ZoneObjects.cs watches it and puts each NPC in its zone at once.
 /// </summary>
 internal sealed class CustomNpc {
 
@@ -350,9 +349,9 @@ internal sealed class CustomNpcEntry {
 }
 
 /// <summary>
-/// A ready-made vendor or trainer (Niduus, 2026-10-23: "make Presets for Trainers and Vendors"): the server works the
-/// presets out from the game files on each boot and writes them to its ID lookup folder (presets.json, from the
-/// server's CustomNpcPresets.cs). Adding one makes a new vendor or trainer with its lists, edited like any other.
+/// A ready-made vendor or trainer: the server works the presets out from the game files on each boot and writes them
+/// to its ID lookup folder (presets.json, from the server's CustomNpcPresets.cs). Adding one makes a new vendor or
+/// trainer with its lists, edited like any other.
 /// </summary>
 internal sealed class CustomNpcPreset {
 
@@ -444,9 +443,8 @@ internal static class CustomNpcs {
 }
 
 /// <summary>
-/// Changes to one of the game's own vendors or trainers (Niduus, 2026-10-25: "add custom options for existing vendors
-/// and trainers (In detail)"), as the server's NpcChanges.cs reads them: what it sells and teaches, prices, its shop
-/// window, and which of its choices it shows. Every copy of the NPC in the game changes.
+/// Changes to one of the game's own vendors or trainers, as the server's NpcChanges.cs reads them: what it sells and
+/// teaches, prices, its shop window, and which of its choices it shows. Every copy of the NPC in the game changes.
 /// </summary>
 internal sealed class NpcChange {
 

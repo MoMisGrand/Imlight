@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,9 +30,8 @@ namespace Imlight.CoreLib.Game.Ultimus;
 /// <summary>
 /// True Form's build on top of his school and setup:
 /// <list type="bullet">
-/// <item>His weave school (Niduus, 2026-11-20: "Go ice weave fire. This will make TF's primary ice and weave fire. Able to
-/// take up 2 classes at once"): gear, jewels and pet count both schools' stats, his deck carries both schools' spells, and
-/// his school pips (the deck's Archmastery school) go to the weave school.</item>
+/// <item>His weave school: gear, jewels and pet count both schools' stats, his deck carries both schools' spells, and his
+/// school pips (the deck's Archmastery school) go to the weave school.</item>
 /// <item>Stat asks ("Get more Ice Accuracy will have TF make efforts to fit that"): the stats his commander asked for count
 /// double when gear, jewels and pet talents are picked.</item>
 /// <item>Build memory ("TF will have memories of these builds for the next time they encounter that player as a commander

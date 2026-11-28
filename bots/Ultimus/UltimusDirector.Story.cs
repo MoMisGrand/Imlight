@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,7 +34,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus knows where he stands, and Niduus can see it (Niduus, 2026-11-14, "Yes" and "All approved"):
+/// Ultimus knows where he stands, and Niduus can see it:
 /// <list type="bullet">
 /// <item>Story order: which world of the story he is in, the levels it is played at, and the next world.</item>
 /// <item>Self-test after each update: when the server's files change, he checks his own parts once (playbook, quest
@@ -307,7 +307,7 @@ internal sealed partial class UltimusDirectorActor {
                     var placed = QuestStepSpots.UsageObjects(zone, quest.m_questName, goal.m_goalName);
                     var things = placed.Count;
                     // Can he get within reach of each? Its nearest floor: within 300 the game offers it (he clicks from
-                    // there); farther, he can't (Niduus, 2026-11-14, approved: the Frozen Forge stands in its wall).
+                    // there); farther, he can't.
                     foreach (var spot in placed) {
                         var floor = OverlayQuestPath.OnFloor(zone, spot.X, spot.Y) ? (spot.X, spot.Y) : OverlayQuestPath.NearestFloor(zone, spot.X, spot.Y);
                         var gap = floor is { } f ? UltimusPlanner.Far(f.X, f.Y, spot.X, spot.Y) : float.MaxValue;
@@ -371,7 +371,7 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // Every "click these things" step of the main story, checked once after an update (Niduus, 2026-11-14).
+        // Every "click these things" step of the main story, checked once after an update.
         System.Threading.Tasks.Task.Run(AuditUseSteps);
 
         var results = new List<(string Part, bool Ok, string What)>();

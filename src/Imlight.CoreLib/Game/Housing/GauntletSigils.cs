@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * HOUSE GAUNTLETS
  * ========================================================================
  *
- * PURPOSE:
- * The sigil places set by hand in the game (Niduus, 2026-10-24: "Can we make a feature so I can manually adjust the
- * sigil?"): the .sigil command saves, per gauntlet template, where its pad stands relative to the gauntlet, how high,
- * which way its arc faces and its size, in gauntlet-sigils.json next to the server. Every copy of that gauntlet uses it.
- * The values beat the code's defaults and the Housing.GauntletSigil* ini keys.
+ * PURPOSE: The sigil places set by hand in the game: the.sigil command saves, per gauntlet template, where its pad
+ * stands relative to the gauntlet, how high, which way its arc faces and its size, in gauntlet-sigils.json next to the
+ * server. Every copy of that gauntlet uses it. The values beat the code's defaults and the Housing.GauntletSigil* ini
+ * keys.
  *
  * USAGE EXAMPLE:
  * var set = GauntletSigils.Of(701493);              // null when nothing is saved for it

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,16 +39,16 @@ using Imlight.RemoteAdmin;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The game overlay (Niduus, 2026-11-11): a see-through window lies on top of every Wizard101 window, sticks to it, and
-/// shows the <see cref="OverlayDesign"/> ("Ahziael made by Niduus | version" in the bottom-left at all times), with a
-/// small button in the bottom-right that opens the designer. Clicks go straight through the overlay to the game; only
-/// the button takes them. Nothing is put into the game and no game file is touched: these are Ahziael's own windows,
-/// drawn with Windows' layered windows (no Microsoft add-ons). Windows can't put any window over a game in true
-/// (exclusive) full screen, so there it only shows in windowed or borderless mode.
+/// The game overlay: a see-through window lies on top of every Wizard101 window, sticks to it, and shows the <see
+/// cref="OverlayDesign"/> ("Ahziael made by Niduus | version" in the bottom-left at all times), with a small button in
+/// the bottom-right that opens the designer. Clicks go straight through the overlay to the game; only the button takes
+/// them. Nothing is put into the game and no game file is touched: these are Ahziael's own windows, drawn with Windows'
+/// layered windows (no Microsoft add-ons). Windows can't put any window over a game in true (exclusive) full screen, so
+/// there it only shows in windowed or borderless mode.
 ///
-/// It runs inside Ahziael, or on its own ("Ahziael Overlay", Imlight.exe --overlay) without Ahziael open (Niduus,
-/// 2026-11-11: "create a version that is to load WITHOUT and WITH from Ahziael"). Only one of them draws at a time
-/// (a named mutex); they share the design (overlay.json) and the server to tell (overlay-link.json) through files.
+/// It runs inside Ahziael, or on its own ("Ahziael Overlay", Imlight.exe --overlay) without Ahziael open. Only one
+/// of them draws at a time (a named mutex); they share the design (overlay.json) and the server to tell
+/// (overlay-link.json) through files.
 ///
 /// It sits just above the game in the stacking order rather than above everything, so it stays on the game through
 /// loading screens and clicks elsewhere ("always stick to Wiz, even through loading and click outs"): another window
@@ -178,9 +178,9 @@ internal static class OverlayHost {
     internal static string InstallFolder => s_installFolder;
 
     /// <summary>
-    /// The file whose being there turns the whole overlay off (Niduus, 2026-11-24: "add a setting to Ahziael to turn off
-    /// the Overlay"). A file in the install, not a field of the design, so both copies (Ahziael and Ahziael Overlay on its
-    /// own) see it within a second and a designer saving an older design can't switch it back on.
+    /// The file whose being there turns the whole overlay off. A file in the install, not a field of the design, so both
+    /// copies (Ahziael and Ahziael Overlay on its own) see it within a second and a designer saving an older design can't
+    /// switch it back on.
     /// </summary>
     internal const string OFF_FILE = "overlay-off.txt";
 
@@ -429,8 +429,8 @@ internal static class OverlayHost {
 
         if (text.Length == 0 ? s_notices.Remove(game) : true) {
             if (text.Length > 0) {
-                // A Quest Team or Ultimus alert stays until its Acknowledge button is clicked (Niduus, 2026-11-13); other
-                // notes go by themselves after two minutes.
+                // A Quest Team or Ultimus alert stays until its Acknowledge button is clicked; other notes go by
+                // themselves after two minutes.
                 s_notices[game] = (text, botAlert ? DateTime.MaxValue : DateTime.UtcNow + TimeSpan.FromMinutes(2), botAlert);
             }
 
@@ -459,8 +459,8 @@ internal static class OverlayHost {
             return ServerElements;
         }
 
-        // Quest Team and Ultimus alerts show on a game only with the Bot Alerts add-on (Niduus, 2026-11-13: "Should be a
-        // Addon for QT and Ultimus"); Ahziael's own pop-up and Issues pages keep them either way.
+        // Quest Team and Ultimus alerts show on a game only with the Bot Alerts add-on; Ahziael's own pop-up and Issues
+        // pages keep them either way.
         var look = BotAlertsLook();
         if (notice.Bot && look is null) {
             return ServerElements;
@@ -468,8 +468,7 @@ internal static class OverlayHost {
 
         look ??= DefaultNoteLook();
 
-        // Always inside the window, the words wrapped to fit (Niduus, 2026-11-13: "should respect the window border so the
-        // message is kept readable"), in the middle at the top.
+        // Always inside the window, the words wrapped to fit, in the middle at the top.
         var area = 1280.0;
         if (GameClient(game) is { } client) {
             var (w, h) = (client.Width / client.Scale, client.Height / client.Scale);
@@ -494,7 +493,7 @@ internal static class OverlayHost {
             size, Avalonia.Media.Brushes.White) { MaxTextWidth = inner };
         var height = measured.Height + (2 * look.Padding) + (2 * look.BorderWidth);
 
-        // An Acknowledge button under it takes it away (Niduus, 2026-11-13: "with a acknowledge button that remove it").
+        // An Acknowledge button under it takes it away.
         var ok = new OverlayElement {
             Kind = OverlayElement.BUTTON, Name = "Ahziael note Acknowledge", Text = notice.Bot ? "Acknowledge" : "OK", Action = OverlayAction.DISMISS_NOTE,
             Anchor = OverlayAnchor.Top, X = 0, Y = look.Y + height + 8, Size = Math.Max(12, size - 3), Bold = true, Padding = 8, CornerRadius = 8,
@@ -509,9 +508,8 @@ internal static class OverlayHost {
     private static DateTime s_teamIssuesTime;
     private static int s_teamIssueSeen = -1;
 
-    // A new Quest Team alert also shows on the games on this PC, the one Ahziael runs on (Niduus, 2026-11-12: "alerts go to
-    // Ahziael AND the in-game overlay of the logged-in client hosting Ahziael"). Only the ones that come after the overlay
-    // started; Ahziael's Team Issues keeps them all.
+    // A new Quest Team alert also shows on the games on this PC, the one Ahziael runs on. Only the ones that come after the
+    // overlay started; Ahziael's Team Issues keeps them all.
     private static void QuestTeamAlerts() {
         try {
             var path = Path.Combine(InstalledCommands.ServerFolder(s_installFolder), "logs", "quest-team", "issues.json");
@@ -723,14 +721,14 @@ internal static class OverlayHost {
         var wantsQuests = (ShowsMine(s_design) && OverlayRenderer.HasQuestTracker(s_design.Elements)) || OverlayRenderer.HasQuestTracker(ServerElements);
         OverlayQuestData.Wanted = wantsQuests ? [.. s_windows.Keys.Select(w => w.ToInt64())] : [];
         // And whether any shows the Ultimus Spectator or the Quest Team Spectator (each needs the Minimap add-on downloaded,
-        // not the player's Minimap on the overlay; Niduus, 2026-11-14): the link asks the server for each one shown. They are
-        // separate feeds (Niduus, 2026-11-15): both can be on at once without touching each other.
+        // not the player's Minimap on the overlay): the link asks the server for each one shown. They are separate feeds:
+        // both can be on at once without touching each other.
         var shown = (ShowsMine(s_design) ? s_design.Elements : []).Concat(ServerElements).Where(e => e.IsUltimus && e.Visible).ToList();
         var canSpectate = s_windows.Count > 0 && OverlayAddon.IsInstalled(s_installFolder, "Minimap");
         // Ahziael's Ultimus and Quest Team pages ask too while they show (their small map), game or not.
         OverlayUltimusData.SetWanted(OverlayUltimusData.KEY, (canSpectate && shown.Any(e => !e.WatchesTeam && !e.WatchesAnyone)) || OverlayUltimusData.PageWanted(OverlayUltimusData.KEY));
-        // Spectate Anyone (Niduus, 2026-11-16): only while its add-on is installed; the server answers only the host's own PC.
-        // A TCO7 member's page in Ahziael asks for it too (its small map), game or not.
+        // Spectate Anyone: only while its add-on is installed; the server answers only the host's own PC. A TCO7 member's page
+        // in Ahziael asks for it too (its small map), game or not.
         OverlayUltimusData.SetWanted(OverlayUltimusData.ANYONE_KEY, (canSpectate && OverlayAddon.IsInstalled(s_installFolder, "Spectate Anyone")
                                                                      && shown.Any(e => e.WatchesAnyone)) || OverlayUltimusData.PageWanted(OverlayUltimusData.ANYONE_KEY));
         OverlayUltimusData.SetWanted(OverlayUltimusData.TEAM_KEY, (canSpectate && shown.Any(e => e.WatchesTeam)) || OverlayUltimusData.PageWanted(OverlayUltimusData.TEAM_KEY));
@@ -797,10 +795,9 @@ internal static class OverlayHost {
     private static HashSet<uint> s_gameIds = [];
 
     /// <summary>
-    /// The Wizard101 game windows (Niduus, 2026-11-11: "Have the hook wait until the EXE is found"): only windows of a
-    /// running WizardGraphicalClient.exe that are really on the screen (shown, not cloaked or on another desktop, with a
-    /// title, a sensible size) and have been there for a moment. Never a window of Ahziael or any other program; with no
-    /// game running there is nothing to draw on, so nothing is drawn.
+    /// The Wizard101 game windows: only windows of a running WizardGraphicalClient.exe that are really on the screen
+    /// (shown, not cloaked or on another desktop, with a title, a sensible size) and have been there for a moment. Never
+    /// a window of Ahziael or any other program; with no game running there is nothing to draw on, so nothing is drawn.
     /// </summary>
     private static List<IntPtr> FindGameWindows() {
         var ids = new HashSet<uint>();
@@ -882,7 +879,7 @@ internal static class OverlayHost {
     /// <summary>Draws any control into a picture of this many pixels, as premultiplied BGRA rows.</summary>
     internal static byte[] Render(Control control, int width, int height, double scale) {
         // Plain (grey) smoothing for words: Windows' coloured ClearType smoothing only works on a solid background, and on
-        // the see-through overlay it leaves dark streaks at the letters' upright edges over the game (Niduus, 2026-11-11).
+        // the see-through overlay it leaves dark streaks at the letters' upright edges over the game.
         Avalonia.Media.RenderOptions.SetTextRenderingMode(control, Avalonia.Media.TextRenderingMode.Antialias);
         var size = new Size(width / scale, height / scale);
         control.Measure(size);
@@ -989,8 +986,8 @@ internal static class OverlayHost {
         private readonly IntPtr _hwnd;
         private readonly IntPtr _button;
 
-        // One small window over each overlay button (Niduus, 2026-11-11): the picture shows the button, and this almost
-        // invisible window right over it takes its clicks. Everywhere else, clicks still go through to the game.
+        // One small window over each overlay button: the picture shows the button, and this almost invisible window
+        // right over it takes its clicks. Everywhere else, clicks still go through to the game.
         private readonly List<Hit> _hits = [];
         private Native.POINT _origin;
         private int _drawnVersion = -1;
@@ -1241,7 +1238,7 @@ internal static class OverlayHost {
                     }
                 }
 
-                // The Quest Team Spectator's names in its quest box: a click watches that member (Niduus, 2026-11-15).
+                // The Quest Team Spectator's names in its quest box: a click watches that member.
                 foreach (var name in Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(picture).OfType<Control>()) {
                     if (name.Tag is UltimusViews.MemberPick pick && name.Bounds.Width > 0 && name.IsEffectivelyVisible
                         && name.TranslatePoint(new Point(0, 0), picture) is { } at) {
@@ -1252,7 +1249,7 @@ internal static class OverlayHost {
                             false, Pixels(new Rect(at, name.Bounds.Size))));
                     }
 
-                    // A spectator box's top line: folds the box down to it (Niduus, 2026-11-19).
+                    // A spectator box's top line: folds the box down to it.
                     if (name.Tag is UltimusViews.BoxFold fold && name.Bounds.Width > 0 && name.IsEffectivelyVisible
                         && name.TranslatePoint(new Point(0, 0), picture) is { } foldAt) {
                         found.Add((new OverlayElement {
@@ -1261,7 +1258,7 @@ internal static class OverlayHost {
                         }, false, Pixels(new Rect(foldAt, name.Bounds.Size))));
                     }
 
-                    // The spectators' Track line: Instance or Main (Niduus, 2026-11-15).
+                    // The spectators' Track line: Instance or Main.
                     if (name.Tag is UltimusViews.TrackPick track && name.Bounds.Width > 0 && name.IsEffectivelyVisible
                         && name.TranslatePoint(new Point(0, 0), picture) is { } trackAt) {
                         found.Add((new OverlayElement {
@@ -2005,7 +2002,7 @@ internal static class OverlayHost {
         }
 
         // Ultimus for the Ultimus Spectator: his own map (streets once per area), quest and battle, once for every window.
-        // The Quest Team Spectator's feed is asked for the same way, on its own (Niduus, 2026-11-15: separate add-ons).
+        // The Quest Team Spectator's feed is asked for the same way, on its own.
         private static async Task AskUltimusAsync(SslStream tls, CancellationToken stop) {
             s_nextUltimus = DateTime.UtcNow + s_ultimusEvery;
             foreach (var key in OverlayUltimusData.WantedKeys) {
@@ -2015,8 +2012,8 @@ internal static class OverlayHost {
                     ["reach"] = (OverlayMinimapData.FullZoom(key) ?? 0) * 2,
                     // "" is Ultimus; the Quest Team Spectator names the team member it watches now.
                     ["who"] = OverlayUltimusData.Who(key),
-                    // A quest picked on Ahziael's page: the server draws its way instead.
-                    // Or the dungeon quest the spectator tracks (Niduus, 2026-11-15).
+                    // A quest picked on Ahziael's page: the server draws its way instead. Or the
+                    // dungeon quest the spectator tracks.
                     ["routeQuest"] = OverlayUltimusData.RouteQuest(key),
                 }, null, stop);
                 using var answerWait = CancellationTokenSource.CreateLinkedTokenSource(stop);

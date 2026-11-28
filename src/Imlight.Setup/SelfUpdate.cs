@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -48,7 +48,7 @@ internal static class SelfUpdate {
     /// The exact commit this release was built from (the part after '+' in its informational version), or null for a
     /// local build or an older release. The update builds the server from this commit, never from whatever the branch
     /// has by then: with releases coming out minutes apart, the branch often already held the next release's changes,
-    /// so one update put two versions together (Niduus, 2026-11-13).
+    /// so one update put two versions together.
     /// </summary>
     internal static string? SourceCommit { get; } = CommitOf(typeof(SelfUpdate).Assembly
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion);

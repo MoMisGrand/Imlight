@@ -12,10 +12,9 @@ using Avalonia.Media;
 
 namespace Imlight.Setup;
 
-// "Stuck solutions" (Niduus, 2026-11-15: see and clear what was learned): logs\ultimus\stuck-solutions.json, the moves that
-// got Ultimus or the Quest Team going (or didn't) at a stuck spot, with Ultimus's guess at the cause. "Forget" writes the
-// ids to stuck-solutions-forget.txt, which the server reads within a few seconds; with the server stopped the file itself is
-// changed. Read again whenever the file changes.
+// "Stuck solutions": logs\ultimus\stuck-solutions.json, the moves that got Ultimus or the Quest Team going (or didn't) at a
+// stuck spot, with Ultimus's guess at the cause. "Forget" writes the ids to stuck-solutions-forget.txt, which the server
+// reads within a few seconds; with the server stopped the file itself is changed. Read again whenever the file changes.
 internal sealed partial class ManagerWindow {
 
     private const string SOLUTIONS_FILE = "stuck-solutions.json";

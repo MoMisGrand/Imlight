@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,8 +23,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// The item history from chat (Niduus, 2026-10-28: items disappearing): `.lostitems` lists the last items that left
-/// this wizard and why, `.lostitems &lt;id&gt;` gives one back (QA). Ahziael's Home card does the same with a button.
+/// The item history from chat: `.lostitems` lists the last items that left this wizard and why, `.lostitems
+/// &lt;id&gt;` gives one back (QA). Ahziael's Home card does the same with a button.
 /// </summary>
 internal class CommandLostItemsProtocol : CommandProtocol {
 

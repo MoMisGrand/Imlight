@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * RECYCLING BIN
  * ========================================================================
  *
- * PURPOSE:
- * Niduus, 2026-11-04: "begin implementing recycle bin feature". The game's own Recycling Bin: items a wizard threw
- * away (backpack trash, a released pet, the bank window's trash) wait there for [RecyclingBin] Days (30 like the game)
- * and come back for [RecyclingBin] Cost gold (1000 like the game). The bin is the item history: every thrown-away item
- * already has an ItemBackup record with a full copy, so the bin is those records that were not given back yet.
+ * PURPOSE: The game's own Recycling Bin: items a wizard threw away (backpack trash, a released pet, the bank window's
+ * trash) wait there for [RecyclingBin] Days (30 like the game) and come back for [RecyclingBin] Cost gold (1000 like
+ * the game). The bin is the item history: every thrown-away item already has an ItemBackup record with a full copy, so
+ * the bin is those records that were not given back yet.
  *
  * HOW THE GAME TALKS (read from the 1.610 client, WizardGraphicalClient.exe, RecyclingBinComponent):
  * - Opening the bin sends MSG_REQUESTRECYCLINGBIN with ItemGID 0, after the game empties its own list.

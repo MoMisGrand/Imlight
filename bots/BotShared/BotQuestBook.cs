@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The XP bar and the quest book of a server-played wizard, for Ahziael's sheet (Niduus, 2026-11-13: "a live updating XP
-/// bar ... with CURR/MAX displayed" and "a quest page ... that lays them out as they are in game"). Shared by Ultimus and
-/// the Quest Team through BotSheet.Fill: "xp" and "xpMax" are the XP into this level and the XP the level takes, as the
-/// game's bar counts them; "questBook" is one card per quest held, as the game's "All Current Quests" book shows them.
+/// The XP bar and the quest book of a server-played wizard, for Ahziael's sheet. Shared by Ultimus and the Quest Team
+/// through BotSheet.Fill: "xp" and "xpMax" are the XP into this level and the XP the level takes, as the game's bar
+/// counts them; "questBook" is one card per quest held, as the game's "All Current Quests" book shows them.
 /// </summary>
 internal static class BotQuestBook {
 

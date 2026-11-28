@@ -196,11 +196,10 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
 
         TryTalkToBigNpc(playerObj, playerActor, playerWizard);
 
-        // Wizbangs go to every player in the zone, near or far (Niduus, 2026-10-25: vendors and trainers lost the
-        // symbol over their heads at times). The zone's far clip is no sure measure of what the client draws, and a
-        // player who has not moved yet since arriving was never counted.
-        // The newest session of a wizard replaces an old one (a relog or a trip back into the zone keeps the same
-        // object id): the old session no longer answers, and asking it held up this NPC's symbol for everyone.
+        // Wizbangs go to every player in the zone, near or far. The zone's far clip is no sure measure of what the
+        // client draws, and a player who has not moved yet since arriving was never counted. The newest session of
+        // a wizard replaces an old one (a relog or a trip back into the zone keeps the same object id): the old
+        // session no longer answers, and asking it held up this NPC's symbol for everyone.
         _playersInRenderRange[playerId] = playerActor;
     }
 
@@ -377,11 +376,10 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
 
         // Options were only sent when a player moved into reach, so a player who arrived next to something and stood
         // still never got its "press X": the skip sign on the Krokotopia flying ship stands beside the spot a wizard
-        // lands on deck, and the skip only showed once they took a step (Niduus 2026-11-23: "the Oasis boat doesn't
-        // consistently have the skip boat ride interaction"; his log shows rides of 45 s and 20 s with no skip, then
-        // one skipped after he moved). The same held for Marleybone's airship signs and any door, sign or person next
-        // to where a wizard arrives. Asking the wizard here would wait on the session that is adding the player, so
-        // the next wizbang round (once a second) sends them, and the session keeps them until the game has loaded.
+        // lands on deck, and the skip only showed once they took a step. The same held for Marleybone's airship signs
+        // and any door, sign or person next to where a wizard arrives. Asking the wizard here would wait on the
+        // session that is adding the player, so the next wizbang round (once a second) sends them, and the session
+        // keeps them until the game has loaded.
         if (InReach(playerObj)) {
             _arrivedInReach.Add(playerObj.m_globalID.Full);
         }
@@ -434,8 +432,8 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
 
         // The list the game clicked can be older than ours (a quest just finished and its "underway" option took
         // the offer's place): the click went to a service that showed nothing, and the dialog hung on an empty
-        // Back/More bar (Niduus 2026-10-25, Lady Oriel). Build the list again for this player, and if the index
-        // still names another service, go by the service name the game sent.
+        // Back/More bar. Build the list again for this player, and if the index still names another service, go
+        // by the service name the game sent.
         if (!NameMatches(serviceComponent, serviceName) && playerCharacter is not null) {
             RefreshServiceMomento(playerCharacter);
             _optionIndexToComponent.TryGetValue((int) serviceIndex, out serviceComponent);
@@ -505,8 +503,8 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
     /// <summary>
     /// A quest this NPC offered straight after the last one was answered. The game came into that offer through the
     /// server's "talk again" (Reinteract 2) and never left the talk by itself: after accepting The Cure from Gretta
-    /// Darkkettle the camera stayed on her while the wizard walked away (Niduus 2026-11-02). Let the game out of the
-    /// talk, as with an empty one, and give the NPC's options back.
+    /// Darkkettle the camera stayed on her while the wizard walked away. Let the game out of the talk, as with an
+    /// empty one, and give the NPC's options back.
     /// </summary>
     [MessageHandler(typeof(ZONE_102_PROTOCOL.MSG_RELEASECHAINEDTALK))]
     private void ReleaseChainedTalk(ZONE_102_PROTOCOL.MSG_RELEASECHAINEDTALK message) {
@@ -542,7 +540,7 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
 
     // The player's wizard, or null when their session does not answer in time. Every component of an entity runs on
     // its one actor, so waiting on a session that closed (the game shut while next to the NPC) froze the whole NPC:
-    // no one who came into the zone afterwards was sent it (Niduus 2026-10-25, Majid: "he gone").
+    // no one who came into the zone afterwards was sent it.
     private Wizard AskWizard(IActorRef playerActor) {
         try {
             return playerActor.Ask<CHARACTER_103_PROTOCOL.MSG_CHARACTER>(new CHARACTER_103_PROTOCOL.MSG_QUERYACTIVEWIZARD(),
@@ -588,9 +586,8 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
 
     /// <summary>
     /// Lets the game out of a talk that has nothing to show. A click (or the server's own step to the next quest)
-    /// that sends no dialog left the camera on the NPC until the player logged out (Niduus 2026-10-27, Sergeant
-    /// Muldoon after Firecat Alley's last talk). Clears the game's interactions, then gives the NPC's options back
-    /// so it can still be talked to.
+    /// that sends no dialog left the camera on the NPC until the player logged out. Clears the game's
+    /// interactions, then gives the NPC's options back so it can still be talked to.
     /// </summary>
     internal void EndTalk(IActorRef playerActor, string why) {
         if (playerActor is null) {

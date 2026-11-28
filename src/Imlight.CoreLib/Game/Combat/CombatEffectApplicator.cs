@@ -120,16 +120,14 @@ internal static class CombatEffectApplicator {
     }
 
     // The school whose damage and pierce the caster's stats add to the hit being applied now: a Balance spell's, whatever
-    // damage type it lands as (Niduus, 2026-11-13, picked "Balance boost, like the game": Hydra, Spectral Blast, Nested
-    // Fury and Chimera are boosted by the caster's Balance damage and pierce; the target's resist and shields still go by
-    // the damage type). Null for every other spell: its damage type.
+    // damage type it lands as. Null for every other spell: its damage type.
     [ThreadStatic]
     private static string s_boostSchool;
 
     /// <summary>
     /// The enchantment on the card being cast now (Sharpened Blade, Potent Trap...), 0 for none. Its charms and wards carry
     /// it (m_enchantmentSpellTemplateID, as the game does), so a sharpened blade stacks with a plain one of the same kind
-    /// and a potent trap with a plain trap, as in the game (Niduus, 2026-11-19: "prism/sharpened/potent bug stacking").
+    /// and a potent trap with a plain trap, as in the game.
     /// </summary>
     internal static uint CastEnchantment {
         get => s_castEnchantment;
@@ -142,8 +140,7 @@ internal static class CombatEffectApplicator {
     /// <summary>
     /// Where the card being cast now came from: the deck (0), a treasure card (1) or an item card from gear (2)
     /// (CombatCharms.DECK, TREASURE, ITEM). Its charms and wards carry it (CombatCharms.MarkSource), so a blade or trap
-    /// stacks with the same one from another source, as in the game (Niduus, 2026-11-21: "normal blades can stack with TC
-    /// ones, traps too"; "Item cards too stack!").
+    /// stacks with the same one from another source, as in the game.
     /// </summary>
     internal static int CastSource {
         get => s_castSource;
@@ -364,8 +361,8 @@ internal static class CombatEffectApplicator {
                 break;
             // A card given to the target (a boss's "So here's a card!": Failed Ritual Oni's Locust Swarm, Thrym's Ice
             // Wyvern and some 320 more "GiveSpell" and "ASTH" spells). The card is m_effectParam. The server never did
-            // these, so the card never reached the hand (Niduus, 2026-11-16). It goes into the target's next hand, as a
-            // cheat's AddCard puts it: a wizard sees it at the next planning phase, a creature's AI can pick it.
+            // these, so the card never reached the hand. It goes into the target's next hand, as a cheat's AddCard puts
+            // it: a wizard sees it at the next planning phase, a creature's AI can pick it.
             case kSpellEffects.kAddSpellToHand:
             case kSpellEffects.kAddSpellToDeck: {
                 var card = GivenCard(effect);
@@ -426,10 +423,10 @@ internal static class CombatEffectApplicator {
     }
 
     /// <summary>
-    /// kDamagePerTotalPipPower: the game files leave m_effectParam at -1 and put the damage for each pip in m_numRounds
+    /// KDamagePerTotalPipPower: the game files leave m_effectParam at -1 and put the damage for each pip in m_numRounds
     /// ("100 damage per target pip" is m_numRounds 100). The game works the hit out from the target's pips, power pips
     /// counting 2, and draws it from that; with the -1 taken as the damage, the server hit for 0 while the game showed
-    /// the creature killed, so it vanished from its circle and the battle went on (Niduus 2026-10-25, "PHANTOM DEATH").
+    /// the creature killed, so it vanished from its circle and the battle went on.
     /// </summary>
     private static float ApplyDamagePerPipEffect(SpellEffect effect,
                                                  SpellEffect[] charms,
@@ -718,9 +715,8 @@ internal static class CombatEffectApplicator {
     }
 
     // The game works out its own damage number with its diminishing returns, so it can show less than the server
-    // dealt. The caster gets the real amount per enemy in chat (Niduus, 2026-10-23).
-    // The lines are off until a wizard turns them on with `.stats damage` (Niduus, 2026-10-23: "make the power test be
-    // command toggle, have it off for now").
+    // dealt. The caster gets the real amount per enemy in chat. The lines are off until a wizard turns them on with
+    // `.stats damage`.
     internal static readonly System.Collections.Concurrent.ConcurrentDictionary<ulong, byte> DamageLinesOn = new();
 
     private static void TellRealDamage(CombatDuelSubCircle caster, List<string> hits) {
@@ -729,7 +725,7 @@ internal static class CombatEffectApplicator {
             return;
         }
 
-        // One line per enemy, so an AoE lists each one (Niduus: "[enemy name]: dealt [damage]").
+        // One line per enemy, so an AoE lists each one.
         foreach (var hit in hits) {
             caster.ParticipantActor.Tell(new Imcodec.MessageLayer.Generated.EXTENDEDBASE_2_PROTOCOL.MSG_SERVERMESSAGE { Message = hit, Modal = 0 });
         }
@@ -1142,7 +1138,7 @@ internal static class CombatEffectApplicator {
         reducedDamage = CapDamage(target, beforeCap);
 
         // The game works a hit out on its own; when it gets more than this, it shows a creature dying that the server
-        // keeps alive (Niduus, 2026-10-23: Draconians lost their health circle until the next round). Logged to compare.
+        // keeps alive. Logged to compare.
         Logger.Debug("Damage to slot {0}: {1} {2} in, resist {3:P0} (after pierce {4:P0}), flat {5}, {6} after resist{7}, health {8} -> {9}.",
             Logger.Args(target.SlotIndex, damage, damageType, GetPercentDamageReduction(target, damageType), damageReductionPercent,
                 damageReductionFlat, beforeCap, reducedDamage < beforeCap ? $", capped to {reducedDamage}" : "",
@@ -1191,8 +1187,8 @@ internal static class CombatEffectApplicator {
     }
 
     /// <summary>
-    /// A heal aimed at one teammate who is defeated brings them back with the heal, as in the real game (Niduus,
-    /// 2026-10-26: "Healing spells revive a downed wizard in Vanilla"). A heal on a whole side only heals who stands.
+    /// A heal aimed at one teammate who is defeated brings them back with the heal, as in the real game. A heal on a
+    /// whole side only heals who stands.
     /// </summary>
     private static bool RevivesWithHeal(SpellEffect effect, CombatDuelSubCircle caster, CombatDuelSubCircle target)
         => target is { IsAlive: false, Occupied: true } && caster is not null && target.OccupiedTeam == caster.OccupiedTeam
@@ -1245,10 +1241,9 @@ internal static class CombatEffectApplicator {
 
     /// <summary>
     /// Damage, resist, pierce and accuracy stats are all fractions (0.29 for 29%): gear, jewels, pets and creatures alike,
-    /// as the "Stat added" log lines show. This used to read any total above 1.5 as percent and divide it by 100, so
-    /// The One Ring's +300% damage turned 440% into 4% and the server's Tempest did a third of what the game showed
-    /// (Niduus, 2026-10-23: "could it be because it sees the 3rd value?"). Kept as the one place that says what unit
-    /// a stat is in.
+    /// as the "Stat added" log lines show. This used to read any total above 1.5 as percent and divide it by 100, so The
+    /// One Ring's +300% damage turned 440% into 4% and the server's Tempest did a third of what the game showed. Kept as
+    /// the one place that says what unit a stat is in.
     /// </summary>
     internal static float AsFraction(float value)
         => value;
@@ -1262,7 +1257,7 @@ internal static class CombatEffectApplicator {
 
     /// <summary>
     /// The caster's pierce (armor piercing) for a school as a fraction, 0 to 1. Gear, jewels and the Bosses tab give it
-    /// (m_apBonusPercent); before this nothing in battle read it (Niduus, 2026-10-21: "I want specifics covered").
+    /// (m_apBonusPercent); before this nothing in battle read it.
     /// </summary>
     internal static float GetPierce(CombatDuelSubCircle caster, string damageType) {
         var stats = caster.ParticipantGameStats;
@@ -1303,7 +1298,7 @@ internal static class CombatEffectApplicator {
     // Bubbles a player's cheat put up, with the side they help. The game only draws the lookalike bubble at its own size,
     // so a cheat size that also reached the other side made its hits far bigger on the server than the game showed: a
     // 666% global made a boss's Minotaur Death Sun hit for 10,013 where the game drew 921, and a wizard the game showed
-    // standing was found dead next round (Niduus 2026-10-25, "death bug again").
+    // standing was found dead next round.
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SpellEffect, object> s_oneSided = new();
 
     /// <summary>Makes a bubble help only the given side (a player cheat's "to all ally spells" global).</summary>

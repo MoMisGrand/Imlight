@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,14 +28,13 @@ using Imlight.CoreLib.Shared.Behaviors;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form (Niduus, 2026-11-19): a helper bot whose real name is Ahziael. He is called "True Form" so he is never mixed up
-/// with the Ahziael app. He is one more seat of Ultimus's brain (UltimusSeat.TrueForm), so he walks with the one shared route
-/// finder and fights with the shared battle brain, but he never quests: when nobody has him he stands at his spot in The
-/// Commons, by the carousel, and any player may call him (".trueform", "True Form, join me", or a group invite). In a group
-/// he follows the group's head, matches the head's level with his spells, and plays attack, defend or support, picked each
-/// round from how the fight goes, or the one the group asks for. There is one True Form on the server, so he helps one group
-/// at a time. What is kept here is what the battle side, the commands and his director share: his spot, his mode and the
-/// group he is with.
+/// True Form: a helper bot whose real name is Ahziael. He is called "True Form" so he is never mixed up with the Ahziael app.
+/// He is one more seat of Ultimus's brain (UltimusSeat.TrueForm), so he walks with the one shared route finder and fights
+/// with the shared battle brain, but he never quests: when nobody has him he stands at his spot in The Commons, by the
+/// carousel, and any player may call him (".trueform", "True Form, join me", or a group invite). In a group he follows the
+/// group's head, matches the head's level with his spells, and plays attack, defend or support, picked each round from how
+/// the fight goes, or the one the group asks for. There is one True Form on the server, so he helps one group at a time. What
+/// is kept here is what the battle side, the commands and his director share: his spot, his mode and the group he is with.
 /// </summary>
 internal static class TrueForm {
 
@@ -49,7 +48,7 @@ internal static class TrueForm {
         Defend,
         // Heals, cleanses and blades for the team.
         Support,
-        // A funny troll (Niduus, 2026-11-19): hampers his own team on purpose, with moves the game allows.
+        // A funny troll: hampers his own team on purpose, with moves the game allows.
         Evil,
     }
 
@@ -70,8 +69,7 @@ internal static class TrueForm {
 
     /// <summary>
     /// What is left of a player's line once his name, greetings and politeness are taken off ("True Form, can you please
-    /// heal us?" is "heal us"), lower case, so an order reads the same however it is said (Niduus, 2026-11-19: "Bots need
-    /// better obedience to commands and to better identify them and their meaning").
+    /// heal us?" is "heal us"), lower case, so an order reads the same however it is said.
     /// </summary>
     internal static string Order(string text) {
         var t = " " + System.Text.RegularExpressions.Regex.Replace((text ?? "").ToLowerInvariant(), @"[^a-z0-9' ]+", " ") + " ";
@@ -137,14 +135,13 @@ internal static class TrueForm {
     private static readonly System.Collections.Generic.HashSet<string> s_realWords = ["start", "stark", "smack", "heart", "heard", "hears",
         "heals", "dealt", "tanks", "thank", "guards", "shied", "field", "yield", "buffs", "chase", "evils", "attach"];
 
-    // "No damage spells", "don't attack", "without hits": what is said not to do is no order to do it (Niduus, 2026-11-20:
-    // "setup your deck to focus on healing. No damage spells" was read as attack).
+    // "No damage spells", "don't attack", "without hits": what is said not to do is no order to do it.
     private static string WithoutNegations(string words) => System.Text.RegularExpressions.Regex.Replace((words ?? "").Trim().ToLowerInvariant(),
         @"\b(no|not|don'?t|do not|without|never|zero|stop|quit|avoid)\s+(any\s+|more\s+|using\s+|use\s+|casting\s+|cast\s+|the\s+)?[a-z']+(\s+(spells?|cards?|ones?))?", " ").Trim();
 
     // ---------------------------------------------------------------------
-    // What his deck leans on (Niduus, 2026-11-20: "setup your deck to focus on healing. No damage spells", "NO! HEALS ONLY"):
-    // a deck order rebuilds his deck at once (after a battle) and is kept until another one, over bot updates too.
+    // What his deck leans on: a deck order rebuilds his deck at once (after a battle) and is kept until another one, over bot
+    // updates too.
     // ---------------------------------------------------------------------
 
     internal enum DeckFocus { Mixed, Heals, Hits, Shields }
@@ -199,7 +196,7 @@ internal static class TrueForm {
         var deck = Is(@"\b(deck|decks|cards|spells|spell list|kit|pack|packs|packing|bring|carry|load)\b");
         var noHits = Is(@"\b(no|not|without|don'?t|dont|zero|never)\s+(any\s+|use\s+|using\s+|pack\s+|packing\s+|bring\s+|carry\s+|cast\s+|casting\s+|do\s+)?(damage|attack|attacks|attacking|hits?|hitting|dmg|offensive)\b");
         // Heals (and blades) only, however it is said: "heals only", "only blade or heal me", "your job is to only blade or
-        // heal", "blade or heal ONLY", "do not hit at all" (Niduus, 2026-11-20).
+        // heal", "blade or heal ONLY", "do not hit at all".
         var healOnly = Is(@"\b(heals?|healing|blades?|blading)\s+(or|and|&)\s+(heals?|healing|blades?|blading)\s+only\b")
                        || Is(@"\bonly\s+(pack\s+|bring\s+|use\s+|cast\s+|do\s+)?(heals?|healing|blades?|blade)\b(\s+(or|and|&)\s+(heals?|healing|blades?|blade))?")
                        || Is(@"\b(heals?|healing)\s+only\b");
@@ -244,8 +241,7 @@ internal static class TrueForm {
     };
 
     // ---------------------------------------------------------------------
-    // His school (Niduus, 2026-11-19: "Go ice for me", "Go ice and tank for me"; "TF stays natively Myth though, switching
-    // back when he leaves the group"; "STITCH STAYS THE SAME ACROSS THE BOARD")
+    // His school
     // ---------------------------------------------------------------------
 
     /// <summary>The schools he can switch to.</summary>
@@ -268,8 +264,7 @@ internal static class TrueForm {
     }
 
     /// <summary>
-    /// His setups beside his school's own: universal damage, full outgoing healing, full resist (Niduus, 2026-11-19: "make a
-    /// full healing set where it's all outgoing and full tank set where it's full resist").
+    /// His setups beside his school's own: universal damage, full outgoing healing, full resist.
     /// </summary>
     internal enum Setup { Own, Universal, FullHeal, FullTank, FullGlass, Defensive, Immunity }
 
@@ -355,8 +350,7 @@ internal static class TrueForm {
 
     /// <summary>
     /// A school asked for ("go myth") with its build still to pick: balanced, full damage or defensive. The commander has 30
-    /// seconds; then it is balanced (Niduus, 2026-11-20: "alert the commander of the options ... default timeout being
-    /// Balance build. The commander has to give the order within 30s or it defaults").
+    /// seconds; then it is balanced.
     /// </summary>
     internal static volatile SwapAsk BuildPick;
 
@@ -391,8 +385,7 @@ internal static class TrueForm {
 
     /// <summary>
     /// His universal setup: gear, jewels, pet and set bonuses min-maxed on damage (and pierce) to every school, so he hits
-    /// hard with any school's spell (Niduus, 2026-11-19: "a universal setup where he's min-maxed to the brim on Universal
-    /// damage"). "Go universal for me"; back to his own setup after the group.
+    /// hard with any school's spell. "Go universal for me"; back to his own setup after the group.
     /// </summary>
     internal static bool Universal => s_setup == Setup.Universal;
 
@@ -514,8 +507,7 @@ internal static class TrueForm {
     };
 
     /// <summary>
-    /// A warning when the role does not suit the school (Niduus: "Go storm and tank for me" will let him try, but it may not
-    /// always succeed; "Go fire and heal me" wouldn't work too well), else null.
+    /// A warning when the role does not suit the school, else null.
     /// </summary>
     internal static string Misfit(MagicSchool school, Mode? role) => (role, school) switch {
         (Mode.Defend, MagicSchool.Storm or MagicSchool.Fire or MagicSchool.Myth) =>
@@ -532,9 +524,8 @@ internal static class TrueForm {
     // ---------------------------------------------------------------------
 
     /// <summary>
-    /// The head of his group (Niduus, 2026-11-19: "He matches the Head of the group, since there needs to be a group leader for
-    /// him to begin to morph his deck around"): its leader, or when he leads it himself, the highest level player in it.
-    /// 0 when he is in no group with a player.
+    /// The head of his group: its leader, or when he leads it himself, the highest level player in it. 0 when he is in no group
+    /// with a player.
     /// </summary>
     internal static ulong Head() {
         var me = CharId;
@@ -567,8 +558,7 @@ internal static class TrueForm {
     internal static int TopLevel => Math.Max(1, Shared.Character.MagicLevelsConfig.MaxLevel);
 
     /// <summary>
-    /// Dev spells are his only while grouped with a player (Niduus, 2026-11-19: "While in a group with a player will resort to
-    /// using spells that match it's level with dev spells able"), and [TrueForm] DevSpells is on (on unless turned off; live).
+    /// Dev spells are his only while grouped with a player, and [TrueForm] DevSpells is on (on unless turned off; live).
     /// </summary>
     internal static bool DevSpellsNow => WithPlayer && ConfigurationManager.GetValue("TrueForm.DevSpells", true);
 
@@ -586,9 +576,9 @@ internal static class TrueForm {
     internal sealed record Spot(string Zone, float X, float Y, float Z, float Yaw);
 
     /// <summary>
-    /// The Commons, on the wooden deck by the carousel, between Madam Magda and Hilda Brewer (Niduus's screenshot,
-    /// 2026-11-19). The game files place the carousel at (-4918, -592) and Hilda Brewer at (-4427, 1010); the deck's exact
-    /// point is set in the game with ".trueform home" standing on it, and kept in logs/trueform/home.txt.
+    /// The Commons, on the wooden deck by the carousel, between Madam Magda and Hilda Brewer. The game files place the
+    /// carousel at (-4918, -592) and Hilda Brewer at (-4427, 1010); the deck's exact point is set in the game with
+    /// ".trueform home" standing on it, and kept in logs/trueform/home.txt.
     /// </summary>
     internal static readonly Spot DefaultHome = new("WizardCity/WC_Hub", -4640f, -380f, 251f, 0f);
 

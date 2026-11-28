@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,10 @@ using System.Text.Json;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The spiraldb-extra files each update put in the server folder, by every version of them Imlight ever shipped
-/// (Niduus, 2026-10-28: "are modifications made via Ahziael local to ones machine so when the server updates from our
-/// end, their modifications are saved?"). A file that is none of those was changed on this PC, so an update keeps it,
-/// and a shipped file that is gone was deleted on this PC (such as an area deleted on the Customs tab), so an update
-/// does not bring it back. Before the first update with this list, every file counts as shipped.
+/// The spiraldb-extra files each update put in the server folder, by every version of them Imlight ever shipped. A
+/// file that is none of those was changed on this PC, so an update keeps it, and a shipped file that is gone was
+/// deleted on this PC (such as an area deleted on the Customs tab), so an update does not bring it back. Before the
+/// first update with this list, every file counts as shipped.
 /// </summary>
 internal sealed class ShippedExtraFiles {
 

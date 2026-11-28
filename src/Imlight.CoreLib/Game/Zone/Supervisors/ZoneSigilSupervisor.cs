@@ -134,7 +134,7 @@ internal sealed class ZoneSigilSupervisor(Core.Zone zone) : ZoneEntitySupervisor
     private int _addedWhileRunning;
 
     // A dungeon sigil pad or battle circle added or removed while the zone runs; moved ones move themselves
-    // (RenderComponent). Niduus (2026-10-23): battle circles count at once too, no restart.
+    // (RenderComponent). Battle circles count at once too, no restart.
     [MessageHandler(typeof(ZONE_102_PROTOCOL.MSG_ZONEOBJECTSCHANGED))]
     public override void ReceiveZoneObjectsChanged(ZONE_102_PROTOCOL.MSG_ZONEOBJECTSCHANGED message) {
         base.ReceiveZoneObjectsChanged(message);
@@ -169,9 +169,9 @@ internal sealed class ZoneSigilSupervisor(Core.Zone zone) : ZoneEntitySupervisor
     private void ReceiveRequestCombatSigil(ZONE_102_PROTOCOL.MSG_REQUESTCOMBATSIGIL message) {
         var firstParticipantObj = message.StartingParticipants.Values.First();
 
-        // Find the sigil that is closest to the first participant. Forward
-        // the request to that sigil. One that had a battle running already sent it back: the next closest free one
-        // near enough takes it, so a monster touched beside a busy circle still fights (Niduus, 2026-10-27).
+        // Find the sigil that is closest to the first participant. Forward the request to that sigil. One that had
+        // a battle running already sent it back: the next closest free one near enough takes it, so a monster
+        // touched beside a busy circle still fights.
         var busy = message.BusySigils;
         var closestSigil = _sigils
             .Where(x => !_pvpSigilObjectIds.ContainsKey(x.Value) && (busy is null || !busy.Contains(x.Value)))

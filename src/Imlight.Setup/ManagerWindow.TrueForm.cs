@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Bots > True Form (Niduus, 2026-11-19: "add TF page in Ahziael"): the helper bot anyone can call. Where he is, who he is
-/// helping and how he plays, his switches ([TrueForm] in Imlight.ini, live), his stats, gear, deck and jewels. The server's
-/// True Form writes status.json, gear.txt and jewels.txt in Server\logs\trueform; this page reads them every 3 seconds.
+/// Bots > True Form: the helper bot anyone can call. Where he is, who he is helping and how he plays, his switches
+/// ([TrueForm] in Imlight.ini, live), his stats, gear, deck and jewels. The server's True Form writes status.json, gear.txt
+/// and jewels.txt in Server\logs\trueform; this page reads them every 3 seconds.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -56,9 +56,7 @@ internal sealed partial class ManagerWindow {
     private readonly WizardSheet _tfSheet = new("True Form is not playing right now. Once he is, his stats, gear, deck and spells show here.") { Compact = true };
     private readonly DispatcherTimer _tfTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private bool _showingTrueForm;
-    // Stats, gear, jewels and deck are read when the page opens, on "Refresh now", or every tick with live updates on
-    // (Niduus, 2026-11-20: "have TF page update dynamically as changes are made to stats and deck" / "Also to be turned
-    // off by default").
+    // Stats, gear, jewels and deck are read when the page opens, on "Refresh now", or every tick with live updates on.
     private bool _tfWasVisible;
     private bool _tfReadNow = true;
     private string _tfSheetText = "";

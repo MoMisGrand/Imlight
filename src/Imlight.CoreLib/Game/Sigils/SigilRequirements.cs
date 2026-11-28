@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,9 +30,8 @@ namespace Imlight.CoreLib.Game.Sigils;
 /// Reads a dungeon sigil's requirements (MinigameSigilInfo.m_requirements, from the zone file) against what the server
 /// can ever make true. The zone files name the game's own quests, steps and registry entries; many quests were rebuilt
 /// from guides under names of their own or were never captured, and nothing on the server sets most "QT-" entries, so a
-/// pad waiting for one could never open (Niduus 2026-10-28: Galvanost Tower waits for "QT-WC-ST04-C01-004", which no
-/// quest of the server sets). Each requirement the server cannot make true counts as met; the rest are checked as the
-/// game checks them (left to right, each NOT on its own item, as RequirementDispatcher folds them).
+/// pad waiting for one could never open. Each requirement the server cannot make true counts as met; the rest are
+/// checked as the game checks them (left to right, each NOT on its own item, as RequirementDispatcher folds them).
 /// </summary>
 internal static class SigilRequirements {
 

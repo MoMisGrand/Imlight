@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Two things on the Ultimus pages (Niduus, 2026-11-15, "all"): the time he lost being stuck this week, next to last
-/// week's, so it can be seen going down; and the ways that open only with a quest step (read ahead from the game's zone
-/// files by the server, logs\bots\gates-ahead.txt), next to Read-ahead on the Ultimus Issues tab.
+/// Two things on the Ultimus pages: the time he lost being stuck this week, next to last week's, so it can be seen
+/// going down; and the ways that open only with a quest step (read ahead from the game's zone files by the server,
+/// logs\bots\gates-ahead.txt), next to Read-ahead on the Ultimus Issues tab.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -41,7 +41,7 @@ internal sealed partial class ManagerWindow {
     private readonly StackPanel _ultGateRows = new() { Spacing = 4 };
     private string _ultGatesAll = "";
 
-    // The last 14 days of stuck time as a line (Niduus, 2026-11-15, "all"): one point a day, minutes up the side.
+    // The last 14 days of stuck time as a line: one point a day, minutes up the side.
     private readonly Canvas _ultStuckChart = new() { Height = 128, MinWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
     private const double CHART_WIDTH = 420, CHART_HEIGHT = 80, CHART_LEFT = 40;
     private DateTime _ultGatesRead = DateTime.MinValue;
@@ -207,7 +207,7 @@ internal sealed partial class ManagerWindow {
         }
     }
 
-    // Quest people not where the quest says (Niduus, 2026-11-15, "all"): written by Ultimus and the Quest Team to
+    // Quest people not where the quest says: written by Ultimus and the Quest Team to
     // logs\bots\people-missing.txt when a step's person is not in the area the step names.
     private readonly TextBlock _ultPeople = new() { TextWrapping = TextWrapping.Wrap };
     private string _ultPeopleAll = "";
@@ -289,7 +289,7 @@ internal sealed partial class ManagerWindow {
     }
 
     // One row per locked way: where it is, where it leads, the quest that opens it, and a button that sends your own
-    // wizard to that area (.tp, Niduus, 2026-11-15) to look at it.
+    // wizard to that area (.tp) to look at it.
     private const int MOST_GATE_ROWS = 300;
 
     private void ShowGateRows(string text) {

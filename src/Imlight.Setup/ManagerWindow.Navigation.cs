@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,10 +34,8 @@ using Avalonia.VisualTree;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The menu along the top and the Home page (Niduus, 2026-10-25: "Clean this up to be more organize ... a new home tab page where
-/// these existing tabs become sub tabs"). The menu under the header holds a few pages (Niduus, 2026-10-26, mockup L: it
-/// was a side bar); each page holds the old tabs as a second row of tabs. Every tab keeps its name as its Tag, so SelectTab("Spells") still finds it. Home greets, runs the server, and
-/// searches everything at once.
+/// The menu along the top and the Home page. The menu under the header holds a few pages; each page holds the old tabs as a second row of tabs. Every tab keeps its name as its Tag, so
+/// SelectTab("Spells") still finds it. Home greets, runs the server, and searches everything at once.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -56,80 +54,73 @@ internal sealed partial class ManagerWindow {
 #else
     [
         ("Play", "play", "Play and chat commands",
-            // Niduus, 2026-11-11: the game overlay and its designer.
+            // The game overlay and its designer.
             "Play Wizard101, design the game overlay, and find every chat command.", ["Play", OVERLAY, "Commands"]),
-        // Niduus, 2026-10-26: "Try to keep all relevant tabs together": your quests, the story's quest tree and the quest
-        // editor sit on one page.
+        // Your quests, the story's quest tree and the quest editor sit on one page.
         ("Quests", "flag", "Quests, story, editor",
             "Follow your wizard's quests, see every world's main story in order, and change any quest or make your own.",
-            // Niduus, 2026-10-27: a main quest testing list, story order, start to finish.
+            // A main quest testing list, story order, start to finish.
             ["My Quests", "Quests", "Spell Quests", "Quest Tree", "Quest Editor"]),
-        // Niduus, 2026-10-29: "help guide the player softly to the stage they want to be in": catch up to a level or a
-        // world with the quests' real rewards, and the best gear for your level with where to get it.
+        // Catch up to a level or a world with the quests' real rewards, and the best gear for your level with where to
+        // get it.
         ("Progress", "bolt", "Fast forward, best gear, spells",
             "Bring a wizard up to a level or a world with the quests' real rewards, find the best gear for your level and where to get it, collect the spells you should have, unlearn the ones you don't want, and give yourself Monstrology cards.",
             ["Fast Forward", "Best Gear", "Collect Spells", "Unlearn Spells", "Monstrology"]),
-        // Niduus, 2026-10-25: "move Bosses to Database". Niduus, 2026-10-30: "make it less confusing and more organized":
-        // what you look up for your wizard first (spells, gear, items), then the house, places and pets, then the rest.
+        // What you look up for your wizard first (spells, gear, items), then the house, places and pets, then the rest.
         ("Database", "search", "IDs, spells, gear, bosses",
             "Everything in the game, ready to search: a wiki page for every creature, spell and item, IDs, spell cards, gear, reagents, jewels, snacks and every other item, house items, badges, recipes, vendors and trainers, pet talents, bosses, and every line of text.",
             ["Wiki", "Lookup", "Locations", "Spells", "Gear", "Items", "Furniture", "Badges", "Recipes", "Vendors", "Pet Talents", "Pet Derby", "Bosses", "Phrases"]),
         ("Create", "puzzle", "Customs, cheats, announcements",
             "Build your own creatures and areas and share them, make cheats for yourself, test the bosses' cheats, and word what the server announces.",
-            // Niduus, 2026-10-28: "Make BOSS TEST in the exe": the bosses with cheats to test, beside the cheat editor.
-            // Niduus, 2026-10-29: every custom can be exported and imported for sharing (Share, beside Customs).
+            // The bosses with cheats to test, beside the cheat editor. Every custom can be exported and imported for
+            // sharing (Share, beside Customs).
             ["Customs", "Share", "Player Cheats", "Announcements"]),
-        // Niduus, 2026-10-30: the Server tab held a pile of cards that change how the game plays; they get a page of their own.
+        // The Server tab held a pile of cards that change how the game plays; they get a page of their own.
         ("Game Rules", "dice", "Modes, battles, events, shops",
             "Change how the game plays on your server: game modes and spell trainers, battle and world switches, what is turned on or off, how long spell animations wait, events, and the shops and codes.",
-            // Niduus, 2026-10-31: any NPC, creature, zone or world, the game's own or a custom, can be turned off and on.
-            // Niduus, 2026-11-02: every spell's animation time in detail, and times of your own.
-            // Niduus, 2026-11-04: what each NPC gives (quests, shop items, treasure cards, spells), each with a switch.
-            // Niduus, 2026-11-04: which rooms of dungeons, towers and instances can be teleported into.
+            // Any NPC, creature, zone or world, the game's own or a custom, can be turned off and on. Every spell's
+            // animation time in detail, and times of your own. What each NPC gives (quests, shop items, treasure cards,
+            // spells), each with a switch. Which rooms of dungeons, towers and instances can be teleported into.
             ["Game Modes", "Battles and World", "On and Off", "What NPCs Give", "Teleport Rooms", "Animations", "Events", "Shops and Codes"]),
-        // Niduus, 2026-11-19: "Allow for the bots to be a unified category with sub pages": Ultimus, the TCO7, the Quest Team
-        // and the street Bot Players on one page of the side bar, each a part of its own there (s_groupParts).
-        // Before: Niduus, 2026-11-12 (Quest Team, ManagerWindow.QuestTeam.cs; Ultimus, ManagerWindow.Ultimus.cs) and
+        // Ultimus, the TCO7, the Quest Team and the street Bot Players on one page of the side bar, each a part of its own
+        // there (s_groupParts). Before: (Quest Team, ManagerWindow.QuestTeam.cs; Ultimus, ManagerWindow.Ultimus.cs) and
         // 2026-11-16 (TCO7, ManagerWindow.Tco7.cs) had a page each.
         (BOTS, "users", "Ultimus, TCO7, street bots",
             "Every wizard the server plays by itself: Ultimus the Solo Quester, the seven of the TCO7, " +
             "and the Bot Players who fill the streets.",
             [.. BotParts.SelectMany(p => p.Tabs)]),
-        // Niduus, 2026-11-19: "Create a new tab in Ahziael called "Hive mind" ... tells the user how the bots complete each
-        // task" (ManagerWindow.HiveMind.cs).
+        // Hive mind"... Tells the user how the bots complete each task" (ManagerWindow.HiveMind.cs).
         ("Hive mind", "hive", "How the bots do it",
             "How the bots get each quest done: pages from the Hive mind folder on GitHub, and what this server's bots did, collected when the server starts.",
             [HIVE_MIND_TAB]),
         ("Server", "server", "Start, settings, accounts, logs",
             "Run the server and set it up: start and stop, every setting, who can log in, logs, game files, and Ahziael itself.",
-            // Niduus, 2026-10-30: Ahziael on a server hosted on another PC, for its admins.
-            // Niduus, 2026-10-31: players take their account from one server to another (Account Transfer).
-            // Niduus, 2026-11-09: an overview of who is online, on what character, at what location.
+            // Ahziael on a server hosted on another PC, for its admins. Players take their account from one
+            // server to another (Account Transfer). An overview of who is online, on what character, at
+            // what location.
             [OVERVIEW, "Server", "Settings", "Accounts", "Logs", "Game Files", Edition.NAME, "Remote", "Account Transfer"]),
         ("Help", "info", "Guides, what's new, credits",
             "Step-by-step guides for everything, what changed in each version, and who made it all.",
-            // Niduus, 2026-11-09: "add credits to Ahziael".
             ["Guides", WHATS_NEW, CREDITS]),
     ];
 #endif
 
     private const string BOTS = "Bots";
 
-    /// <summary>The parts of the Bots page in the side bar: a heading each that opens its tabs (Niduus, 2026-11-19).</summary>
+    /// <summary>The parts of the Bots page in the side bar: a heading each that opens its tabs.</summary>
     private static (string Name, string Icon, string[] Tabs)[] BotParts => [
         ("Ultimus", "user", [ULTIMUS_TAB, ULTIMUS_ISSUES_TAB, ULTIMUS_LOGS_TAB, ULTIMUS_AI_TAB]),
         ("TCO7", "users", Tco7TabNames),
-        // Niduus, 2026-11-20: "a Sub Menu in Ahziael for them to do what I already do with Ahziael, True Form and TCO7".
-        // Niduus, 2026-11-23: "[Ahziael] remove QT and Family": the Kitharas Family and the Quest Team are out of Ahziael.
+        // The Kitharas Family and the Quest Team are out of Ahziael.
 #if HELLHOUND
         ("Kitharas Family", "users", KitharasTabNames),
         ("Quest Team", "users", [QUEST_TEAM_TAB, QUEST_TEAM_WIZARDS_TAB, QUEST_TEAM_ISSUES_TAB, QUEST_TEAM_LOGS_TAB]),
 #endif
         ("True Form", "user", [TRUE_FORM_TAB]),
-        // Niduus, 2026-11-22: "Panel in the EXE, same as the other contenders in the exact same way" (ManagerWindow.Zoom.cs).
+        // (ManagerWindow.Zoom.cs).
         ("Zoom", "user", ZoomTabNames),
         ("Street bots", "users", [STREET_BOTS_TAB]),
-        // Niduus, 2026-11-19: the bots update on their own, without a new Ahziael (ManagerWindow.BotUpdates.cs).
+        // The bots update on their own, without a new Ahziael (ManagerWindow.BotUpdates.cs).
         ("Bot updates", "download", [BOT_UPDATES_TAB]),
     ];
 
@@ -147,7 +138,7 @@ internal sealed partial class ManagerWindow {
         Watermark = "Search everything: pages, settings, commands, items, spells, creatures, zones and quests",
     };
     private readonly StackPanel _homeResults = new() { Spacing = 6 };
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's, and results when the box is empty.
+    // every search with filters like the Gear tab's, and results when the box is empty.
     private const string HOME_PAGES = "Pages";
     private const string HOME_SETTINGS = "Settings";
     private static readonly string[] s_homeLookIn = [Lookup.EVERYTHING, HOME_PAGES, HOME_SETTINGS, .. Lookup.KINDS.Skip(1)];
@@ -245,8 +236,8 @@ internal sealed partial class ManagerWindow {
     // Jump to (in the header, on every page)
     // ---------------------------------------------------------------------
 
-    // Niduus, 2026-10-30: "Some of the UI is confusing to navigate": a box at the top of every page. Niduus, 2026-11-09
-    // (mockup "Search 2"): it opens the search window (ManagerWindow.SearchWindow.cs), which finds everything.
+    // A box at the top of every page. (mockup "Search 2"): it opens the search window (ManagerWindow.SearchWindow.cs),
+    // which finds everything.
     private readonly TextBox _jumpBox = new() { Watermark = "Search everything (Ctrl+K)", Width = 300, VerticalAlignment = VerticalAlignment.Center };
 
     private Control JumpBox() {

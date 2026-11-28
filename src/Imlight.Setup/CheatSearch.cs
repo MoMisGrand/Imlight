@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,9 @@ using System.Text.RegularExpressions;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The searches of the cheat editor and the Bosses tab (Niduus, 2026-10-25: "Expand on existing cheats and search
-/// methods"): words that mean the same (a jinx is a trap, a curse a weakness), names typed partly or with a slip
-/// ("Krakon", "supnova"), and filters typed in the box: world:Darkmoor, zone:DM_, has:cheats, uses:Supernova,
-/// school:Fire, kind:trap, pips:4 or pips:4-6.
+/// The searches of the cheat editor and the Bosses tab: words that mean the same (a jinx is a trap, a curse a
+/// weakness), names typed partly or with a slip ("Krakon", "supnova"), and filters typed in the box:
+/// world:Darkmoor, zone:DM_, has:cheats, uses:Supernova, school:Fire, kind:trap, pips:4 or pips:4-6.
 /// </summary>
 internal static partial class CheatSearch {
 

@@ -304,8 +304,8 @@ internal class InventoryService(SessionActor sessionActor) : MessageService(sess
             var treasureCardTemplateId = SpellFactory.GetTemplateIdByHash(sellItemHash);
             if (treasureCardTemplateId != 0
                 && CoreObjectFactory.GetCoreTemplate(treasureCardTemplateId) is SpellTemplate spellTemplate) {
-                // All copies come out of the book first and are saved once, so a big quick sell answers right away
-                // (Niduus, 2026-10-28).
+                // All copies come out of the book first and are saved once, so a big quick sell answers right
+                // away.
                 var removed = 0;
                 while (removed < quickSellItem.m_quantity && wizard.SpellbookBehavior.RemoveTreasureCard(treasureCardTemplateId)) {
                     removed++;
@@ -461,7 +461,7 @@ internal class InventoryService(SessionActor sessionActor) : MessageService(sess
             }
 
             // A No Shatter jewel goes back to the backpack; any other jewel shatters on the way out unless
-            // [Jewels] KeepShatteredJewels is on (Niduus, 2026-10-20).
+            // [Jewels] KeepShatteredJewels is on.
             var jewelTemplateId = JewelSockets.Unsocket(item, message.SocketNumber);
             var noShatter = JewelSockets.IsNoShatter(CoreObjectFactory.GetCoreTemplate(jewelTemplateId) as WizItemTemplate);
             if (jewelTemplateId == 0) {

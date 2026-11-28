@@ -1,5 +1,4 @@
-# Publish live patch (Niduus, 2026-11-20: "have Imlight hotload changes/fixes from the repo instead of rebuilding each time
-# ... so we can put out patches more quietly instead of SERVER RESTART"; he picked "Yes, build all three steps").
+# Publish live patch.
 #
 # It publishes the server's own code (src/Imlight.CoreLib) at this commit as release live-v<next number> with
 # live-patch.zip attached. A server built with Ahziael's "Live patches" switch on (off by default) looks for one every

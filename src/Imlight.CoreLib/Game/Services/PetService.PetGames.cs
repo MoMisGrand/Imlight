@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,12 +19,10 @@
  * PET SERVICE: PET GAMES YOU PLAY
  * ========================================================================
  *
- * PURPOSE:
- * The Play button of the pet game kiosks (Niduus, 2026-10-24: "Pet games you actually play", instead of
- * only skipping them). The kiosk's MSG_PETGAMEJOIN sends the player to the game's room
- * (PetGameZones); there the game is opened the way the hatch window is (MSG_PETGAMEINIT, the game's
- * MSG_PETGAMEREADY, MSG_PETGAMESTART), played, and ended with MSG_PETGAMEEND and the same results
- * and feed window as a skip. Closing the window sends the player back to the kiosk.
+ * PURPOSE: The Play button of the pet game kiosks. The kiosk's MSG_PETGAMEJOIN sends the player to the
+ * game's room (PetGameZones); there the game is opened the way the hatch window is (MSG_PETGAMEINIT,
+ * the game's MSG_PETGAMEREADY, MSG_PETGAMESTART), played, and ended with MSG_PETGAMEEND and the same
+ * results and feed window as a skip. Closing the window sends the player back to the kiosk.
  *
  * USAGE EXAMPLE:
  * Part of PetService; the kiosk's Play button comes to ReceivePetGameJoin.

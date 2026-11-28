@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -42,8 +42,8 @@ public static class ServerHealth {
     private static int s_lastGen0, s_lastGen1, s_lastGen2;
     private static TimeSpan s_lastQuietLog = TimeSpan.Zero;
 
-    // The speed line (Niduus, 2026-11-20): every 10 minutes, the server's average CPU and how long path finding takes, with
-    // how the server was built ("patchable" for Live patches, else "fast"), so both builds can be compared on one PC.
+    // The speed line: every 10 minutes, the server's average CPU and how long path finding takes, with how the server was
+    // built ("patchable" for Live patches, else "fast"), so both builds can be compared on one PC.
     private static readonly TimeSpan s_speedInterval = TimeSpan.FromMinutes(10);
     private static readonly Stopwatch s_sinceSpeed = Stopwatch.StartNew();
     private static TimeSpan s_speedCpu;

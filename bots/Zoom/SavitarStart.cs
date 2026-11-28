@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Savitar, the second quest scout (Niduus, 2026-11-22: "This bot will quest ahead of Ultimus to do exactly what zoom does
-/// until Zoom catches up. Savitar is to be fire"). He plays exactly as Zoom does (bots/Zoom); what is his own is here:
+/// Savitar, the second quest scout. He plays exactly as Zoom does (bots/Zoom); what is his own is here:
 /// - He starts where Ultimus is: the first time he is made, Ultimus's finished quests (the quest registry) and the quests
 ///   Ultimus holds, with each step as far as Ultimus has it, are copied to him (logs/savitar/started-from-ultimus.txt says
 ///   when and what). From there he scouts what Ultimus meets next.

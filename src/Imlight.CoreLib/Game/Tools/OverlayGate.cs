@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,8 +29,7 @@ using Imlight.CoreLib.WizardData;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The Ahziael overlay check (Niduus, 2026-11-11: "Have the Server be given an option to have this as a requirement for
-/// entry, if client doesn't, kick that client from connection. Have this as a toggle (Off default)").
+/// The Ahziael overlay check.
 ///
 /// Ahziael draws its overlay over each Wizard101 window on the player's PC, and while it does it keeps one connection
 /// open to this server's Remote Admin port (op "overlay"), saying every few seconds how many game windows it is drawing
@@ -116,11 +115,9 @@ public static class OverlayGate {
     public static int OpenCount => s_links.Count;
 
     /// <summary>
-    /// The plain address of "1.2.3.4", "1.2.3.4:5678", "[::ffff:1.2.3.4]:5678" or "::1", as both sides write it:
-    /// IPv4 for an IPv4 address dressed as IPv6, and every loopback address as 127.0.0.1. So is any address of this PC
-    /// itself: a game on the server's own PC can reach it by a LAN or VPN address (Niduus, 2026-11-12: his game came in
-    /// by his Tailscale address 100.x while Ahziael's overlay came by 127.0.0.1, so the two never matched and the
-    /// minimap only said "Log in to the game").
+    /// The plain address of "1.2.3.4", "1.2.3.4:5678", "[::ffff:1.2.3.4]:5678" or "::1", as both sides write it: IPv4
+    /// for an IPv4 address dressed as IPv6, and every loopback address as 127.0.0.1. So is any address of this PC
+    /// itself: a game on the server's own PC can reach it by a LAN or VPN address.
     /// </summary>
     public static string Normalize(string text) {
         text = (text ?? "").Trim();
@@ -173,10 +170,9 @@ public static class OverlayGate {
     // ---------------------------------------------------------------------
 
     /// <summary>
-    /// The texts and boxes the host made for everyone who plays here (Niduus, 2026-11-11: "create 2 seperate sections in
-    /// the UI overlay: Server and Client ... Server always loads first and positions itself first"). Ahziael's
-    /// Play &gt; Overlay &gt; Server saves it to spiraldb-extra/Customs/ServerOverlay.json; it goes to each overlay over the
-    /// link, as data only (the overlay checks every value before drawing it).
+    /// The texts and boxes the host made for everyone who plays here. Ahziael's Play &gt; Overlay &gt; Server saves it to
+    /// spiraldb-extra/Customs/ServerOverlay.json; it goes to each overlay over the link, as data only (the overlay checks
+    /// every value before drawing it).
     /// </summary>
     public const string SERVER_DESIGN_FILE = "ServerOverlay.json";
 

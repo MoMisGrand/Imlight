@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,9 +32,8 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The boss and custom editor as sections with an icon each (Niduus, 2026-10-22): Identity, Stats, Deck, Drops, Forms
-/// Rewards and Cheats, with a row of chips at the top to jump to one. Forms show only for a custom, the only kind of
-/// file that has them.
+/// The boss and custom editor as sections with an icon each: Identity, Stats, Deck, Drops, Forms Rewards and Cheats,
+/// with a row of chips at the top to jump to one. Forms show only for a custom, the only kind of file that has them.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

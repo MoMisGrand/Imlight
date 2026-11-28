@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,9 +21,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Shared.Resources;
 
 /// <summary>
-/// Reads Imlight.ini again whenever it is saved, by hand or from the Manager, so its settings apply without a restart
-/// (Niduus, 2026-10-25: "I want ALL configs to happen dynamically"). Ports, paths, logging, the locale and the database
-/// are only read at startup. The Manager looks for the line below in this dll to know the server reloads by itself.
+/// Reads Imlight.ini again whenever it is saved, by hand or from the Manager, so its settings apply without a restart.
+/// Ports, paths, logging, the locale and the database are only read at startup. The Manager looks for the line below in
+/// this dll to know the server reloads by itself.
 /// </summary>
 public static class LiveSettings {
 

@@ -1,11 +1,10 @@
 /*
- * Afterlife (Niduus, 2026-10-21): a kAfterlife effect waits on its target, and when the target is defeated its effects
- * bring them back. Malistaire the Undying's "Mega Taunt - Shadow" gives him one at the start of the battle (100 health),
- * and his "I touch Shadow" cheat then turns him into Haunted Malistaire.
+ * Afterlife: a kAfterlife effect waits on its target, and when the target is defeated its effects bring them back.
+ * Malistaire the Undying's "Mega Taunt - Shadow" gives him one at the start of the battle (100 health), and his "I touch
+ * Shadow" cheat then turns him into Haunted Malistaire.
  *
- * Wizards come back too (Niduus, 2026-10-22: a Guardian Spirit on his friend did not work, so the server had the friend
- * defeated while the game had him standing). A heal of a share of the most health (kHealPercent) counts as well as a
- * flat one, and an afterlife cast on a teammate who is already defeated brings them back at once.
+ * Wizards come back too. A heal of a share of the most health (kHealPercent) counts as well as a flat one, and an
+ * afterlife cast on a teammate who is already defeated brings them back at once.
  *
  * The game does the same on its own while it plays the round (CombatResolver::ProcessDeathPostAllEffects), so the server
  * only keeps its numbers in step: nothing is sent for it.
@@ -37,8 +36,8 @@ public partial class CombatResolver {
 
     // Who an afterlife brought back this round. The game brings them back itself only once the round's effects are done,
     // so a lasting polymorph cast on them in the same round (Malistaire's "I touch Shadow", Afterlife - Malistaire 02)
-    // finds them still defeated there and the look does not change (Niduus, 2026-10-22). The cast is sent first thing
-    // next round instead, before anyone else's, when the game has them standing and swaps the model (CheatCast).
+    // finds them still defeated there and the look does not change. The cast is sent first thing next round instead,
+    // before anyone else's, when the game has them standing and swaps the model (CheatCast).
     private readonly HashSet<CombatDuelSubCircle> _cameBackThisRound = [];
     private readonly Dictionary<CombatDuelSubCircle, (Spell Spell, SpellTemplate Template)> _polymorphReplays = [];
 

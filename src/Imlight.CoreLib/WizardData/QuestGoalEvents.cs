@@ -3,7 +3,7 @@
  * Jade Oni" when you reach the obelisk in Rematch, open a door, start a fight. The zone scripts in the game files wait
  * for those signals, but the quests we have (captured from the live game, or rebuilt from guides) do not carry them,
  * so the boss never appears. spiraldb-extra/QuestGoalEvents.json lists, per quest step, the zone events to send; at
- * boot each one is added to that step's start or completion results (Niduus 2026-10-25).
+ * boot each one is added to that step's start or completion results.
  */
 
 using System;

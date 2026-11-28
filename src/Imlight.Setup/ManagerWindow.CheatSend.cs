@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,10 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Copy, move or link a player cheat to a wizard or an account that already exists (Niduus, 2026-11-19: "in cheats add
-/// ability to move, link and/or copy cheats to an existing wizard/account"). Copy makes a second cheat, of that wizard
-/// (or account) only, to change on its own. Move gives this cheat to that wizard (or account) instead of whoever had it.
-/// Link adds that wizard (or account) to whoever has it, so one cheat is shared and a change to it counts for all of
-/// them. Each writes the cheat's "who gets it" If blocks, as the Who gets this cheat box does.
+/// Copy, move or link a player cheat to a wizard or an account that already exists. Copy makes a second cheat, of that
+/// wizard (or account) only, to change on its own. Move gives this cheat to that wizard (or account) instead of whoever
+/// had it. Link adds that wizard (or account) to whoever has it, so one cheat is shared and a change to it counts for
+/// all of them. Each writes the cheat's "who gets it" If blocks, as the Who gets this cheat box does.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,8 +21,8 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The pet talents players look for, best first (Niduus, 2026-11-19), for any bot's pet: its first five are the pet's
-/// talents and the next one it lacks is its jewel's.
+/// The pet talents players look for, best first, for any bot's pet: its first five are the pet's talents and the next
+/// one it lacks is its jewel's.
 /// <list type="bullet">
 /// <item>Damage: Dealer (school, flat 10), Pain-Giver (6 every school), Giver (6 school), Pain-Bringer (3 every school),
 /// Boon (3 school).</item>
@@ -35,7 +35,7 @@ namespace Imlight.CoreLib.Game.BotShared;
 /// </summary>
 internal static class BotPetTalents {
 
-    /// <summary>Every pet stat (Strength, Intellect, Agility, Will, Power) at this (Niduus: "260 across the board").</summary>
+    /// <summary>Every pet stat (Strength, Intellect, Agility, Will, Power) at this.</summary>
     internal const int PET_STAT = 260;
 
     internal static readonly string[] Stats = ["Strength", "Intellect", "Agility", "Will", "Power"];
@@ -43,7 +43,7 @@ internal static class BotPetTalents {
     /// <summary>The talents for a school's wizard of a style, best first.</summary>
     /// <remarks>
     /// Accuracy or power pips already too high from his gear: the universal accuracy talents (Sniper, Sharp-Eye,
-    /// Sharp-Shot, Keen Eyes) take the school ones' and Pip Boost's places (Niduus, 2026-11-19).
+    /// Sharp-Shot, Keen Eyes) take the school ones' and Pip Boost's places.
     /// </remarks>
     internal static string[] For(string school, BotStyle style = BotStyle.Hitter, bool accuracyFull = false, bool pipsFull = false) {
         // The universal setup (school ""): damage and pierce to every school first, then resist and accuracy to every school.

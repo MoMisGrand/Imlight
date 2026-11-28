@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -85,9 +85,8 @@ internal sealed class BadgeRow {
 }
 
 /// <summary>
-/// The Badges tab (Niduus, 2026-10-28: "Implement more to the Database section"): every badge of the game from the
-/// server's world data, searchable by name, what it is for and where the game's badge list files it, with buttons that
-/// give it, add to its counter, or show it as the wizard's title.
+/// The Badges tab: every badge of the game from the server's world data, searchable by name, what it is for and where
+/// the game's badge list files it, with buttons that give it, add to its counter, or show it as the wizard's title.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

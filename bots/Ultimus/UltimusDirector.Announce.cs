@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,11 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Things Ultimus says on his own (Niduus, 2026-11-14, approved all five): when he leaves for a while, when he is stuck and
-/// asks the way, his big moments (a world done, a level, a tough foe beaten), party mode hellos and goodbyes, and before a
-/// hard fight. Only when someone can hear: a real player in his area (said aloud), or his group mate elsewhere (whispered).
-/// Each kind at most once in 10 minutes, and nothing within 90 seconds of his last such line, so he never spams.
-/// The private-details block applies as to everything he says.
+/// Things Ultimus says on his own: when he leaves for a while, when he is stuck and asks the way, his big moments (a world
+/// done, a level, a tough foe beaten), party mode hellos and goodbyes, and before a hard fight. Only when someone can hear:
+/// a real player in his area (said aloud), or his group mate elsewhere (whispered). Each kind at most once in 10 minutes,
+/// and nothing within 90 seconds of his last such line, so he never spams. The private-details block applies as to
+/// everything he says.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

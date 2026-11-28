@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's teleporter hubs (Niduus, 2026-10-25: "a TP hud of 3 teleporters and to make those sub teleporters
-/// link to the hub"): a ring of three teleporter stones where your wizard stands, like the game's own hub on Colossus
-/// Boulevard, and a street teleporter for each stone out on a street that goes back to the hub. Saved in
-/// spiraldb-extra/Customs/Teleporters.json; the server puts them in the game at once.
+/// The Customs tab's teleporter hubs: a ring of three teleporter stones where your wizard stands, like the game's own
+/// hub on Colossus Boulevard, and a street teleporter for each stone out on a street that goes back to the hub. Saved
+/// in spiraldb-extra/Customs/Teleporters.json; the server puts them in the game at once.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -204,8 +203,7 @@ internal sealed partial class ManagerWindow {
         });
     }
 
-    // A landing spot (Niduus, 2026-10-25: "TP location to avoid getting stuck"): boxes, empty for the automatic spot,
-    // and a button that sets it where the wizard stands.
+    // A landing spot: boxes, empty for the automatic spot, and a button that sets it where the wizard stands.
     private Control LandingEditor(string label, string help, double? x, double? y, double? z, double? yaw,
                                   Action<double?, double?, double?, double?> set, Func<Task> setHere) {
         NumericUpDown Box(double? value, double step, double min = -1_000_000, double max = 1_000_000) => new() {
@@ -279,8 +277,8 @@ internal sealed partial class ManagerWindow {
         return Task.CompletedTask;
     }
 
-    // A stone's place, turn and look, edited in boxes (Niduus, 2026-10-25: "add settings in manager to change their
-    // position, rotations"); Save changes writes them. The turn is shown in degrees and saved as the game's radians.
+    // A stone's place, turn and look, edited in boxes; Save changes writes them. The turn is shown in degrees and
+    // saved as the game's radians.
     private static Control SpotEditor(string label, double x, double y, double z, double yaw, ulong look, (ulong Id, string Label)[] looks,
                                       Action<double, double, double, double> setSpot, Action<ulong> setLook) {
         NumericUpDown Box(double value, double step) => new() {
@@ -409,7 +407,7 @@ internal sealed partial class ManagerWindow {
         return Task.CompletedTask;
     }
 
-    // Niduus (2026-10-25): "the sort": a stone's street moves up or down the hub's list.
+    // A stone's street moves up or down the hub's list.
     private Task MoveStoneInOrderAsync(TeleporterHub hub, int index, int by) {
         var to = index + by;
         if (to < 0 || to >= hub.Pads.Count) {

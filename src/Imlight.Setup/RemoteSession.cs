@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -78,11 +78,11 @@ internal static class RemoteServers {
 }
 
 /// <summary>
-/// Ahziael managing an Imlight server on another PC (Niduus, 2026-10-30), through that server's Remote Admin
-/// (RemoteAdminServer). The server's data files are kept in step with a copy on this PC, so every page that reads and
-/// writes the server's files works unchanged on that copy: what a page saves goes to the server within a couple of
-/// seconds, and what the server writes comes back. Commands and announcements the pages write go to the server as
-/// requests of their own, so commands run for this admin's own wizards there. While a session is active (Current),
+/// Ahziael managing an Imlight server on another PC, through that server's Remote Admin (RemoteAdminServer). The
+/// server's data files are kept in step with a copy on this PC, so every page that reads and writes the server's
+/// files works unchanged on that copy: what a page saves goes to the server within a couple of seconds, and what the
+/// server writes comes back. Commands and announcements the pages write go to the server as requests of their own, so
+/// commands run for this admin's own wizards there. While a session is active (Current),
 /// InstalledCommands.ServerFolder points at the copy.
 /// </summary>
 internal sealed class RemoteSession : IDisposable {

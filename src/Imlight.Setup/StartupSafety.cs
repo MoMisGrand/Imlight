@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,9 +25,8 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Safety nets for when Ahziael cannot open (Niduus, 2026-11-12, after a player's Ahziael "appears in my taskbar for a
-/// split second and then closes"; versions 0.10.793 and 0.10.794 did that for everyone). Instead of vanishing, Ahziael
-/// writes down why, says so in a plain Windows message box, and offers the newest version or a zip of the logs to send.
+/// Safety nets for when Ahziael cannot open. Instead of vanishing, Ahziael writes down why, says so in a plain Windows
+/// message box, and offers the newest version or a zip of the logs to send.
 /// </summary>
 internal static class StartupSafety {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,10 @@ using System.Text;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Every other message the server sends a player as a [Server Message] chat line or message box (Niduus, 2026-10-26:
-/// "make sure all system notifications from the server are able to be configed and able to be turned on or off
-/// individually or as a category"). The list itself (ServerMessageCatalog.Generated.cs) is written by
-/// tools/server-messages from the server's source. The server matches each message it sends against it just before it
-/// goes out (ServerMessages.cs), so these need no change where they are sent. Settings share announcements.json with the
-/// Announcements lines. This file is shared by the server and the app.
+/// Every other message the server sends a player as a [Server Message] chat line or message box. The list itself
+/// (ServerMessageCatalog.Generated.cs) is written by tools/server-messages from the server's source. The server matches
+/// each message it sends against it just before it goes out (ServerMessages.cs), so these need no change where they are
+/// sent. Settings share announcements.json with the Announcements lines. This file is shared by the server and the app.
 /// </summary>
 internal static partial class ServerMessageCatalog {
 

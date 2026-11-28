@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,10 +23,9 @@ using Avalonia.Media;
 namespace Imlight.Setup.Blocks;
 
 /// <summary>
-/// A coloured group of blocks (Niduus, 2026-11-19: "Get more in detail with cheat blocks so it's more than just 4 blocks";
-/// he picked "Split into ~12 colored kinds"). The four kinds (When, Passive, If, Do) still say where a block goes in a
-/// cheat; a group only says what it is about, with its own colour and its own heading in the palette, so the 90 Do blocks
-/// are no longer one long purple list.
+/// A coloured group of blocks. The four kinds (When, Passive, If, Do) still say where a block goes in a cheat; a group
+/// only says what it is about, with its own colour and its own heading in the palette, so the 90 Do blocks are no longer
+/// one long purple list.
 /// </summary>
 internal sealed record BlockGroup(string Key, BlockKind Kind, string Title, string Legend, IBrush Fill, IBrush Edge) {
 

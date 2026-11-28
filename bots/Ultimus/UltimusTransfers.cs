@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,11 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Every zone transfer of the story's areas, read from the game's own zone files (Niduus, 2026-11-14: "Give Ultimus all the
-/// data for expected zone transfers locations. (XYZ)"): each walk-through exit's trigger spot (x, y, z of its volume), where
-/// it leads, and the spot it lands on in that area (the named spot of the area's location list, x, y, z). Ultimus walks to
-/// the true trigger spot, and after each zone change checks that he landed where the book says (predict, then check).
-/// The book is written to logs/ultimus/zone-transfers.json (read again at each server start, built again after 3 days).
-/// Read-only: nothing in the game's files is changed.
+/// Every zone transfer of the story's areas, read from the game's own zone files: each walk-through exit's trigger spot (x,
+/// y, z of its volume), where it leads, and the spot it lands on in that area (the named spot of the area's location list,
+/// x, y, z). Ultimus walks to the true trigger spot, and after each zone change checks that he landed where the book says
+/// (predict, then check). The book is written to logs/ultimus/zone-transfers.json (read again at each server start, built
+/// again after 3 days). Read-only: nothing in the game's files is changed.
 /// </summary>
 internal static class UltimusTransfers {
 

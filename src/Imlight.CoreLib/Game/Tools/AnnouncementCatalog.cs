@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,10 @@ internal sealed record AnnouncementLine(string Key, string Group, string Name, s
     (string Field, string Means)[] Fields);
 
 /// <summary>
-/// Every line the server announces (Niduus, 2026-10-25: "In the manager, if anything causes an announcement, I want it
-/// all under an Announcement tab so I can adjust what it says"). The Manager's Announcements tab lists these and writes
-/// the changed words to announcements.json next to the server; the server reads that again within a second
-/// (Announcements.cs), so a change shows the next time the line is sent. This file is shared by the server and the app.
-/// Battle cheat announcements are not here: their words live in each cheat.
+/// Every line the server announces. The Manager's Announcements tab lists these and writes the changed words to
+/// announcements.json next to the server; the server reads that again within a second (Announcements.cs), so a change
+/// shows the next time the line is sent. This file is shared by the server and the app. Battle cheat announcements are
+/// not here: their words live in each cheat.
 /// </summary>
 internal static class AnnouncementCatalog {
 
@@ -138,7 +137,7 @@ internal static class AnnouncementCatalog {
         new("manager.chat", "Your announcements", "Chat line", "Everyone online, when you send an announcement with Chat line. A cheat's \"announce\" block as a chat line uses it too.",
             "Announcement: {text}", [("{text}", "what you typed")]),
 
-        // Teleport to a friend (Niduus, 2026-10-26: "should state \"Your friend is busy right now. [reason]\"")
+        // Teleport to a friend
         new("friend.busy", "Teleport to a friend", "Friend is busy (box)",
             "A player who tries to teleport to a friend or group mate who cannot be reached, in a box with an OK button.",
             "Your friend is busy right now. {reason}", [("{reason}", "one of the reason lines below")]),
@@ -163,7 +162,7 @@ internal static class AnnouncementCatalog {
         new("friend.busy.realm", "Teleport to a friend", "Reason: other realm", "Put in place of {reason} when a group mate is in another realm.",
             "They are in another realm.", []),
 
-        // The Bazaar (Niduus, 2026-11-14: "If Bazaar bot is off, interacting with Elik states the Bazaar is disabled")
+        // The Bazaar
         new("bazaar.disabled", "Bazaar", "Bazaar is turned off", "A player who talks to Elik while the Bazaar bot is turned off in Ahziael (in a box).",
             "The Bazaar is disabled.", []),
         new("bazaar.opening", "Bazaar", "Bazaar is opening", "A player at Elik's while the Bazaar bot is still starting (about a minute after someone walks in).",

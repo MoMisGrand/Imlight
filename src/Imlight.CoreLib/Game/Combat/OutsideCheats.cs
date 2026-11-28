@@ -1,6 +1,5 @@
 /*
- * Cheats outside battle (Niduus, 2026-10-29: "expand more on blocks again"; the cheat ideas list's "cheats outside
- * battle"). Two Whens go off with no battle at all:
+ * Cheats outside battle. Two Whens go off with no battle at all:
  *   LogIn       a wizard comes into the game (the first zone after choosing the wizard).
  *   ZoneEnter   a wizard comes into a zone whose name has one of Zone's words (commas between; "" any zone), the
  *               first zone after logging in too.

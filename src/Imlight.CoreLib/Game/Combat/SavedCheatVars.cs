@@ -1,7 +1,6 @@
 /*
- * Cheat variables kept across battles (Niduus, 2026-10-28, the cheat ideas list: "count how many times a player beat this
- * boss and make it stronger each time"). Scope Saved: its own (a wizard's by character id, a creature's by its template,
- * so every one of that creature shares it); SavedAll: one for everyone. Kept in spiraldb-extra/CheatVariables.json:
+ * Cheat variables kept across battles. Scope Saved: its own (a wizard's by character id, a creature's by its template, so
+ * every one of that creature shares it); SavedAll: one for everyone. Kept in spiraldb-extra/CheatVariables.json:
  *   { "w123:wins": 4, "c45678:beaten": 9, "all:raids": 2 }
  */
 using System;

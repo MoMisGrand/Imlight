@@ -1,6 +1,5 @@
 /*
- * Catch-up rewards (Niduus, 2026-10-28: "if a task previously completed by a wizard is altered in a positive regard (More
- * gold, XP, new rewards) they are given that as well"). [Character] QuestCatchUpRewards, on by default, read live.
+ * Catch-up rewards. [Character] QuestCatchUpRewards, on by default, read live.
  *
  * What a quest gives for sure is its reward: the gold, experience and training points of its drop tables that always
  * roll, their items that always drop, the item a pick-one table picks, and the spells it teaches. A game update, the

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// What a player asks a bot to do with them (Niduus, 2026-11-16): "walk me through this quest" (teaching mode) and "help me
-/// fight" / "heal me" / "be my hitter" (group helper), and the words that end it ("thanks, I got it", "stop"). Shared, so
-/// every bot body (Ultimus, the Quest Team, street bots) reads a player's ask the same way. Also a player's quest step in
-/// plain words, read from their own quest book as the game's Quest Tracker shows it.
+/// What a player asks a bot to do with them (teaching mode) and "help me fight" / "heal me" / "be my hitter" (group
+/// helper), and the words that end it ("thanks, I got it", "stop"). Shared, so every bot body (Ultimus, the Quest Team,
+/// street bots) reads a player's ask the same way. Also a player's quest step in plain words, read from their own quest
+/// book as the game's Quest Tracker shows it.
 /// </summary>
 internal static class BotAsks {
 
@@ -139,7 +139,7 @@ internal static class BotAsks {
 
         var step = (row["steps"] as JsonArray ?? []).OfType<JsonObject>().FirstOrDefault();
         // Read safely: a field the tracker sends as an object or list (not a plain value) made every chat line to Ultimus
-        // throw, so he heard nothing a player said, "come here" and teleport asks included (Niduus, 2026-11-16, Big Ben).
+        // throw, so he heard nothing a player said, "come here" and teleport asks included.
         return new QuestNow(Text(row["id"]), Text(row["t"]), Text(step?["s"]), Text(step?["where"]),
             Flag(step?["here"]) ?? Flag(row["here"]) ?? false, Text(row["way"]), Text(row["w"]));
     }

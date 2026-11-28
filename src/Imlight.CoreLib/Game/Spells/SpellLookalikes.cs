@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,8 +39,8 @@ public static class SpellLookalikes {
     private static readonly string[] s_copyWords = ["Fight Specific", "MOB", "Rematch"];
     private static readonly string[] s_notPlayerWords = ["Fight Specific", "Battleground", "ForTesting", "MOB", "Rematch", "Boss", "NPC", "Test", "Rasputin", "Wand"];
 
-    // Wand hits, monster attacks ("NA ..."), pet May Casts (their animation needs a pet: Emulate Life showed nothing as
-    // "Pet - CircleOfThorns", Niduus 2026-10-22) and empty animations are not what a player would expect to see instead.
+    // Wand hits, monster attacks ("NA..."), pet May Casts (their animation needs a pet: Emulate Life showed nothing as
+    // "Pet - CircleOfThorns") and empty animations are not what a player would expect to see instead.
     private static readonly string[] s_notTwinStarts = ["Wand-", "NA ", "Pet - ", "Pet-"];
     private static readonly string[] s_notTwinBases = ["Blank", "RavenwoodCam"];
 

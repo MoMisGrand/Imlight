@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A short break on a stuck step, and Ahziael's "Fixed it" (Niduus, 2026-11-14, "all"). When every fix failed at a step,
-/// he sits down for 2 minutes (no moving, no clicking), then plays on; the step waits 5, 15, then 30 minutes. "Fixed it"
-/// on a broken quest in Ahziael (fixed-request.txt, one quest code per line) clears everything that held that quest back,
-/// its set-aside steps, parked marks, lost-fight counts and filed issues, so he tries it again right away.
+/// A short break on a stuck step, and Ahziael's "Fixed it". When every fix failed at a step, he sits down for 2 minutes
+/// (no moving, no clicking), then plays on; the step waits 5, 15, then 30 minutes. "Fixed it" on a broken quest in
+/// Ahziael (fixed-request.txt, one quest code per line) clears everything that held that quest back, its set-aside steps,
+/// parked marks, lost-fight counts and filed issues, so he tries it again right away.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -98,7 +98,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Retry now (Niduus, 2026-11-14): one parked step tried again at once, without saying it is fixed
+    // Retry now: one parked step tried again at once, without saying it is fixed
     // ---------------------------------------------------------------------
 
     internal const string RETRY_REQUEST = "retry-request.txt";
@@ -134,7 +134,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Tips from players (Niduus, 2026-11-14): what a player tells him while he is stuck is kept with the step
+    // Tips from players: what a player tells him while he is stuck is kept with the step
     // ---------------------------------------------------------------------
 
     private readonly Dictionary<string, List<string>> _tips = [];
@@ -149,7 +149,7 @@ internal sealed partial class UltimusDirectorActor {
         "try ", "near", "next to", "inside", "outside",
     ];
 
-    // Hellos, thanks and battle talk are never tips (Niduus, 2026-11-16: "Welcome back" got "Thanks for the tip!").
+    // Hellos, thanks and battle talk are never tips.
     private static readonly System.Text.RegularExpressions.Regex s_notTip = new(
         @"^\s*(welcome|hi|hey|hello|yo|sup|thanks|thank\s+you|ty|thx|gg|good\s+(job|fight|game)|nice|lol|ok|okay|yes|no|yeah|nope)\b",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);

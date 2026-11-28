@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,14 +26,13 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots stay home (Niduus, 2026-11-22: "I fear that someone may try them on live realm and that's not the mission").
-/// Every bot (Ultimus, the TCO7, the Kitharas Family, True Form, Zoom, the Quest Team, the Bot Players) plays only inside
-/// an Imlight server, through the server's own pretend game (headless sessions, Shared/Networking/Server). None of them has
-/// a network client, a login to a game's login server or a way to reach the official game. This guard keeps it that way
-/// and fails closed: when anything about the place they were started in does not look like Niduus's own Imlight server,
-/// no bot starts, no mini server runs, and the reason is written to the log and to logs/bots/home-guard.txt.
-/// The CI check tools/bots-home-check/check.ps1 stops a change that would give the bots a way out from being merged or
-/// published.
+/// The bots stay home. Every bot (Ultimus, the TCO7, the Kitharas Family, True Form, Zoom, the Quest Team, the Bot Players)
+/// plays only inside an Imlight server, through the server's own pretend game (headless sessions,
+/// Shared/Networking/Server). None of them has a network client, a login to a game's login server or a way to reach the
+/// official game. This guard keeps it that way and fails closed: when anything about the place they were started in does
+/// not look like Niduus's own Imlight server, no bot starts, no mini server runs, and the reason is written to the log and
+/// to logs/bots/home-guard.txt. The CI check tools/bots-home-check/check.ps1 stops a change that would give the bots a way
+/// out from being merged or published.
 /// </summary>
 internal static class BotHomeGuard {
 

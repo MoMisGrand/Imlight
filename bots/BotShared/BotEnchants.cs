@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,8 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// What an enchantment card does to the card it is played on, read from the game's data (Niduus, 2026-11-17: "I want him to
-/// use/buy the strongest, being Vanilla Gargantuan ... he should get more Giants [than Tough]. Maximizing damage because
-/// that's how to win battles. He also has sniper and keen eyes ... the same rule should apply"). Damage first, by its
-/// amount, so the strongest damage enchantment always wins; then pierce, accuracy, and the ones for heals and shields.
+/// What an enchantment card does to the card it is played on, read from the game's data. Damage first, by its amount, so
+/// the strongest damage enchantment always wins; then pierce, accuracy, and the ones for heals and shields.
 /// </summary>
 internal static class BotEnchants {
 

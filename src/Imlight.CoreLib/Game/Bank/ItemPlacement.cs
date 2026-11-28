@@ -19,11 +19,10 @@
  * ITEM PLACEMENT
  * ========================================================================
  *
- * PURPOSE:
- * Finds a place for a new item a player is given (a drop, a reward, a purchase, a gift, an admin command): the
- * backpack, and when that is full the bank, and for a jewel the shared bank. When none has room the item goes in
- * the backpack past its limit rather than being lost (Niduus, 2026-10-28: items disappearing); only a caller that
- * can refuse instead, such as a shop, asks for no room to mean Lost. It also tells the client where the item went.
+ * PURPOSE: Finds a place for a new item a player is given (a drop, a reward, a purchase, a gift, an admin
+ * command): the backpack, and when that is full the bank, and for a jewel the shared bank. When none has room the
+ * item goes in the backpack past its limit rather than being lost; only a caller that can refuse instead, such as
+ * a shop, asks for no room to mean Lost. It also tells the client where the item went.
  *
  * USAGE EXAMPLE:
  * var placement = ItemPlacement.Place(wizard, item);

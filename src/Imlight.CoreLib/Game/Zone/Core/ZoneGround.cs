@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,11 @@
 /*
  * ZONE GROUND
  *
- * The ground of a zone seen from above, for the overlay's minimap (Niduus, 2026-11-12: "I want the street actually
- * mapped out in the minimap"). Read only from collision.bcd in the zone's .wad (the same file ZoneCollision reads):
- * its ground meshes carry a material (Stone, Cobbles, Dirt, Grass, Water...), and its boxes are walls and fences. They
- * are filled into a grid of at most 1024 x 1024 cells, one kind per cell: 0 nothing, 1 path, 2 grass, 3 water, 4 wall.
- * The grid goes to the overlay once per zone, packed as runs. Nothing in the game's files is changed.
+ * The ground of a zone seen from above, for the overlay's minimap. Read only from collision.bcd in the zone's.wad (the
+ * same file ZoneCollision reads): its ground meshes carry a material (Stone, Cobbles, Dirt, Grass, Water...), and its
+ * boxes are walls and fences. They are filled into a grid of at most 1024 x 1024 cells, one kind per cell: 0 nothing,
+ * 1 path, 2 grass, 3 water, 4 wall. The grid goes to the overlay once per zone, packed as runs. Nothing in the game's
+ * files is changed.
  */
 
 using System;
@@ -60,10 +60,9 @@ internal static partial class ZoneGround {
     }
 
     /// <summary>
-    /// A zone's ground as exact shapes (Niduus, 2026-11-12: "Make sure they are fully accurate"): every ground triangle,
-    /// wall and round thing as the game's collision has it, with no grid. Points are whole steps of <c>Unit</c> game
-    /// units from (Left, Bottom). Packed, base64: blocks of a kind (1 path, 2 grass, 3 water, 4 wall, 6 path and 7 grass above water, 8 wooden floors: triangles of six
-    /// 16-bit numbers; 5 round things: circles of three: x, y, radius), each block a kind byte and a 32-bit count.
+    /// A zone's ground as exact shapes: every ground triangle, wall and round thing as the game's collision has it, with no grid. Points are whole steps of <c>Unit</c>
+    /// game units from (Left, Bottom). Packed, base64: blocks of a kind (1 path, 2 grass, 3 water, 4 wall, 6 path and 7 grass above water, 8 wooden floors: triangles
+    /// of six 16-bit numbers; 5 round things: circles of three: x, y, radius), each block a kind byte and a 32-bit count.
     /// </summary>
     internal sealed record Outline(float Left, float Bottom, float Unit, string Data) {
 
@@ -81,12 +80,12 @@ internal static partial class ZoneGround {
     /// <summary>Grass above water, drawn over the water.</summary>
     internal const byte GRASS_OVER = 7;
 
-    /// <summary>Wooden floors: docks, piers, plank bridges and decks, drawn over the ground and water in their own colour
-    /// (Niduus, 2026-11-12: the Commons' little fishing dock came out as a pale blob).</summary>
+    /// <summary>Wooden floors: docks, piers, plank bridges and decks, drawn over the ground and water in their own
+    /// colour.</summary>
     internal const byte WOOD = 8;
 
     /// <summary>All the ground at once, drawn first under the kinds, so no crack between two kinds shows the dark
-    /// background (Niduus, 2026-11-12: "Not missing gaps"). Only sent smoothed.</summary>
+    /// background. Only sent smoothed.</summary>
     internal const byte BASE = 9;
 
     private static readonly ConcurrentDictionary<(string Zone, float Smoothing), Lazy<Outline>> s_outlines = new();
@@ -127,7 +126,7 @@ internal static partial class ZoneGround {
         var triangles = Read(data, out var circles);
 
         // Walls out in the empty sky round the edge of the world (invisible fences, big blocks under the floor) aren't
-        // drawn: only walls that touch ground you can walk on (Niduus, 2026-11-12: grey blocks all round The Zocalo).
+        // drawn: only walls that touch ground you can walk on.
         {
             const float CELL = 250f;
             var ground = new HashSet<(int, int)>();
@@ -166,7 +165,7 @@ internal static partial class ZoneGround {
         }
 
         // A post or pillar standing in a wall or building is part of it: drawn with the wall as one smooth shape, not a
-        // circle bulging out of a block (Niduus, 2026-11-12: "blob textures"). Trees standing free stay round.
+        // circle bulging out of a block. Trees standing free stay round.
         var walls = triangles.Where(t => t.Kind == WALL).ToList();
         if (walls.Count > 0 && circles.Count > 0) {
             var free = new List<Circle>();
@@ -306,9 +305,9 @@ internal static partial class ZoneGround {
 
     // Every ground triangle and wall (two triangles a box) from above, and the round things (trees, posts, pillars).
     /// <param name="forWalking">
-    /// For a server-played wizard's walk (Niduus, 2026-11-13: "bots visually to players go through walls"): a box is
-    /// taken by all eight corners (one turned on its side has its height lying flat), every round post counts whatever
-    /// its category, and the steep faces of solid meshes (a building's sides) are walls too. The maps keep the old reading.
+    /// For a server-played wizard's walk: a box is taken by all eight corners (one turned on its side has its height lying
+    /// flat), every round post counts whatever its category, and the steep faces of solid meshes (a building's sides) are
+    /// walls too. The maps keep the old reading.
     /// </param>
     private static List<Triangle> Read(byte[] data, out List<Circle> circles, bool forWalking = false) {
         var triangles = new List<Triangle>();
@@ -343,8 +342,7 @@ internal static partial class ZoneGround {
             }
 
             var shapeName = Text();
-            // The turn is stored row by row: world x = row 0 . point (Niduus, 2026-11-12: walls and bridges stuck out at
-            // odd angles, turned the wrong way round).
+            // The turn is stored row by row: world x = row 0. point.
             var rot = new float[9];
             for (var r = 0; r < 9; r++) {
                 rot[r] = F();
@@ -353,8 +351,7 @@ internal static partial class ZoneGround {
             var (mx, my) = (F(), F());
             var mz = F();
             var scale = F();
-            // A mesh's points are its own: turned, sized and moved by the shape like a box's corners (Niduus, 2026-11-12:
-            // Unicorn Way's ground came out about 12000 to one side, so the map didn't match the street).
+            // A mesh's points are its own: turned, sized and moved by the shape like a box's corners.
             if (points is not null) {
                 var size = scale is > 0 and < 1000 ? scale : 1f;
                 for (var p = 0; p + 2 < points.Length; p += 3) {
@@ -440,7 +437,7 @@ internal static partial class ZoneGround {
             // Ground meshes (category 2), and the water of lakes and fishing spots (category 64, Water).
             var lake = category == 64 && string.Equals((material ?? "").Trim(), "Water", StringComparison.OrdinalIgnoreCase);
             // A boat's route is a walkable band the boat rides along, not ground: drawn, it made a long stripe round the
-            // sky (Niduus, 2026-11-12: Krokosphinx's dock by the boat to the Oasis didn't match).
+            // sky.
             var route = shapeName.Contains("spline", StringComparison.OrdinalIgnoreCase);
             // A solid mesh's steep faces (a building's sides): walls for a wizard's walk, from its lowest to its highest point.
             if (forWalking && points is not null && !route && category != 2 && !lake) {
@@ -476,7 +473,7 @@ internal static partial class ZoneGround {
                     }
 
                     // A lake's surface lies flat; its steep sides (falls, edges, the walls of a channel) aren't water
-                    // seen from above (Niduus, 2026-11-12: The Zocalo's channels came out as wide blue blocks).
+                    // seen from above.
                     if (lake && !Flat(points, p1, p2, p3)) {
                         continue;
                     }
@@ -489,7 +486,7 @@ internal static partial class ZoneGround {
 
         // Water lies over the ground under it (the Commons' pond has a walkable floor); ground wholly well above the water
         // (a bridge, a dock) goes over the water. A bank slopes down into the water, so its lowest corner is under it and
-        // the water covers it (Niduus, 2026-11-12: tan dashes all along Unicorn Way's river).
+        // the water covers it.
         var waters = triangles.Where(t => t.Kind == WATER).ToList();
         if (waters.Count > 0) {
             for (var i = 0; i < triangles.Count; i++) {

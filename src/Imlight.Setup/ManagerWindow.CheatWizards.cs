@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,8 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The cheat blocks' wizard and account boxes (Niduus, 2026-10-28: "picking their account and having the condition of 'If
-/// wizard is' and have a drop down of the wizard list on said account with school"). The server writes every account and
-/// its wizards to wizard-list.json (the server's WizardList.cs) a little after it starts and when a wizard comes in.
+/// The cheat blocks' wizard and account boxes. The server writes every account and its wizards to wizard-list.json (the
+/// server's WizardList.cs) a little after it starts and when a wizard comes in.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

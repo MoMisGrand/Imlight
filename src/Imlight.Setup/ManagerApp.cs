@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -38,7 +38,7 @@ internal sealed class ManagerApp : Application {
     internal static bool StartServerOnOpen { get; private set; }
 
     /// <summary>
-    /// True when the app closes to restart into an update: the server keeps running through it (Niduus, 2026-10-28).
+    /// True when the app closes to restart into an update: the server keeps running through it.
     /// </summary>
     internal static bool KeepServerRunning { get; set; }
 
@@ -54,8 +54,8 @@ internal sealed class ManagerApp : Application {
 #else
         Console.Title = Edition.NAME;
 #endif
-        // Written down from the very first step, so even a start that fails before the window shows leaves a reason
-        // (Niduus, 2026-11-12: a player's Ahziael flashed in the taskbar and closed, with nothing to go on).
+        // Written down from the very first step, so even a start that fails before the window shows leaves a
+        // reason.
         AppLogs.Start(installFolder);
         ServerManager manager;
         try {

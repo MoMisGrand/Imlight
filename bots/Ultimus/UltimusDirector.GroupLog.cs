@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,13 +30,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What he does in a group, written down closely (Niduus, 2026-11-17: "Implement more checks and to log what he does in a
-/// group, especially with location records. I want to take the wheel so badly and have him follow me but I am not sure
-/// you can scope the difference of it"). While he is grouped, every couple of seconds group-YYYYMMDD.txt (beside his other
-/// notes) gets one line: whether he is FOLLOWING his group leader or making his OWN DECISION, what that is, where he is,
-/// where the leader is, how far apart, who is in a battle, and how much of the guided run is written down. Each switch
-/// between the two, and each check that fails (left behind, in another area, his own way while the leader walks off), also
-/// goes in his main log so it stands out.
+/// What he does in a group, written down closely. While he is grouped, every couple of seconds group-YYYYMMDD.txt (beside
+/// his other notes) gets one line: whether he is FOLLOWING his group leader or making his OWN DECISION, what that is,
+/// where he is, where the leader is, how far apart, who is in a battle, and how much of the guided run is written down.
+/// Each switch between the two, and each check that fails (left behind, in another area, his own way while the leader
+/// walks off), also goes in his main log so it stands out.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -89,8 +87,7 @@ internal sealed partial class UltimusDirectorActor {
             $"GROUP CHECK: doing his own thing ({what}) while {name} walks off",
             $"GROUP CHECK: no longer doing his own thing while {name} walks off");
 
-        // The key moments of the leader's way (Niduus, 2026-11-17: "Key moments. NPC locations, Zone transfers, teleporters,
-        // the works. Point A, B and C with everything up to and between"): each one a line of its own, in both logs.
+        // The key moments of the leader's way: each one a line of its own, in both logs.
         if (mate is not null) {
             KeyMoments(me, mate, name, sameZone);
         }

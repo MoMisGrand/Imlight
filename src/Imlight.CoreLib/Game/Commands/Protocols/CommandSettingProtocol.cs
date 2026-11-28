@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,10 +28,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.setting`: Ahziael's Settings and Game Rules switches from the game's chat (Niduus, 2026-11-04: "implement a majority
-/// of what ahziael can do as commands"). It reads and changes Imlight.ini the way Ahziael does (only keys already in the
-/// file, every comment kept), and the server reads the file again by itself, so a change works at once. Administrators
-/// only. Passwords and keys are never shown, and the sections that hold them can only be changed in Ahziael.
+/// `.setting`: Ahziael's Settings and Game Rules switches from the game's chat. It reads and changes Imlight.ini the way
+/// Ahziael does (only keys already in the file, every comment kept), and the server reads the file again by itself, so a
+/// change works at once. Administrators only. Passwords and keys are never shown, and the sections that hold them can
+/// only be changed in Ahziael.
 /// <list type="bullet">
 /// <item>.settings: the sections.</item>
 /// <item>.setting Battle: the section's settings and values (.setting Battle 2 for the next page).</item>

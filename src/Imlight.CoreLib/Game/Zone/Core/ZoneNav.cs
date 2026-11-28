@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * ZONE NAV
  * ========================================================================
  *
- * PURPOSE:
- * The game's own walk grid of a zone (zone.nav in the zone's .wad, read only): points on open ground, about 480
- * units apart, where creatures and wizards can stand. A teleport that lands on one of them never puts the wizard
- * inside a wall (Niduus 2026-11-02: the Firecat Alley teleporter put him in a wall, unable to move).
+ * PURPOSE: The game's own walk grid of a zone (zone.nav in the zone's.wad, read only): points on open ground,
+ * about 480 units apart, where creatures and wizards can stand. A teleport that lands on one of them never puts
+ * the wizard inside a wall.
  *
  * The file: u16 last index, u16 point count, u16 (unused); per point x, y, z (float) and its u16 index; then a u32
  * edge count and the edges (u16 from, u16 to), which are not needed here.
@@ -91,9 +90,7 @@ internal static class ZoneNav {
     }
 
     // The game's own walk graph of the zone (zone.nav): its points and which point leads to which. The ground grid is
-    // flat and coarse; this graph knows the floors of a tower and the narrow ledges and bridges between them (Niduus,
-    // 2026-11-15, Big Ben's Counterweight East: the way to Sprockets goes round the top floor's west side, down onto a
-    // bridge at height 4200 and across to the middle; the grid showed that ledge as no floor and the bridge not at all).
+    // flat and coarse; this graph knows the floors of a tower and the narrow ledges and bridges between them.
     internal sealed record NavGraph(Vector3[] Nodes, int[][] Next, (Vector2 A, Vector2 B)[] Links);
 
     private static readonly ConcurrentDictionary<string, NavGraph> s_graphs = new(StringComparer.OrdinalIgnoreCase);
@@ -240,9 +237,9 @@ internal static class ZoneNav {
     /// The game's own way between two floors: its first point on the wizard's own floor and its last on the step's (both
     /// heights must be known), so it climbs by the stairs or ramp the walk map shows. Null when there is none. Where the
     /// nearest points on the right floor are a little further off (a wizard standing under a raised door, the stairs a
-    /// way back), they are looked for further out. Niduus's log, 2026-11-17: Cyndr, Garm and Kurrent stood under the
-    /// Oasis's door to the Altar of Kings (at 523) on the ground at 202 for over an hour; the plain way snapped onto the
-    /// door's own point 294 above them and walked straight on.
+    /// way back), they are looked for further out. Cyndr, Garm and Kurrent stood under the Oasis's door to the Altar of
+    /// Kings (at 523) on the ground at 202 for over an hour; the plain way snapped onto the door's own point 294 above
+    /// them and walked straight on.
     /// </summary>
     public static List<Vector3> RouteOnFloors(string zonePath, Vector3 from, Vector3 to)
         => float.IsFinite(from.Z) && float.IsFinite(to.Z) && Graph(zonePath) is { } graph ? Route(graph, from, to, onFloors: true) : null;
@@ -340,9 +337,8 @@ internal static class ZoneNav {
     private const float LAYOUT_CLIMB = 100f;
 
     /// <summary>
-    /// The area laid out for the bots ahead of time (Niduus, 2026-11-15: "have them all layed out for him so he knows
-    /// where"): every floor of the game's own walk map by height with how far it spans, and every stair, ramp or drop
-    /// between floors with both ends. Plain text, one area per file.
+    /// The area laid out for the bots ahead of time: every floor of the game's own walk map by height with how far it
+    /// spans, and every stair, ramp or drop between floors with both ends. Plain text, one area per file.
     /// </summary>
     public static string Layout(string zonePath) => Graph(zonePath) is { } graph ? Layout(zonePath, graph) : string.Empty;
 

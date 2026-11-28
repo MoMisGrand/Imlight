@@ -78,7 +78,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
 
         // An airship flight (Marleybone's blimps to Chelsea Court and the Ironworks) teleports the player off at the end
         // of the trip, and names no destination either: it goes where the ride's own sign goes (RideZones). The players
-        // sat on the blimp after it landed until they clicked the sign (Niduus 2026-11-19: zone transfers not working).
+        // sat on the blimp after it landed until they clicked the sign.
         if (string.IsNullOrEmpty(destinationZone)
             && Imlight.CoreLib.Game.World.RideZones.TryGetTripEnd(context.GetZonePath(), out var tripZone, out var tripLoc)) {
             destinationZone = tripZone;
@@ -150,7 +150,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                 // A dungeon's exit that names none takes the player back to where they were before the dungeon (their
                 // session knows whether this zone is an instance and where that was). Some exits are not called Exit:
                 // the Besieged Ship's is Teleport_2_Bale and the Hungry Lizard's "Teleport location", and they name no
-                // spot either, so any such teleport inside an interior is its way out (Niduus, 2026-11-12: stuck there).
+                // spot either, so any such teleport inside an interior is its way out.
                 var exitName = (context as GenericResultContext)?.TriggerName;
                 var interiorWayOut = string.IsNullOrEmpty(Result.m_destinationLoc)
                     && (context.GetZonePath() ?? "").Contains("/Interiors/", StringComparison.OrdinalIgnoreCase);

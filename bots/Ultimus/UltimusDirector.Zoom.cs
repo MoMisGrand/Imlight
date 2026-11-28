@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,8 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Zoom's seat (Niduus, 2026-11-22: "Zoom's purpose is to teleport complete tasks in the Story Main quests ... He is permitted
-/// to TP to his quests and to complete them as fast as possible"; "no commands ... He is to use the Hive Mind and Ultimus'
-/// brain with a mix of TF, BUT, his goal is to mark down broken quests and/or broken steps in quests"). He plays Ultimus's
-/// questing brain on the main story, reading everything Ultimus and the bots know, with what True Form has:
+/// Zoom's seat. He plays Ultimus's questing brain on the main story, reading everything Ultimus and the bots know, with what
+/// True Form has:
 /// - He teleports to his step: when the step happens in another area, or far across this one, he is sent right to where the
 ///   game's quest arrow points (QuestStepSpots, as Ahziael's step buttons do). Never into a dungeon (its copy holds the
 ///   quest): to the area its way in is in, and he walks in from there. Three teleports per step at most, so a step he can't
@@ -269,9 +267,8 @@ internal sealed partial class UltimusDirectorActor {
     private DateTime _savitarCheckAt = DateTime.MinValue;
     private bool _savitarParked;
 
-    // Savitar (Niduus, 2026-11-22: "quest ahead of Ultimus to do exactly what zoom does until Zoom catches up"): once a minute,
-    // whether Zoom holds or has finished the main quest Savitar is on. Then Savitar stops where he is, for good (his
-    // handoff.txt says when and where; deleting it starts him again).
+    // Savitar: once a minute, whether Zoom holds or has finished the main quest Savitar is on. Then Savitar stops where he is,
+    // for good (his handoff.txt says when and where; deleting it starts him again).
     private bool SavitarHandedOff(UltimusMember.Status me, List<QuestInstance> instances) {
         if (_savitarParked) {
             _doing = "parked: Zoom caught up with him";

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -73,7 +73,7 @@ internal sealed partial class UltimusDirectorActor {
             if (!TrueFormSpells.Give(deckWizard, BotGear.LevelOf(deckWizard), TrueForm.School.ToString(), TrueForm.StyleNow(TrueForm.School), waitSeconds: 0)) {
                 TrueForm.SpellsPending = true;
             }
-            // Whoever gave the deck order hears what is in it now, by kind (Niduus, 2026-11-20).
+            // Whoever gave the deck order hears what is in it now, by kind.
             else if (_tfDeckAsker is { } asker && DateTime.UtcNow - asker.At < TimeSpan.FromMinutes(10)) {
                 _tfDeckAsker = null;
                 SendReply(asker.Heard, $"My deck now: {TrueFormDeckSummary(deckWizard)}.", "true form");
@@ -85,9 +85,8 @@ internal sealed partial class UltimusDirectorActor {
             TrueFormSetBonus.Ensure(setWizard);
         }
 
-        // Banned gear (developers', testers', creature stand-ins) comes off at once, whatever he is doing out of battle
-        // (Niduus, 2026-11-20: "HE'S NOT ALLOWED TO HAVE DEV GEAR. NONE OF THE BOTS ARE ALLOWED"): the gear pick skipped
-        // it, but a piece already worn stayed on until his next change.
+        // Banned gear (developers', testers', creature stand-ins) comes off at once, whatever he is doing out of battle:
+        // the gear pick skipped it, but a piece already worn stayed on until his next change.
         if (me.Wizard is { IsInDuel: false } stripWizard && DateTime.UtcNow >= _tfNextStrip) {
             _tfNextStrip = DateTime.UtcNow.AddSeconds(5);
             foreach (var banned in BotGear.ForbiddenWorn(stripWizard)) {
@@ -102,7 +101,7 @@ internal sealed partial class UltimusDirectorActor {
         if (TrueForm.CardPush && me.Wizard is { GameObjectID: not 0 } cardWizard) {
             TrueForm.CardPush = false;
             TrueFormCardPush(cardWizard);
-            // Universal Immunity: which schools he is immune to now (Niduus, 2026-11-20: immunity = 100% or more resist).
+            // Universal Immunity: which schools he is immune to now.
             if (TrueFormMaker.ImmunityReport is { } report && TrueForm.Head() is var head and not 0) {
                 TrueFormMaker.ImmunityReport = null;
                 SayLater(head, true, report, 2);
@@ -209,8 +208,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Wandering (Niduus, 2026-11-22: "have him wander around The Commons, Golem Court, Shopping District, Library, Ravenwood,
-    // and Pet Pavilion. This way, he feels more lively")
+    // Wandering
     // ---------------------------------------------------------------------
 
     /// <summary>The Wizard City areas he wanders through when nobody has called him.</summary>
@@ -362,7 +360,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Switching school (Niduus, 2026-11-19: "Go ice for me", "Go ice and tank for me")
+    // Switching school
     // ---------------------------------------------------------------------
 
     private DateTime _tfRejoinAskedAt = DateTime.MinValue;
@@ -519,8 +517,7 @@ internal sealed partial class UltimusDirectorActor {
             }
         }
 
-        // A commander he has had before: offer their last build (Niduus, 2026-11-20: "TF will have memories of these builds for
-        // the next time they encounter that player as a commander and ask if they would like the last build").
+        // A commander he has had before: offer their last build.
         if (group is not null && group.LeaderCharId != me.CharId && TrueForm.IsPlayer(group.LeaderCharId) && !me.Wizard?.IsInDuel == true
             && TrueForm.Rejoining is null && TrueFormBuild.LastFor(group.LeaderCharId) is { } last && !TrueFormBuild.IsNow(last)
             && (!_tfOfferedAt.TryGetValue(group.LeaderCharId, out var offered) || DateTime.UtcNow - offered > TimeSpan.FromHours(2))) {
@@ -581,8 +578,8 @@ internal sealed partial class UltimusDirectorActor {
 
     // "True Form, join me", "leave", "attack", "use Dragonblade": his own asks, said to him. True when it was one.
     private bool TrueFormAsk(UltimusVoice.Heard heard, UltimusMember.Status me) {
-        // His name, "hey", "please", "can you" are taken off first, so "True Form, can you please heal us?" reads "heal us"
-        // (Niduus, 2026-11-19: "Bots need better obedience to commands and to better identify them and their meaning").
+        // His name, "hey", "please", "can you" are taken off first, so "True Form, can you please heal us?" reads "heal
+        // us".
         var order = TrueForm.Order(heard.Text);
         var grouped = GroupRegistry.AreGrouped(me.CharId, heard.SpeakerCharId);
         bool Has(params string[] words) => words.Any(w => MenuChatBook.Says(order, w));
@@ -600,9 +597,7 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // Questions about him, grouped or not: his deck, treasure cards, school, what he can do, whether he needs a heal
-        // (Niduus, 2026-11-19: "TF interactions need to be looked at and fixed"; "What is in your deck?" got his fishing
-        // cantrips, "What all options do you have?" got Ultimus's questing answer, "Do you need healing?" set him to support).
+        // Questions about him, grouped or not: his deck, treasure cards, school, what he can do, whether he needs a heal.
         if (TrueFormQuestion(heard, me, order)) {
             return true;
         }
@@ -613,8 +608,8 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // A deck order, every part of it (TrueFormDeckPlan; Niduus, 2026-11-20: "I want him to listen to every detail including
-        // adding spells, specific ones too"): "only heals and blades, add Deathblade, no minions". Said back as understood.
+        // A deck order, every part of it (TrueFormDeckPlan): "only heals and blades, add Deathblade, no minions". Said back as
+        // understood.
         if (!IsQuestion(order) && TrueFormDeckPlan.TryOrder(heard.Text, me.Wizard is { } planWizard ? BotGear.LevelOf(planWizard) : 190,
                 TrueForm.DeckFocusFrom(order), out var planReply, out var healsOnly)) {
             if (healsOnly) {
@@ -669,12 +664,12 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // His setups beside his school's own (Niduus, 2026-11-19): universal damage ("go universal for me"), full outgoing
-        // healing and full resist ("make a full healing set ... and full tank set ... giving the commander options of class to
-        // pick from, citing the more optimal of their desires first"). A full setup with no school named gets the schools
-        // offered, best first; the asker's pick ("life") then switches him.
-        // Full glass ("if he goes full glass, he is to go exactly that"): his school's damage, pierce and accuracy only.
-        // The build for a school just asked for ("go myth", then "full damage" / "defensive" / "balanced").
+        // His setups beside his school's own: universal damage ("go universal for me"), full outgoing healing and full resist
+        // ("make a full healing set... And full tank set... Giving the commander options of class to pick from, citing the
+        // more optimal of their desires first"). A full setup with no school named gets the schools offered, best first; the
+        // asker's pick ("life") then switches him. Full glass ("if he goes full glass, he is to go exactly that"): his
+        // school's damage, pierce and accuracy only. The build for a school just asked for ("go myth", then "full damage" /
+        // "defensive" / "balanced").
         if (TrueForm.BuildPick is { } building && building.HeadId == heard.SpeakerCharId && DateTime.UtcNow - TrueForm.BuildPickAt < TrueForm.BuildPickWait
             && TrueForm.BuildFrom(order) is { } build) {
             TrueForm.BuildPick = null;
@@ -707,8 +702,7 @@ internal sealed partial class UltimusDirectorActor {
                 return TrueFormSetup(heard, me, grouped, kind, namedSchool);
             }
 
-            // Already in that setup: no school question again (Niduus, 2026-11-20: "go full healer" twice, then "life", got
-            // "I'm already in my full healing setup as Life!" each time).
+            // Already in that setup: no school question again.
             if (TrueForm.Kind == kind && !TrueFormBuild.HasPending) {
                 var setupWords = kind == TrueForm.Setup.FullHeal ? "full healing" : kind == TrueForm.Setup.Immunity ? "Universal Immunity" : "full tank";
                 SendReply(heard, $"I'm already in my {setupWords} setup as {TrueForm.School}! Say another school, like \"go full {(kind == TrueForm.Setup.FullHeal ? "healer" : "tank")} as ice\", to change it.", "true form");
@@ -779,7 +773,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // An order for this battle ("heal me", "blade Mitsu", "Legion Shield us", "kill them") is his group leader's order,
-        // read in LeaderOrders, not a new mode (Niduus, 2026-11-19: "Legion Shield us" set him to defend and nothing was cast).
+        // read in LeaderOrders, not a new mode.
         if (IsBattleOrder(heard, me)) {
             return false;
         }
@@ -812,8 +806,8 @@ internal sealed partial class UltimusDirectorActor {
             }
         }
 
-        // A school ("go ice for me"), with a role ("go ice and tank for me") or the school's own (Niduus, 2026-11-19). A role
-        // that does not suit the school is tried, with a warning.
+        // A school ("go ice for me"), with a role ("go ice and tank for me") or the school's own. A role that does not suit
+        // the school is tried, with a warning.
         if (TrueForm.SchoolFrom(order) is { } school) {
             var rest = System.Text.RegularExpressions.Regex.Replace(order, @"\b(fire|ice|storm|myth|life|death|balance)\b", " ");
             var role = TrueForm.ModeFrom(rest) is { } r && r is not (TrueForm.Mode.Auto or TrueForm.Mode.Evil) ? r : (TrueForm.Mode?) null;
@@ -866,9 +860,8 @@ internal sealed partial class UltimusDirectorActor {
     private readonly System.Collections.Generic.Dictionary<ulong, DateTime> _tfOfferedAt = [];
 
     // The game keeps another wizard's character card (stats, gear, pet and its talents) from the last time it asked, and does
-    // not ask again when he logs back in changed: his pet card showed the old talents (Niduus, 2026-11-20, "ugh...": the
-    // server last sent his card at 23:01:50, he changed to full healer at 23:02:31, and the game never asked again). So after
-    // each change his whole card is sent to every player online, as the game does for a wishlist change.
+    // not ask again when he logs back in changed: his pet card showed the old talents. So after each change his whole card is
+    // sent to every player online, as the game does for a wishlist change.
     private DateTime _tfNextStrip;
     private (UltimusVoice.Heard Heard, DateTime At)? _tfDeckAsker;
     private DateTime _tfSpellsTry = DateTime.MinValue;
@@ -1135,8 +1128,7 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // Universal Immunity asked again is built again: more trades may close what is still short (Niduus, 2026-11-20: "go
-        // universal immune" got "I'm already in my Universal Immunity setup" at 94%).
+        // Universal Immunity asked again is built again: more trades may close what is still short.
         if (kind != TrueForm.Setup.Immunity && TrueForm.Kind == kind && TrueForm.School == school && !TrueFormBuild.HasPending) {
             SendReply(heard, $"I'm already in {words}!", "true form");
             return true;

@@ -141,8 +141,8 @@ internal static class QuestMadlibs {
             }
         }
 
-        // No Completion dialog names the NPC ("I'm With the Band" has none, so its "Talk To" showed no name;
-        // Niduus, 2026-10-24): take the NPC the goal itself names, else one of the goal's other dialogs.
+        // No Completion dialog names the NPC ("I'm With the Band" has none, so its "Talk To" showed no
+        // name): take the NPC the goal itself names, else one of the goal's other dialogs.
         if (string.IsNullOrEmpty(firstName) && nameFormat is null) {
             (firstName, lastName) = NameKeysOfTemplate(TemplateOfPersona((gTemplate as PersonaGoalTemplate)?.m_personaName));
         }
@@ -218,8 +218,8 @@ internal static class QuestMadlibs {
 
     /// <summary>
     /// The name keys of the character a nameless stand-in plays. The game gives stand-ins (1,100 of them) no name of
-    /// their own: AZ-Raptor-Warrior-F_StandIn is AZ-Raptor-Warrior-F, AZ-Standin-YacateFarwalker is the line
-    /// "Yacate Farwalker" (Yacate's lines in "This Is the Way the World Ends" showed no name; Niduus, 2026-10-28).
+    /// their own: AZ-Raptor-Warrior-F_StandIn is AZ-Raptor-Warrior-F, AZ-Standin-YacateFarwalker is the line "Yacate
+    /// Farwalker" (Yacate's lines in "This Is the Way the World Ends" showed no name).
     /// </summary>
     private static (string First, string Last) StandInNameKeys(GameObjectTemplate template) {
         ulong templateId = template.m_templateID;
@@ -259,7 +259,7 @@ internal static class QuestMadlibs {
     /// <summary>
     /// The name keys of a nameless NPC that has a named stand-in of the same character: WC_Malistaire_NPC (the speaker
     /// in "Nightside", Death School) has no name, WC_StandIn_Malistaire is "Malistaire Drake". Without it his lines
-    /// showed no name (Niduus, 2026-11-02). Empty when no such stand-in has a name.
+    /// showed no name. Empty when no such stand-in has a name.
     /// </summary>
     private static (string First, string Last) StandInOfNamelessKeys(ulong templateId, string objectName) {
         var parts = objectName.Split(['-', '_'], StringSplitOptions.RemoveEmptyEntries).ToList();
@@ -414,10 +414,10 @@ internal static class QuestMadlibs {
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<ActorDialog, object> s_namedDialogs = [];
 
     /// <summary>
-    /// Gives the speakers of a dialog that names nobody (our built quests, and game quests copied
-    /// without it) what the game's own dialogs carry: the NPC's name format, its portrait, and an NPC madlib block per
-    /// persona, keyed by the persona name's hash. Without them the dialog showed no name and some other NPC's picture
-    /// (Llewella Corey in "About the Astrals"; an Underway line of Olivia Dawnwillow's showed a guard; Niduus, 2026-10-25).
+    /// Gives the speakers of a dialog that names nobody (our built quests, and game quests copied without it) what the
+    /// game's own dialogs carry: the NPC's name format, its portrait, and an NPC madlib block per persona, keyed by the
+    /// persona name's hash. Without them the dialog showed no name and some other NPC's picture (Llewella Corey in "About
+    /// the Astrals"; an Underway line of Olivia Dawnwillow's showed a guard).
     /// </summary>
     internal static void NameDialogSpeakers(ActorDialog dialog) {
         if (dialog?.m_dialogEntries is null || s_namedDialogs.TryGetValue(dialog, out _)) {
@@ -443,11 +443,11 @@ internal static class QuestMadlibs {
                 }
 
                 // The persona says who speaks; the actor template ID can be another NPC's ("pesky Skeletal Pirates" is
-                // Olivia Dawnwillow's persona with Ceren Nightchant's template; Niduus, 2026-10-25).
+                // Olivia Dawnwillow's persona with Ceren Nightchant's template).
                 ulong templateId = SpeakerTemplateOf(entry.m_personaName, entry.m_actorTemplateID);
 
                 // A line whose picture is another NPC's is that NPC's: "Quests marked with a star..." shows Gamma but
-                // names Ceren Nightchant's persona (Niduus, 2026-10-25). The picture's own persona speaks it instead.
+                // names Ceren Nightchant's persona. The picture's own persona speaks it instead.
                 if (!string.IsNullOrEmpty(entry.m_picture)
                     && PersonaOfPicture(entry.m_picture) is { } pictured
                     && pictured != (string) entry.m_personaName
@@ -458,7 +458,7 @@ internal static class QuestMadlibs {
                 }
 
                 // The speaker's own portrait, named or not: a line with none kept the one before's on screen, so
-                // Malistaire's lines in "Nightside" wore Dworgyn's face (Niduus, 2026-11-02).
+                // Malistaire's lines in "Nightside" wore Dworgyn's face.
                 if (string.IsNullOrEmpty(entry.m_picture)
                     && CoreObjectFactory.GetCoreTemplate(templateId) is GameObjectTemplate npc
                     && !string.IsNullOrEmpty(npc.m_sIcon)) {

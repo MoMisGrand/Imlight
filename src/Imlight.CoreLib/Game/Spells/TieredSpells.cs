@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,10 +35,9 @@
  * - The game asks with MSG_CANSEETIEREDSPELLGROUPS and reads Visibility as a binary TieredSpellGroupVisibility
  *   (ClientTieredSpellManager::MSG_CanSeeTieredSpellGroups, one entry per group, 1 = shown). Read from the game
  *   program, 2026-10-24.
- * - Like the game, every tier unlocked on every path stays known ([SpellUpgrades] KeepEveryTier, Niduus 2026-10-24:
- *   "In base you can get both/all paths"); copies of the spell upgraded from in the decks become the new tier.
- *   The game sends SpellID 0 when it thinks the spell before is not known, so the tiers before every known tier
- *   are put back for free (v0.10.250 took the old tier away).
+ * Like the game, every tier unlocked on every path stays known ([SpellUpgrades] KeepEveryTier); copies of the spell
+ *   upgraded from in the decks become the new tier. The game sends SpellID 0 when it thinks the spell before is not
+ *   known, so the tiers before every known tier are put back for free (v0.10.250 took the old tier away).
  *
  * TODO:
  * - The Spellements 2.0 "multiple paths" messages (prep, reset, refund all) are not answered.
@@ -353,9 +352,8 @@ internal static class TieredSpells {
 
     /// <summary>
     /// The game's TieredSpellGroupVisibility for this wizard: a group shows when the wizard knows one of its spells or
-    /// holds its Spellement ([SpellUpgrades] ShowGroupsOfHeldSpellements; Niduus, 2026-10-27: "spellements are not
-    /// showing spells in the spellwrighting section" after opening Spellement packs), and can upgrade when a known spell
-    /// of it has a next tier the wizard has the Spellements for.
+    /// holds its Spellement ([SpellUpgrades] ShowGroupsOfHeldSpellements), and can upgrade when a known spell of it has
+    /// a next tier the wizard has the Spellements for.
     /// </summary>
     internal static TieredSpellGroupVisibility Visibility(Wizard wizard) {
         var groups = Groups;
@@ -876,11 +874,11 @@ internal static class TieredSpells {
     }
 
     /// <summary>
-    /// Ahziael's Spells page "Max Spellements" and `.maxspellements` (Niduus, 2026-11-04: "so players can get all paths
-    /// for their trained spells more accessibly"): for every upgradable spell group the wizard already knows a spell of,
-    /// teaches every tier of every path for free (no Spellements taken). Retired tiers are skipped. The game is told
-    /// about the new spells, then only the latest tier of each path stays in its list, as after an upgrade. Deck copies
-    /// of a tier that was passed change into the top tier along the first path (A), like `.upgrade` does.
+    /// Ahziael's Spells page "Max Spellements" and `.maxspellements`: for every upgradable spell group the wizard
+    /// already knows a spell of, teaches every tier of every path for free (no Spellements taken). Retired tiers are
+    /// skipped. The game is told about the new spells, then only the latest tier of each path stays in its list, as
+    /// after an upgrade. Deck copies of a tier that was passed change into the top tier along the first path (A), like
+    /// `.upgrade` does.
     /// </summary>
     /// <returns>How many groups got new tiers and how many tiers were taught.</returns>
     internal static (int Groups, int Tiers, List<string> Names) MaxKnownGroups(IActorRef playerActor, Wizard wizard) {

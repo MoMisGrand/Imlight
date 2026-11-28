@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,10 +33,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Phrases tab (Niduus, 2026-10-22: "make Phrases their own tab and list ALL of them as compact and optimized as
-/// possible"): every line of the game's text (phrases.csv of the ID lookup folder, about 125,000), one short row each,
-/// in a list that only draws the rows on screen. Search by words, number or key, narrow it to one group of the game's
-/// text, and click a row to copy its .ca command.
+/// The Phrases tab: every line of the game's text (phrases.csv of the ID lookup folder, about 125,000), one short row
+/// each, in a list that only draws the rows on screen. Search by words, number or key, narrow it to one group of the
+/// game's text, and click a row to copy its.ca command.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -50,7 +49,7 @@ internal sealed partial class ManagerWindow {
     private readonly TextBlock _phraseCount = Sub("");
     private readonly ListBox _phraseList = new() { Background = Brushes.Transparent };
     private readonly DispatcherTimer _phraseDelay = new() { Interval = TimeSpan.FromMilliseconds(200) };
-    // Niduus, 2026-10-25: every detail of a line to filter by, like the Gear tab's filters.
+    // every detail of a line to filter by, like the Gear tab's filters.
     private static readonly string[] s_phraseLengths = [ANY_FILTER, "Short (up to 40 letters)", "Medium (41 to 120)", "Long (over 120)"];
     private static readonly string[] s_phraseSorts = ["Number", "Number (high first)", "Words (A to Z)", "Shortest first", "Longest first", "Key"];
     private readonly NumericUpDown _phraseFrom = FilterNumber(100, 130);
@@ -62,7 +61,7 @@ internal sealed partial class ManagerWindow {
     private readonly CheckBox _phraseFilled = new() { Content = "Has words the game fills in (such as %s)" };
     private readonly CheckBox _phraseLines = new() { Content = "More than one line" };
     private readonly CheckBox _phraseFavoritesOnly = FavoritesOnlyTick();
-    // Niduus, 2026-11-12: the Ahmarra update's new lines. A game update's new lines get the next numbers; old ones keep theirs.
+    // The Ahmarra update's new lines. A game update's new lines get the next numbers; old ones keep theirs.
     private readonly CheckBox _phraseNewOnly = new() { Content = "New in the last game update" };
 
     private Control PhrasesTab() {

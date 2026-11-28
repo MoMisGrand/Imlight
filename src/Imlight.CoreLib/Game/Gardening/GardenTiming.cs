@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,9 @@
  * GARDENING
  * ========================================================================
  *
- * PURPOSE:
- * How fast plants grow (Niduus, 2026-10-25: "Make them obey to configs in manager for their age. and dynamically
- * update"). The Manager's Plant growth card writes garden-growth.json next to the server; the server reads it again
- * within a second of a change, and every garden takes the new speeds at its next growth check (every 10 seconds while
- * someone is in the house), with no restart.
+ * PURPOSE: How fast plants grow. The Manager's Plant growth card writes garden-growth.json next to the server; the
+ * server reads it again within a second of a change, and every garden takes the new speeds at its next growth check
+ * (every 10 seconds while someone is in the house), with no restart.
  *
  * USAGE EXAMPLE:
  * var seconds = GardenTiming.Current.Scale(info.NextStageSeconds, GardenClock.Stage, PlantStage.PS_Seedling);

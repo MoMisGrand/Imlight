@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,8 +24,8 @@ namespace Imlight.Setup;
 
 /// <summary>
 /// One Ahziael update at a time. Every step that downloads, builds or puts in an update holds this, across every
-/// Ahziael program on the PC (the window, the hidden build, the installer and the server starter). Niduus, 2026-11-13:
-/// clicking Update while a new release was still coming out had two updates going at once, and Ahziael stopped working.
+/// Ahziael program on the PC (the window, the hidden build, the installer and the server starter). Clicking Update
+/// while a new release was still coming out had two updates going at once, and Ahziael stopped working.
 /// </summary>
 /// <remarks>
 /// The lock is a file in the install folder that only one program can have open. Windows lets go of it when that

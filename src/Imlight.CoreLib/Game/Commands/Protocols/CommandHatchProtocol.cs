@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,8 +29,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.hatch <pet 1> <pet 2>` hatches two of your own pets at once, for players alone (Niduus, 2026-10-20). A pet is
-/// named by its number in `.hatch`'s list, its item id, or words of its name.
+/// `.hatch <pet 1> <pet 2>` hatches two of your own pets at once, for players alone. A pet is named by its number
+/// in `.hatch`'s list, its item id, or words of its name.
 /// </summary>
 internal class CommandHatchProtocol : CommandProtocol {
 

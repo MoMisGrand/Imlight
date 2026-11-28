@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,10 +23,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The training plan on each Ultimus and Quest Team wizard card (Niduus, 2026-11-15): what its own fights say to save
-/// training points for and why, a bar of the points saved against the points the plan needs, and a Pin button to choose
-/// the spell by hand (written to logs\bots\training-pins.json, read by the server within seconds; Unpin goes back to the
-/// plan from its fights).
+/// The training plan on each Ultimus and Quest Team wizard card: what its own fights say to save training points for and
+/// why, a bar of the points saved against the points the plan needs, and a Pin button to choose the spell by hand
+/// (written to logs\bots\training-pins.json, read by the server within seconds; Unpin goes back to the plan from its
+/// fights).
 /// </summary>
 internal sealed partial class ManagerWindow {
 

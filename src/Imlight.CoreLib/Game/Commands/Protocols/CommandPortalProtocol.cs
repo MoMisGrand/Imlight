@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,7 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// The Customs tab's portals from the game (CustomTeleporters, Portals.json), the way a house teleporter is set up:
-/// `.portal new [name]` puts one where you stand, then walk to where it should send players and type `.portal here`
-/// (Niduus, 2026-11-04: "I would also like a 'Teleport here' feature ... Basically to work how it does in housing").
+/// `.portal new [name]` puts one where you stand, then walk to where it should send players and type `.portal here`.
 /// `.portal walk` / `.portal press` pick how it is used, `.portal name &lt;text&gt;` its prompt name, `.portal list`,
 /// `.portal delete`. Without a number a command means the portal you are setting up, else the nearest one.
 /// </summary>

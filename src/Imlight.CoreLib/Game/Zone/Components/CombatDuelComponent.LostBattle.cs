@@ -1,6 +1,5 @@
 /*
- * A boss defeated in a battle the creatures won comes back (Niduus, 2026-11-02, Fire Globe Theater: "the boss is supposed
- * to respawn if you don't beat them for your quest but kill them and die in battle").
+ * A boss defeated in a battle the creatures won comes back.
  *
  * Inside an instance a spawn point whose creature was defeated never refills (ZonePath._defeatedInInstance). That held
  * even when the battle was lost: he beat Alicane Swiftarrow, the Fire Elf with him beat the wizard, and on Dungeon Recall

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,7 +22,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.cast none`, `.cast reset` (Niduus, 2026-10-20): see <see cref="CastLook"/>.
+/// `.cast none`, `.cast reset`: see <see cref="CastLook"/>.
 /// </summary>
 internal class CommandCastLookProtocol : CommandProtocol {
 

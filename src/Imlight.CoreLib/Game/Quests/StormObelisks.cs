@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -18,12 +18,10 @@ namespace Imlight.CoreLib.Game.Quests;
 
 /// <summary>
 /// The three storm obelisks of the Tomb of Storms in Krokotopia (KT_ScarabHubOblelisk 1-3). In the original game a wizard
-/// lights all three before the way on into the Well of Spirits opens (Niduus, 2026-11-15: "to go to the temple of storms
-/// you're suppose to interact with the 3 pillars"). The client's files hold the obelisks but not the lock, so it is kept
-/// here: each wizard's own lighting is remembered on the wizard, and the Tomb of Storms' way into the Well of Spirits
-/// takes only a wizard who lit all three, or one already past it (finished "De-Cipher the Ahnics", or has been inside), so no
-/// wizard who is already there is ever sent back (Niduus: "Ultimus wouldn't really count towards this check since he's
-/// at where he needs to be").
+/// lights all three before the way on into the Well of Spirits opens. The client's files hold the obelisks but not the lock,
+/// so it is kept here: each wizard's own lighting is remembered on the wizard, and the Tomb of Storms' way into the Well of
+/// Spirits takes only a wizard who lit all three, or one already past it (finished "De-Cipher the Ahnics", or has been
+/// inside), so no wizard who is already there is ever sent back.
 /// </summary>
 internal static class StormObelisks {
 

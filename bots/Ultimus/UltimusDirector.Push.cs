@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,9 +33,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Getting Ultimus far, the way a person would (Niduus, 2026-11-14, "all" to the wave, with: "He is not allowed to use
-/// commands to JUMP to the next main quest. HIS ENTIRE PURPOSE IS TO QUEST AS IF HE IS A HUMAN. He's only exceptions of
-/// this is to execute commands to unstuck"):
+/// Getting Ultimus far, the way a person would:
 /// <list type="bullet">
 /// <item>Push mode (playbook Push.On): the main story first. No side trips to shops except when he arrives in a new world
 /// or after a lost fight; nothing is skipped or finished for him.</item>
@@ -101,9 +99,9 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// What he does when he truly needs more level (a story quest's level gate, or the same quest fight lost again and
-    /// again). Never farming creatures for XP (Niduus, 2026-11-14: "He shouldn't farm mobs for XP farming. He needs to
-    /// prioritize Main Story Questing"): a side quest of about his level given right here, as a player would, else nothing
-    /// (he goes on with his story, preparing with gear and potions as usual) and, for a level gate, a pink note for Niduus.
+    /// again). Never farming creatures for XP: a side quest of about his level given right here, as a player would, else
+    /// nothing (he goes on with his story, preparing with gear and potions as usual) and, for a level gate, a pink note for
+    /// Niduus.
     /// </summary>
     private UltimusPlanner.Target XpTarget(UltimusMember.Status leader, int level, string why, bool gate = false) {
         var have = leader.Wizard?.MagicSchoolBehavior?.Level ?? 1;
@@ -280,8 +278,7 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // Not while the trip's last buy or sale is still going on (Niduus's log, 2026-11-13: the recall went 1 second before
-        // the Bazaar buy, was lost, and he walked back across the Spiral into the Sinbad gauntlet), nor in a talk.
+        // Not while the trip's last buy or sale is still going on, nor in a talk.
         if (DateTime.UtcNow < _recallHoldUntil || leader.Talking || DateTime.UtcNow - leader.LastDialog < TimeSpan.FromSeconds(2)) {
             return;
         }
@@ -485,8 +482,8 @@ internal sealed partial class UltimusDirectorActor {
         var stage = (int) (idle.TotalMinutes / limit.TotalMinutes);
         var where = $"{UltimusText.Zone(leader.Zone)}, while {_doing}";
 
-        // Two hours with nothing (Niduus, 2026-11-14, approved): he stops, so he does not spend the night going round the same
-        // spot, and Ahziael shows a red note with what he was doing until Niduus resumes him.
+        // Two hours with nothing: he stops, so he does not spend the night going round the same spot, and Ahziael shows a red
+        // note with what he was doing until Niduus resumes him.
         var pauseAfter = UltimusPlaybook.Value("Watchdog.PauseMinutes");
         if (pauseAfter > 0 && idle.TotalMinutes >= pauseAfter) {
             WatchdogStop(leader, idle, where);
@@ -499,7 +496,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         _watchdogStage = stage;
-        // Every alarm goes in the watchdog book all the bots read (BotWatchdogBook, Niduus 2026-11-19).
+        // Every alarm goes in the watchdog book all the bots read (BotWatchdogBook).
         BotShared.BotWatchdogBook.Note(_seat.Name, leader.Zone, leader.X, leader.Y, _currentQuest, _target?.What ?? _doing,
             BotShared.BotWatchdogBook.ALARM, idle.TotalMinutes);
         Issue("team", _currentQuest, $"WATCHDOG: no step done and no XP gained for {idle.TotalMinutes:0} minutes ({where}).",
@@ -512,8 +509,7 @@ internal sealed partial class UltimusDirectorActor {
         // Only the unstuck moves a player has (the Commons button, walking a new way); never a skip and never being moved.
         switch (stage) {
             case 1 when InDungeon(leader) && _team.Count > 0:
-                // Inside a dungeon the Commons button throws the dungeon away (Niduus's log, 2026-11-14: it took him out of
-                // Odji's Chamber while his step was in it): he walks well away inside it instead.
+                // Inside a dungeon the Commons button throws the dungeon away: he walks well away inside it instead.
                 Think("I have not moved my quest forward in a long time. I am in a dungeon, so I don't press the Commons button: " +
                       "I walk well away and search for a new way to my step in here.", "watchdog");
                 OverlayQuestPath.Forget(_team[0].CharId);
@@ -526,7 +522,6 @@ internal sealed partial class UltimusDirectorActor {
                 _watchdogMove = UltimusFixes.START;
                 break;
             case 2 when _team.Count > 0:
-                // Niduus, 2026-11-14: "I don't want Ahziael to move Ultimus. I want Ultimus to search and find his way".
                 Think("Still nothing. I forget the ways I tried, walk well away and search for a new way to my step.", "watchdog");
                 OverlayQuestPath.Forget(_team[0].CharId);
                 Aside(0, _team[0], 900f, 2500f, "searches for a new way to his step");

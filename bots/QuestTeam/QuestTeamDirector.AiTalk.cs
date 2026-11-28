@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,11 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The team talking among themselves through the AI (Niduus, 2026-11-15, "all" to the ideas): now and then, when two of
-/// them stand together out of battle, one says a short typed line to the other in its own way and the other may answer.
-/// Kept tame: at most one talk every [QuestTeam] AITeamTalkMinutes (0 = never), never while the team has just spoken, and
-/// only with [QuestTeam] AIChat on. Each line costs one AI answer (counted in the daily limit for an online AI) and goes
-/// through the same safety check as every other AI line. Nothing said changes the plan.
+/// The team talking among themselves through the AI: now and then, when two of them stand together out of battle, one
+/// says a short typed line to the other in its own way and the other may answer. Kept tame: at most one talk every
+/// [QuestTeam] AITeamTalkMinutes (0 = never), never while the team has just spoken, and only with [QuestTeam] AIChat on.
+/// Each line costs one AI answer (counted in the daily limit for an online AI) and goes through the same safety check as
+/// every other AI line. Nothing said changes the plan.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
@@ -134,18 +134,18 @@ internal sealed partial class QuestTeamDirectorActor {
 }
 
 /// <summary>
-/// Ahziael's "Ask all four" test (Niduus, 2026-11-15, "all" to the ideas): Ahziael writes questteam-ai-compare-request.txt
-/// beside the server with one question; the server asks each Quest Team wizard's own AI (as set on the page) and writes
-/// the four answers, with the service, model and time taken, to logs\ultimus\qt-ai-compare.txt. The same safety check as
-/// in chat: a trick question is never sent, private details are blanked, and an answer that leaks is thrown away. Works
-/// while the team is offline. Polled by ManagerCommands twice a second.
+/// Ahziael's "Ask all four" test: Ahziael writes questteam-ai-compare-request.txt beside the server with one question; the
+/// server asks each Quest Team wizard's own AI (as set on the page) and writes the four answers, with the service, model
+/// and time taken, to logs\ultimus\qt-ai-compare.txt. The same safety check as in chat: a trick question is never sent,
+/// private details are blanked, and an answer that leaks is thrown away. Works while the team is offline. Polled by
+/// ManagerCommands twice a second.
 /// </summary>
 internal static class QuestTeamAiCompare {
 
     internal const string REQUEST_FILE = "questteam-ai-compare-request.txt";
     internal const string RESULT_FILE = "qt-ai-compare.txt";
 
-    // The team's names are locked (Niduus, 2026-11-14).
+    // The team's names are locked.
     private static readonly (string Role, string Name)[] s_members = [("Ice", "Freya"), ("Death", "Anubis"), ("Life", "Terra"), ("Storm", "Chaac")];
 
     private static int s_running;

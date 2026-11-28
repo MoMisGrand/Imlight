@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,9 +31,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Furniture tab (Niduus, 2026-10-28: "Have Ahziael also give a furniture browser with a .furniture command for it as
-/// well"): every house item of the game, searchable and filtered by kind, world, rarity, marks, price
-/// and what it does. Clicking one shows its details with a button that gives it to the wizard playing here (.furniture).
+/// The Furniture tab: every house item of the game, searchable and filtered by kind, world, rarity, marks, price and what
+/// it does. Clicking one shows its details with a button that gives it to the wizard playing here (.furniture).
 /// </summary>
 internal sealed partial class ManagerWindow {
 

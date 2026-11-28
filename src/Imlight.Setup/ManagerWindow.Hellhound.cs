@@ -16,10 +16,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Hellhound's own pages (Niduus, 2026-11-22): Home with the kill switch, the locks, every bot with its switch and pause, and
-/// the bot updates; Watch, one bot live (its map as it moves, its quest, and its hand in battle under the map: "battle hand
-/// here", "Minimap to update in real time, not some choppy shit show"); and Hellhound, its own version and updates. The bot
-/// pages themselves are Ahziael's, as they are.
+/// Hellhound's own pages: Home with the kill switch, the locks, every bot with its switch and pause, and the bot updates;
+/// Watch, one bot live (its map as it moves, its quest, and its hand in battle under the map: "battle hand here", "Minimap to
+/// update in real time, not some choppy shit show"); and Hellhound, its own version and updates. The bot pages themselves are
+/// Ahziael's, as they are.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

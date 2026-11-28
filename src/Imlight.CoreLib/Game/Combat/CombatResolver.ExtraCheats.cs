@@ -1,6 +1,5 @@
 /*
- * More Dos from the cheat ideas list (Niduus, 2026-10-28: "approved", the list "Cheat ideas the server could do"). Each
- * works in a player's cheats and a creature's alike.
+ * More Dos from the cheat ideas list. Each works in a player's cheats and a creature's alike.
  *
  *   ConvertEffects  Count (0: all) of Target's (Self) effects of Kind (and EffectSchool, Spell) come off, and each comes back
  *                   as one of To (Blade, Weakness, Shield, Trap, Absorb) of the same size and school, drawn by the game as
@@ -74,8 +73,7 @@ public partial class CombatResolver {
                 var redo = new List<BossCheats.CheatAction>();
                 var converted = 0;
                 foreach (var target in On(copying ? "Caster" : "Self").Where(t => t?._hangingEffects is not null && t.IsAlive)) {
-                    // Who gets the new ones (Niduus, 2026-11-10: "an effect on yourself/another ally/same ally"); no one
-                    // there: nothing comes off this one.
+                    // Who gets the new ones; no one there: nothing comes off this one.
                     var onto = OntoTargets(boss, step, target, copying ? "Self" : step.ToMe ? "Self" : "Same", trigger, receiver);
                     if (onto.Count == 0) {
                         Logger.Information("Duel {0} | Slot {1} | {2}: no one to give slot {3}'s effects to ({4}).",
@@ -84,17 +82,16 @@ public partial class CombatResolver {
                         continue;
                     }
 
-                    // Bypass: protected ones too (Niduus, 2026-11-03: "remove 1 blade ... Even through protection").
-                    // An ally's cheat's effects stay where they are (CombatResolver.CheatOwners.cs): Lena's "turn traps on me
-                    // into shields" left Walter's cheat's trap for his "turn traps on allies into blades" (2026-11-11).
+                    // Bypass: protected ones too. An ally's cheat's effects stay where they are
+                    // (CombatResolver.CheatOwners.cs): Lena's "turn traps on me into shields" left Walter's cheat's trap for
+                    // his "turn traps on allies into blades" (2026-11-11).
                     var kept = copying ? 0 : target._hangingEffects.Count(e => Fits(e) && AllyCheatMade(boss, e, step.Tag));
                     LogKeptForAllies(boss, target, kept, "convert");
                     var picked = target._hangingEffects.Where(e => Fits(e) && (copying || step.Bypass || !e.m_protected) && SizedKind(e) is not null
                                                                    && (copying || !AllyCheatMade(boss, e, step.Tag)))
                         .Reverse().Take(step.Count > 0 ? step.Count : int.MaxValue).ToList();
                     if (!copying) {
-                        // The game is shown them coming off too, or it keeps drawing them (Niduus, 2026-10-29: "the convert
-                        // effect doesn't remove the target convert").
+                        // The game is shown them coming off too, or it keeps drawing them.
                         cinematicTime += ShowRemoval(boss, cheat, step, target, picked, trigger, receiver, bossName, combatActionList,
                             cinematicTimeSoFar + cinematicTime, custom);
                         var gone = picked.ToHashSet(ReferenceEqualityComparer.Instance);
@@ -142,9 +139,9 @@ public partial class CombatResolver {
 
                 return true;
             }
-            // Niduus, 2026-11-04: "are swaps, exchange, mirror/echo, and clears in the cheat blocks?". SwapEffects: its own
-            // effects of the kind and the target's trade places (the same size and school); MirrorEffects: copies of its own
-            // go on the target, it keeps them (the other way round from CopyEffects). For players and creatures alike.
+            // SwapEffects: its own effects of the kind and the target's trade places (the same size and school);
+            // MirrorEffects: copies of its own go on the target, it keeps them (the other way round from CopyEffects). For
+            // players and creatures alike.
             case "swapeffects":
             case "mirroreffects": {
                 var swapping = step.Is("SwapEffects");
@@ -500,7 +497,7 @@ public partial class CombatResolver {
                 return true;
             }
             default:
-                // Niduus, 2026-11-03 (his Malistaire's list): CombatResolver.Reactions.cs.
+                // (his Malistaire's list): CombatResolver.Reactions.cs.
                 return TryReactionCheatSteps(boss, cheat, step, trigger, receiver, bossName, combatActionList, cinematicTimeSoFar, custom,
                     out cinematicTime);
         }
@@ -917,11 +914,10 @@ public partial class CombatResolver {
 
     /// <summary>
     /// Who gets what a step moves off <paramref name="from"/> (ConvertEffects, CopyEffects, StealEffects, StealPips, Drain,
-    /// StealCard). Niduus, 2026-11-10: "convert an ally effect for an effect on yourself/another ally/same ally". The
-    /// step's Onto, or <paramref name="fallback"/> when it has none: Same (the one it came from), Self (itself: you, in a
-    /// player cheat), the "Their..." choices (seen from the one it came from: another on its side, all of them, its whole
-    /// side, the weakest or strongest other one, a random one or all on the other side), or any Target code (as seen
-    /// from the cheat's owner). Only those standing; players and creatures alike.
+    /// StealCard). The step's Onto, or <paramref name="fallback"/> when it has none: Same (the one it came from), Self
+    /// (itself: you, in a player cheat), the "Their..." choices (seen from the one it came from: another on its side, all
+    /// of them, its whole side, the weakest or strongest other one, a random one or all on the other side), or any Target
+    /// code (as seen from the cheat's owner). Only those standing; players and creatures alike.
     /// </summary>
     private List<CombatDuelSubCircle> OntoTargets(CombatDuelSubCircle boss, BossCheats.CheatAction step, CombatDuelSubCircle from,
                                                   string fallback, CombatDuelSubCircle trigger, CombatDuelSubCircle receiver) {

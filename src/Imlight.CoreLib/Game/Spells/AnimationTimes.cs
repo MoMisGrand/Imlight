@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,9 +19,7 @@
  * ANIMATION TIMES
  * ========================================================================
  *
- * PURPOSE:
- * The app's Game Rules > Animations tab (Niduus, 2026-11-02: "Implement in the manager a Animations tab so players can
- * see the total animation seconds for config customization in great detail of each spell").
+ * PURPOSE: The app's Game Rules > Animations tab.
  *
  * The game never tells the server it has played a spell, so each round waits the server's own estimate of its
  * animations (CombatResolver.GetActionCinematicTime, SpellCinematics.GetMeasuredSpellTime). This file:

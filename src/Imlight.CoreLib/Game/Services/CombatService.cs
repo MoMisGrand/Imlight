@@ -63,8 +63,8 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
 
     private const uint NO_AGGRO_EFFECT_STRINGID = 1618528611;
 
-    // [Battle] NoAggroSeconds (live): how long monsters leave a wizard alone after a won battle (Niduus, 2026-11-02:
-    // 12, was a fixed 3). 0 = no wait. From 0 to 120.
+    // [Battle] NoAggroSeconds (live): how long monsters leave a wizard alone after a won battle. 0 = no wait. From 0
+    // to 120.
     private static uint NoAggroSeconds => (uint) Math.Clamp(ConfigurationManager.GetValue("Battle.NoAggroSeconds", 12), 0, 120);
 
     /// <summary>
@@ -185,7 +185,7 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         // A Beastmoon beast's health globe shows what the beast has left (Game/Battlegrounds/BeastCombat.cs).
         Imlight.CoreLib.Game.Battlegrounds.BeastCombat.ShowHealth(GetActiveWizard(), SessionActor.ActorRef);
         // Creatures leave a wizard alone for [Battle] NoAggroSeconds (default 12) after a won battle; one touched then
-        // starts the next battle the moment it ends (Niduus, 2026-10-25 / 2026-11-02).
+        // starts the next battle the moment it ends.
         var noAggroSeconds = NoAggroSeconds;
         if (noAggroSeconds > 0) {
             RemoveNoAggroEffect();
@@ -463,7 +463,7 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         });
     }
 
-    // The game's Dismiss button on the wizard's minion (Niduus, 2026-11-12: "dismiss button is not working").
+    // The game's Dismiss button on the wizard's minion.
     [MessageHandler(typeof(DOODLEDOUG_MESSAGES_51_PROTOCOL.MSG_DISMISS_SUMMON))]
     private void ReceiveDismissSummon(DOODLEDOUG_MESSAGES_51_PROTOCOL.MSG_DISMISS_SUMMON message) {
         Logger.Information("Session {0} | Dismiss button on the minion in circle {1}.",

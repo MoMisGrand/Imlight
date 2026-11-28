@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,10 @@ using System.Text.Json.Serialization;
 namespace Imlight.Setup;
 
 /// <summary>
-/// An overlay add-on (Niduus, 2026-11-11: "Include a plugin mode where uses can share their own customizations to the UI
-/// overlay"): a file (.ahziaeladdon) that holds ready-made widgets (one or more texts, boxes and pictures that are added
-/// together) and styles (a look to put on any text or box). Like a design file it is only data, checked and kept in range
-/// when it is read, so an add-on can never run anything; it only adds what could be made by hand in the designer. Added
-/// ones live in the "Overlay add-ons" folder of Ahziael's folder.
+/// An overlay add-on: a file (.ahziaeladdon) that holds ready-made widgets (one or more texts, boxes and pictures that
+/// are added together) and styles (a look to put on any text or box). Like a design file it is only data, checked and
+/// kept in range when it is read, so an add-on can never run anything; it only adds what could be made by hand in the
+/// designer. Added ones live in the "Overlay add-ons" folder of Ahziael's folder.
 /// </summary>
 internal sealed class OverlayAddon {
 
@@ -50,8 +49,8 @@ internal sealed class OverlayAddon {
     public List<OverlayStyle> Styles { get; set; } = [];
 
     /// <summary>
-    /// Other add-ons (by name) this one needs on the overlay too (Niduus, 2026-11-13: "Ultimus Spectator requires
-    /// Minimap"): downloaded with it, and put on with it when none of their pieces are on yet.
+    /// Other add-ons (by name) this one needs on the overlay too: downloaded with it, and put on with it when
+    /// none of their pieces are on yet.
     /// </summary>
     public List<string> Requires { get; set; } = [];
 
@@ -120,8 +119,7 @@ internal sealed class OverlayAddon {
 
     /// <summary>
     /// Whether an add-on by this name is downloaded on this PC (read again every few seconds). Used for what an add-on
-    /// needs installed to work (Niduus, 2026-11-14: Minimap is required "for install, for Spectate to work"), whether or
-    /// not its pieces are on the overlay. True when Ahziael's folder isn't known.
+    /// needs installed to work, whether or not its pieces are on the overlay. True when Ahziael's folder isn't known.
     /// </summary>
     internal static bool IsInstalled(string? installFolder, string name) {
         if (string.IsNullOrEmpty(installFolder)) {

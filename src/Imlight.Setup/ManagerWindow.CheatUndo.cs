@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,8 @@ using Avalonia.Controls;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Undo and Redo on a cheat's edit page (Niduus, 2026-11-19: "Let the blocking be more interactive"): every change to the
-/// open cheat's blocks (added, moved, deleted, a box changed) can be taken back, and put back again, until the page is
-/// left. Typing in one box counts as one change.
+/// Undo and Redo on a cheat's edit page: every change to the open cheat's blocks (added, moved, deleted, a box changed)
+/// can be taken back, and put back again, until the page is left. Typing in one box counts as one change.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

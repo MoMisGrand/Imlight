@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,11 +35,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The files behind the Quests tab of ImlightManager (Niduus, 2026-10-24: "Include quest checks into manager, allowing
-/// me to see which ones I need to do and button to execute commands to start the quest. Another to tp to the exact zone
-/// it's given"). quest-guide.txt in the ID lookup folder lists every quest in the order it can be played, with the
-/// quests it needs and the zone of the NPC who gives it; quest-progress/&lt;wizard id&gt;.txt says which quests each wizard
-/// has done and has now. Nothing is added to the game: both only read what the server already has.
+/// The files behind the Quests tab of ImlightManager. quest-guide.txt in the ID lookup folder lists every quest in the
+/// order it can be played, with the quests it needs and the zone of the NPC who gives it; quest-progress/&lt;wizard
+/// id&gt;.txt says which quests each wizard has done and has now. Nothing is added to the game: both only read what the
+/// server already has.
 /// </summary>
 internal static class QuestGuide {
 
@@ -55,11 +54,11 @@ internal static class QuestGuide {
     /// <summary>
     /// Writes the quest list. One quest per line, tab separated: code, title, level, "main" or "side", the codes of the
     /// quests it needs (comma separated), the giver's name, the giver's zone, and where that zone came from: "npc" (a
-    /// step of some quest talks to the giver there), "step" (the giver's zone is not known, so its first step's zone)
-    /// or "auto" (it starts by itself when the quest before it is done). Then, for the Quests tab's filters (Niduus,
-    /// 2026-10-25: "add to manager quests ... searches"): how many steps it has, the kinds of its steps (defeat, collect,
-    /// talk, go to...), the steps' words, the drop tables that reward it, its marks (repeatable, hidden, outdated, pet,
-    /// crafting check) and its activity (Crafting, Fishing, Gardening, Pet, Spell or none).
+    /// step of some quest talks to the giver there), "step" (the giver's zone is not known, so its first step's zone) or
+    /// "auto" (it starts by itself when the quest before it is done). Then, for the Quests tab's filters: how many steps
+    /// it has, the kinds of its steps (defeat, collect, talk, go to...), the steps' words, the drop tables that reward
+    /// it, its marks (repeatable, hidden, outdated, pet, crafting check) and its activity (Crafting, Fishing, Gardening,
+    /// Pet, Spell or none).
     /// </summary>
     internal static void WriteList(string folder) {
         s_folder = folder;
@@ -177,9 +176,9 @@ internal static class QuestGuide {
     internal const string XP_NAME = "quest-xp.txt";
 
     /// <summary>
-    /// Writes quest-xp.txt for the Manager's Fast Forward tab (Niduus, 2026-10-29: "I don't want to bunker up XP"): first
-    /// "level", the XP each level needs (level 1 first), then each quest's code and the XP all its reward tables give (its
-    /// steps' and its own, as the quests are now), so the tab can say which level a plan ends on, as the server will.
+    /// Writes quest-xp.txt for the Manager's Fast Forward tab: first "level", the XP each level needs (level 1 first),
+    /// then each quest's code and the XP all its reward tables give (its steps' and its own, as the quests are now), so
+    /// the tab can say which level a plan ends on, as the server will.
     /// </summary>
     private static void WriteXp(string folder, List<QuestTemplate> quests) {
         try {
@@ -324,9 +323,8 @@ internal static class QuestGuide {
     private sealed record DialogFile(List<QuestLines> Quests);
 
     /// <summary>
-    /// Writes quest-dialog.json beside the quest details: for every quest, the spells it teaches and every line its
-    /// NPCs say, step by step, in English (Niduus, 2026-10-28: "a lot of side quests are missing dialog outright ... I
-    /// don't know if I got sent down a spell rabbit hole or not. Can you make this viewable in Ahziael for spell quests").
+    /// Writes quest-dialog.json beside the quest details: for every quest, the spells it teaches and every line its NPCs
+    /// say, step by step, in English.
     /// </summary>
     private static void WriteDialog(string folder) {
         try {

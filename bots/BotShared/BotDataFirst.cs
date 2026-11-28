@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,13 +21,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Server data first (Niduus, 2026-11-19: "AI chats taking over primary of the Bots custom LM's we made for them. This should
-/// always be in reverse. The bots have access to all data the server has, it should consult that instead of AI chat unless it
-/// is at a road block"). For Ultimus, the TCO7 and the Quest Team alike:
-/// chat: the real game's data (UltimusLookup), then the bot's own answer from its real facts (its keyword chat), then what it
-/// learned from the AI before (UltimusAiLearned), and only when none of those knows anything, the AI.
-/// stuck: what worked at the spot before (stuck solutions, the watchdog book, the bots' lessons and mistakes), then the bot's
-/// own round of unstuck moves; the AI thinks only once every own move was tried at the spot and none worked (a roadblock).
+/// Server data first. For Ultimus, the TCO7 and the Quest Team alike: chat: the real game's data (UltimusLookup), then the
+/// bot's own answer from its real facts (its keyword chat), then what it learned from the AI before (UltimusAiLearned), and
+/// only when none of those knows anything, the AI. stuck: what worked at the spot before (stuck solutions, the watchdog book,
+/// the bots' lessons and mistakes), then the bot's own round of unstuck moves; the AI thinks only once every own move was
+/// tried at the spot and none worked (a roadblock).
 /// [Ultimus] ServerDataFirst (default true) turns it off, back to the AI wording every answer. Applies at once.
 /// </summary>
 internal static class BotDataFirst {

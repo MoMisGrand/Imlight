@@ -137,8 +137,8 @@ jobs:
 
       - name: Wait for earlier releases
         # Releases come out minutes apart. Each builds at once, but publishes only after every release started before it
-        # is out, so they never publish at the same time or out of order (Niduus, 2026-11-13: two updates landing at
-        # once broke Ahziael). Nothing is cancelled: every version still gets its release.
+        # is out, so they never publish at the same time or out of order. Nothing is cancelled: every version still gets
+        # its release.
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

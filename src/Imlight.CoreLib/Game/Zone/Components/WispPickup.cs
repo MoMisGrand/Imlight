@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,9 @@ namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
 /// Decides when a wizard has walked into a health, mana or gold wisp. Moves are checked every quarter second, so a
-/// wizard running or on a mount could step right past a wisp between two checks and never touch it (Niduus,
-/// 2026-10-26: "wisp detection can be a bit looser to pick it up better"). This checks the whole line walked since the
-/// last check, on the ground ([World] WispPickupRadius, read live), with some room for height.
+/// wizard running or on a mount could step right past a wisp between two checks and never touch it. This checks the
+/// whole line walked since the last check, on the ground ([World] WispPickupRadius, read live), with some room for
+/// height.
 /// </summary>
 internal sealed class WispPickup {
 
@@ -44,8 +44,7 @@ internal sealed class WispPickup {
 
     /// <summary>
     /// True when the wizard is in reach of the wisp at <paramref name="wisp"/> now or passed through it since the last
-    /// check. A wizard in a battle never takes a wisp (Niduus, 2026-11-11: "Able to collect wisps while in battle.
-    /// Shouldn't be a thing").
+    /// check. A wizard in a battle never takes a wisp.
     /// </summary>
     internal bool Reached(CoreObject player, Wizard wizard, CoreObject wisp) {
         var radius = Radius;

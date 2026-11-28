@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * CROWN SHOP SETTINGS
  * ========================================================================
  *
- * PURPOSE:
- * What the Manager's Crown Shop card sets (Niduus, 2026-10-25): the items on the Featured tab, the owner's own sales
- * and the Crowns Rewards event. The app writes crown-shop.json next to the server; the server reads it again within a
- * second of a change, with no restart.
+ * PURPOSE: What the Manager's Crown Shop card sets: the items on the Featured tab, the owner's own sales and the
+ * Crowns Rewards event. The app writes crown-shop.json next to the server; the server reads it again within a second
+ * of a change, with no restart.
  *
  * NOTE:
  * - A sale sells an item for its own crowns and gold price, with the normal price crossed out and the SALE sticker.

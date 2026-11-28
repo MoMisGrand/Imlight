@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,9 +22,9 @@ using System.Collections.Concurrent;
 namespace Imlight.CoreLib.Game.Combat;
 
 /// <summary>
-/// `.cast sun` (Niduus, 2026-10-20): a wizard's spells play another school's casting animation, or none with
-/// `.cast none`, until `.cast reset` or the server restarts. Only what the game is shown changes; the spell itself
-/// (pips, damage, school bonuses) stays as it is.
+/// `.cast sun`: a wizard's spells play another school's casting animation, or none with `.cast none`, until `.cast
+/// reset` or the server restarts. Only what the game is shown changes; the spell itself (pips, damage, school
+/// bonuses) stays as it is.
 /// </summary>
 internal static class CastLook {
 

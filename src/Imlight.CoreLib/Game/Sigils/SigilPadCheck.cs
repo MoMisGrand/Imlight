@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,9 +19,9 @@
 namespace Imlight.CoreLib.Game.Sigils;
 
 /// <summary>
-/// The one on/off test for sigil pads, used by the pad and by the countdown alike (Niduus, 2026-10-21: "Have Sigils
-/// have a consistent check"). Flat distance only, and a player counts as off only a little past the edge, so standing
-/// on the rim or being slid onto a sigil circle does not flip them on and off.
+/// The one on/off test for sigil pads, used by the pad and by the countdown alike. Flat distance only, and a player
+/// counts as off only a little past the edge, so standing on the rim or being slid onto a sigil circle does not flip
+/// them on and off.
 /// </summary>
 internal static class SigilPadCheck {
 

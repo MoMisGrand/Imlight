@@ -16,11 +16,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Quest Team section of the side bar (Niduus, 2026-11-12: "Make them their own section and server, using the same bot
-/// features. Party of 4."). Four wizards (Ice, Life, Death, Storm) play the story by themselves on the server, walking,
-/// training and fighting like players, and say which quests do not work. The server runs them only while [QuestTeam]
-/// Enabled is on; its little program writes everything in Server\logs\quest-team, which these tabs read. A new issue shows a
-/// banner at the top of Ahziael ("If a issue occures, it will announce it in Ahziael").
+/// The Quest Team section of the side bar. Four wizards (Ice, Life, Death, Storm) play the story by themselves on the
+/// server, walking, training and fighting like players, and say which quests do not work. The server runs them only while
+/// [QuestTeam] Enabled is on; its little program writes everything in Server\logs\quest-team, which these tabs read. A new
+/// issue shows a banner at the top of Ahziael ("If a issue occures, it will announce it in Ahziael").
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -37,7 +36,7 @@ internal sealed partial class ManagerWindow {
     private readonly TextBlock _teamDoing = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _teamToday = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _teamQuest = new() { TextWrapping = TextWrapping.Wrap };
-    // Quest CURR/END in the world's story and the time to the next world (Niduus, 2026-11-15).
+    // Quest CURR/END in the world's story and the time to the next world.
     private readonly TextBlock _teamStory = new() { TextWrapping = TextWrapping.Wrap };
     private readonly StackPanel _teamMembers = new() { Spacing = 6 };
     private readonly ToggleSwitch _teamEnabled = new() { OnContent = "On", OffContent = "Off" };
@@ -75,13 +74,12 @@ internal sealed partial class ManagerWindow {
         public string Level { get; set; } = "";
     }
 
-    // No pop-up box for critical issues (Niduus, 2026-11-15: "remove the notification in the next update. Not needed"):
-    // they are on the Team Issues page and the banner, as before.
+    // No pop-up box for critical issues: they are on the Team Issues page and the banner, as before.
 
     private string QuestTeamFolder => Path.Combine(_manager.LogFolder, QUEST_TEAM_FOLDER);
 
-    // A red note when the watchdog stopped the team, as Ultimus's (Niduus, 2026-11-15, approved): two hours with nothing done.
-    // The server pauses the team (paused.txt starting "Watchdog:") and writes watchdog-stop.txt with where and what it was doing.
+    // A red note when the watchdog stopped the team, as Ultimus's: two hours with nothing done. The server pauses the team
+    // (paused.txt starting "Watchdog:") and writes watchdog-stop.txt with where and what it was doing.
     private readonly TextBlock _teamWatchdogText = new() {
         TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold, Foreground = new SolidColorBrush(Color.Parse("#E5484D")),
     };
@@ -255,8 +253,8 @@ internal sealed partial class ManagerWindow {
         return Task.CompletedTask;
     }
 
-    // Pause (Niduus, 2026-11-12: "Please!"): the four stand still where they are, still logged in, so he can walk over and
-    // look; a battle they are in still plays out. The file is there while paused.
+    // Pause: the four stand still where they are, still logged in, so he can walk over and look; a battle they are in
+    // still plays out. The file is there while paused.
     private async Task PauseQuestTeamAsync() {
         Directory.CreateDirectory(QuestTeamFolder);
         var file = Path.Combine(QuestTeamFolder, "paused.txt");
@@ -344,8 +342,8 @@ internal sealed partial class ManagerWindow {
         return text.ToString();
     }
 
-    // "Fixed it" and "Retry now" on each quest issue, as Ultimus's (Niduus, 2026-11-15): Fixed it tells the team to try the quest
-    // again from a clean slate (fixed-request.txt); Retry now ends its wait and tries the step again at once (retry-request.txt).
+    // "Fixed it" and "Retry now" on each quest issue, as Ultimus's: Fixed it tells the team to try the quest again from a clean
+    // slate (fixed-request.txt); Retry now ends its wait and tries the step again at once (retry-request.txt).
     private Control TeamIssueButtons(string quest, string title) {
         if (string.IsNullOrEmpty(quest)) {
             return new Panel { IsVisible = false };
@@ -410,7 +408,7 @@ internal sealed partial class ManagerWindow {
     // Team Logs tab
     // ---------------------------------------------------------------------
 
-    // Pick a wizard of the team and see its stats, gear, deck and quest (Niduus, 2026-11-13). The view is shared with Ultimus.
+    // Pick a wizard of the team and see its stats, gear, deck and quest. The view is shared with Ultimus.
     private Control QuestTeamWizardsTab() {
         StartQuestTeamTimer();
         ShowCardsOn(_teamSheet);
@@ -566,9 +564,9 @@ internal sealed partial class ManagerWindow {
         }
     }
 
-    // Team log colours (Niduus, 2026-11-12): white normal; yellow minor (does not hold the quest back); orange notable (could
-    // stop a quest finishing); red critical (stops or stopped the story, fix it now); cyan a command Ahziael ran for them,
-    // with the reason. The server tags each line with the word (QuestTeamLink.Note), so a copied log still says it.
+    // Team log colours: white normal; yellow minor (does not hold the quest back); orange notable (could stop a quest
+    // finishing); red critical (stops or stopped the story, fix it now); cyan a command Ahziael ran for them, with the
+    // reason. The server tags each line with the word (QuestTeamLink.Note), so a copied log still says it.
     private static readonly (string Tag, string Color, string Meaning)[] s_teamLogLevels = [
         ("CRITICAL", "#FF5A5A", "Red: critical, stops or stopped the story, fix it now"),
         ("NOTABLE", "#FFA040", "Orange: notable, could stop a quest from finishing"),
@@ -636,7 +634,7 @@ internal sealed partial class ManagerWindow {
             using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             _teamIssueList = JsonSerializer.Deserialize<List<QuestTeamIssue>>(stream) ?? [];
             // Old issues a fixed bug raised are not shown, even before the team's mini server takes them off the list on its
-            // next start (Niduus, 2026-11-15: "clear the 3 old Unicorn Way issues").
+            // next start.
             var fixedBefore = new DateTime(2026, 11, 15, 3, 0, 0, DateTimeKind.Utc);
             _teamIssueList.RemoveAll(i => i.At < fixedBefore && (
                 (string.Equals(i.Quest, "WC-COMMONS-MAIN-001", StringComparison.OrdinalIgnoreCase) && (i.Text ?? "").Contains("offers nothing to click", StringComparison.Ordinal))
@@ -710,7 +708,7 @@ internal sealed partial class ManagerWindow {
         _teamStory.Text = storyLine.Length == 0 ? "Story: where they are in the world's story shows once they are playing."
             : "Story: " + string.Join(", ", new[] { storyWorld, storyLine, storyEstimate }.Where(t => t.Length > 0)) + "."
               + (storySlow.Length > 0 ? $" Careful: {storySlow}." : "");
-        // Red when the quest now takes much longer than their usual pace (Niduus, 2026-11-15).
+        // Red when the quest now takes much longer than their usual pace.
         _teamStory.Foreground = storySlow.Length > 0 ? ManagerTheme.Accent("Create") : ManagerTheme.TEXT_BRUSH;
 
         foreach (var node in status["members"] as JsonArray ?? []) {
@@ -730,7 +728,7 @@ internal sealed partial class ManagerWindow {
             card.Deck.Text = "Deck" + (deckFor.Length > 0 ? $" (made ready for {deckFor})" : "") + ": " +
                              ((string?) member["deck"] is { Length: > 0 } deck ? deck : "empty");
             card.Spells.Text = "Trained spells: " + List(member["spells"], "none");
-            // Its training plan: what its own fights say to save training points for, and why (Niduus, 2026-11-15).
+            // Its training plan: what its own fights say to save training points for, and why.
             ShowTrainingRow(card.Training, member);
         }
 

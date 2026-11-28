@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Game Rules > On and Off (Niduus, 2026-10-31: "allow free customizations of enabling or disabling NPC/creatures/zones/areas
-/// across the board, including normal and custom"): every NPC, creature, zone and world of the game, and every custom
-/// creature, vendor, trainer and area of the Customs tab, with a switch. The game's own ones and the customs' creatures and
-/// vendors are kept in spiraldb-extra/Customs/TurnedOff.json (the server's TurnedOff.cs watches it, so a switch counts at
-/// once); a custom area's switch is its file's own Enabled, as on the Customs tab.
+/// Game Rules > On and Off: every NPC, creature, zone and world of the game, and every custom creature, vendor, trainer and
+/// area of the Customs tab, with a switch. The game's own ones and the customs' creatures and vendors are kept in
+/// spiraldb-extra/Customs/TurnedOff.json (the server's TurnedOff.cs watches it, so a switch counts at once); a custom area's
+/// switch is its file's own Enabled, as on the Customs tab.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -310,8 +309,7 @@ internal sealed partial class ManagerWindow {
     }
 
     // ---------------------------------------------------------------------
-    // One zone, everything for it in one place (Niduus, 2026-11-19: "Sometimes I wanna troll and lock zones, but instead
-    // leads me to tp to them. In such cases, merge them so everything is in 1 location")
+    // One zone, everything for it in one place
     // ---------------------------------------------------------------------
 
     /// <summary>Whether a zone is locked (turned off on On and Off), by itself or with its whole world.</summary>

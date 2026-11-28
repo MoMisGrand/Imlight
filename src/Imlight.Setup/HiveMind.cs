@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,7 @@ using System.Text.RegularExpressions;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Hive mind (Niduus, 2026-11-19: "while the server is loading, it collects unique data for the hive mind to present to
-/// the player. This data is bullet proof and tells the user how the bots complete each task"). It reads what every bot
-/// wrote down (Ultimus, the TCO7, the Quest Team) and keeps only what is certain:
+/// The Hive mind. It reads what every bot wrote down (Ultimus, the TCO7, the Quest Team) and keeps only what is certain:
 /// <list type="bullet">
 /// <item>a quest counts only when a bot finished it start to finish by itself: no step finished by Ahziael, no step
 /// flagged broken, not picked up partway or after a restart;</item>
@@ -113,7 +111,7 @@ internal static class HiveMind {
             }
         }
 
-        // The Kitharas Family (Niduus, 2026-11-20): logs\kitharas\<word>, each named by its full name ("Kitharas Moon").
+        // The Kitharas Family: logs\kitharas\<word>, each named by its full name ("Kitharas Moon").
         var kitharas = Path.Combine(logs, "kitharas");
         if (Directory.Exists(kitharas)) {
             foreach (var member in Directory.GetDirectories(kitharas).OrderBy(d => d, StringComparer.OrdinalIgnoreCase)) {

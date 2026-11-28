@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,11 +24,9 @@ using System.Text.RegularExpressions;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What the leader of Ultimus's group told him to do (Niduus, 2026-11-15: "allow for him to take commands such as "Let me go
-/// first" for battles or "Stay here". He will only accept commands him the person that is the leader of his group", and
-/// "Cast Dragonblade" makes him think, "Cast Dragonblade on me" or "on Mitsu" casts that card from his hand on that wizard).
-/// Only the group's leader is listened to (UltimusDirector.Orders.cs); the battle reads the orders here
-/// (CombatDuelComponent.UltimusOrders.cs). Everything is still a click a player makes: his own hand, his own pips.
+/// What the leader of Ultimus's group told him to do. Only the group's leader is listened to (UltimusDirector.Orders.cs);
+/// the battle reads the orders here (CombatDuelComponent.UltimusOrders.cs). Everything is still a click a player makes: his
+/// own hand, his own pips.
 /// </summary>
 internal static class UltimusOrders {
 
@@ -114,8 +112,8 @@ internal static class UltimusOrders {
     private static readonly SeatLocal<DateTime> s_focusAtSeat = new(() => DateTime.MinValue);
     private static DateTime s_focusAt { get => s_focusAtSeat.Value; set => s_focusAtSeat.Value = value; }
 
-    // Battle chat stays short (Niduus, 2026-11-15, "all"): one line a round at most from him, his "Okay!" or what he can't do.
-    // Kept per seat (Ultimus and each TCO7 member has its own; UltimusSeat).
+    // Battle chat stays short: one line a round at most from him, his "Okay!" or what he can't do. Kept per seat (Ultimus and
+    // each TCO7 member has its own; UltimusSeat).
     private static readonly SeatLocal<long> s_roundCountSeat = new();
     private static long s_roundCount { get => s_roundCountSeat.Value; set => s_roundCountSeat.Value = value; }
     // Kept per seat (Ultimus and each TCO7 member has its own; UltimusSeat).
@@ -135,8 +133,7 @@ internal static class UltimusOrders {
 
     /// <summary>
     /// True once a round: the one line he may say in battle chat this round. A line saying he can't do an order still gets
-    /// out after an "Okay!" in the same round (Niduus, 2026-11-19: True Form said "Okay!" to "blade Mitsu", and "I can't see
-    /// Mitsu in this battle" was kept back, so the leader never knew why nothing happened).
+    /// out after an "Okay!" in the same round.
     /// </summary>
     internal static bool MaySayThisRound(string text = null) {
         var yes = text is null || text.StartsWith("Okay", StringComparison.OrdinalIgnoreCase);
@@ -224,8 +221,8 @@ internal static class UltimusOrders {
 
     private static readonly string[] s_fillers = ["ultimus", "ult", "please", "pls", "plz", "can you", "could you", "would you", "will you",
         "hey", "ok", "okay", "now", "right now", "quick", "quickly", "asap", "for me", "go ahead and", "i want you to", "i need you to", "you should", "try to",
-        // Niduus, 2026-11-19 ("Bots need better obedience to commands"): "you will blade me" went to the AI and lost the "me";
-        // "can you blade Mindy next round?" got "I don't think I can".
+        // ("Bots need better obedience to commands"): "you will blade me" went to the AI and lost the "me"; "can you blade
+        // Mindy next round?" got "I don't think I can".
         "you will", "youll", "you need to", "you have to", "you gotta", "you must", "make sure to", "make sure you", "remember to",
         "dont forget to", "next round", "this round", "next turn", "this turn", "on your turn", "real quick", "lil bro", "bro", "dude", "buddy",
         "mate", "kindly", "go and", "would you mind", "can u", "could u", "would u", "will u", "can ya", "u will", "u need to", "true form", "trueform", "kitharas", "ahziael"];
@@ -247,7 +244,7 @@ internal static class UltimusOrders {
         }
 
         // "Blade me or prep for healing": either will do, so the first choice he can read is the order (it was read as one
-        // blade on "me or prep for healing"; Niduus, 2026-11-20).
+        // blade on "me or prep for healing").
         var choices = Regex.Split(text, @"\s+(?:or|or else|either way)\s+", RegexOptions.IgnoreCase);
         if (choices.Length > 1) {
             foreach (var choice in choices) {
@@ -334,8 +331,7 @@ internal static class UltimusOrders {
             return new Order(Kind.OwnWay);
         }
 
-        // Into a battle now (Niduus, 2026-11-16: "enter the fight", "Go in the fight Ultimus" in front of Malistaire got "Okay, I'll
-        // pick first!" and a tip, and he never walked in).
+        // Into a battle now.
         if (Has(t, "enter the fight", "enter the battle", "enter fight", "go in the fight", "go into the fight", "go in the battle", "go into the battle",
                 "get in the fight", "get into the fight", "get in the battle", "join the fight", "join the battle", "start the fight", "start a fight",
                 "start the battle", "start a battle", "go in first", "you go in", "jump in", "pull them", "pull him", "pull it", "engage",
@@ -343,7 +339,7 @@ internal static class UltimusOrders {
             return new Order(Kind.EnterFight);
         }
 
-        // How to play the rest of the battle (Niduus, 2026-11-16: "Play defensive" was not acted on).
+        // How to play the rest of the battle.
         if (Has(t, "play defensive", "play defensively", "be defensive", "go defensive", "defensive", "play safe", "play it safe", "be careful",
                 "stay alive", "keep us alive", "keep me alive", "focus on healing", "heal and shield", "shields and heals", "protect us")) {
             return new Order(Kind.Defensive);
@@ -354,8 +350,7 @@ internal static class UltimusOrders {
             return new Order(Kind.Offensive);
         }
 
-        // Onto a sigil with the leader (Niduus, 2026-11-16: "get on" got "Right behind you!" and he stayed off): following them
-        // onto a counting-down sigil is what party mode does, so it is a follow.
+        // Onto a sigil with the leader: following them onto a counting-down sigil is what party mode does, so it is a follow.
         if (Has(t, "get on", "hop on", "jump on", "step on", "get on the sigil", "on the sigil", "get on it")) {
             return new Order(Kind.Follow);
         }
@@ -432,8 +427,8 @@ internal static class UltimusOrders {
 
         if (Starts(t, out rest, "attack", "hit", "kill", "focus", "focus on", "target", "go for", "nuke", "hit on", "damage", "beat", "take out", "destroy", "smack")) {
             rest = Target(rest);
-            // "Kill them", "kill the mobs", "hit them all": every enemy, not one called "them" (Niduus, 2026-11-19: True Form
-            // said "I can't see the mobs in this battle"). "Kill him", "hit it": the one he would hit anyway.
+            // "Kill them", "kill the mobs", "hit them all": every enemy, not one called "them". "Kill him", "hit it": the one
+            // he would hit anyway.
             if (Regex.IsMatch(rest, @"^(them|them all|all of them|all|everyone|everybody|everything|em|the mobs|mobs|the enemies|enemies|the enemy team|"
                                     + @"those|these|those guys|the rest|the creatures|creatures|the minions|minions|the adds|adds)$")) {
                 return new Order(Kind.Attack, "", ALL_ENEMIES);

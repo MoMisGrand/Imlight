@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,11 +28,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Gear sets for every job (Niduus, 2026-11-15: "Have him also make gear sets and lock gear he may need for Support, Blading,
-/// Healing, anything in between. This way, he has a set for everything"). From the gear he owns (worn and in the backpack),
-/// the best piece per slot for each job goes in a set of the game's Equipment Sets, saved as a player saves one, and every
-/// piece in a set is locked with the backpack padlock so it is never sold. A piece no set uses any more is unlocked again,
-/// so the backpack does not fill up with gear kept for nothing. Ultimus and the Quest Team both keep them.
+/// Gear sets for every job. From the gear he owns (worn and in the backpack), the best piece per slot for each job goes in a
+/// set of the game's Equipment Sets, saved as a player saves one, and every piece in a set is locked with the backpack
+/// padlock so it is never sold. A piece no set uses any more is unlocked again, so the backpack does not fill up with gear
+/// kept for nothing. Ultimus and the Quest Team both keep them.
 /// </summary>
 internal static class BotGearSets {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -17,10 +17,8 @@
  *
  * ========================================================================
  *
- * PURPOSE:
- * Every teleport to a spot (x, y, z) checks that spot before the wizard lands there (Niduus 2026-11-12: "TP and got
- * stuck. Make sure placement checks of the character are working"; the Quest Team TP button put him inside a table of
- * books in the Headmistress's house). A spot is good when, in the zone's own collision file (read only):
+ * PURPOSE: Every teleport to a spot (x, y, z) checks that spot before the wizard lands there. A spot is good when, in
+ * the zone's own collision file (read only):
  *   - no box or cylinder (wall, fountain, lamp post, furniture) is within a wizard's width of it,
  *   - there is floor under it (water is fine: he can walk out of a pond, as the Commons' pond is walked through),
  *   - and no surface (a table top, a shelf, a bench) sits between his feet and his head anywhere under his width.

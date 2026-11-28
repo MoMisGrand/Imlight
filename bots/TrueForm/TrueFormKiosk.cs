@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form's pets at the Pet Hatching Kiosk. He offered every pet he had (Niduus, 2026-11-21, to test the kiosk); that test is
-/// over (Niduus, 2026-11-22: "Remove his pets from Kiosk as well"), so each time he is made ready any listing of his comes off.
+/// True Form's pets at the Pet Hatching Kiosk. He offered every pet he had; that test is over, so each time he is made ready any
+/// listing of his comes off.
 /// </summary>
 internal static class TrueFormKiosk {
 

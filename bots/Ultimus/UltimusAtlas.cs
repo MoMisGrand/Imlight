@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,15 +34,14 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The Quest Atlas (Niduus, 2026-11-15, "all" of the robustness pitches, "only accurate data ... NO EXCEPTIONS"): every
-/// step of every main story quest, worked out once from the game's own files before he gets there, instead of being found
-/// out by getting stuck. For each step: the area the quest names, the area the step is really done in, the person of a
-/// "talk to" step and every area the zone files place them, and how many doors lead into that area. A "talk to" step whose
-/// person the zone files place in one other story area only is done there (his log, 2026-11-15: "Out of Control" names
-/// The Ironworks while Ms. Marphely stands only in Chelsea Court, and he rode between The Ironworks and Digmoore Station for
-/// over half an hour). Written to logs/ultimus/quest-atlas.json (the raw record later bots are built from) and
-/// quest-atlas.txt (the steps the Atlas corrects or can't place, for Niduus). Read-only: nothing in the game's files changes.
-/// Off switch: playbook Rules.Atlas (2 on, 1 watch only, 0 off).
+/// The Quest Atlas: every step of every main story quest, worked out once from the game's own files before he gets there,
+/// instead of being found out by getting stuck. For each step: the area the quest names, the area the step is really done in,
+/// the person of a "talk to" step and every area the zone files place them, and how many doors lead into that area. A "talk
+/// to" step whose person the zone files place in one other story area only is done there (his log, 2026-11-15: "Out of
+/// Control" names The Ironworks while Ms. Marphely stands only in Chelsea Court, and he rode between The Ironworks and
+/// Digmoore Station for over half an hour). Written to logs/ultimus/quest-atlas.json (the raw record later bots are built
+/// from) and quest-atlas.txt (the steps the Atlas corrects or can't place, for Niduus). Read-only: nothing in the game's
+/// files changes. Off switch: playbook Rules.Atlas (2 on, 1 watch only, 0 off).
 /// </summary>
 internal static class UltimusAtlas {
 

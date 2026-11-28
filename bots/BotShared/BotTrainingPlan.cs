@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -20,13 +20,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// What Ultimus and each Quest Team wizard spend training points on, worked out from their own fights (Niduus,
-/// 2026-11-15: "have it be based around his experiences to what to train up to first and why"). Each fight is written
-/// down: how low its health went, the biggest hit it took in one go, how long it lasted, and whether it was won. From the
-/// last fights a need is picked (a heal when fights leave it low, a shield when big hits land, a way to hit harder when
-/// fights drag on), then a spell from another school that answers it, and the whole chain of spells the game's trainers
-/// ask for before it (Sprite needs Imp, Leprechaun and Legend Shield first). Points are kept for that chain, and the plan
-/// changes when the fights do. Kept in logs/bots/training-experience.json.
+/// What Ultimus and each Quest Team wizard spend training points on, worked out from their own fights. Each fight is
+/// written down: how low its health went, the biggest hit it took in one go, how long it lasted, and whether it was won.
+/// From the last fights a need is picked (a heal when fights leave it low, a shield when big hits land, a way to hit
+/// harder when fights drag on), then a spell from another school that answers it, and the whole chain of spells the
+/// game's trainers ask for before it (Sprite needs Imp, Leprechaun and Legend Shield first). Points are kept for that
+/// chain, and the plan changes when the fights do. Kept in logs/bots/training-experience.json.
 /// </summary>
 internal static class BotTrainingPlan {
 
@@ -42,7 +41,7 @@ internal static class BotTrainingPlan {
     internal const string HEAL = "heal";
     internal const string SHIELD = "shield";
     internal const string DAMAGE = "damage";
-    // A shield against the one school the creatures it fights hit it with most (Niduus, 2026-11-15, "all").
+    // A shield against the one school the creatures it fights hit it with most.
     internal const string SCHOOL_SHIELD = "school shield";
 
     // The school shield that stops each school's hits (Balance has none).
@@ -51,9 +50,8 @@ internal static class BotTrainingPlan {
         ["Life"] = "Life Shield", ["Death"] = "Death Shield", ["Myth"] = "Myth Shield",
     };
 
-    // The spell from another school that answers each need, first wanted first (Niduus, 2026-11-15: "what he lacks most in
-    // combat. Feint if he wants more damage, Tower Shield for more defence, Satyr if he's not surviving"). Sprite stays as
-    // the heal to fall back on when Satyr can't be trained.
+    // The spell from another school that answers each need, first wanted first. Sprite stays as the heal to fall back on
+    // when Satyr can't be trained.
     private static readonly Dictionary<string, string[]> s_answers = new() {
         [HEAL] = ["Satyr", "Sprite"],
         [SHIELD] = ["Tower Shield"],
@@ -184,7 +182,7 @@ internal static class BotTrainingPlan {
             return null;
         }
 
-        // Pinned by hand in Ahziael (Niduus, 2026-11-15): that spell is the goal, whatever the fights say, until it is learned.
+        // Pinned by hand in Ahziael: that spell is the goal, whatever the fights say, until it is learned.
         if (Pinned(wizard, charId) is { } pinned) {
             return pinned;
         }
@@ -213,10 +211,9 @@ internal static class BotTrainingPlan {
             [DAMAGE] = (slow * 2) + recent.Count(f => !f.Won && f.Minutes >= LONG_MINUTES),
             [SCHOOL_SHIELD] = school is null ? 0 : (bySchool * 2) + 1,
         };
-        // A heal already learned and fights still lost: what is missing is damage he can stack (Niduus, 2026-11-21: "how hard
-        // is it for him to just Train feint, use that feint, then a TC feint into a blade then hit?"). Ultimus had Satyr and
-        // lost to the Sea Lord 29 times while his points went to Tower Shield; each lost fight then weighs as much for
-        // damage as for surviving.
+        // A heal already learned and fights still lost: what is missing is damage he can stack. Ultimus had Satyr and lost to
+        // the Sea Lord 29 times while his points went to Tower Shield; each lost fight then weighs as much for damage as for
+        // surviving.
         if (lost > 0 && Answers(HEAL, school).Any(h => Find(h) is { } heal && wizard.SpellbookBehavior.HasSpell(heal.Id))) {
             scores[DAMAGE] += lost * 3;
         }

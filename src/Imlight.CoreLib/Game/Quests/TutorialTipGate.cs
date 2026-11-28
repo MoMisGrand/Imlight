@@ -1,6 +1,5 @@
 /*
- * The game's tutorial tips: the NPC portraits that stack up on the right of the screen (Niduus, 2026-10-28: a new
- * wizard got about 40 at once, Ambrose, Gamma, Cyrus Drake and others, "these should be gated behind conditions").
+ * The game's tutorial tips: the NPC portraits that stack up on the right of the screen.
  *
  * The game keeps the tips itself (Root.wad TutorialTips/*.ttip) and shows one when its event happens (first login,
  * zone change, quest done, level up) and its requirements pass. It can't check the quest registry: in the game's code

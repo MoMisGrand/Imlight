@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -221,8 +221,8 @@ internal sealed class SetupSteps : IDisposable {
         var branch = _options.Branch;
 
         // A release builds the server from the exact commit it was made from, so the app and the server are always the
-        // same version even when the branch already has the next release's changes (Niduus, 2026-11-13). Another GitHub
-        // copy (the Server source card) and older releases follow the branch as before.
+        // same version even when the branch already has the next release's changes. Another GitHub copy (the Server
+        // source card) and older releases follow the branch as before.
         var pinned = PinnedCommit(repo, branch);
         SetupLog.Info(pinned is not null
             ? $"Downloading Imlight {SelfUpdate.CurrentVersion} from github.com/{repo} (commit {pinned[..7]}).."
@@ -501,7 +501,7 @@ internal sealed class SetupSteps : IDisposable {
     // ---------------------------------------------------------------------
 
     // ---------------------------------------------------------------------
-    // Quicker builds (Niduus, 2026-11-19: "make restarts and applications faster")
+    // Quicker builds
     // ---------------------------------------------------------------------
     // Every update used to download the source into an empty folder and build all of it, Imcodec's generated game types
     // included (about 2 minutes on a fast PC, more on most). The last update's Source folder is now kept beside the new
@@ -530,9 +530,8 @@ internal sealed class SetupSteps : IDisposable {
                 }
             }
             catch (Exception held) when (held is IOException or UnauthorizedAccessException && _sourceFolder is null) {
-                // A server that took a live patch held a file of the Source folder open (2026-11-21, 0.10.942: "Access to the
-                // path 'Imlight.CoreLib.pdb' is denied" stopped the update). The update is built in Source-2 instead, which
-                // nothing holds; Source is used again once the server has restarted.
+                // A server that took a live patch held a file of the Source folder open. The update is built in Source-2
+                // instead, which nothing holds; Source is used again once the server has restarted.
                 SetupLog.Detail("The Source folder is held by the running server (" + held.Message + "), so this update is built in Source-2.");
                 _sourceFolder = Path.Combine(_options.InstallFolder, "Source-2");
                 KeepPreviousSource();
@@ -802,7 +801,7 @@ internal sealed class SetupSteps : IDisposable {
         }
 
         // Never a server built by another version: with releases minutes apart, a newer one's build could be sitting
-        // here (Niduus, 2026-11-13). It is rebuilt for this version instead.
+        // here. It is rebuilt for this version instead.
         var builtBy = BuiltBy(PendingServerFolder);
         if (SelfUpdate.CurrentVersion != new Version(0, 0, 0) && builtBy is not null && builtBy != SelfUpdate.CurrentVersion) {
             Directory.Delete(PendingServerFolder, recursive: true);

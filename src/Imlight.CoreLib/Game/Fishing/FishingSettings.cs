@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -69,7 +69,7 @@ internal static class FishingSettings {
         return (Math.Max(0, ConfigurationManager.GetValue($"Fishing.Tournament{key}Gold", gold)), items);
     }
 
-    /// <summary>Every shop vendor also offers "Sell Fish". Off: only Lucky Hookline buys fish (Niduus 2026-10-25).</summary>
+    /// <summary>Every shop vendor also offers "Sell Fish". Off: only Lucky Hookline buys fish.</summary>
     internal static bool SellAtShops => ConfigurationManager.GetValue("Fishing.SellFishAtAllShops", false);
 
 }

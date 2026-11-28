@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,7 +34,7 @@ namespace Imlight.Setup;
 /// <summary>
 /// Aurorium (Revive101's patch server), installed into a folder the player picks. It downloads every Wizard101 game
 /// file into its own folder, and the server can be given those files instead of the ones in the player's Wizard101
-/// folder (Niduus, 2026-10-22: people got confused setting it up by hand).
+/// folder.
 /// </summary>
 /// <remarks>
 /// Aurorium keeps each game revision in <c>&lt;folder&gt;\data\V_r…\</c> and stores a file only in the revision that changed

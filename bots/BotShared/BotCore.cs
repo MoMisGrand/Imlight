@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,12 +28,12 @@ using Card = Imlight.CoreLib.Game.Combat.RewrittenAI.Card;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Ultimus Core (Niduus, 2026-11-14: "Ultimus Core" picked): the battle brain Ultimus grew, shared so the Quest Team and
-/// the Bot Players think with it too. Each bot keeps its own goals and its own jobs (Ultimus plays alone, the Quest Team
-/// plays its set team's roles, street bots fight like players); what they share is how a fight is read: the creatures'
-/// habits from the shared brain (BotKnowledge), who heals and must go first, what is coming at them this round, a hit
-/// estimated with pierce, and planning two rounds ahead. Every lesson a bot writes carries who it played with (solo or
-/// its team), so solo data and team data never mix. Each bot also has its own mood (BotMood).
+/// Ultimus Core: the battle brain Ultimus grew, shared so the Quest Team and the Bot Players think with it too. Each bot
+/// keeps its own goals and its own jobs (Ultimus plays alone, the Quest Team plays its set team's roles, street bots
+/// fight like players); what they share is how a fight is read: the creatures' habits from the shared brain
+/// (BotKnowledge), who heals and must go first, what is coming at them this round, a hit estimated with pierce, and
+/// planning two rounds ahead. Every lesson a bot writes carries who it played with (solo or its team), so solo data and
+/// team data never mix. Each bot also has its own mood (BotMood).
 /// </summary>
 internal static class BotCore {
 
@@ -77,9 +77,8 @@ internal static class BotCore {
 
     /// <summary>
     /// The pips an X-pip hit (Judgement: more pips, more damage) would be paid with once every pip slot is full: what it
-    /// would take now, plus one for each empty slot (a new pip is worth at least one). Niduus, 2026-11-21: "trap and blade
-    /// stack as much as possible, then hit with a full pip enchanted judgement for the kill"; "Judgement gets more damage the
-    /// more pips he has" (he cast it at 1 power pip on the Sea Lord, about 446).
+    /// would take now, plus one for each empty slot (a new pip is worth at least one). "Judgement gets more damage the more
+    /// pips he has" (he cast it at 1 power pip on the Sea Lord, about 446).
     /// </summary>
     internal static int FullPips(Card card, CombatDuelSubCircle me) {
         try {
@@ -123,7 +122,7 @@ internal static class BotCore {
 
     /// <summary>
     /// The damage a global card puts on the battlefield for one school (or all): (school, percent), or (null, 0) when the
-    /// card is no damage global (Niduus, 2026-11-21: "He should be able to cast Globals as well").
+    /// card is no damage global.
     /// </summary>
     internal static (string School, int Percent) GlobalOf(Card card) {
         if (card is null || card.Hit) {
@@ -206,9 +205,7 @@ internal static class BotCore {
 
         var resist = RewrittenAI.ResistOf(target, card.DamageSchool);
         // A hit that lands as one of several schools at random (Spectral Blast: Fire, Ice or Storm) is worth the average of
-        // them on this target, not the first one's (Niduus, 2026-11-21: "He also should not be using Elemental Blast ...
-        // because it's a 1 of 3 to land on storm. If he's to use offbrand damage or spells, he should focus on maximum
-        // damage"): it was rated as Fire against the Storm Sea Lord, which resists Storm.
+        // them on this target, not the first one's: it was rated as Fire against the Storm Sea Lord, which resists Storm.
         if (RandomSchools(card) is { Count: >= 2 } schools && resist < 0.95f) {
             var plain = raw / Math.Max(0.05, 1 - Through(resist, me, card.DamageSchool));
             return (int) schools.Average(s => plain * (1 - Through(RewrittenAI.ResistOf(target, s), me, s)));
@@ -283,10 +280,8 @@ internal static class BotCore {
     }
 
     /// <summary>
-    /// The card's blade or trap would count on <paramref name="on"/>: none of the same card from the same source with the
-    /// same enchantment is there yet (the game's rule, Niduus, 2026-11-21: "normal blades can stack with TC ones, traps
-    /// too"; "A Sharpen Blade Bladestorm DOES stack with non-Enchant and Treasure Card versions. Item cards too stack!": a
-    /// Hex from the deck, a Hex treasure card, a Hex item card and a Sharpened Hex all count; two Hexes from the deck do not).
+    /// The card's blade or trap would count on <paramref name="on"/>: none of the same card from the same source with the same
+    /// enchantment is there yet (the game's rule).
     /// </summary>
     internal static bool Stacks(CombatDuelSubCircle on, Card card) {
         if (on?._hangingEffects is not { } hanging || card is null) {
@@ -344,12 +339,11 @@ internal static class BotCore {
     }
 
     /// <summary>
-    /// Stacking up for one big hit against a foe that one hit can't end (Niduus, 2026-11-21: "Train feint, use that feint,
-    /// then a TC feint into a blade then hit"; "look for the most maximum damage possible ... look at the maximum outcome he
-    /// can pump out"). Each round: the biggest hit he can have ready soon, and every blade (on himself) or trap (on the
-    /// foe) in hand that still stacks and fits that hit's school. A setup that adds enough to that hit is played, the one
-    /// that adds most first; when none is left, or the stack is full, or the hit with all of it ends the foe, it is time to
-    /// hit (null: the hit, heal and pip-saving rules take over). Pips are kept for the big hit.
+    /// Stacking up for one big hit against a foe that one hit can't end. Each round: the biggest hit he can have ready soon,
+    /// and every blade (on himself) or trap (on the foe) in hand that still stacks and fits that hit's school. A setup that
+    /// adds enough to that hit is played, the one that adds most first; when none is left, or the stack is full, or the hit
+    /// with all of it ends the foe, it is time to hit (null: the hit, heal and pip-saving rules take over). Pips are kept
+    /// for the big hit.
     /// </summary>
     internal static Plan StackUp(CombatDuelSubCircle me, List<InHand> hand, List<InHand> whole, CombatDuelSubCircle focus,
                                  List<CombatDuelSubCircle> enemies, Func<CombatDuelSubCircle, string> Name, int most = STACK_MOST) {
@@ -373,9 +367,8 @@ internal static class BotCore {
 
         var school = big.Hand.Card.DamageSchool;
         var setups = new List<(InHand Hand, int Target, int Gain, string Text)>();
-        // An X-pip setup (Backdraft, Fire's X-pip trap; Niduus, 2026-11-21: "they potentially can use Backdraft as their feint,
-        // but that's also X pip") takes every pip he has: only while he has few (2 or less), so it doesn't eat the pips the
-        // finisher is saving.
+        // An X-pip setup (Backdraft, Fire's X-pip trap) takes every pip he has: only while he has few (2 or less), so it
+        // doesn't eat the pips the finisher is saving.
         foreach (var h in hand.Where(h => h.Castable && !h.Card.Hit && (h.Card.XPip ? pips <= X_SETUP_PIPS : h.Card.Rank + big.Hand.Card.Rank <= pips + 2))) {
             if (h.Card.Blade && !h.Card.BladeOnlyTeammate && Fits(h.Card.BladeSchool, school) && Stacks(me, h.Card)) {
                 var gain = EstimateFull(big.Hand.Card, me, focus, h.Card.BladePercent, 0) - big.Damage;
@@ -414,11 +407,10 @@ internal static class BotCore {
         => string.IsNullOrEmpty(charmSchool) || charmSchool.Equals("All", StringComparison.OrdinalIgnoreCase) || RewrittenAI.Same(charmSchool, hitSchool);
 
     /// <summary>
-    /// Two rounds ahead (Niduus, 2026-11-14, "All" to: "before each round, he scores his whole hand over two rounds ahead
-    /// and plays the best line, not just the best single card"): hit now and hit again; a blade now and a bigger hit next
-    /// round; a trap now and a bigger hit next round; or his pips saved now for a bigger spell next round. Each line is worth
-    /// the damage it deals over both rounds (no more than the creatures have), a round later counting a bit less, and much
-    /// less when they could take him under his heal line first. The best line's first move is played, its reason said.
+    /// Two rounds ahead: hit now and hit again; a blade now and a bigger hit next round; a trap now and a bigger hit next
+    /// round; or his pips saved now for a bigger spell next round. Each line is worth the damage it deals over both rounds
+    /// (no more than the creatures have), a round later counting a bit less, and much less when they could take him under his
+    /// heal line first. The best line's first move is played, its reason said.
     /// </summary>
     internal static Plan TwoRounds(CombatDuelSubCircle me, List<InHand> hand, List<InHand> whole, CombatDuelSubCircle focus,
                                    List<CombatDuelSubCircle> enemies, int round, bool risky, Func<CombatDuelSubCircle, string> Name, Lookahead numbers) {

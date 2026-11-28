@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,11 +28,10 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The read-ahead before each world, as Ultimus does it (UltimusDirector.ReadAhead.cs; Niduus, 2026-11-15: the team
-/// caught up on everything Ultimus can do): when the team starts a world's story, the server's quest checker (Quest Testing
-/// tab) is read for that world's story quests, and every story step it says the server can't do yet is filed on Team
-/// Issues before the team gets there, marked READ-AHEAD. The team still plays every step; nothing is skipped for it.
-/// Also the team's stuck line for the Quest Team Spectator.
+/// The read-ahead before each world, as Ultimus does it (UltimusDirector.ReadAhead.cs): when the team starts a world's
+/// story, the server's quest checker (Quest Testing tab) is read for that world's story quests, and every story step it
+/// says the server can't do yet is filed on Team Issues before the team gets there, marked READ-AHEAD. The team still plays
+/// every step; nothing is skipped for it. Also the team's stuck line for the Quest Team Spectator.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
@@ -133,7 +132,7 @@ internal sealed partial class QuestTeamDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Ahziael's "Retry now" and "Fixed it" on Team Issues, as Ultimus's (Niduus, 2026-11-15)
+    // Ahziael's "Retry now" and "Fixed it" on Team Issues, as Ultimus's
     // ---------------------------------------------------------------------
 
     internal const string RETRY_REQUEST = "retry-request.txt";

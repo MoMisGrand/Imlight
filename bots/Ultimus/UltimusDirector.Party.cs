@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Party mode (Niduus, 2026-11-14, approved): when a real player groups with him ([Ultimus] PartyMode, on by default), Ultimus
-/// goes along with them as a group mate does. He teleports to them from the group like any player (the game's own "go to
-/// friend" button), joins their battles, does the quest steps they both have next to them, and otherwise stays close. He
-/// skips nothing and nobody moves him. When the group ends, the player leaves or goes away for a long while, he goes back
-/// to his own story.
+/// Party mode: when a real player groups with him ([Ultimus] PartyMode, on by default), Ultimus goes along with them as a
+/// group mate does. He teleports to them from the group like any player (the game's own "go to friend" button), joins their
+/// battles, does the quest steps they both have next to them, and otherwise stays close. He skips nothing and nobody moves
+/// him. When the group ends, the player leaves or goes away for a long while, he goes back to his own story.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -41,8 +40,7 @@ internal sealed partial class UltimusDirectorActor {
     private static readonly TimeSpan s_partyAway = TimeSpan.FromMinutes(15);
 
     // A group mate changing areas (a door, a sigil, a teleport) is offline to the group for a moment while their next area
-    // loads. He waits this long for them before he counts them gone (Niduus, 2026-11-16: "he seems to lose the group after
-    // a zone transfer": he left the group the moment his mate went through a door).
+    // loads. He waits this long for them before he counts them gone.
     private static readonly TimeSpan s_partyLoading = TimeSpan.FromMinutes(3);
 
     private DateTime _partyOfflineSince = DateTime.MaxValue;
@@ -186,8 +184,8 @@ internal sealed partial class UltimusDirectorActor {
             return new UltimusPlanner.Target(UltimusPlanner.SPOT, leader.X, leader.Y, $"with {name} (my group)", Key: PARTY_KEY + "with|" + mate.CharId);
         }
 
-        // On a sigil, counting down: he steps on it with them and presses it, as a player joins a friend's dungeon pad
-        // (Niduus, 2026-11-16: "he doesn't get on sigil with me"). He stands still on it once his own countdown runs.
+        // On a sigil, counting down: he steps on it with them and presses it, as a player joins a friend's dungeon
+        // pad. He stands still on it once his own countdown runs.
         if (Services.ZoneService.IsCountingDown(mateGid) && !Services.ZoneService.IsCountingDown(leader.GlobalId) && SigilTarget(leader, at, name) is { } sigil) {
             return sigil;
         }
@@ -212,8 +210,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // Their battle: he walks in, as a player joins a group mate's fight (when there is room). One far too strong for him
-        // he asks about first, and goes in only when told again (Niduus's log, 2026-11-16 02:16: he walked into Walter
-        // Blanco's fight with Malistaire the Undying at level 25 and lost).
+        // he asks about first, and goes in only when told again.
         if (fighting) {
             if (!_seat.IsTrueForm && DuelBots.UltimusMayJoin(mateGid, out _) && DateTime.UtcNow >= _partyStrongOkUntil
                 && TooStrong(leader, DuelBots.UltimusFoesOf(mateGid), out var strong)) {
@@ -269,8 +266,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // Otherwise close by them, not on top of them. Once walking to them he keeps on until well inside, and once by them
-        // he stays until they are well away: one edge made him flip between the two every second (Niduus's log, 2026-11-14:
-        // "with Walter Blanco" and "going along with Walter Blanco" over and over while grouped).
+        // he stays until they are well away: one edge made him flip between the two every second.
         var following = _target?.Key == PARTY_KEY + "follow|" + mate.CharId;
         return UltimusPlanner.Far(leader.X, leader.Y, at.X, at.Y) > (following ? 90 : 220)
             ? new UltimusPlanner.Target(UltimusPlanner.SPOT, at.X + 40, at.Y + 40, $"going along with {name} (my group)", Key: PARTY_KEY + "follow|" + mate.CharId)
@@ -305,8 +301,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // The enemy to start a fight with, when told to go in: the nearest creature by his mate (a boss counts), free to fight.
-    // The nearest enemy within 1600 of the mate ("go in first" found none at 900 while one stood a little further; Niduus,
-    // 2026-11-20: "go in first", "go in the fight" got "I don't see an enemy near you", then "kill them" went in).
+    // The nearest enemy within 1600 of the mate ("go in first" found none at 900 while one stood a little further).
     private UltimusPlanner.Target EnterFightTarget(UltimusMember.Status leader, (float X, float Y) mateAt, string name) {
         var foe = Tools.MinimapIndex.In(leader.ZoneActor)
             .Where(m => m.Kind is Tools.MinimapIndex.MOB or Tools.MinimapIndex.BOSS && m.Object is not null
@@ -402,9 +397,8 @@ internal sealed partial class UltimusDirectorActor {
             Announce(SAY_PARTY, $"Thanks for the group, {_partyMateName}! Back to my {(_seat.IsTrueForm ? "spot" : "story")}.", urgent: true);
         }
 
-        // True Form: the group's asks end with it (his mode, the spells asked for by name), and he goes back to Myth (Niduus,
-        // 2026-11-19: "TF stays natively Myth though, switching back when he leaves the group"). Not while he logs out and
-        // back in for a school switch: that ends the group for a moment only.
+        // True Form: the group's asks end with it (his mode, the spells asked for by name), and he goes back to Myth. Not
+        // while he logs out and back in for a school switch: that ends the group for a moment only.
         if (_seat.IsTrueForm && TrueForm.Rejoining is null) {
             TrueForm.ResetMode();
             TrueForm.ClearRequested();

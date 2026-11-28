@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,10 @@ internal sealed partial class UltimusDirectorActor {
     /// <summary>
     /// The way to the step's area starts in an area with no way out on record: the game's own exit there is not one the way
     /// finder knows, so he presses the Commons button, as a player does, and goes on from The Commons. His spot is not
-    /// marked: there is nothing to come back to in an area he could not leave.
-    /// Niduus's log, 2026-11-20 06:11-21:30: Kitharas Sentence followed a teammate into Ravenwood's tutorial copy
-    /// (WizardCity/WC_Ravenwood_Lite, whose game file holds only its look, no exits) and stood there 15 hours, "no way from
-    /// Ravenwood to Unicorn Way could be found", logging back in there after every restart.
+    /// marked: there is nothing to come back to in an area he could not leave. 06:11-21:30: Kitharas Sentence followed a
+    /// teammate into Ravenwood's tutorial copy (WizardCity/WC_Ravenwood_Lite, whose game file holds only its look, no
+    /// exits) and stood there 15 hours, "no way from Ravenwood to Unicorn Way could be found", logging back in there after
+    /// every restart.
     /// </summary>
     private void NoWayOut(UltimusMember.Status leader, UltimusPlanner.Target target) {
         if (!target.Problem.StartsWith("no way from", StringComparison.Ordinal) || leader.Wizard is not { } wizard || wizard.ZoneIsInstance

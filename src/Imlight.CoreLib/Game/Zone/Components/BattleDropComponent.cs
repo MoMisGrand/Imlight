@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,8 +39,7 @@ internal sealed class BattleDropComponent(ZoneEntity entity) : ZoneEntityCompone
     private const string EXPIRE_TIMER_KEY = "BattleDropExpire";
     private const string WANDER_TIMER_KEY = "BattleDropWander";
     private const string TICK_TIMER_KEY = "BattleDropTick";
-    // [Battle] BattleWispSeconds (Niduus, 2026-10-28: "when wisps spawn after a battle, they despawn after 7s"): how long
-    // a battle wisp stays when nobody takes it, 1 to 600, read when it falls.
+    // [Battle] BattleWispSeconds: how long a battle wisp stays when nobody takes it, 1 to 600, read when it falls.
     private static TimeSpan s_lifetime
         => TimeSpan.FromSeconds(Math.Clamp(ConfigurationManager.GetValue("Battle.BattleWispSeconds", 7), 1, 600));
     private static readonly TimeSpan s_tick = TimeSpan.FromMilliseconds(250);
@@ -69,7 +68,7 @@ internal sealed class BattleDropComponent(ZoneEntity entity) : ZoneEntityCompone
 
         Timers.StartSingleTimer(EXPIRE_TIMER_KEY, new ZONE_102_PROTOCOL.MSG_BATTLEDROPEXPIRED(), s_lifetime);
 
-        // Niduus, 2026-10-27: "have them wonder around". At the template's own path speed when it has one.
+        // At the template's own path speed when it has one.
         var pathMovement = Entity.Template.m_behaviors?.OfType<PathMovementBehaviorTemplate>().FirstOrDefault();
         var speed = pathMovement is null ? 0f : pathMovement.m_movementSpeed * Math.Max(pathMovement.m_movementScale, 0.1f);
         _speed = speed > 0f ? speed : DEFAULT_SPEED;

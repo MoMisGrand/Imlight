@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,8 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Safety nets for playing the whole game on his own (Niduus, 2026-11-14: "expand more on this idea. Make safety nets for
-/// this. I'm hoping to get him to automate the entire game soon"), all inside his rules (quests like a human, nobody moves
-/// him or fights for him):
+/// Safety nets for playing the whole game on his own, all inside his rules (quests like a human, nobody moves him or
+/// fights for him):
 /// <list type="bullet">
 /// <item>Loop guard: the same area or the same move coming back again and again with no story progress is a loop; he
 /// breaks out with a new plan (that move set aside, the ways forgotten) and writes it down.</item>
@@ -154,9 +153,8 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// Every fix was tried at this spot, twice over. He takes a short break (2 minutes, sitting down), then the step is set
-    /// aside for a while, other story work first if any: 5 minutes the first time, 15 the second, 30 after (Niduus,
-    /// 2026-11-14: "short break and retry" instead of half an hour at once). A "needs help" report is made with all his
-    /// logs, and he keeps trying after. Nothing is skipped.
+    /// aside for a while, other story work first if any: 5 minutes the first time, 15 the second, 30 after. A "needs help"
+    /// report is made with all his logs, and he keeps trying after. Nothing is skipped.
     /// </summary>
     private void ParkStep(UltimusMember.Status member, string quest, string stepKey, string what, string where) {
         var key = stepKey ?? what ?? "";
@@ -169,7 +167,7 @@ internal sealed partial class UltimusDirectorActor {
         _parkedAt[key] = DateTime.UtcNow;
         _parkedFor[key] = TimeSpan.FromMinutes(minutes);
         _parkedWhy[key] = (quest, what, where);
-        // The fix he would suggest (Niduus, 2026-11-14, "suggest the likely fix"): from the shared quest diagnosis.
+        // The fix he would suggest: from the shared quest diagnosis.
         var fix = SuggestFix(quest);
         _parkedFix[key] = fix;
         Announce(SAY_STUCK, $"I'm stuck on \"{UltimusText.Short(what, 60)}\". Anyone know how to do it?");

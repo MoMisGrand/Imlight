@@ -22,7 +22,7 @@ namespace Imcodec.ObjectProperty.TypeCache;
 /// <summary>
 /// Whether a creature is a boss. The game marks it two ways: the old m_bossMob flag, and m_mobTitle, the title the
 /// game shows on its name plate. Azteca and later bosses (Tolkemec and about 800 more) have only the title, so
-/// either one counts (Niduus, 2026-11-03: they were missing from the Manager's boss search).
+/// either one counts.
 /// </summary>
 public static class BossRank {
 

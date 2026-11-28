@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * HATCH SERVICE
  * ========================================================================
  *
- * PURPOSE:
- * Pet hatching with another player (in person, from the player's right-click menu) and at the
- * hatchmaking kiosk (Niduus, 2026-10-20: "work on hatching. Solo and player to player."). The egg
- * itself is made by PetService (MSG_BREEDPETS), which owns the egg timers.
+ * PURPOSE: Pet hatching with another player (in person, from the player's right-click menu) and at
+ * the hatchmaking kiosk. The egg itself is made by PetService (MSG_BREEDPETS), which owns the egg
+ * timers.
  *
  * USAGE EXAMPLE:
  * Attached to every game session by GameServiceFactory.
@@ -106,8 +105,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
 
     // The hatching sigil this session's player hatches two of their own pets from; _soloSigilGid is 0 when there is none.
     private const uint MORPH_FLAGS = (uint) (PropertyFlags.Prop_Transmit | PropertyFlags.Prop_AuthorityTransmit);
-    // The game reads a u32 of serializer flags first (SerializerCoreObjects), so they are written (Niduus, 2026-10-20:
-    // "Failed to load pet morph partner data" without them).
+    // The game reads a u32 of serializer flags first (SerializerCoreObjects), so they are written.
     private static readonly CoreObjectSerializer s_morphSerializer = new(behaviors: SerializerFlags.SerializeFlags);
     private ulong _soloSigilGid;
     private readonly List<ulong> _soloPicks = [];
@@ -545,7 +543,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
 
                 if (_morph is not null) {
                     // In the hatching room the other player is gone (left or lost connection), so this one is sent
-                    // back shortly (Niduus, 2026-10-21). A pop-up, like the lend one: the room hides plain notices.
+                    // back shortly. A pop-up, like the lend one: the room hides plain notices.
                     InformGameClient($"{_morph.PartnerName ?? "Your partner"} has left.", isImportant: true);
                 }
                 else if (!_bred) {
@@ -566,7 +564,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         var refusal = wizard is null ? HatchStatus.Failed
             : !PetHatching.Enabled ? HatchStatus.CannotHatchNow
             : wizard.PrivacyOptions.AllowHatchRequest == 0 ? HatchStatus.NotAccepting
-            // Server-played wizards never hatch (Niduus, 2026-11-13: "Have Ultimus also reject Hatching Requests").
+            // Server-played wizards never hatch.
             : BotDoor.Side?.RefusesHatching(wizard) == true ? HatchStatus.NotAccepting
             : BuddyRelationshipCollection.HasBlocked(wizard.CharId, message.FromCharId) ? HatchStatus.NotAccepting
             : _peerCharId != 0 && _peerCharId != message.FromCharId ? HatchStatus.AlreadyHatching
@@ -610,20 +608,19 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         var wizard = GetActiveWizard();
 
         // The in-person window does not make the egg: once both are ready the game waits to be sent to the hatching
-        // room ("get ready to port") and the egg is made there, in the hatch window (Niduus, 2026-10-21: both
-        // accepted and were stuck). Each side sends itself; the requester's instance is the shared one.
+        // room ("get ready to port") and the egg is made there, in the hatch window. Each side sends itself; the
+        // requester's instance is the shared one.
         if (_morph is null && TryHatchWindowTrip(wizard)) {
             return;
         }
 
-        // A lender gets no egg; the partner hatches with the lent pet (Niduus, 2026-10-21).
+        // A lender gets no egg; the partner hatches with the lent pet.
         if (_morph is not null && _myChoice == CHOICE_LEND) {
             _bred = true;
             Logger.Information("Hatching zone: {0} lent their pet to {1}; no egg on this side.", Logger.Args(wizard?.CharId, _peerCharId));
             InformGameClient("You lent your pet. Your partner's egg is being made.");
             Reset();
-            // The lender goes back once the partner's egg is made (EggMade; Niduus, 2026-10-21: the lender had no way
-            // out). This is in case that never comes.
+            // The lender goes back once the partner's egg is made (EggMade). This is in case that never comes.
             ScheduleMorphReturn("the pet was lent and the partner's egg did not come", LEND_RETURN_WAIT);
 
             return;
@@ -765,7 +762,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
                     break;
                 case CHARACTER_103_PROTOCOL.HatchSigilRole.WaitingForPartner:
                     // The player hops on and counts down as if alone; if the other player presses X in time, both go
-                    // together (Niduus, 2026-10-21: players should hop on the sigil regardless).
+                    // together.
                     if (TryStartTrip(message, pair: false)) {
                         InformGameClient($"If {message.PartnerName} presses X before the countdown ends, you go together. "
                             + "If not, you hatch on your own.");
@@ -776,7 +773,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
 
                     break;
                 case CHARACTER_103_PROTOCOL.HatchSigilRole.Alone:
-                    // With nobody else on it, the duo sigil hatches two of the player's own pets, as live does (Niduus, 2026-10-20).
+                    // With nobody else on it, the duo sigil hatches two of the player's own pets, as live does.
                     if (!TryStartTrip(message, pair: false)) {
                         StartSolo(message.SigilGID);
                     }
@@ -794,8 +791,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
 
     /// <summary>
     /// A player counting down alone on a duo pad is paired when someone joins them: the lone countdown stops (without
-    /// a failure, which would end the pair's trip) so the pair's starts (Niduus, 2026-10-20: one went alone, the other
-    /// stayed behind).
+    /// a failure, which would end the pair's trip) so the pair's starts.
     /// </summary>
     private void DropAloneTrip() {
         var trip = _pendingTrip;
@@ -833,7 +829,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         }
 
         // A second X press during the countdown must not replace the trip under way: its "busy" failure used to end
-        // that trip, so the player arrived with no hatch to do and was sent straight back (Niduus, 2026-10-20).
+        // that trip, so the player arrived with no hatch to do and was sent straight back.
         if (_morph is not null || _pendingTrip is not null && DateTime.UtcNow - _pendingTripStarted < PENDING_TRIP_MAX) {
             Logger.Information("Hatching sigil: {0} is already on the way to (or in) the hatching room; ignored.", Logger.Args(wizard.CharId));
 
@@ -921,26 +917,26 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
             SigilLoc = message.SigilLoc,
             SigilGID = message.SigilGID,
             SigilType = message.SigilType ?? "",
-            // The pad's own radius, so the countdown and the pad agree on who is on it (Niduus, 2026-10-21).
+            // The pad's own radius, so the countdown and the pad agree on who is on it.
             Radius = message.Radius > 0 ? message.Radius : MORPH_TRIP_MIN_RADIUS,
             DestinationZone = PetMorphZone.ZONE,
             DestinationLoc = PetMorphZone.LOCATION,
             InstanceOwnerCharId = owner,
             KeepInstance = isPartner,
             FaceSlot = message.FaceSlot,
-            // Sliding onto the circle took players off the small solo pads (Niduus, 2026-10-20: "drags you").
+            // Sliding onto the circle took players off the small solo pads.
             NoSnap = message.Role == CHARACTER_103_PROTOCOL.HatchSigilRole.Solo,
             SnapToCentre = message.Role == CHARACTER_103_PROTOCOL.HatchSigilRole.Solo,
-            // The one-player sigil goes after 1 s (Niduus, 2026-10-21).
+            // The one-player sigil goes after 1 s.
             CountdownSeconds = message.FromHatchWindow ? HATCH_WINDOW_DELAY
                 : message.Role == CHARACTER_103_PROTOCOL.HatchSigilRole.Solo ? SOLO_SIGIL_COUNTDOWN
                 : message.CountdownSeconds,
             NoSigil = message.FromHatchWindow,
             // One countdown on the pad: the requester's start shows it to the whole zone, and a player hopping back on
-            // joins the one already shown. Each extra start redrew the numbers, which flashed (Niduus, 2026-10-21).
+            // joins the one already shown. Each extra start redrew the numbers, which flashed.
             NoTimerBroadcast = message.KeepCountdown || message.Role == CHARACTER_103_PROTOCOL.HatchSigilRole.Partner,
             // The pad's countdown is reset only once, when the second player first joins; after that a pair forming
-            // again keeps the countdown already running (Niduus, 2026-10-21).
+            // again keeps the countdown already running.
             Restart = _restartCountdown && !message.KeepCountdown,
             ContinueCountdown = _restartCountdown && message.KeepCountdown,
             OnFailed = new CHARACTER_103_PROTOCOL.MSG_HATCHTRIPFAILED(),
@@ -1217,8 +1213,8 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         SendMorphStart();
     }
 
-    // The hatch window's picks and its Hatch button, as text (Niduus's log, 2026-10-20):
-    // "set:side=0;id=<pet item id>" when a side's pet changes, "ready:confirmed=1" on Hatch.
+    // The hatch window's picks and its Hatch button, as text when a side's pet changes,
+    // "ready:confirmed=1" on Hatch.
     [MessageHandler(typeof(PET_9_PROTOCOL.MSG_PETGAMEDATA))]
     private void ReceivePetGameData(PET_9_PROTOCOL.MSG_PETGAMEDATA message) {
         if (_morph is null || !IsMorphGame(message.Game)) {
@@ -1412,7 +1408,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
             return;
         }
 
-        // The countdown goes on until everyone has left the pad (Niduus, 2026-10-21); this player now goes alone.
+        // The countdown goes on until everyone has left the pad; this player now goes alone.
         Logger.Information("Hatching sigil: {0} stepped off {1}; {2} keeps counting down and goes alone.",
             Logger.Args(message.FromCharId, trip.PadName, trip.CharId));
         var alone = new PetMorphVisit(trip.CharId, trip.SigilGid, trip.PadName, trip.ReturnZone, trip.ReturnLocation,
@@ -1437,11 +1433,10 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
             return;
         }
 
-        // No egg screen: it read as the lender getting an egg (Niduus, 2026-10-21: lending should not give an egg).
+        // No egg screen: it read as the lender getting an egg.
         Logger.Information("Hatching zone: {0} lent their pet and {1}'s egg is made.", Logger.Args(_morph.CharId, message.FromCharId));
         var partnerName = _morph.PartnerName ?? "Your partner";
-        // A pop-up as soon as the hatch is over (Niduus, 2026-10-21: the lender should get a "congratulations" notice
-        // right away, not only back in the hatchery).
+        // A pop-up as soon as the hatch is over.
         InformGameClient($"Congratulations on lending your pet! {partnerName} got an egg thanks to you.", isImportant: true);
         Timers.Cancel(MORPH_RETURN_TIMER);
         _morphLeaving = false;
@@ -1660,9 +1655,9 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         ForgetMorph(visit);
 
         // No MSG_PETGAMEENDING to the game: it takes that message's GlobalID as the player's own object id, and the
-        // player could not move after coming back (Niduus, 2026-10-20). The zone change closes the window.
+        // player could not move after coming back. The zone change closes the window.
 
-        // The lender just moves back, without the teleport effect (Niduus, 2026-10-21: "Not TP out, but move them out").
+        // The lender just moves back, without the teleport effect.
         var effects = !_returnQuietly;
         _returnQuietly = false;
         Teleport(visit.ReturnZone, doTeleportEffects: effects, destinationLocation: visit.ReturnLocation);
@@ -1671,7 +1666,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
     private bool _returnQuietly;
 
     // Where the player stood, facing the same way, when the trip started (before the sigil snaps them), so they come
-    // back there and not at the pad's centre (Niduus, 2026-10-20).
+    // back there and not at the pad's centre.
     private static string TripReturnLocation(Wizard wizard, string sigilLoc) {
         var at = wizard.Location;
         if (at.X != 0 || at.Y != 0 || at.Z != 0) {
@@ -1936,12 +1931,11 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
     }
 
     /// <summary>
-    /// The Search Pet Talents window (Niduus, 2026-11-21: it stayed on "Please Wait - Searching Pets"). Read from
-    /// WizardGraphicalClient.exe: the window sends Data = u32 count + that many u32 talent ids (StringHash of the talent's
-    /// name, as in the pet's own talent lists), SearchType 0 for "Search for all talents" and 1 for "Search for any of
-    /// these talents". The game never handles this message coming back: its answer is MSG_HATCHMAKINGSEARCHRESULTS, whose
-    /// Data is a HatchmakingPetGIDList, like the friend pets answer (one handler, HatchmakingPetGIDListUpdated). The window
-    /// then asks for each pet with MSG_REQUESTHATCHMAKINGPETDATA.
+    /// The Search Pet Talents window. Read from WizardGraphicalClient.exe: the window sends Data = u32 count + that many
+    /// u32 talent ids (StringHash of the talent's name, as in the pet's own talent lists), SearchType 0 for "Search for all
+    /// talents" and 1 for "Search for any of these talents". The game never handles this message coming back: its answer is
+    /// MSG_HATCHMAKINGSEARCHRESULTS, whose Data is a HatchmakingPetGIDList, like the friend pets answer (one handler,
+    /// HatchmakingPetGIDListUpdated). The window then asks for each pet with MSG_REQUESTHATCHMAKINGPETDATA.
     /// </summary>
     [MessageHandler(typeof(WIZARD2_53_PROTOCOL.MSG_REQUESTHATCHMAKINGSEARCHPETS))]
     private void ReceiveSearchPets(WIZARD2_53_PROTOCOL.MSG_REQUESTHATCHMAKINGSEARCHPETS message) {
@@ -1950,8 +1944,8 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
         KioskLink.Visit();
         try {
             var wanted = SearchedTalents(message.Data);
-            // At most ten talents count in one search (Niduus, 2026-11-21: "cap this to 10 talents"); the game's list
-            // lets a player pick more, so the rest are left out and the player is told.
+            // At most ten talents count in one search; the game's list lets a player pick more, so the rest are left
+            // out and the player is told.
             if (wanted.Count > KIOSK_MOST_SEARCHED) {
                 InformGameClient($"Only the first {KIOSK_MOST_SEARCHED} talents you picked are searched for.");
                 wanted = [.. wanted.Take(KIOSK_MOST_SEARCHED)];
@@ -1968,8 +1962,8 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
                 .Take(KIOSK_MOST_SHOWN)
                 .Select(x => x.Listing)
                 .ToList();
-            // Too few finds: the kiosk makes pets that show the talents on the spot, so a search always finds some
-            // (Niduus, 2026-11-22). A pet shows at most five talents, so with more picked they show the first five.
+            // Too few finds: the kiosk makes pets that show the talents on the spot, so a search always finds some.
+            // A pet shows at most five talents, so with more picked they show the first five.
             var made = KioskHousePets.MakeFor(wanted, found.Count);
             found.AddRange(made);
             if (made.Count > 0 && everyOne && wanted.Count > PetHatching.MOST_REVEALED) {
@@ -1980,7 +1974,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
                 Logger.Args(everyOne ? "all" : "any", string.Join(", ", wanted.Select(TalentName)), found.Count, HatchmakingListings.All().Count));
             SendPetGIDs(found, message.InPerson);
             if (found.Count == 0) {
-                // The game shows an empty list without a word, so the player is told why (Niduus, 2026-11-21).
+                // The game shows an empty list without a word, so the player is told why.
                 InformGameClient(wanted.Count == 1
                     ? "No pets in the kiosk with this talent."
                     : everyOne ? "No pets in the kiosk with all of these talents." : "No pets in the kiosk with any of these talents.");
@@ -2039,7 +2033,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
             return false;
         }
 
-        // Only revealed talents count: a pet whose searched talent is still hidden is not a match (Niduus, 2026-11-21).
+        // Only revealed talents count: a pet whose searched talent is still hidden is not a match.
         var has = new System.Collections.Generic.HashSet<uint>([.. pet.ExpressedTalents ?? [], .. pet.ExpressedDerbyTalents ?? []]);
 
         return everyOne ? wanted.All(has.Contains) : wanted.Any(has.Contains);
@@ -2168,7 +2162,7 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
 
     /// <summary>
     /// Hatches at the kiosk. The first pet is the player's; the second is the player's own (so a player alone can
-    /// hatch two of their pets, Niduus 2026-10-20) or a pet someone listed at the kiosk.
+    /// hatch two of their pets) or a pet someone listed at the kiosk.
     /// </summary>
     private void KioskHatch(ulong petId1, ulong petId2) {
         if (!KioskOpen()) {
@@ -2257,8 +2251,8 @@ internal class HatchService(SessionActor sessionActor) : MessageService(sessionA
     }
 
     /// <summary>
-    /// Someone uses the kiosk: wakes its mini server if it sleeps (Niduus, 2026-11-21: "only it activates the wake-up for
-    /// it once it's interacted with"). False, and the player is told, when the kiosk is turned off in Ahziael.
+    /// Someone uses the kiosk: wakes its mini server if it sleeps. False, and the player is told, when the kiosk is
+    /// turned off in Ahziael.
     /// </summary>
     private bool KioskOpen() {
         if (KioskLink.Visit()) {

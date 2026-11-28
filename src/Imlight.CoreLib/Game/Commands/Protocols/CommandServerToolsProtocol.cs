@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// Ahziael's server cards from the game's chat (Niduus, 2026-11-04: "implement a majority of what ahziael can do as
-/// commands to help people execute them properly"):
+/// Ahziael's server cards from the game's chat:
 /// <list type="bullet">
 /// <item>`.announce box|chat|both &lt;words&gt;`: the Announcements card's message to everyone online (hall monitors and up).</item>
 /// <item>`.benefit`, `.benefit on &lt;name|all&gt; [time]`, `.benefit off &lt;name|all&gt;`: the Member benefits card (administrators).</item>
@@ -132,7 +131,7 @@ internal class CommandServerToolsProtocol : CommandProtocol {
             : $"{shown} is off. Everyone online is told in a moment.");
     }
 
-    // .questcheck was removed with Ahziael's Quest Testing tab (Niduus, 2026-11-19: "should be removed").
+    // Questcheck was removed with Ahziael's Quest Testing tab.
 
     private void ShowBenefits() {
         var text = new StringBuilder().AppendLine("<center>Member benefits</center>").AppendLine();

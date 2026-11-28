@@ -1,20 +1,15 @@
 /*
- * Tags on the effects a cheat puts on (Niduus, 2026-10-27: "my cheat for casting 7% x3 Chromatic blades on my self, I
- * want to add a tag on it like BABA. If I have 0 BABA tag blades, it will immediately cast the cheat again"). Like
- * every cheat, for players and creatures alike.
+ * Tags on the effects a cheat puts on. Like every cheat, for players and creatures alike.
  *
  * Do blocks: any step with a Tag ("BABA"; several with commas) tags each charm, ward, aura or over-time it puts on
  * anyone (Cast, FreeCast in any timing, AddCharm, AddEffects, CastBy, Aura, Boost, Immune...). RemoveEffects with a
- * Tag takes off only effects with that tag.
- * Ifs: the "has" If's HasTag and the Conditions entry "effects" (Tag) count only effects with the tag.
- * When: TagGone, the moment TagWho ("" itself, AnyAlly, AnyEnemy, Anyone) has no effect tagged Tag left after having
- * had one: checked after every move and at the start and end of each round. TagStart: also at the start of a round
- * when there is none (so a first round's cheat needs no other When). "The attacker" and "the one hit" are the one who
- * ran out.
- * When: Always (Niduus, 2026-10-27: "I want it so IF tags = 0, THEN CAST tags. Not check WHEN tags"): no event; it
- * goes off whenever its Ifs hold, looked at after every move and at the start and end of each round (at most once
- * each look). "If it has no blade tagged BABA" then "add three 7% blades tagged BABA" keeps them up. "The attacker"
- * and "the one hit" are itself.
+ * Tag takes off only effects with that tag. Ifs: the "has" If's HasTag and the Conditions entry "effects" (Tag) count
+ * only effects with the tag. When: TagGone, the moment TagWho ("" itself, AnyAlly, AnyEnemy, Anyone) has no effect
+ * tagged Tag left after having had one: checked after every move and at the start and end of each round. TagStart:
+ * also at the start of a round when there is none (so a first round's cheat needs no other When). "The attacker" and
+ * "the one hit" are the one who ran out. When: Always: no event; it goes off whenever its Ifs hold, looked at after
+ * every move and at the start and end of each round (at most once each look). "If it has no blade tagged BABA" then
+ * "add three 7% blades tagged BABA" keeps them up. "The attacker" and "the one hit" are itself.
  */
 
 using System;

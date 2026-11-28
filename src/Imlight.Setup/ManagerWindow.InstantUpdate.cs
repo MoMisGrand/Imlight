@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,11 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Instant Update (Niduus, 2026-11-15: "check the repo every 5 minutes for a update and if one is found, will automatically
-/// begin to update without question"). Off by default. While Ahziael is open it looks at the Niduus/Imlight releases every
-/// 5 minutes; a newer one downloads and builds in the background and Ahziael restarts into it without asking. The server
-/// keeps running: an update that changes the server's program restarts it only after a 2-minute warning in the game,
-/// once nobody is in a battle (ManagerWindow.ServerUpdate.cs), the same as "Install updates automatically". Ahziael
-/// never restarts by itself over unsaved work or an open question box; it waits and tries again.
+/// Instant Update. Off by default. While Ahziael is open it looks at the Niduus/Imlight releases every 5 minutes; a newer
+/// one downloads and builds in the background and Ahziael restarts into it without asking. The server keeps running: an
+/// update that changes the server's program restarts it only after a 2-minute warning in the game, once nobody is in a
+/// battle (ManagerWindow.ServerUpdate.cs), the same as "Install updates automatically". Ahziael never restarts by itself
+/// over unsaved work or an open question box; it waits and tries again.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

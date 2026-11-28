@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,8 +24,8 @@ namespace Imlight.CoreLib.Shared.Character;
 /// <summary>
 /// New wizards start wearing their school's Adept set (the Crown Shop set: hat, robe, shoes, wand, dirk, ring, ampul
 /// and deck; "L30" in the file names, but the only thing needed to wear it is the school) and ride their school's
-/// Ghulture (PERM) (Niduus, 2026-10-28). [Character] StartInAdeptGear turns it off; it is read when the starter kit is
-/// handed out, so a change applies to the next new wizard.
+/// Ghulture (PERM). [Character] StartInAdeptGear turns it off; it is read when the starter kit is handed out, so a
+/// change applies to the next new wizard.
 /// </summary>
 internal static class AdeptStarterGear {
 

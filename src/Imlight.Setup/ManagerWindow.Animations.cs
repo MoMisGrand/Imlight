@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,11 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Game Rules > Animations (Niduus, 2026-11-02: "Implement in the manager a Animations tab so players can see the total
-/// animation seconds for config customization in great detail of each spell"). The game never tells the server it has
-/// played a spell, so each round waits the server's estimate of its animations. This tab lists every spell with the
-/// seconds a round waits for it, and, picked, the animation's stages from the game files and how the seconds add up.
-/// Any animation's time, and the waits that are not one spell (a pass, a charm used up, a boss's line...), can be set
-/// here. The server writes the list (spell-animations.json in the ID lookup folder); the times set here are kept in
+/// Game Rules > Animations. The game never tells the server it has played a spell, so each round waits the server's
+/// estimate of its animations. This tab lists every spell with the seconds a round waits for it, and, picked, the
+/// animation's stages from the game files and how the seconds add up. Any animation's time, and the waits that are not
+/// one spell (a pass, a charm used up, a boss's line...), can be set here. The server writes the list
+/// (spell-animations.json in the ID lookup folder); the times set here are kept in
 /// spiraldb-extra/Customs/AnimationTimes.json, which the server's AnimationTimes.cs watches, so they count from the next
 /// round with no restart.
 /// </summary>

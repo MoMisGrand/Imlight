@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,18 +34,18 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The AI Guide page (Niduus, 2026-10-28): ask Claude, with your own key, what Ahziael can do, where things are and what
-/// the server does. It is a guide only: it is given no tools, so its answers are words and nothing it says is run.
-/// The reference it reads is made from what the app already knows (its pages, commands, guides, settings and patch
-/// notes), so its answers follow the app as it changes.
+/// The AI Guide page: ask Claude, with your own key, what Ahziael can do, where things are and what the server does. It
+/// is a guide only: it is given no tools, so its answers are words and nothing it says is run. The reference it reads is
+/// made from what the app already knows (its pages, commands, guides, settings and patch notes), so its answers follow
+/// the app as it changes.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
     private const string AI_GUIDE = "AI Guide";
 
     /// <summary>
-    /// Whether the AI Guide shows (Niduus, 2026-10-28: "vault the AI part"). Off: no menu button, no search result and
-    /// nothing is ever sent to Anthropic; the code stays so it can come back. Turn it on here to bring it back.
+    /// Whether the AI Guide shows. Off: no menu button, no search result and nothing is ever sent to Anthropic; the
+    /// code stays so it can come back. Turn it on here to bring it back.
     /// </summary>
     private static readonly bool AI_GUIDE_ON = false;
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,13 +27,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Teaching mode (Niduus, 2026-11-16: "a player can say 'walk me through this quest', and he guides them step by step,
-/// waiting for them"). [Ultimus] Teaching (on by default, live). The player's quest is read from their own quest book (the
-/// one they name, else their first story quest), and he tells them its step and where it is in plain words, with the way
-/// there when it is in another area. Then he waits: each time their step changes he tells them the next one, and progress
-/// on a step ("3 of 5") gets a short word now and then. He stays by them when they share an area, and keeps telling them
-/// by whisper when not. It ends when the quest is done, when they say "thanks, I got it" or "stop", or after 20 minutes
-/// with no progress. His own story waits meanwhile, as a player's does while helping a friend.
+/// Teaching mode. [Ultimus] Teaching (on by default, live). The player's quest is read from their own quest book (the one
+/// they name, else their first story quest), and he tells them its step and where it is in plain words, with the way there
+/// when it is in another area. Then he waits: each time their step changes he tells them the next one, and progress on a
+/// step ("3 of 5") gets a short word now and then. He stays by them when they share an area, and keeps telling them by
+/// whisper when not. It ends when the quest is done, when they say "thanks, I got it" or "stop", or after 20 minutes with
+/// no progress. His own story waits meanwhile, as a player's does while helping a friend.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

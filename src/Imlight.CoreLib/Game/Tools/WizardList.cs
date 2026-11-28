@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
 /// Writes every account and its wizards (name, school, level) to wizard-list.json next to the server, for the player
-/// cheats' "wizard is" block in Ahziael (Niduus, 2026-10-28: "picking their account and having the condition of 'If wizard
-/// is' and have a drop down of the wizard list on said account with school"). Written a little after the server starts,
-/// a few seconds after a wizard comes into the game (a new one, a new name, a new level), and every ten minutes. The file
-/// stays when the server stops, so the app can show the list then too.
+/// cheats' "wizard is" block in Ahziael. Written a little after the server starts, a few seconds after a wizard comes into
+/// the game (a new one, a new name, a new level), and every ten minutes. The file stays when the server stops, so the app
+/// can show the list then too.
 /// </summary>
 internal static class WizardList {
 

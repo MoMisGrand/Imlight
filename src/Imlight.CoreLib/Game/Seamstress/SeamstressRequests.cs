@@ -27,12 +27,10 @@
  * var requests = new SeamstressRequests(wizard, SessionActor.ActorRef, GetZoneObject, GetActiveGameObject, UnequipItem);
  * var success = requests.Stitch(message);
  *
- * NOTE:
- * The client sends item ids only. It never checks for a free backpack slot and never takes off a worn
- * input, so the transaction does both. A refusal shows the client only its generic failure box.
- * The item lock does not stop a stitch or an unstitch (the game lists locked items in the window); the results
- * stay locked instead (Niduus, 2026-10-25: every stitch was refused because his items were locked). With a full
- * backpack the appearance item of an unstitch goes to the bank (Niduus, 2026-10-27: unstitching never worked).
+ * NOTE: The client sends item ids only. It never checks for a free backpack slot and never takes off a worn
+ * input, so the transaction does both. A refusal shows the client only its generic failure box. The item lock
+ * does not stop a stitch or an unstitch (the game lists locked items in the window); the results stay locked
+ * instead. With a full backpack the appearance item of an unstitch goes to the bank.
  *
  * TODO:
  *

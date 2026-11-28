@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -46,9 +46,9 @@
  *   A tank holds its template's m_numberOfFish, and only fish whose m_fishtankType is the tank's and whose size class is
  *   its m_fishtankSize (1 whopper, 2 keeper, 3 small fry: HousingAquariumWindow, 0x1405f2bc2).
  * - The windows show "count/100" for gear, jewels and seeds and "count/1000" for treasure cards, so those are the limits.
- * - A vault keeps what it holds wherever it goes (Niduus, 2026-10-23): on the PlacedItem in a house, on the AtticItem in
- *   the attic, and in Wizard.PackedVaults by the item's global id in the backpack and the bank. The gear, jewels and seeds
- *   keep their stored documents all the way. A vault that holds anything is not thrown away, sold or deleted.
+ * A vault keeps what it holds wherever it goes: on the PlacedItem in a house, on the AtticItem in the attic, and in
+ *   Wizard.PackedVaults by the item's global id in the backpack and the bank. The gear, jewels and seeds keep their stored
+ *   documents all the way. A vault that holds anything is not thrown away, sold or deleted.
  *
  * TODO:
  * - Check with a capture whether the spell id the client sends is the template id or the name hash; the data echoes it.

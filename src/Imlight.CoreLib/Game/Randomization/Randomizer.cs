@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -490,8 +490,8 @@ public static class Randomizer {
             }
 
             // A pet May Cast ("Pet - Frost Beetle Storm", "Mass Ice Trap - Pet") is played by the caster's pet, so a
-            // creature (which has none) cast it standing still: Field Guards with no casting animation (Niduus,
-            // 2026-10-28). Spells with no animation at all look the same.
+            // creature (which has none) cast it standing still: Field Guards with no casting animation. Spells with
+            // no animation at all look the same.
             string spellBase = spell.m_spellBase;
             if (IsPetCast(spell, name) || string.IsNullOrEmpty(spellBase)
                 || string.Equals(spellBase, "Blank", StringComparison.OrdinalIgnoreCase)

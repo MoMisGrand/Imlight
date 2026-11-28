@@ -11,12 +11,11 @@ using System.Text.Json.Nodes;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The bots' kill switch (Niduus, 2026-11-22: "if its on (= true) then the bots all won't work. Even with the key"; "the
-/// killswitch goes to the bots repo"). The switch is killswitch.txt at the top of the private Niduus/ahziael-bots repo; each
-/// Bot Update round signs it into Server\bots\hive-mind.ahzhive (brain/killswitch.txt) with Niduus's key. The app checks that
-/// file exactly as the bots do (bots/BotShared/BotHive.Open + BotKillSwitch, #1667), with the same public key, so it says the
-/// same thing they will. The bots may play only when the file is signed by Niduus and unchanged, holds the switch, the switch
-/// says "on = false", and it was signed in the last 7 days. The app never reads GitHub.
+/// The bots' kill switch. The switch is killswitch.txt at the top of the private Niduus/ahziael-bots repo; each Bot Update
+/// round signs it into Server\bots\hive-mind.ahzhive (brain/killswitch.txt) with Niduus's key. The app checks that file
+/// exactly as the bots do (bots/BotShared/BotHive.Open + BotKillSwitch, #1667), with the same public key, so it says the same
+/// thing they will. The bots may play only when the file is signed by Niduus and unchanged, holds the switch, the switch says
+/// "on = false", and it was signed in the last 7 days. The app never reads GitHub.
 /// </summary>
 internal static class HellhoundKillSwitch {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,15 +36,14 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Equipment;
 
 /// <summary>
-/// Gear made in Blood Moon (Niduus, 2026-11-23: "custom gear stats and choice of what the gear looks like. Using the QA
-/// gear as default look if not assigned"). Each piece lives in spiraldb-extra/Customs/CustomGear.json (read again when
-/// the file changes, no restart). A piece is a real game item of its slot, the "carrier": the developers' QA item for
-/// that slot, so it can be worn by anyone at any level. Its look is the QA item's own unless the maker picked another
-/// item of the same slot, which is shown the way the Seamstress shows a stitched look (m_displayID). While worn, the
-/// carrier's own stats are taken off and the piece's own stats are put on, the same way pet talents and jewels are
-/// (see <see cref="EquipmentExtras"/>), so the character's stats page shows the custom numbers. The game's hover box
-/// still shows the carrier's name and its own numbers, because the game reads those from its own files.
-/// Which items are custom pieces is kept in custom-gear-items.json next to the server.
+/// Gear made in Blood Moon. Each piece lives in spiraldb-extra/Customs/CustomGear.json (read again when the file
+/// changes, no restart). A piece is a real game item of its slot, the "carrier": the developers' QA item for that slot,
+/// so it can be worn by anyone at any level. Its look is the QA item's own unless the maker picked another item of the
+/// same slot, which is shown the way the Seamstress shows a stitched look (m_displayID). While worn, the carrier's own
+/// stats are taken off and the piece's own stats are put on, the same way pet talents and jewels are (see <see
+/// cref="EquipmentExtras"/>), so the character's stats page shows the custom numbers. The game's hover box still shows
+/// the carrier's name and its own numbers, because the game reads those from its own files. Which items are custom
+/// pieces is kept in custom-gear-items.json next to the server.
 /// </summary>
 internal static class CustomGear {
 

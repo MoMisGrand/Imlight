@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -70,12 +70,11 @@ internal static class UltimusPlanner {
     // Forked from the Quest Team's planner (Game/QuestTeam/QuestTeamPlanner): the same reading of quests and areas, for one
     // wizard, plus its own rules (leave the Quest Team's creatures alone, join players' battles).
 
-    // The main story's worlds (Niduus, 2026-11-12: "I want them in Main Story worlds. Not Grizzle, Wintertusk or the Academy
-    // world", "Wizard City, Krok, Marlybone, Mooshu, Dragonspyre, these types of worlds"), by their zone folder.
+    // The main story's worlds, by their zone folder.
     private static readonly HashSet<string> s_storyWorlds = OverlayQuestRoute.StoryWorlds;
 
     // Quest codes of the side worlds (Grizzleheim, Wintertusk, Wysteria's academy, Aquila, Selenopolis). Darkmoor is a main
-    // world (Niduus, 2026-11-15).
+    // world.
     private static readonly HashSet<string> s_sideWorldCodes = new(StringComparer.OrdinalIgnoreCase) { "GH", "WT", "PA", "WY", "AQ", "SL" };
 
     // The story's worlds in the order they are played (Arcanum is a hub, not a step of the ladder).
@@ -86,8 +85,8 @@ internal static class UltimusPlanner {
     internal static IReadOnlyList<string> Ladder => s_ladder;
 
     /// <summary>
-    /// Whether the leader has played the last world of the story this server's data has (Niduus, 2026-11-12: "Stop. But
-    /// that's assuming they finish ... the Ladder depends on the data at the time"): a story quest given there is done.
+    /// Whether the leader has played the last world of the story this server's data has: a story quest given there is
+    /// done.
     /// </summary>
     internal static bool FinishedLastWorld(Wizard leader, out string world) {
         world = "";
@@ -101,9 +100,8 @@ internal static class UltimusPlanner {
     }
 
     /// <summary>
-    /// A street teleporter that brings the team much closer to a story quest's goal in this area (Niduus, 2026-11-12: "Bots
-    /// can use teleporters on streets if it gets them closer to their objective for the STORY quest. This is the only type
-    /// of teleportation that can be used"), or null. <paramref name="avoid"/>: stones just used, never used straight back.
+    /// A street teleporter that brings the team much closer to a story quest's goal in this area, or null. <paramref
+    /// name="avoid"/>: stones just used, never used straight back.
     /// </summary>
     internal static Target Shortcut(UltimusMember.Status leader, Target goal, ICollection<ulong> avoid) {
         if (goal is null || goal.Problem.Length > 0 || goal.Kind is STONE or SPIRAL or NONE || string.IsNullOrEmpty(goal.Quest)
@@ -199,9 +197,8 @@ internal static class UltimusPlanner {
             return null;
         }
 
-        // Several story quests open at the same rank (Niduus, 2026-11-14: "do the nearest first" instead of crisscrossing):
-        // the one whose next step is nearest by the real way. He stays on the one he was doing unless another is clearly
-        // nearer, so he does not turn back and forth between two.
+        // Several story quests open at the same rank: the one whose next step is nearest by the real way. He stays on the
+        // one he was doing unless another is clearly nearer, so he does not turn back and forth between two.
         var tied = ordered.Where(h => h.Value.Rank == ordered[0].Value.Rank && h.Value.Count == ordered[0].Value.Count).Select(h => h.Key).ToList();
         var pick = ordered[0].Key;
         if (tied.Count > 1 && team.Count > 0) {
@@ -255,9 +252,8 @@ internal static class UltimusPlanner {
     }
 
     /// <summary>
-    /// The next story quest the leader could take if only they were a higher level, and the lowest level that opens it
-    /// (Niduus, 2026-11-12: "If under-leveled ... execute a command to gain XP to get to the level required"). Null when
-    /// no story quest is waiting on a level alone.
+    /// The next story quest the leader could take if only they were a higher level, and the lowest level that opens it.
+    /// Null when no story quest is waiting on a level alone.
     /// </summary>
     internal static (QuestTemplate Quest, int Level)? LevelBlocked(Wizard leader) {
         var have = leader.MagicSchoolBehavior?.Level ?? 1;
@@ -319,8 +315,8 @@ internal static class UltimusPlanner {
             .OrderBy(g => g.m_hideGoal ? 1 : 0)
             .ToList();
         // Several steps open at once ("Gather the Troops": talk to Private Farnsworth and Private Primwell, in any order):
-        // the nearest one by the real way there first (Niduus, 2026-11-14: "prioritize the closest target"), then the next.
-        // A step that must come first (the rest are behind it) keeps its place: only steps open together are compared.
+        // the nearest one by the real way there first, then the next. A step that must come first (the rest are behind it)
+        // keeps its place: only steps open together are compared.
         Target unresolved = null;
         var open = new List<(Target Target, float Cost, string Zone, string Goal)>();
         foreach (var goal in ordered) {
@@ -462,19 +458,17 @@ internal static class UltimusPlanner {
         var key = questName + "|" + goalName;
         var stepZone = OverlayQuestTracker.StepZone(goal);
         var spots = QuestArrowGoals.GetSpots(quest, goal).Where(s => OverlayQuestTracker.SameZone(s.Zone, zone)).Select(s => s.Spot).ToList();
-        // A "use" step clicks the things the step names where they stand, not only the arrow's one spot (Niduus's log,
-        // 2026-11-14: "Get Some Bling" sent Ultimus round the Hall of Champions for 15 minutes; its four gems were never at the arrow).
-        // Only in the area the step is in: the quest's own area, else the one its arrow points into. The Frozen Forge of "Taking
-        // it to the Tuts" stands in Odji's Chamber, where the arrow points; the Entrance Hall's braziers carry the same "use the
-        // forge" tag, and Ultimus clicked them and then searched the Entrance Hall for 10 hours (his PC log, 2026-11-14).
+        // A "use" step clicks the things the step names where they stand, not only the arrow's one spot. Only in the area the step is
+        // in: the quest's own area, else the one its arrow points into. The Frozen Forge of "Taking it to the Tuts" stands in Odji's
+        // Chamber, where the arrow points; the Entrance Hall's braziers carry the same "use the forge" tag, and Ultimus clicked them
+        // and then searched the Entrance Hall for 10 hours (his PC log, 2026-11-14).
         var arrowZones = QuestArrowGoals.GetSpots(quest, goal).Select(s => s.Zone).Where(z => !string.IsNullOrEmpty(z)).ToList();
         var usageHere = stepZone.Length > 0 ? OverlayQuestTracker.SameZone(stepZone, zone)
             : arrowZones.Count == 0 || arrowZones.Any(z => OverlayQuestTracker.SameZone(z, zone));
         if (goal.m_goalType == GOAL_TYPE.GOAL_TYPE_USAGE && usageHere
             && QuestStepSpots.UsageObjects(zone, questName, goalName) is { Count: > 0 } things) {
             spots = things;
-            // In the room with the thing: the tracker says what to do here, not where to go (Niduus's screenshot, 2026-11-14:
-            // "Now: Go to Krokotopia,Hall of Champions" while he stood by the Frozen Forge in Odji's Chamber).
+            // In the room with the thing: the tracker says what to do here, not where to go.
             if (OverlayQuestTracker.GameStepText(goal) is { Length: > 0 } useText && !useText.StartsWith("Go to", StringComparison.OrdinalIgnoreCase)) {
                 step = $"{useText} here";
             }
@@ -523,10 +517,9 @@ internal static class UltimusPlanner {
                     }
                 }
 
-                // Not here and the step names no area: where this person stands, as a player knows (Niduus, 2026-11-13:
-                // "Run and Done" had its Cyrus Drake, Victor Darkwood and Merle Ambrose steps skipped in seconds).
-                // The same name here offered nothing for the step (another person of that name): where the right one
-                // stands is looked up too, even with the quest's arrow in this area (his log, 2026-11-15: two Baxters).
+                // Not here and the step names no area: where this person stands, as a player knows. The same name here
+                // offered nothing for the step (another person of that name): where the right one stands is looked up
+                // too, even with the quest's arrow in this area (his log, 2026-11-15: two Baxters).
                 var wrongCopy = BotShared.BotPeople.HadWrongCopy(key) && (stepZone.Length == 0 || OverlayQuestTracker.SameZone(stepZone, zone));
                 if ((stepZone.Length == 0 && spots.Count == 0) || wrongCopy) {
                     var where = NpcZone(persona.m_personaName, npc, zone, out var looking);
@@ -588,12 +581,11 @@ internal static class UltimusPlanner {
                     stepZone = arrowZones[0];
                 }
 
-                // The Quest Team's creatures are left to it (Niduus, 2026-11-12: Ultimus "will never attempt to join QT and
-                // they will always attempt to avoid colliding"): a creature near a Quest Team wizard is not Ultimus's.
+                // The Quest Team's creatures are left to it: a creature near a Quest Team wizard is not Ultimus's.
                 var notTheTeams = free.Where(m => !NearQuestTeam(leader, m.Object.m_location.X, m.Object.m_location.Y)).ToList();
-                // The nearest by the real way (of the few nearest in a line), not one behind a wall (Niduus, 2026-11-14).
-                // The best group (approved by Niduus, 2026-11-14): alone he picks one standing apart, as other creatures by it
-                // join the battle; strong for the step with more to beat, a few wanted ones together are taken at once.
+                // The nearest by the real way (of the few nearest in a line), not one behind a wall. The best group: alone he
+                // picks one standing apart, as other creatures by it join the battle; strong for the step with more to beat, a
+                // few wanted ones together are taken at once.
                 var others = MinimapIndex.In(leader.ZoneActor).Where(m => m.Kind is MinimapIndex.MOB or MinimapIndex.BOSS
                                                                           && BotShared.DudCreatures.Fightable(m.Object.m_globalID.Full)).ToList();
                 var level = leader.Wizard?.MagicSchoolBehavior?.Level ?? 1;
@@ -632,8 +624,7 @@ internal static class UltimusPlanner {
                         foe.Object.m_globalID.Full, Key: key);
                 }
 
-                // A player is already fighting one: Ultimus joins them when there is room (Niduus: "Ultimus will join players
-                // if it's convenient for quests"), as a player walks into a battle.
+                // A player is already fighting one: Ultimus joins them when there is room, as a player walks into a battle.
                 if (UltimusWire.JoinPlayers) {
                     foreach (var busy in wanted.Where(m => CombatDuelComponent.IsInBattle(m.Object.m_globalID.Full))) {
                         if (DuelBots.UltimusMayJoin(busy.Object.m_globalID.Full, out var who)) {
@@ -674,7 +665,7 @@ internal static class UltimusPlanner {
 
                 // A creature that comes once a puzzle is solved (the Great Wurm of "Cavern of the Wurm" comes once the Sand
                 // Thumpers are used in the right order): the things the quest's people name are used in order, as a player
-                // works it out from what they said (BotPuzzle; Niduus, 2026-11-15).
+                // works it out from what they said (BotPuzzle).
                 if (wanted.Count == 0 && (stepZone.Length == 0 || OverlayQuestTracker.SameZone(stepZone, zone))) {
                     var puzzleHolders = group.Where(m => m.Wizard?.QuestBehavior?.CurrentQuestInstances?.Any(q => q is not null
                             && string.Equals(q.QuestName, questName, StringComparison.OrdinalIgnoreCase) && q.IsGoalActive(goalName)) == true)
@@ -698,13 +689,13 @@ internal static class UltimusPlanner {
             }
 
             // A "use" step written as a waypoint (Finding Out Why: open the fairy cages) is clicked, not walked onto (found
-            // by the Quest Team, Niduus, 2026-11-13).
+            // by the Quest Team).
             case WaypointGoalTemplate when nearest is { } spot && goal.m_goalType != GOAL_TYPE.GOAL_TYPE_USAGE:
                 return new Target(SPOT, spot.Item1, spot.Item2, step, questName, goalName, Key: key);
         }
 
         // A thing to use or pick up where the quest arrow points: the next one not used yet, the free ones before the ones
-        // creatures stand by (Niduus, 2026-11-13: "redeem one and then seek out other's ... Not revisiting collected ones").
+        // creatures stand by.
         var usage = goal.m_goalType == GOAL_TYPE.GOAL_TYPE_USAGE;
         if ((usage || goal is not (PersonaGoalTemplate or BountyGoalTemplate or WaypointGoalTemplate)) && nearest is not null) {
             var holders = group.Where(m => m.Wizard?.QuestBehavior?.CurrentQuestInstances?.Any(q => q is not null
@@ -714,7 +705,7 @@ internal static class UltimusPlanner {
                                                                           && BotShared.DudCreatures.Fightable(m.Object.m_globalID.Full))
                 .Select(m => (m.Object.m_location.X, m.Object.m_location.Y)).ToList();
             // A puzzle (the quest's people speak of an order or a combination): the things in the order worked out for it,
-            // the next order when nothing happened (BotPuzzle; Niduus, 2026-11-15).
+            // the next order when nothing happened (BotPuzzle).
             if (BotShared.BotPuzzle.Next(zone, quest, goal, spots.Select(p => (p.X, p.Y)).ToList(), holders, leader.X, leader.Y) is { } inOrder) {
                 return new Target(USE, inOrder.X, inOrder.Y, $"{step} (in the right order)", questName, goalName, Key: key + "|order");
             }
@@ -839,8 +830,8 @@ internal static class UltimusPlanner {
         var live = MinimapIndex.In(leader.ZoneActor);
         var exits = OverlayQuestRoute.ExitsHere(zone, live);
         var spiralDoors = live.Where(m => m.Template == OverlayQuestRoute.SPIRAL_DOOR).ToList();
-        // Only the story's own areas (Niduus, 2026-11-14, "THAT'S NOT A MAIN QUEST!!"): an exit into an event, a gauntlet,
-        // a house or a side world is never taken unless it is the step's own area.
+        // Only the story's own areas: an exit into an event, a gauntlet, a house or a side world is never taken unless it
+        // is the step's own area.
         exits = [.. exits.Where(e => OverlayQuestRoute.OnStory(e.To) || OverlayQuestTracker.SameZone(toZone, e.To) || OverlayQuestTracker.SameZone(e.To, toZone))];
         var hops = OverlayQuestRoute.Way(zone, toZone, spiralDoors.Count > 0, exits.Select(e => e.To), storyOnly: OverlayQuestRoute.OnStory(toZone));
         if (hops.Count == 0) {
@@ -993,8 +984,7 @@ internal static class UltimusPlanner {
     /// <summary>
     /// Whether this creature is one his quests send him to fight: an open "defeat" step of any quest he holds names it (by
     /// the step's creature tags, a stand-in the quest names, or one that counted for that step before). On the streets he
-    /// fights only these (Niduus, 2026-11-19: "avoid ones that he doesn't need for his quest. Making sure to only fight mobs
-    /// named after the targets of his quests"); every other creature, and its walk, is gone round.
+    /// fights only these; every other creature, and its walk, is gone round.
     /// </summary>
     internal static bool QuestFoe(Wizard wizard, MinimapIndex.Mark mark) => QuestFoeStep(wizard, mark) is not null;
 

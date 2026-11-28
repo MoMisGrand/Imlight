@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,9 +30,8 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The whole-spiral readiness check (Niduus, 2026-11-16: "he scans every main-world quest ahead for missing data or likely
-/// stuck spots before he reaches them"). Every quest of the main story tree he has not done yet (UltimusQuestTree, read from
-/// the game's quest files), in every main world, is looked over with what the server knows:
+/// The whole-spiral readiness check. Every quest of the main story tree he has not done yet (UltimusQuestTree, read from the
+/// game's quest files), in every main world, is looked over with what the server knows:
 /// <list type="bullet">
 /// <item>MISSING DATA: a quest with no steps read, a step the game names no area for, a "talk to" person the zone files
 /// place in no story area, a step area whose people were never read;</item>

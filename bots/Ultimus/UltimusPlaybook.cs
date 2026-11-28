@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,12 +26,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's playbook: the Wizard101 know-how he plays by (Niduus, 2026-11-14: "personally dump some logic and reason into
-/// his programming so he is best equipped with what to expect with least likely hood to fail his goals"). Each rule has a
-/// name, a number he uses and the reason, and his thoughts name the rule behind a choice. It is a plain text file,
-/// logs/ultimus/playbook.txt, written with the starting rules the first time and never overwritten after, so Niduus can
-/// change any number or reason; a change applies within a few seconds, without a restart. A rule missing from the file
-/// uses its starting value.
+/// Ultimus's playbook: the Wizard101 know-how he plays by. Each rule has a name, a number he uses and the reason, and his
+/// thoughts name the rule behind a choice. It is a plain text file, logs/ultimus/playbook.txt, written with the starting
+/// rules the first time and never overwritten after, so Niduus can change any number or reason; a change applies within a
+/// few seconds, without a restart. A rule missing from the file uses its starting value.
 /// </summary>
 internal static class UltimusPlaybook {
 
@@ -167,7 +165,7 @@ internal static class UltimusPlaybook {
         "- Write each mistake, with my reasoning, in the Mistakes book, and read it before a similar step.",
     ];
 
-    // Know-how added in version 3 (Niduus, 2026-11-14): written in new playbooks, and added once at the end of older ones.
+    // Know-how added in version 3: written in new playbooks, and added once at the end of older ones.
     private static readonly string[] s_knowHow3 = [
         "HUMAN RULES (Niduus)",
         "- I quest as a human does. No command ever skips, jumps or finishes a step for me; my only commands get me unstuck.",
@@ -303,8 +301,7 @@ internal static class UltimusPlaybook {
             if (!File.Exists(path)) {
                 Directory.CreateDirectory(UltimusWire.Folder);
                 // A TCO7 member starts from Ultimus's own playbook (what Niduus set for him, and what he tuned himself):
-                // they do what he does, then tune their own copy (Niduus, 2026-11-16: "Anything he does, everything under
-                // him is expected to do the same, if not better").
+                // they do what he does, then tune their own copy.
                 var his = Path.Combine(UltimusWire.SharedFolder, FILE);
                 if (UltimusSeat.Current.IsTeamBot && File.Exists(his)) {
                     File.Copy(his, path);
@@ -362,9 +359,8 @@ internal static class UltimusPlaybook {
     private const string KNOW_HOW_MARK = "# Know-how version 2";
     private const string KNOW_HOW_MARK_3 = "# Know-how version 3";
 
-    // Faster escapes (Niduus, 2026-11-15: "speed up his ability to fix problems/being stuck to a reasonable amount according
-    // to log data"): in his logs of 2026-11-13/14 the long stucks (half an hour and more) were the ones a progress check
-    // every 5 minutes (two noes = 10) had to catch. The old numbers are moved to the new ones once, unless he set them himself.
+    // Faster escapes: in his logs of 2026-11-13/14 the long stucks (half an hour and more) were the ones a progress check every
+    // 5 minutes (two noes = 10) had to catch. The old numbers are moved to the new ones once, unless he set them himself.
     private const string ESCAPE_MARK = "# Escape timing version 2";
     private static readonly (string Section, string Name, string Old, string New)[] s_escapeTiming = [
         ("Guard", "StepMinutes", "20", "15"), ("Guard", "CheckMinutes", "5", "3"), ("Guard", "NoStoryMinutes", "15", "12"),

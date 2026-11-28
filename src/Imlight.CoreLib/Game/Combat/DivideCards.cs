@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,12 +28,11 @@ namespace Imlight.CoreLib.Game.Combat;
 
 /// <summary>
 /// Divide cards (kDivideDamage: one pool of damage split between the enemies picked) are the game's legacy versions of
-/// the pick-your-enemies cards (TargetCountSpellEffect: a set amount for 1, 2, 3 or 4 enemies picked). Niduus
-/// (2026-10-23): "I want all Divides (because they are legacy) to be the target enemy (Pick-your-enemy) and to behave
-/// as such. If not, then reinstate the Divide system for those cards." A wizard's divide card is cast as the
-/// pick-your-enemies card of the same name (Qismahs Curse - Shadow as Qismahs Curse, a T02 - TEMP card as its T02 - A),
-/// so the game is told that card and shows its damage. A divide card with no such twin (Llamasu - Poison Oak, boss
-/// and test cards) keeps dividing, between the enemies picked. [Battle] DivideAsPick=false keeps every divide card.
+/// the pick-your-enemies cards (TargetCountSpellEffect: a set amount for 1, 2, 3 or 4 enemies picked). A wizard's
+/// divide card is cast as the pick-your-enemies card of the same name (Qismahs Curse - Shadow as Qismahs Curse, a T02 -
+/// TEMP card as its T02 - A), so the game is told that card and shows its damage. A divide card with no such twin
+/// (Llamasu - Poison Oak, boss and test cards) keeps dividing, between the enemies picked. [Battle] DivideAsPick=false
+/// keeps every divide card.
 /// </summary>
 internal static class DivideCards {
 

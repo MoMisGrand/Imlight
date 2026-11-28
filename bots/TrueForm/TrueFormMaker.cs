@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,9 +36,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Makes True Form what Niduus asked for (2026-11-19: "He is to be max level, Myth with the best 190 Myth gear statistically
-/// speaking in the game"), before he logs in: the server's top level, Myth, Shadow Magic open (for the shadow spells), the
-/// title "True Form", and per slot the best piece of gear a Myth wizard of his level can get in the real game, by its stats
+/// Makes True Form, before he logs in: the server's top level, Myth, Shadow Magic open (for the shadow spells), the title
+/// "True Form", and per slot the best piece of gear a Myth wizard of his level can get in the real game, by its stats
 /// (BotGear: every hat, robe, boots, wand, athame, amulet, ring and deck a shop, quest or boss gives; never Crowns-only,
 /// retired, dev or test gear). His gear is scored for a wizard who hits, blades and keeps the team up (the Blading set's
 /// weights: damage, pierce and resist all count). Done again whenever the top level changes or a better piece appears.
@@ -122,7 +121,7 @@ internal static class TrueFormMaker {
             Dress(wizard, top, school.ToString(), style, statSchool);
             Stitch(wizard);
             // Universal Immunity: every lever after his gear (pet talents, mount, jewels, pins) goes to the schools still short
-            // of 100% resist (Niduus, 2026-11-20: "have him think about everything possible to achieve his goal").
+            // of 100% resist.
             if (style == BotStyle.Immunity) {
                 BotGear.ImmunityGap = ImmunityGaps(WornResist(wizard, withPetTalents: false, withJewels: false));
             }
@@ -167,9 +166,9 @@ internal static class TrueFormMaker {
     private const string LOOK_FILE = "look.txt";
     private const string BASE_LOOK = "male base";
 
-    // Niduus, 2026-11-19 (after his first test): "Base MALE Character". The character maker's first choice of every part
-    // (index 0), no face paint or accessory; eyebrow and lip colors as they are. Done once (look.txt), so a look Niduus
-    // gives him later at the Magic Mirror stays.
+    // (after his first test): "Base MALE Character". The character maker's first choice of every part (index 0), no face
+    // paint or accessory; eyebrow and lip colors as they are. Done once (look.txt), so a look Niduus gives him later at
+    // the Magic Mirror stays.
     private static void MakeMale(Wizard wizard) {
         var marker = Path.Combine(MakerFolder, LOOK_FILE);
         if (wizard.WizardAvatar is not { } avatar || (File.Exists(marker) && File.ReadAllText(marker).Trim() == BASE_LOOK)) {
@@ -193,11 +192,10 @@ internal static class TrueFormMaker {
     }
 
     // His pet's talents, picked by what each really gives him (the game's talent effects at 260 pet stats: BotPetTalentStats),
-    // best first for his school and setup: Dealer, Giver, Pain-Giver, Spell-Proof... for a hitter, healing may-casts and
-    // resist for a healer, resist and health for a tank, only damage, pierce and accuracy for full glass. Picking by the
-    // shown name (the old way) missed talents whose names the game spells differently, and the pet's own hatched talents
-    // filled the gaps (Niduus, 2026-11-19: his Life healer's pet showed Myth damage talents; "still bugged not picking right
-    // talents"). The rest, best first, are for his pet jewel (TrueFormJewels).
+    // best first for his school and setup: Dealer, Giver, Pain-Giver, Spell-Proof... For a hitter, healing may-casts and
+    // resist for a healer, resist and health for a tank, only damage, pierce and accuracy for full glass. Picking by the shown
+    // name (the old way) missed talents whose names the game spells differently, and the pet's own hatched talents filled the
+    // gaps. The rest, best first, are for his pet jewel (TrueFormJewels).
     internal static System.Collections.Generic.List<BotPetTalentStats.Info> PetTalents(Wizard wizard, string school, BotStyle style) {
         // Universal Immunity: talents picked for the goal itself, every school to 100% resist (ImmunityTalents).
         if (style == BotStyle.Immunity) {
@@ -213,7 +211,7 @@ internal static class TrueFormMaker {
 
     /// <summary>
     /// His resist to each school from everything he wears now: gear, set bonuses, the jewels in his sockets, his mount and his
-    /// pet's talents. Immunity to a school is 100% or more (Niduus, 2026-11-20).
+    /// pet's talents. Immunity to a school is 100% or more.
     /// </summary>
     internal static System.Collections.Generic.Dictionary<string, float> WornResist(Wizard wizard, bool withPetTalents = true, bool withJewels = true) {
         var stats = new System.Collections.Generic.List<BotGear.Stat>();
@@ -253,8 +251,7 @@ internal static class TrueFormMaker {
     internal static System.Collections.Generic.Dictionary<string, float> ImmunityGaps(System.Collections.Generic.Dictionary<string, float> resist)
         => resist.ToDictionary(x => x.Key, x => Math.Max(0, 100 - x.Value), StringComparer.OrdinalIgnoreCase);
 
-    // Pet talents for Universal Immunity (Niduus, 2026-11-20: "Putting selfish traits on pets to achieve the MAXIMUM resist
-    // possible if told to go full immune"): from his gear's resist to each school, each pick is the talent that brings the
+    // Pet talents for Universal Immunity: from his gear's resist to each school, each pick is the talent that brings the
     // most schools closest to 100% (an every-school resist talent, or one school's own resist where that school is short);
     // once every school is at 100%, the rest go to health and what keeps him up. Fifteen, best first: five on the pet, the
     // rest for its jewel.
@@ -300,8 +297,7 @@ internal static class TrueFormMaker {
     private static void GivePet(Wizard wizard, string school, BotStyle style) {
         try {
             var talents = PetTalents(wizard, school, style);
-            // The pet body (and a mount of its set) that fits how he plays (Niduus, 2026-11-19: "Have the pets that TF
-            // uses be based on the style of play he will need in terms of body").
+            // The pet body (and a mount of its set) that fits how he plays.
             var pick = BestPetBody(school, style);
             if (pick?.Mount is { } mount) {
                 GiveMount(wizard, mount);
@@ -354,9 +350,9 @@ internal static class TrueFormMaker {
         }
     }
 
-    // A real pet has five talents, and its jewel is the sixth (Niduus, 2026-11-19: "pets naturally have 5 stats, + jewel as
-    // 6th"): the talents a pet is hatched with (his showed Maycast Disarm and Maycast Mythspear on top of his five) are taken
-    // off, so he has exactly his role's five, the first of PetTalents the game has. His jewel adds the sixth (TrueFormJewels).
+    // A real pet has five talents, and its jewel is the sixth: the talents a pet is hatched with (his showed Maycast Disarm
+    // and Maycast Mythspear on top of his five) are taken off, so he has exactly his role's five, the first of PetTalents the
+    // game has. His jewel adds the sixth (TrueFormJewels).
     private static System.Collections.Generic.List<string> ShapeTalents(Wizard wizard, WizClientObjectItem pet,
         System.Collections.Generic.List<BotPetTalentStats.Info> petTalents, string school, BotStyle style) {
         var names = new System.Collections.Generic.List<string>();
@@ -423,7 +419,7 @@ internal static class TrueFormMaker {
         return names;
     }
 
-    // Every stat at 260 (Niduus, 2026-11-19: "Have the pet stats for the pet be 260 across the board"); true when one changed.
+    // Every stat at 260; true when one changed.
     private static bool SetStats(WizClientObjectItem pet) {
         var behavior = PetProgress.GetBehavior(pet);
         var changed = false;
@@ -483,11 +479,10 @@ internal static class TrueFormMaker {
         }
     }
 
-    // He always rides a mount that helps his build (Niduus, 2026-11-19: "Now TF is missing a mount", then "I want him
-    // wearing mounts that help his builds, not fashion!"): his pet's set mount when that set is worth it (BestPetBody),
-    // else the permanent mount whose own stats help his setup most. A mount with only speed never counts. Never a rental,
-    // a Book mount, a retired or dev one (Crowns-only mounts may be picked: most mounts with stats are). A worn mount
-    // is only kept when nothing helps more.
+    // He always rides a mount that helps his build: his pet's set mount when that set is worth it (BestPetBody), else the
+    // permanent mount whose own stats help his setup most. A mount with only speed never counts. Never a rental, a Book
+    // mount, a retired or dev one (Crowns-only mounts may be picked: most mounts with stats are). A worn mount is only
+    // kept when nothing helps more.
     private static void EnsureMount(Wizard wizard, string school, BotStyle style) {
         try {
             var worn = wizard.EquipmentBehavior?.GetItemInSlot(EquipmentSlotType.Mount);
@@ -584,8 +579,8 @@ internal static class TrueFormMaker {
                             }
                         }
 
-                        // A set is only worth wearing for a real gain (Niduus, 2026-11-19: "not efficient. Tighten
-                        // efficiency"): at least about 3% of his main stat. A +1 damage set is not.
+                        // A set is only worth wearing for a real gain: at least about 3% of his main stat. A +1
+                        // damage set is not.
                         if (set < SET_WORTH) {
                             mount = null;
                             set = 0;
@@ -623,7 +618,7 @@ internal static class TrueFormMaker {
     private static bool Allowed(uint id, out string name, bool crownsOnly = false) {
         var item = CoreObjectFactory.GetCoreTemplate(id) as WizItemTemplate;
         name = Locale.GetEnglishName((string) item?.m_displayName ?? "") ?? "";
-        // Never a rental (Niduus, 2026-11-19: he rode "Tartarus Ferry (1 Day)" for its +1 damage: "not efficient").
+        // Never a rental.
         return item is not null && !string.IsNullOrWhiteSpace(name) && !IsRental(item)
                && !(item.m_adjectiveList ?? []).Any(a => (string) a is "FLAG_Retired" or "FLAG_DevItem" || (!crownsOnly && (string) a == "FLAG_CrownsOnly"));
     }
@@ -664,9 +659,9 @@ internal static class TrueFormMaker {
         return myth.Count > 0 ? myth[0].Id : null;
     }
 
-    // Niduus, 2026-11-19: "Character on my account (1234) has a character called "Myth Stitch" that characters Hat, Robe,
-    // Boots and Wand for gear stitch". His worn hat, robe, boots and wand take the look (and dyes) of what that character
-    // wears, by the Seamstress's own rules, and keep their 190 stats and jewels. That character is only read, never changed.
+    // Myth Stitch" that characters Hat, Robe, Boots and Wand for gear stitch". His worn hat, robe, boots and wand take the
+    // look (and dyes) of what that character wears, by the Seamstress's own rules, and keep their 190 stats and jewels. That
+    // character is only read, never changed.
     // [TrueForm] StitchAccount / StitchCharacter name it (live). Done again whenever he is dressed in a new piece or the
     // look changes.
     private static readonly EquipmentSlotType[] s_stitchSlots = [
@@ -753,24 +748,22 @@ internal static class TrueFormMaker {
             return;
         }
 
-        // Only the top level's gear in each slot (Niduus, 2026-11-19: "TF is using non-190 gear"): a lower piece with bigger
-        // stats than a level 190 one used to win, as the 190 piece's sockets were empty. Now the 190 piece is worn and its
-        // sockets are filled (TrueFormJewels). A slot with no piece at his level wears the highest level there is.
-        // A full setup (healing, tank, glass, universal) takes crowns pieces too: the best for one stat is often one (Niduus,
-        // 2026-11-20: "Sword of Kings (Life) literally gives 25").
+        // Only the top level's gear in each slot: a lower piece with bigger stats than a level 190 one used to win, as the
+        // 190 piece's sockets were empty. Now the 190 piece is worn and its sockets are filled (TrueFormJewels). A slot with
+        // no piece at his level wears the highest level there is. A full setup (healing, tank, glass, universal) takes crowns
+        // pieces too: the best for one stat is often one.
         var full = statSchool.Length == 0 || style is BotStyle.FullHealer or BotStyle.FullTank or BotStyle.GlassCannon or BotStyle.UniversalHitter or BotStyle.Immunity;
         bool Allowed(BotGear.Piece p) => (full || !p.CrownsOnly) && !p.Retired && !BotGear.Forbidden(p.Id) && !BotGear.PartlyRead(p.Id)
                                                 && !IsRental(CoreObjectFactory.GetCoreTemplate(p.Id) as WizItemTemplate);
         // The server's drop and shop lists have no Ahmarra gear yet, so the level 190 pieces come from the game's own files
-        // (TrueFormTopGear; Niduus, 2026-11-19: "curious as to why not 190 gear"). Read once, up to a few minutes the first time.
+        // (TrueFormTopGear). Read once, up to a few minutes the first time.
         var top = TrueFormTopGear.Pieces;
         for (var i = 0; i < 480 && top is null; i++) {
             System.Threading.Thread.Sleep(500);
             top = TrueFormTopGear.Pieces;
         }
 
-        // A piece counts with its sockets filled (Niduus, 2026-11-20: the full healer picked older pieces with no sockets,
-        // 21 sockets down to 9): each socket adds the best jewel of its shape for this setup.
+        // A piece counts with its sockets filled: each socket adds the best jewel of its shape for this setup.
         var bestJewel = BotJewels.All.Where(j => j.Shape != JewelSocketType.SOCKETTYPE_PET).GroupBy(j => j.Shape)
             .ToDictionary(g => g.Key, g => g.Max(j => Math.Max(0, BotGear.ScoreStats(j.Stats.Where(st => st.Kind != "FlatDamage"), statSchool, style))));
         var socketWorth = new System.Collections.Generic.Dictionary<uint, double>();
@@ -791,9 +784,9 @@ internal static class TrueFormMaker {
         }
     }
 
-    // Universal Immunity (Niduus, 2026-11-20): 100% resist to every school, from pieces and their set bonuses (Ice reaches it
-    // with the Road Warrior set). Each set his school can wear is tried in its own slots, the best set bonus counted; the
-    // outfit nearest 100% (past it is no better), then the most health, wins.
+    // Universal Immunity: 100% resist to every school, from pieces and their set bonuses (Ice reaches it with the Road
+    // Warrior set). Each set his school can wear is tried in its own slots, the best set bonus counted; the outfit nearest
+    // 100% (past it is no better), then the most health, wins.
     private static readonly string[] ImmunitySchools = ["Fire", "Ice", "Storm", "Myth", "Life", "Death", "Balance"];
 
     /// <summary>After a Universal Immunity setup: which schools his gear makes him immune to (said to his group head).</summary>
@@ -802,8 +795,8 @@ internal static class TrueFormMaker {
     private static System.Collections.Generic.Dictionary<EquipmentSlotType, BotGear.Piece> ImmunityOutfit(
         System.Collections.Generic.Dictionary<EquipmentSlotType, BotGear.Piece> best, System.Collections.Generic.List<BotGear.Piece> pool) {
         // Immunity to a school is 100% resist or more to it (its own resist plus every-school resist); Universal Immunity is
-        // that for every school (Niduus, 2026-11-20). An outfit is worth the schools it makes him immune to first, then how
-        // close the rest come, then health.
+        // that for every school. An outfit is worth the schools it makes him immune to first, then how close the rest come,
+        // then health.
         static float Every(System.Collections.Generic.IEnumerable<BotGear.Stat> stats, string kind) => stats.Where(s => s.Kind == kind && s.School.Length == 0).Sum(s => s.Value);
         // The most every-school resist a (non-pet) jewel of each socket shape gives: his sockets are filled after his gear.
         var bestJewel = BotJewels.All.Where(j => j.Shape != JewelSocketType.SOCKETTYPE_PET).GroupBy(j => j.Shape)
@@ -848,7 +841,7 @@ internal static class TrueFormMaker {
         }
 
         // Then every slot is tried with every piece that has resist, keeping a swap whenever more schools reach 100% (or come
-        // closer), even at the cost of health or damage (Niduus, 2026-11-20: keep trading until every school is 100%).
+        // closer), even at the cost of health or damage.
         var candidates = pool.Where(p => Enum.TryParse<EquipmentSlotType>(p.Slot, out _))
             .Select(p => (Piece: p, Resist: p.Stats.Where(st => st.Kind == "ReduceDamage").Sum(st => st.School.Length == 0 ? st.Value * 7 : st.Value) + SocketResist(p) * 7))
             .Where(x => x.Resist > 0 || SetOf(x.Piece) != 0)
@@ -900,15 +893,13 @@ internal static class TrueFormMaker {
         var topOf = pool.Where(p => Allowed(p) && BotGear.CanWear(p, school, level) && BotGear.Score(p, statSchool, style) > 0)
             .GroupBy(p => p.Slot).ToDictionary(g => g.Key, g => g.Max(p => p.Level));
         // The universal setup takes the piece with the most every-school damage at any level: the level 190 pieces are each
-        // school's own (Niduus, 2026-11-19, of the first universal setup: "This is Myth with uni pierce").
-        // The same for his full healing, full tank and full glass setups: the piece with the most of that one stat can be
-        // from any level (Niduus, 2026-11-20: "He needs to know that not all the best gear is at level cap"; full healer
-        // stopped at 151% outgoing healing on level 190 pieces).
+        // school's own. The same for his full healing, full tank and full glass setups: the piece with the most of that one
+        // stat can be from any level.
         var anyLevel = statSchool.Length == 0 || style is BotStyle.FullHealer or BotStyle.FullTank or BotStyle.GlassCannon or BotStyle.UniversalHitter or BotStyle.Immunity;
         var best = BotGear.BestFor(school, level, style, p => Allowed(p) && (anyLevel || !topOf.TryGetValue(p.Slot, out var least) || p.Level >= least),
             extra: top, scoreSchool: statSchool);
-        // Power pip chance past 100% does nothing (Niduus, 2026-11-20: "he can trade up his 10% power pip"): when the pieces
-        // already reach 100% without anything for pips, they are picked again with pips counting for nothing.
+        // Power pip chance past 100% does nothing: when the pieces already reach 100% without anything for pips, they are
+        // picked again with pips counting for nothing.
         double Pips(System.Collections.Generic.Dictionary<EquipmentSlotType, BotGear.Piece> outfit) => outfit.Values.SelectMany(p => p.Stats)
             .Where(s => s.Kind == "PowerPips" && (s.School.Length == 0 || s.School.Equals(school, StringComparison.OrdinalIgnoreCase))).Sum(s => s.Value);
         if (Pips(best) > 100) {
@@ -963,8 +954,7 @@ internal static class TrueFormMaker {
             }
         }
 
-        // A banned piece left in a slot his new outfit has nothing for comes off and out of his backpack (Niduus, 2026-11-20:
-        // a level 1 creature hat stayed on after the ban, as no allowed hat replaced it).
+        // A banned piece left in a slot his new outfit has nothing for comes off and out of his backpack.
         foreach (var banned in BotGear.ForbiddenWorn(wizard)) {
             try {
                 if (wizard.EquipmentToInventoryTransfer(banned.Item.m_globalID.Full, out _)) {

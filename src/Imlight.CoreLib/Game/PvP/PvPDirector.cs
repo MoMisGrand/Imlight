@@ -553,8 +553,8 @@ internal sealed class PvPDirector : ReceiveProtocolDispatcher, IWithTimers {
 
     [MessageHandler(typeof(PVP_111_PROTOCOL.MSG_STARTLOCALMATCH))]
     private void ReceiveStartLocalMatch(PVP_111_PROTOCOL.MSG_STARTLOCALMATCH message) {
-        // A duel circle's duel (Niduus, 2026-10-23): the wizards stand on the circle already, so nobody confirms or
-        // travels, and nobody is sent anywhere when it ends.
+        // A duel circle's duel: the wizards stand on the circle already, so nobody confirms or travels, and nobody
+        // is sent anywhere when it ends.
         var circle = message.Circle;
         if (!PvPTournamentFactory.TryGetPracticeTournament(out var tournament) || !TryGetLocalMatchName(tournament, out var matchNameId)) {
             Logger.Error("A duel circle duel cannot start: the game data has no practice tournament with a match.");
@@ -619,8 +619,7 @@ internal sealed class PvPDirector : ReceiveProtocolDispatcher, IWithTimers {
 
     [MessageHandler(typeof(PVP_111_PROTOCOL.MSG_JOINLOCALMATCH))]
     private void ReceiveJoinLocalMatch(PVP_111_PROTOCOL.MSG_JOINLOCALMATCH message) {
-        // A wizard steps onto a duel circle whose duel waits to begin (Niduus, 2026-10-23: "enter it like they would
-        // a battle"): they join its side at once.
+        // A wizard steps onto a duel circle whose duel waits to begin: they join its side at once.
         var refused = new PVP_111_PROTOCOL.MSG_LOCALMATCHJOINED { MatchId = message.MatchId, CharId = message.CharId };
         if (!_matches.TryGetValue(message.MatchId, out var match) || match.State != PvPMatchState.InProgress
             || match.Entries.Count == 0 || message.Side is < 0 or > 1

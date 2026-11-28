@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's own pages (Niduus, 2026-10-26: "when making a custom, make a new sub page for edit/creations so
-/// it's more direct instead of confusing"). The tab shows the list of every kind of custom; making or editing one opens
-/// a page of that one alone, with Back to Customs at its top. The list stays as it was behind it, scrolled where it was.
+/// The Customs tab's own pages. The tab shows the list of every kind of custom; making or editing one opens a page of
+/// that one alone, with Back to Customs at its top. The list stays as it was behind it, scrolled where it was.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

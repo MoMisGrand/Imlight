@@ -170,7 +170,7 @@ internal partial class EquipmentService(SessionActor sessionActor) : MessageServ
             return;
         }
 
-        // Equipping a house picks where Home goes (Niduus, 2026-10-22: equipping a house did nothing), so every try is logged.
+        // Equipping a house picks where Home goes, so every try is logged.
         var isHouse = HouseTemplates.TryGet((uint) Math.Min((ulong) item.m_templateID, uint.MaxValue), out _);
         if (isHouse) {
             Logger.Information("{0} asks to equip house item {1} (template {2}) in slot {3}.",
@@ -362,7 +362,7 @@ internal partial class EquipmentService(SessionActor sessionActor) : MessageServ
 
         // The game stowing the mount itself (MSG_SETSTOREDMOUNT just before, as it does ahead of a Spiral Door or
         // world teleport) gets it back in the next zone that allows mounts; any other unequip by hand abandons a
-        // pending auto-remount (Niduus, 2026-10-28: "mount not staying equipped when transfering zones").
+        // pending auto-remount.
         var isMount = Enum.TryParse<EquipmentSlotType>(slotName, true, out var unequippedSlot)
                       && unequippedSlot == EquipmentSlotType.Mount;
         if (isMount && _gameStoredMountId == itemId) {
@@ -583,10 +583,10 @@ internal partial class EquipmentService(SessionActor sessionActor) : MessageServ
     private static readonly TimeSpan ReWearDelay = TimeSpan.FromSeconds(2);
 
     /// <summary>
-    /// A pet named with .name pet glided (no walk or idle), showed far too big and wisps weren't picked up after logging
-    /// in or renaming, until it was taken off and put back on, which keeps its name (Niduus, 2026-10-22). Sending only
-    /// MSG_EQUIPITEM, or only the public equip notice, before the summon didn't help, so the server now does the whole
-    /// take-off and put-on itself a moment later, when the game has loaded the wizard. False when the pet has no name.
+    /// A pet named with.name pet glided (no walk or idle), showed far too big and wisps weren't picked up after logging
+    /// in or renaming, until it was taken off and put back on, which keeps its name. Sending only MSG_EQUIPITEM, or only
+    /// the public equip notice, before the summon didn't help, so the server now does the whole take-off and put-on
+    /// itself a moment later, when the game has loaded the wizard. False when the pet has no name.
     /// </summary>
     private bool ReWearIfNamed(WizClientObjectItem pet) {
         var equipment = GetActiveWizard()?.EquipmentBehavior;

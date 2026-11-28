@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's gear and decks (forked from the Quest Team's, Niduus, 2026-11-12): it wears the best gear for its school and level that it
-/// has, walks to a shop in the world it is in to buy better gear with its own gold, and changes its deck before each fight
-/// for what is coming (Game/BotShared). All of it the way a player does: the backpack's equip, the shop window's buy and
-/// the deck window's add and remove.
+/// Ultimus's gear and decks (forked from the Quest Team's): it wears the best gear for its school and level that it has, walks to a
+/// shop in the world it is in to buy better gear with its own gold, and changes its deck before each fight for what is coming
+/// (Game/BotShared). All of it the way a player does: the backpack's equip, the shop window's buy and the deck window's add and remove.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -123,8 +122,8 @@ internal sealed partial class UltimusDirectorActor {
             var hits = Combat.CombatEnchantments.Leaves(spell.m_effects ?? [])
                 .Where(e => e is not null && Combat.CombatCharms.DamageEffects.Contains(e.m_effectType) && !string.IsNullOrEmpty((string) e.m_sDamageType))
                 .ToList();
-            // A Balance spell's hits are boosted by Balance damage and pierce whatever they land as (Niduus picked "Balance
-            // boost, like the game"); any other spell's by its damage type.
+            // A Balance spell's hits are boosted by Balance damage and pierce whatever they land as; any other spell's by
+            // its damage type.
             var balance = string.Equals((string) spell.m_sMagicSchoolName, "Balance", StringComparison.OrdinalIgnoreCase);
             foreach (var hit in hits) {
                 // Each way a hit may land shares the card (a random head is one of several).
@@ -188,8 +187,8 @@ internal sealed partial class UltimusDirectorActor {
                 continue;
             }
 
-            // Short of gold: Ahziael gave it (Niduus, 2026-11-12: "Give them gold to prevent slow downs"). Since he quests as
-            // a human (Niduus, 2026-11-14), only when the playbook's Gold.Gifts is 1; by default he earns and plans his gold.
+            // Short of gold: Ahziael gave it. Since he quests as a human, only when the playbook's Gold.Gifts is 1; by
+            // default he earns and plans his gold.
             var level = wizard.MagicSchoolBehavior?.Level ?? 1;
             var floor = 500 + (level * 200);
             if (GoldGifts && wizard.GameStats is { } stats && stats.m_currentGold < floor / 4) {
@@ -201,8 +200,7 @@ internal sealed partial class UltimusDirectorActor {
 
             // A full backpack: he sells the gear he will never wear at a shop himself (UltimusDirector.Life.cs SellTarget).
 
-            // Their school's Ghulture, ridden between quests for its speed and stats (Niduus, 2026-11-12: "they are given
-            // the class ghulture mounts for speed and stats").
+            // Their school's Ghulture, ridden between quests for its speed and stats.
             if (wizard.EquipmentBehavior?.GetItemInSlot(EquipmentSlotType.Mount) is null && _mountGiven.Add(member.Role)) {
                 var mountId = Imlight.CoreLib.Shared.Character.AdeptStarterGear.GhultureFor(wizard.MagicSchoolBehavior?.MagicSchool ?? Imlight.CoreLib.Shared.Behaviors.MagicSchool.Balance);
                 var mount = (wizard.InventoryBehavior?.Items ?? []).FirstOrDefault(it => (ulong) it.m_templateID == mountId);
@@ -234,18 +232,17 @@ internal sealed partial class UltimusDirectorActor {
             if (!BossGearHeld() && BotGear.BestSwap(wizard, GearGoals(wizard)) is { Item: not null } swap) {
                 ThinkAboutSwap(member, swap, GearGoals(wizard));
                 _gearChangedAt = DateTime.UtcNow;
-                // His daily diary shows the gear he put on (Niduus, 2026-11-14).
+                // His daily diary shows the gear he put on.
                 UltimusJournal.Write(UltimusJournal.GEAR, $"Put on {swap.Piece.Name} ({swap.Slot.ToLowerInvariant()}).",
                     WorldOf(member.Zone), UltimusText.Zone(member.Zone), swap.Piece.Name);
                 _actors[i].Tell(new UltimusMember.Equip(swap.Item.m_globalID, swap.Slot, swap.Piece.Name));
                 continue;
             }
 
-            // His open sockets get the best jewels in his backpack (Niduus, 2026-11-21: "since he's level 15+, he can now use
-            // jewels as well"), one at a time, as a player drags each in.
-            // A jewel or socket just asked for waits JEWEL_ANSWER for his backpack to show it went in, so the same jewel is
-            // not sent twice and a second jewel is not sent to the socket the first one is filling (21:13 on bots-v134: 109
-            // requests for 76 jewels, Rock's Mending Opal sent 3x into one Dirk socket).
+            // His open sockets get the best jewels in his backpack, one at a time, as a player drags each in. A jewel or
+            // socket just asked for waits JEWEL_ANSWER for his backpack to show it went in, so the same jewel is not sent
+            // twice and a second jewel is not sent to the socket the first one is filling (21:13 on bots-v134: 109 requests
+            // for 76 jewels, Rock's Mending Opal sent 3x into one Dirk socket).
             var now = DateTime.UtcNow;
             if (BotJewelPlan.FromBackpack(wizard, BotGear.SchoolOf(wizard), StyleOf(member),
                     (jewel, item, socket) => now - _jewelSentAt.GetValueOrDefault(jewel) < JEWEL_ANSWER
@@ -275,7 +272,7 @@ internal sealed partial class UltimusDirectorActor {
             }
 
             // Always the Essential badge as their title, picked as a player picks it, and picked again if anything changes
-            // it (Niduus, 2026-11-13: "locked to the Essential badge for display"; it was the newest story badge).
+            // it.
             if (BotBadge.ToPick(wizard) is var essential and not 0
                 && (_badgeAsked.GetValueOrDefault(member.Role) != essential || DateTime.UtcNow >= _badgeAskedAt.GetValueOrDefault(member.Role))) {
                 _badgeAsked[member.Role] = essential;
@@ -301,7 +298,7 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// Turns off the item cards its gear gives that it never plays, and turns back on the ones it plays, as a player clicks
-    /// them in the deck window (Niduus, 2026-11-13: "They're also able to disable item cards"). Ahziael shows them crossed out.
+    /// them in the deck window. Ahziael shows them crossed out.
     /// </summary>
     private void KeepItemCards(int index) {
         var member = _team[index];
@@ -342,8 +339,8 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // Zoom's deck is his tactic, not Ultimus's learned mix (Niduus, 2026-11-22): Epic, Tempest, Glowbug Squall, then his
-        // biggest Storm hits (ZoomSpells).
+        // Zoom's deck is his tactic, not Ultimus's learned mix: Epic, Tempest, Glowbug Squall, then his biggest Storm hits
+        // (ZoomSpells).
         if (_seat.IsScout) {
             PrepareZoomDeck(index, member, wizard, book, force);
             return;
@@ -364,7 +361,7 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // Spells he has held in many fights and never cast make way for others (UltimusCardUse; Niduus, 2026-11-18).
+        // Spells he has held in many fights and never cast make way for others (UltimusCardUse).
         var seat = UltimusSeat.Current.Folder;
         var level = BotGear.LevelOf(wizard);
         var learned = (book.LearnedSpellTemplateIds ?? []).ToList();
@@ -405,8 +402,7 @@ internal sealed partial class UltimusDirectorActor {
         => _deckFor[member.Role] = ZoomSpells.DeckWords;
 
     /// <summary>
-    /// His deck in card-use.txt, a line per spell with why he packs it and how often he plays it (Niduus, 2026-11-18: "Does
-    /// Ultimus currently state why he packs what spells that he does").
+    /// His deck in card-use.txt, a line per spell with why he packs it and how often he plays it.
     /// </summary>
     private static void WhyDeck(string school, Dictionary<uint, int> wanted) {
         var folder = UltimusSeat.Current.Folder;
@@ -463,9 +459,8 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     /// <summary>
-    /// A shopping trip to another area waits while his story step is right here (Niduus, 2026-11-14: he ran off to The Oasis
-    /// for a Jewel of Instinct while the Payback quest giver stood in front of him): a player turns in or finishes what is
-    /// in front of them first, and shops when the story takes them away from here anyway. A shop in this area stays fine.
+    /// A shopping trip to another area waits while his story step is right here: a player turns in or finishes what is in
+    /// front of them first, and shops when the story takes them away from here anyway. A shop in this area stays fine.
     /// </summary>
     private UltimusPlanner.Target NotMidStep(UltimusPlanner.Target trip) {
         if (trip is null || trip.Kind is not (UltimusPlanner.EXIT or UltimusPlanner.DOOR or UltimusPlanner.SPIRAL)
@@ -514,17 +509,15 @@ internal sealed partial class UltimusDirectorActor {
             // What he may spend: past his reserve for the next world's gear (Gold.ReservePerLevel), and a share kept.
             var gold = (int) (Math.Max(0, (wizard.GameStats?.m_currentGold ?? 0) - GoldReserve(member)) * (1 - GOLD_KEPT));
             var owned = (wizard.InventoryBehavior?.Items ?? []).Select(i => (uint) Math.Min((ulong) i.m_templateID, uint.MaxValue)).ToHashSet();
-            // What it can pay for; and, when nothing is, a clearly better piece it can't pay for yet (Niduus, 2026-11-13:
-            // "why is Ultimus wearing this instead of Adept robe?": the Adept Sorcerer's Robe costs 21,880 gold, more than
-            // he had, so he kept a dropped Cloak of the Watchful). Ahziael gives the difference, as it gives gold so
-            // shopping never holds the quests up.
-            // Weighed on his whole outfit by his goals, as what he wears is (BotGear.OutfitUpgrades).
+            // What it can pay for; and, when nothing is, a clearly better piece it can't pay for yet. Ahziael gives the
+            // difference, as it gives gold so shopping never holds the quests up. Weighed on his whole outfit by his
+            // goals, as what he wears is (BotGear.OutfitUpgrades).
             var goals = GearGoals(wizard);
             var affordable = BotGear.ShopUpgrades(wizard, StyleOf(member), gold, goals);
             var upgrades = affordable.Count > 0 || !GoldGifts ? affordable
                 : BotGear.ShopUpgrades(wizard, StyleOf(member), MAX_GEAR_TOP_UP, goals).Where(u => u.Gain >= BIG_GAIN).ToList();
-            // Jewels for his open sockets that no jewel he carries fills, bought where a shop sells them (Niduus, 2026-11-21:
-            // "since he's level 15+, he can now use jewels as well"), after the gear that is a bigger step.
+            // Jewels for his open sockets that no jewel he carries fills, bought where a shop sells them, after the gear that
+            // is a bigger step.
             foreach (var jewel in BotJewelPlan.FromShops(wizard, BotGear.SchoolOf(wizard), StyleOf(member), gold - upgrades.Sum(u => u.Piece.Gold), _shopSkipped)) {
                 if (BotGear.Read(jewel.JewelId) is { } jewelPiece) {
                     upgrades.Add((jewelPiece, jewel.Vendors, 0));
@@ -536,9 +529,7 @@ internal sealed partial class UltimusDirectorActor {
                     continue;
                 }
 
-                // A shopkeeper of it here first: one that really sells it now (Niduus's log, 2026-11-13: Wul'yahm in The
-                // Oasis was asked twice each for a Lifebringer's Athame and a Jewel of Instinct the vendor list gives him,
-                // and refused both, as he does not sell them).
+                // A shopkeeper of it here first: one that really sells it now.
                 var here = live.FirstOrDefault(m => vendors.Contains((uint) m.Template));
                 if (here is not null && !Sells(here, piece.Id)) {
                     Note(member.Role, $"{member.Name}: {here.Name} does not sell {piece.Name} after all; it looks elsewhere.");

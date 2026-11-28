@@ -1,5 +1,5 @@
 /*
- * Boss cheats in a round (Niduus, 2026-10-21). The cheats themselves are in BossCheats.cs and spiraldb-extra/BossCheats.
+ * Boss cheats in a round. The cheats themselves are in BossCheats.cs and spiraldb-extra/BossCheats.
  *
  * Custom cheats (2026-10-22): the app's When -> If -> Do blocks. Each cheat's old fields (Cast, Line, SetPhase...) and
  * its Actions run as one list of steps (BossCheat.Steps). Cheats that interrupt go off before the player's spell
@@ -49,12 +49,11 @@ public partial class CombatResolver {
     // .joinme counts its own rounds).
     private readonly Dictionary<CombatDuelSubCircle, (int Phase, int FirstRound)> _bossPhases = [];
 
-    // Everyone in the battle with cheats, each with its own: a creature by its cheat file, and a wizard by the player
-    // cheats it has (PlayerCheats.cs: the wizard played on the server's own PC, or the ones a cheat's "who has it" Ifs pick). Every When, If and Do works the same for both (Niduus,
-    // 2026-10-23: "ALL CHEATS are to be compatible for PLAYERS and CREATURES"): "it" is whoever the cheats are of, and
-    // "a player" is someone on the other side (IsFoe).
+    // Everyone in the battle with cheats, each with its own: a creature by its cheat file, and a wizard by the player cheats it has (PlayerCheats.cs: the wizard played on the
+    // server's own PC, or the ones a cheat's "who has it" Ifs pick). Every When, If and Do works the same for both: "it" is whoever the cheats are of, and "a player" is someone on
+    // the other side (IsFoe).
     private IEnumerable<(CombatDuelSubCircle Boss, List<BossCheats.BossCheat> Cheats)> BossesWithCheats(bool defeatedToo = false)
-        // Not IsAiCreature: a boss brought in with .joinme is a summoned minion, and it cheats too (Niduus's log, 2026-10-21).
+        // Not IsAiCreature: a boss brought in with.joinme is a summoned minion, and it cheats too.
         => _subCircles.Where(c => c is not null && c.Occupied && c.AddedToDuel && (defeatedToo || c.IsAlive) && c.ParticipantObject is not null)
             .Select(c => (c, WithGiven(c, c.IsHumanPlayer ? PlayerCheats.For(c) : BossCheats.For(CheatTemplate(c)))))
             .Where(b => b.Item2.Count > 0);
@@ -181,8 +180,7 @@ public partial class CombatResolver {
                     }
 
                     // "When a player has at least … pips": it goes off for each such player, who is "the attacker", so
-                    // its spells can aim at the player who saved up (Niduus, 2026-10-22: Fire Dispel on a player with 6
-                    // pips in round 1, against the Incindiate strat).
+                    // its spells can aim at the player who saved up.
                     if (!atEnd && cheat.Is("Pips") && cheat.PipsOf.Equals("Enemy", StringComparison.OrdinalIgnoreCase)) {
                         foreach (var player in PlayersWithPips(boss, cheat)) {
                             cinematicTime += TryBossCheat(boss, i, cheat, player, player, $"round {round}, {cheat.Pips}+ pips on slot {player.SlotIndex}",
@@ -513,10 +511,10 @@ public partial class CombatResolver {
     // Bosses already seen defeated (BossDefeated); one that is brought back can set it off again.
     private readonly HashSet<CombatDuelSubCircle> _bossesSeenDefeated = [];
 
-    // When "BossDefeated" (Niduus, 2026-10-22: "If the boss dies due to Incindiate, revive the boss"): a boss that was
-    // standing is now defeated. After a player's move, the If blocks on spells (these spells, school, card type...) look
-    // at that player's spells that landed; defeated any other way (an over time tick, a cheat), only a cheat with no
-    // such blocks goes off. A Set health block first brings the boss back, as for its health dropping.
+    // When "BossDefeated": a boss that was standing is now defeated. After a player's move, the If blocks on spells
+    // (these spells, school, card type...) look at that player's spells that landed; defeated any other way (an over
+    // time tick, a cheat), only a cheat with no such blocks goes off. A Set health block first brings the boss back, as
+    // for its health dropping.
     private float BossDefeatCheats(CombatDuelSubCircle mover, List<(CombatAction Action, SpellTemplate Spell)> landed,
                                    CombatActionListObj combatActionList, float cinematicTimeSoFar) {
         var cinematicTime = 0.0f;
@@ -542,8 +540,8 @@ public partial class CombatResolver {
                 var by = mover is null ? default
                     : landed.FirstOrDefault(m => Matches(cheat, m.Spell, m.Action.m_targetSubcircleList ?? [], boss, mover));
                 var byWho = mover;
-                // Else the last spell that landed on it this round: a free cast of a player cheat, .db or .cf, or a
-                // move before the round's end (Niduus, 2026-10-22: Incindiate came from a player cheat after a pass).
+                // Else the last spell that landed on it this round: a free cast of a player cheat,.db or.cf, or a
+                // move before the round's end.
                 if (by.Spell is null && LastHitOn(boss, combatActionList) is { } last) {
                     byWho = _subCircles.FirstOrDefault(c => c is not null && c.SlotIndex == last.Action.m_spellCaster);
                     if (byWho is not null && Matches(cheat, last.Spell, last.Action.m_targetSubcircleList ?? [], boss, byWho)) {
@@ -840,7 +838,7 @@ public partial class CombatResolver {
             return false;
         }
 
-        // Only a universal blade, trap or shield (Niduus, 2026-11-03; CombatResolver.Reactions.cs).
+        // Only a universal blade, trap or shield.
         if (!SpellEffectSchoolAllows(cheat, spell)) {
             return false;
         }
@@ -857,8 +855,8 @@ public partial class CombatResolver {
 
             string spellBase = spell.m_spellBase;
 
-            // AnyVersion: "Scald" is every Scald (its treasure card, item card, a mob's copy...).
-            // A spell typed as its template ID ("857718733") is that very spell (Niduus, 2026-10-26).
+            // AnyVersion: "Scald" is every Scald (its treasure card, item card, a mob's copy...). A
+            // spell typed as its template ID ("857718733") is that very spell.
             var id = SpellNameFamily.AnyIds(cheat.Spells) ? SpellFactory.TemplateIdOf(spell).ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
 
             return SpellNameFamily.IsOneOf(cheat.Spells, cheat.AnyVersion, name, shown, cheat.AnyVersion ? spellBase : null, id);
@@ -895,8 +893,7 @@ public partial class CombatResolver {
             return false;
         }
 
-        // NoAllies counts for every When, not only those of a round (Niduus, 2026-10-24: a minion's defeat that leaves
-        // the boss alone, for the gauntlets' summon cycles).
+        // NoAllies counts for every When, not only those of a round.
         if (cheat.NoAllies && HasAllies(boss)) {
             return false;
         }
@@ -1016,8 +1013,7 @@ public partial class CombatResolver {
 
     /// <summary>
     /// Whether a cheat's action goes to the game as an interrupt. A global (bubble) does not ([BossCheats]
-    /// GlobalsInTurn): sent as an interrupt the game played its cast but never put the bubble up (Niduus, 2026-10-26:
-    /// "no global still. if it helps, it's a shadow global").
+    /// GlobalsInTurn): sent as an interrupt the game played its cast but never put the bubble up.
     /// </summary>
     internal static bool CastsAsInterrupt(CombatAction action) {
         return BossCheats.CastsAsInterrupt && InterruptUnlessGlobal(action);
@@ -1061,7 +1057,7 @@ public partial class CombatResolver {
                 continue;
             }
 
-            // Stop (Niduus, 2026-11-19, more Flow blocks): the rest of the blocks it is among do nothing this time.
+            // Stop: the rest of the blocks it is among do nothing this time.
             if (step.Is("Stop")) {
                 Logger.Information("Duel {0} | Slot {1} | {2}: a Stop block ends the cheat's blocks here.",
                     Logger.Args(_duel.m_duelID.Full, boss.SlotIndex, bossName));
@@ -1113,8 +1109,8 @@ public partial class CombatResolver {
                 continue;
             }
 
-            // IfConverted: the same as IfCleared, for the effects the ConvertEffects steps before it turned into something else
-            // (Niduus, 2026-11-03: "add 'If converted' so it can do actions after conversion").
+            // IfConverted: the same as IfCleared, for the effects the ConvertEffects steps before it turned into something
+            // else.
             if (step.Is("IfConverted")) {
                 var next = steps.Skip(s + 1).Take(Math.Max(1, step.Count)).ToList();
                 var converted = _convertedCount;
@@ -1235,9 +1231,8 @@ public partial class CombatResolver {
                         Logger.Args(_duel.m_duelID.Full, boss.SlotIndex, step.Phase));
                     break;
                 case "bubble":
-                    // Any words in a chat bubble over the speaker (Niduus, 2026-10-26: "custom boss words that appear over
-                    // me and in combat"). The game shows only its own lines as a boss line, so these go as local chat from
-                    // the speaker, timed for when the round gets to this point.
+                    // Any words in a chat bubble over the speaker. The game shows only its own lines as a boss line, so
+                    // these go as local chat from the speaker, timed for when the round gets to this point.
                     SpeakBubble(boss, step, trigger, receiver, cinematicTimeSoFar + cinematicTime);
                     break;
                 case "say":
@@ -1251,7 +1246,7 @@ public partial class CombatResolver {
                     }
 
                     if (step.Text.Length > 0) {
-                        // {boss}, {player}, {round} and a cheat variable's name ({rage}) are filled in (Niduus, 2026-10-26).
+                        // {boss}, {player}, {round} and a cheat variable's name ({rage}) are filled in.
                         var said = AnnounceText(step.Text, boss, trigger);
                         // A player cheat's words go to that wizard's own chat.
                         if (boss.IsHumanPlayer) {
@@ -1289,7 +1284,7 @@ public partial class CombatResolver {
 
                     break;
                 case "minion":
-                    // Summon Minion (Niduus, 2026-11-04): Count of them (none set: 1), on Side Us (its own) or Them.
+                    // Summon Minion: Count of them (none set: 1), on Side Us (its own) or Them.
                     for (var i = 0; i < Math.Clamp(step.Count, 1, 4); i++) {
                         if (SpawnCheatCreature(boss, step, asForm: false) is null) {
                             Logger.Warning("Duel {0} | Slot {1} | Cheat minion {2} found no free circle{3}.",
@@ -1370,8 +1365,7 @@ public partial class CombatResolver {
     private static string StepText(BossCheats.CheatAction step) {
         var on = step.Target.Length > 0 ? $" on {step.Target}" : "";
         var spell = step.Spell.Length > 0 ? step.Spell : step.SpellID.ToString();
-        // The game's own name too, when the id is of a spell of another name (Niduus's log: "free cast Brace" was
-        // Adv-Titan's Trident-Max Damage Aura, whose card is also called Brace).
+        // The game's own name too, when the id is of a spell of another name.
         try {
             if (step.SpellID != 0 && step.Spell.Length > 0 && CoreObjectFactory.GetCoreTemplate(step.SpellID) is SpellTemplate { m_name: var gameName }
                 && !string.Equals((string) gameName, step.Spell, StringComparison.OrdinalIgnoreCase)) {
@@ -1457,10 +1451,10 @@ public partial class CombatResolver {
             }
 
             // A lasting polymorph on a boss an afterlife brought back this round: the game still has it defeated, so the
-            // cast hid it (the spell is casterInvisible) and the model never came back (Niduus, 2026-10-22). It is sent
-            // first thing next round instead, when the game has the boss standing. The server takes the form only then
-            // too: told the boss was already changed, the game hid him for the cast and never showed the new model
-            // (0.10.159). The cast goes before anyone else's, and its heal brings the new form to full health.
+            // cast hid it (the spell is casterInvisible) and the model never came back. It is sent first thing next
+            // round instead, when the game has the boss standing. The server takes the form only then too: told the boss
+            // was already changed, the game hid him for the cast and never showed the new model (0.10.159). The cast
+            // goes before anyone else's, and its heal brings the new form to full health.
             if (lasting is not null && _cameBackThisRound.Contains(target)) {
                 _polymorphReplays[target] = (spell, template);
                 Logger.Information("Duel {0} | Slot {1} | {2} is sent first thing next round, after the game brings it back.",
@@ -1475,8 +1469,8 @@ public partial class CombatResolver {
                 SpellCaster = boss, SelectedTarget = target, Spell = spell, SpellTemplate = template, PickedTargets = picks, PicksChosen = picks is not null,
             };
             float time;
-            // Dispel-proof is gone (Niduus, 2026-10-23): a spell that was dispel-proof (DispelImmune, the old default)
-            // retries until cast instead, as the app's "if dispelled" block shows it.
+            // Dispel-proof is gone: a spell that was dispel-proof (DispelImmune, the old default) retries until cast
+            // instead, as the app's "if dispelled" block shows it.
             var retry = string.Equals(cheat.DispelThen, "Retry", StringComparison.OrdinalIgnoreCase);
             var legacyProof = !retry && string.IsNullOrEmpty(cheat.DispelThen) && step.DispelImmune;
             if (retry || legacyProof) {
@@ -1540,7 +1534,7 @@ public partial class CombatResolver {
     }
 
     // The game takes a card's pips from its rank, not from the cost the server sends, so a cheat's spell showed the
-    // boss losing pips (Niduus, 2026-10-22). The copy the game plays has the rank taken off, as with a pet's May Cast.
+    // boss losing pips. The copy the game plays has the rank taken off, as with a pet's May Cast.
     private void ShowFree(Spell spell, SpellTemplate template, CombatActionListObj combatActionList, int before) {
         var rank = template?.m_spellRank?.m_spellRank ?? 0;
         if (rank <= 0) {
@@ -1577,7 +1571,7 @@ public partial class CombatResolver {
     }
 
     private static (Spell Spell, SpellTemplate Template) FindSpell(string name, uint id) {
-        // A Spell typed as its template ID ("857718733") is that spell (Niduus, 2026-10-26: "Do blocks accept spell ID's?").
+        // A Spell typed as its template ID ("857718733") is that spell.
         if (id == 0 && SpellNameFamily.IsSpellId(name, out var typed)) {
             id = typed;
         }
@@ -1616,8 +1610,8 @@ public partial class CombatResolver {
         .Select(s => s.Name)
         .FirstOrDefault();
 
-    // The spell a hanging effect came from is in a cheat's Spell family (or is it, by name).
-    // Several spells may be named, with commas between, and each by its name or its template ID (Niduus, 2026-10-26).
+    // The spell a hanging effect came from is in a cheat's Spell family (or is it, by name). Several spells may be
+    // named, with commas between, and each by its name or its template ID.
     private static bool FromSpell(SpellEffect effect, string family) {
         if (string.IsNullOrWhiteSpace(family)) {
             return true;
@@ -1853,11 +1847,11 @@ public partial class CombatResolver {
     }
 
     /// <summary>
-    /// A Cast's or FreeCast's picks for a "select your targets" spell (Niduus, 2026-10-26): whom its Pick names, Count of
-    /// them (0: all). WeakestEnemy, StrongestEnemy, WeakestAlly, StrongestAlly, MostPips and Enemy (at random) put that
-    /// many in that order ("the 2 weakest", "2 at random"); any other Target (Marked, AllEnemies, EveryoneElse, e1...)
-    /// names its own, the first Count of them. Only those on the side the spell picks from count. Null: no Pick, or not a
-    /// spell that picks (it goes as before); empty: no one to pick.
+    /// A Cast's or FreeCast's picks for a "select your targets" spell: whom its Pick names, Count of them (0: all).
+    /// WeakestEnemy, StrongestEnemy, WeakestAlly, StrongestAlly, MostPips and Enemy (at random) put that many in that
+    /// order ("the 2 weakest", "2 at random"); any other Target (Marked, AllEnemies, EveryoneElse, e1...) names its own,
+    /// the first Count of them. Only those on the side the spell picks from count. Null: no Pick, or not a spell that
+    /// picks (it goes as before); empty: no one to pick.
     /// </summary>
     private List<CombatDuelSubCircle> CheatPicks(CombatDuelSubCircle boss, BossCheats.CheatAction step, SpellTemplate template,
                                                  CombatDuelSubCircle trigger, CombatDuelSubCircle receiver) {
@@ -1943,7 +1937,7 @@ public partial class CombatResolver {
             "mostpips" when enemies.Count > 0 => [enemies.OrderByDescending(c => PipCount(c)).First()],
             // The one who summoned it into the battle (a minion's summoner), while it stands; else no one.
             "summoner" => Summoner(boss) is { } summoner ? [summoner] : [],
-            // The minions it summoned that stand (Niduus, 2026-10-29).
+            // The minions it summoned that stand.
             "myminions" => MinionsOf(boss),
             // The last one on the other side whose spell hurt it; no one when that one has fallen.
             "lastattacker" => _lastAttackers.TryGetValue(boss, out var last) && enemies.Contains(last) ? [last] : [],
@@ -1961,17 +1955,17 @@ public partial class CombatResolver {
             "allenemies" or "all" => enemies,
             "ally" => [others.Count > 0 ? others[Random.Shared.Next(others.Count)] : boss],
             "allallies" => allies,
-            // Niduus, 2026-10-26: both sides standing, with or without itself.
+            // Both sides standing, with or without itself.
             "everyone" => [.. allies.Concat(enemies).OrderBy(c => c.SlotIndex)],
             "everyoneelse" => [.. others.Concat(enemies).OrderBy(c => c.SlotIndex)],
-            // Niduus, 2026-10-27: ALL PLAYERS (every wizard standing, on either side) and ALL PLAYERS (Excluding self),
-            // without whoever's cheat it is.
+            // ALL PLAYERS (every wizard standing, on either side) and ALL PLAYERS (Excluding self), without whoever's
+            // cheat it is.
             "allplayers" => [.. allies.Concat(enemies).Where(c => c.IsHumanPlayer).OrderBy(c => c.SlotIndex)],
             "allplayersbutself" => [.. allies.Concat(enemies).Where(c => c.IsHumanPlayer && c != boss && c != _cheatOwner).OrderBy(c => c.SlotIndex)],
             "anyplayer" => [.. allies.Concat(enemies).Where(c => c.IsHumanPlayer).OrderBy(_ => Random.Shared.Next()).Take(1)],
-            // Niduus, 2026-11-04: "Sharpen targeted. All Players, All Enemies and so on". Each side split into wizards,
-            // creatures and minions, both sides together, random picks of each, and the attacker's own side. "Enemies"
-            // and "allies" are as seen by whoever's cheat it is (a wizard's enemies are the creatures), only those standing.
+            // Each side split into wizards, creatures and minions, both sides together, random picks of each, and the
+            // attacker's own side. "Enemies" and "allies" are as seen by whoever's cheat it is (a wizard's enemies are the
+            // creatures), only those standing.
             "allalliesbutself" => others,
             "enemyplayers" => [.. enemies.Where(c => c.IsHumanPlayer)],
             "allyplayers" => [.. allies.Where(c => c.IsHumanPlayer)],

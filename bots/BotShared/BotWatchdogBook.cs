@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,12 +27,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The watchdog book (Niduus, 2026-11-19: "Expand more on the Watchdog and incorporate some of its needed data to the bots").
-/// Every watchdog alarm and stop of every bot (Ultimus, each TCO7 member, the Quest Team) is written down with where it
-/// happened, the quest and step, how long nothing moved, and, once the bot got going again, what got it going. All the bots
-/// read it: stuck by a spot in the book, the move that freed a bot there is tried first (server data before any AI), and a
-/// spot that stopped a bot with nothing known to free it counts as a roadblock at once. Kept in logs\ultimus\watchdog-book.json
-/// (shared like his maps) and written out in plain words as watchdog-book.txt.
+/// The watchdog book. Every watchdog alarm and stop of every bot (Ultimus, each TCO7 member, the Quest Team) is written down
+/// with where it happened, the quest and step, how long nothing moved, and, once the bot got going again, what got it going.
+/// All the bots read it: stuck by a spot in the book, the move that freed a bot there is tried first (server data before any
+/// AI), and a spot that stopped a bot with nothing known to free it counts as a roadblock at once. Kept in
+/// logs\ultimus\watchdog-book.json (shared like his maps) and written out in plain words as watchdog-book.txt.
 /// </summary>
 internal static class BotWatchdogBook {
 

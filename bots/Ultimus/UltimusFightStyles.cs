@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,22 +27,20 @@ using Imlight.CoreLib.Game.Combat;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Battle choices from his own results (Niduus, 2026-11-15, "all" of the robustness pitches). Each fight is of a kind (how
-/// many enemies, and how strong they are together next to him), and he plays it in one of three styles: "build up" (a
-/// blade or trap first, then one big hit, the old way), "hit now" (his best hit at once, every round) or "stack up" (every
-/// blade and trap that still stacks, then one big hit). Every fight's result
-/// (won, rounds, health lost) is scored for its kind and style in fight-styles.json, and the style that really did best for
-/// that kind is the one he plays, instead of a hand-set rule that needs tuning. Until a style has 5 fights in a kind he
-/// tries it now and then; against enemies stronger than him he starts with "stack up"; a heal, a shield or a finishing blow
-/// still always comes first. Off switch: playbook Rules.FightStyles (2 on, 1 watch only, 0 off).
+/// Battle choices from his own results. Each fight is of a kind (how many enemies, and how strong they are together next to
+/// him), and he plays it in one of three styles: "build up" (a blade or trap first, then one big hit, the old way), "hit
+/// now" (his best hit at once, every round) or "stack up" (every blade and trap that still stacks, then one big hit). Every
+/// fight's result (won, rounds, health lost) is scored for its kind and style in fight-styles.json, and the style that
+/// really did best for that kind is the one he plays, instead of a hand-set rule that needs tuning. Until a style has 5
+/// fights in a kind he tries it now and then; against enemies stronger than him he starts with "stack up"; a heal, a shield
+/// or a finishing blow still always comes first. Off switch: playbook Rules.FightStyles (2 on, 1 watch only, 0 off).
 /// </summary>
 internal static class UltimusFightStyles {
 
     internal const string BUILD_UP = "build up", HIT_NOW = "hit now", STACK_UP = "stack up";
-    // Every style he can play. "Stack up" (Niduus, 2026-11-21: "Train feint, use that feint, then a TC feint into a blade
-    // then hit"; "look for the most maximum damage possible ... Not how many times is he gonna fight the guy"): every blade
-    // and trap that still stacks (deck, treasure card, item card, enchanted: BotCore.Stacks) goes on first, then one big hit.
-    // It is the style he starts with against a foe stronger than him, and his results then say whether it really wins more.
+    // Every style he can play. "Stack up": every blade and trap that still stacks (deck, treasure card, item card, enchanted:
+    // BotCore.Stacks) goes on first, then one big hit. It is the style he starts with against a foe stronger than him, and
+    // his results then say whether it really wins more.
     internal static readonly string[] STYLES = [BUILD_UP, HIT_NOW, STACK_UP];
     internal const string RULE = "FightStyles";
     private const string DATA = "fight-styles.json", REPORT = "fight-styles.txt";
@@ -180,8 +178,7 @@ internal static class UltimusFightStyles {
         return (battle.Kind, battle.Style);
     }
 
-    // Every fight of this kind on the whole ladder (Niduus, 2026-11-20: "All combat logic is also to be logged and studied
-    // amongst the ladder. They are to ALL improve"): his own results, plus every other questing bot's (Ultimus, the TCO7,
+    // Every fight of this kind on the whole ladder: his own results, plus every other questing bot's (Ultimus, the TCO7,
     // the Kitharas Family), so the style that wins for all of them is played by each, and nobody has to lose the same
     // fights to learn what the others already know. His own fights are counted live; the others' are read every 5 minutes.
     private static Dictionary<string, Score> Scores(string kind) {

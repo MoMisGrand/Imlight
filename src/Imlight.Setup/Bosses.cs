@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -451,17 +451,16 @@ internal sealed class BossCatalog {
     }
 
     /// <summary>
-    /// Creatures that hold every word of the query, bosses and exact names first. A name typed partly or with a slip
-    /// finds it too when nothing holds every word as typed (CheatSearch). Filter: only these (the filters typed in the
-    /// box: world, has cheats...). An empty query lists everything allowed (Niduus, 2026-10-25: "have them all generate search results if left
-    /// empty"). Also: another way a creature fits the query (its world, its cheats). ChangedFirst: the changed ones before
-    /// the others that match as well.
+    /// Creatures that hold every word of the query, bosses and exact names first. A name typed partly or with a slip finds it too when nothing
+    /// holds every word as typed (CheatSearch). Filter: only these (the filters typed in the box: world, has cheats...). An empty query lists
+    /// everything allowed. Also: another way a creature fits the query (its world, its cheats). ChangedFirst: the changed ones before the
+    /// others that match as well.
     /// </summary>
     internal List<BossInfo> Search(string query, bool bossesOnly, ISet<string> changed, int max, out int total,
                                    Func<BossInfo, bool>? filter = null, Func<BossInfo, string, bool>? also = null,
                                    bool changedFirst = true) {
         var words = SearchText.Words(query);
-        // A creature's template ID typed whole is that creature and no other (Niduus, 2026-10-26).
+        // A creature's template ID typed whole is that creature and no other.
         if (SpellNameFamily.IsSpellId(query, out _) && Creatures.FirstOrDefault(c => c.Id == query.Trim()) is { } byId) {
             total = 1;
 

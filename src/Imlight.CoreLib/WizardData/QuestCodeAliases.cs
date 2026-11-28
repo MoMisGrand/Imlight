@@ -1,10 +1,10 @@
 /*
- * The game's own codes for quests we rebuilt from Wizard404's recorded play-throughs (Lemuria onward, Darkmoor).
- * Those quests are named "LM-W404-1179504649" here, while the game's zone scripts ask for "LM-NIGHT-MAIN-001": the NPC
- * who steps out once you take a quest, a boss's intro as you walk up, a door that opens after a step. The server did not
+ * The game's own codes for quests we rebuilt from Wizard404's recorded play-throughs (Lemuria onward, Darkmoor). Those
+ * quests are named "LM-W404-1179504649" here, while the game's zone scripts ask for "LM-NIGHT-MAIN-001": the NPC who
+ * steps out once you take a quest, a boss's intro as you walk up, a door that opens after a step. The server did not
  * know those codes, took them for retired quests and dropped their lines, so none of it happened (Arc 4 main quest
- * dialogue check, Niduus 2026-11-02: "smoke test all dialog along with key events ... NPC reveals, animations").
- * spiraldb-extra/QuestCodeAliases.json maps each game code to ours (the code Wizard404 recorded for the quest).
+ * dialogue check). spiraldb-extra/QuestCodeAliases.json maps each game code to ours (the code Wizard404 recorded for the
+ * quest).
  */
 
 using System;

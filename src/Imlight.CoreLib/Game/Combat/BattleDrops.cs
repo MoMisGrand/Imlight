@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -73,13 +73,12 @@ internal static class BattleDrops {
         return 0;
     }
 
-    // [Battle] HealthWispsPerWizard / ManaWispsPerWizard / GoldWispsPerWizard (Niduus, 2026-10-27: "after combat, spawn
-    // 2 wisps of each per person and have them wonder around"), read live, 0 to 10 each.
+    // [Battle] HealthWispsPerWizard / ManaWispsPerWizard / GoldWispsPerWizard, read live, 0 to 10 each.
     private static int PerWizard(string kind)
         => Math.Clamp(ConfigurationManager.GetValue($"Battle.{kind}WispsPerWizard", 2), 0, 10);
 
-    // [Battle] BattleWispsPerPlayer (Niduus, 2026-10-28: "each wisp is player sided so gold, health and mana are
-    // distributed evenly"): every wizard's share of the wisps is theirs alone, so nobody takes another's. Read live.
+    // [Battle] BattleWispsPerPlayer: every wizard's share of the wisps is theirs alone, so nobody takes another's.
+    // Read live.
     private static bool s_perPlayer => ConfigurationManager.GetValue("Battle.BattleWispsPerPlayer", true);
 
     // The wizard (player object global id) each dropped wisp belongs to, by the wisp's global id, and when it fell.

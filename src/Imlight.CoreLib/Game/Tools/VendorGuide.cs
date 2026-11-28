@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,11 @@ using Imlight.CoreLib.WizardData;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The game's vendors and trainers for the Manager's Vendors &amp; Trainers search (Niduus, 2026-10-25: "add to manager
-/// quests, vendor and trainer searches"), written to vendors.json beside ids.csv: each shop keeper and trainer with its
-/// name, where it stands (spiraldb-extra/Shops/npc-zones.json, from Wizard404's zone lists), its shops (window, title,
-/// where the list comes from, items and recipes, in the order the shop itself picks them: InteractVendorComponent),
-/// its treasure cards and the spells it teaches (with the level each needs).
+/// The game's vendors and trainers for the Manager's Vendors &amp; Trainers search, written to vendors.json beside
+/// ids.csv: each shop keeper and trainer with its name, where it stands (spiraldb-extra/Shops/npc-zones.json, from
+/// Wizard404's zone lists), its shops (window, title, where the list comes from, items and recipes, in the order the
+/// shop itself picks them: InteractVendorComponent), its treasure cards and the spells it teaches (with the level each
+/// needs).
 /// </summary>
 internal static class VendorGuide {
 
@@ -72,7 +72,7 @@ internal static class VendorGuide {
 
     /// <summary>
     /// Every vendor and trainer, as the Manager's Vendors &amp; Trainers search shows them (worked out once, then kept):
-    /// Ultimus answers "where do I get it" from the same list (Niduus, 2026-11-16).
+    /// Ultimus answers "where do I get it" from the same list.
     /// </summary>
     internal static IReadOnlyList<Npc> All() {
         lock (s_builtLock) {

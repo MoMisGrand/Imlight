@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Staying on the story and on the map (Niduus, 2026-11-14: "our boy is on a journey in Sinbad. WAIT. THAT'S NOT A MAIN
-/// QUEST!!", "MAke sure he respects the world/games boundaries"), and the approved extras of that day:
+/// Staying on the story and on the map, and the approved extras of that day:
 ///   Story areas only   an area off the story (an event, a gauntlet, a house, a side world) that his step does not name
 ///                      is left first, before anything else: the way out on foot, else Ahziael takes him back to the
 ///                      last story area he was in (an unstuck move). It is written in the mistakes book.
@@ -109,9 +108,8 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         var back = _lastStoryZone ?? "WizardCity/WC_Hub";
-        // On foot, as a player walks back out. Niduus, 2026-11-14: "I don't want Ahziael to move Ultimus. I want Ultimus to
-        // search and find his way": with no way out on foot he uses the buttons a player has (the Commons button, his
-        // marked spot), and is never carried.
+        // On foot, as a player walks back out. With no way out on foot he uses the buttons a player has (the Commons
+        // button, his marked spot), and is never carried.
         if (UltimusPlanner.Travel(leader, back, $"leaving {UltimusText.Zone(zone)}: not on the main story", "offstory") is { } walk) {
             return walk;
         }
@@ -129,8 +127,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // Side dungeons: a dungeon his story step is not in is left (Niduus, 2026-11-16: "he didn't leave Counterweight. I had
-    // to help him finish it to get him to let go of it. This is a huge problem that MUST be addressed")
+    // Side dungeons: a dungeon his story step is not in is left
     // ---------------------------------------------------------------------
 
     private (string Zone, bool Side, DateTime At)? _sideCheck;
@@ -232,8 +229,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // A dungeon copy that can't give his step any more: out and back in, for a fresh copy (Niduus, 2026-11-20, "Yes, leave
-    // and come back": Kurrent, Ra and Mythis stood 2 hours in The Ironworks by a Pops O'Leary that never fought them)
+    // A dungeon copy that can't give his step any more: out and back in, for a fresh copy
     // ---------------------------------------------------------------------
 
     // How long his step's creature must be missing (with no story progress) before he walks out to start the copy over.
@@ -688,7 +684,7 @@ internal sealed partial class UltimusDirectorActor {
         BotMistakes.Record(UltimusSeat.Current.Key, BotMistakes.OUT_OF_BOUNDS, leader.Zone, leader.X, leader.Y, _target?.What ?? _doing ?? "",
             $"Walked off the walkable ground in {where}; walked back to ({spot.X:0}, {spot.Y:0}).", _lastReasoning,
             "Every walk is checked against the floor; this spot's walk data or the step's spot needs a look.", "walk back");
-        // He walks back himself (Niduus, 2026-11-14: Ahziael never moves him).
+        // He walks back himself.
         OverlayQuestPath.Forget(leader.CharId);
         _actors[0].Tell(new UltimusMember.WalkTo([(spot.X, spot.Y)], "walks back onto the walkable ground"));
     }
@@ -762,8 +758,8 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // The day's "most stuck" (Niduus, 2026-11-14): the 3 spots he lost the most time at today, with a suggested fix,
-    // for his Daily diary in Ahziael (stuck-days.json, the last 14 days).
+    // The day's "most stuck": the 3 spots he lost the most time at today, with a suggested fix, for his Daily diary
+    // in Ahziael (stuck-days.json, the last 14 days).
     // ---------------------------------------------------------------------
 
     private const string STUCK_DAYS_FILE = "stuck-days.json";
@@ -776,27 +772,27 @@ internal sealed partial class UltimusDirectorActor {
         // The spots (area|cell) of each day's top 3, to see one that is "most stuck" 3 days running.
         public Dictionary<string, List<string>> DayKeys { get; set; } = [];
 
-        // Each day's 10 worst spots with their minutes, summed into the weekly report (Niduus, 2026-11-14).
+        // Each day's 10 worst spots with their minutes, summed into the weekly report.
         public Dictionary<string, Dictionary<string, WasteSpot>> DaySpots { get; set; } = [];
 
         // The last 7 days' 5 worst spots, for the top of his Daily diary in Ahziael.
         public List<string> Week { get; set; } = [];
 
-        // The times the watchdog stopped him (two hours with nothing done), "yyyy-MM-dd|HH:mm|what", for the weekly report
-        // (Niduus, 2026-11-14).
+        // The times the watchdog stopped him (two hours with nothing done), "yyyy-MM-dd|HH:mm|what", for the weekly
+        // report.
         public List<string> Stops { get; set; } = [];
 
         // The Monday of the week the weekly report was last written to his log.
         public string WeekNoted { get; set; } = "";
 
-        // Back-and-forth trips by day (yyyy-MM-dd -> count), for the stuck chart in Ahziael (Niduus, 2026-11-15).
+        // Back-and-forth trips by day (yyyy-MM-dd -> count), for the stuck chart in Ahziael.
         public Dictionary<string, int> BackAndForth { get; set; } = [];
     }
 
     // ---------------------------------------------------------------------
-    // Back-and-forth trips (Niduus, 2026-11-15, "all"): the same area reached a third time within 15 minutes on the same
-    // quest is one trip there and back that led nowhere (his log, 2026-11-14: The Ironworks and Digmoore Station again and
-    // again on "Out of Control"). Counted per day for the stuck chart.
+    // Back-and-forth trips: the same area reached a third time within 15 minutes on the same quest is one trip there and
+    // back that led nowhere (his log, 2026-11-14: The Ironworks and Digmoore Station again and again on "Out of Control").
+    // Counted per day for the stuck chart.
     // ---------------------------------------------------------------------
 
     private readonly List<(string Zone, string Quest, DateTime At)> _zoneTrail = [];
@@ -824,8 +820,8 @@ internal sealed partial class UltimusDirectorActor {
         Count("back-and-forth trips");
         Think($"I am back in {UltimusText.Zone(zone)} for the third time in a few minutes on {UltimusText.Title(quest)}: going back and forth " +
               "is not getting me anywhere, so I count it as time lost and think about what I missed.", "back-and-forth|" + zone + "|" + now.Ticks / TimeSpan.TicksPerMinute);
-        // The alarm acts (Niduus, 2026-11-15): it only counted before, and he went on 221 times. Two goals taking turns: the
-        // flip-flop breaker holds to one; one goal whose way keeps bouncing: the loop guard breaks out with a new plan.
+        // The alarm acts: it only counted before, and he went on 221 times. Two goals taking turns: the flip-flop breaker
+        // holds to one; one goal whose way keeps bouncing: the loop guard breaks out with a new plan.
         if (now - _realProgressAt > TimeSpan.FromMinutes(5) && _hold is null) {
             if (UltimusRules.On(UltimusRules.FLIP_FLOP) && FlipFlop(now, need: 3) is var (a, b, switches)) {
                 StartHold(leader, a, b, switches, round: 1);
@@ -859,7 +855,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // A spot in the day's top 3 that was also in the top 3 on each of the 2 days before: filed as a broken quest by
-    // itself (Niduus, 2026-11-14), once a day, with the quest he was on there.
+    // itself, once a day, with the quest he was on there.
     private void StuckThreeDays(List<KeyValuePair<string, WasteSpot>> today) {
         if (!DateTime.TryParseExact(_stuckDays.Date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture,
                 System.Globalization.DateTimeStyles.None, out var date)) {
@@ -901,9 +897,9 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // The weekly stuck report (Niduus, 2026-11-14): the 5 spots he lost the most time at over 7 days, summed from each
-    // day's worst spots, on top of his Daily diary in Ahziael; once a week it is also written to his log and to
-    // weekly-stuck.txt in his folder.
+    // The weekly stuck report: the 5 spots he lost the most time at over 7 days, summed from each day's worst spots,
+    // on top of his Daily diary in Ahziael; once a week it is also written to his log and to weekly-stuck.txt in his
+    // folder.
     // ---------------------------------------------------------------------
 
     /// <summary>The 5 worst spots over the 7 days ending <paramref name="back"/> days before today, as plain lines.</summary>

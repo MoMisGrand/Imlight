@@ -1,5 +1,5 @@
 /*
- * Pet May Cast talents (Niduus, 2026-10-20), set in [PetCasting] of Imlight.ini.
+ * Pet May Cast talents, set in [PetCasting] of Imlight.ini.
  *
  * A talent such as Guardian Wall ("Maycast [Tower Shield]") casts the game's pet copy of its card ("Pet - Tower
  * Shield"), for free and on the pet's owner. Each May Cast can go off when the
@@ -30,21 +30,21 @@ internal static class PetMayCasts {
     internal static bool Enabled => ConfigurationManager.GetValue("PetCasting.Enabled", true);
     internal static int MaxPerRound => Math.Max(0, ConfigurationManager.GetValue("PetCasting.MaxPerRound", 1));
     // Flagged as the pet's, the game looked for the card in the owner's hand and skipped it ("does not spell in
-    // hand"; Niduus's log, 2026-10-20), so casts show as the owner's unless this test switch is on.
+    // hand"), so casts show as the owner's unless this test switch is on.
     internal static bool ShowAsPetCast => ConfigurationManager.GetValue("PetCasting.ShowAsPetCastTest", false);
     internal static bool ForceSpell => ConfigurationManager.GetValue("PetCasting.ForceSpellTest", false);
     internal static bool Chain => ConfigurationManager.GetValue("PetCasting.Chain", true);
     // The most seconds the next round waits for each May Cast's animation. The cinematic timings ran ~1 s long per
-    // pet cast (Niduus's log, 2026-10-20: 16 casts, the round started 15 s after he saw them end).
+    // pet cast.
     internal static float CastSeconds => Math.Max(1f, ConfigurationManager.GetValue("PetCasting.CastSeconds", 4f));
     internal static int MaxChain => Math.Max(0, ConfigurationManager.GetValue("PetCasting.MaxChain", 10));
     internal static bool AsItemCard => ConfigurationManager.GetValue("PetCasting.AsItemCard", false);
     // The game takes a card's pips from its template rank plus m_regularAdjust (m_pipCost is never sent), so the pet's
-    // copy goes out with the rank taken off (Niduus, 2026-10-20: pets drained his pips and kept casting at 0).
+    // copy goes out with the rank taken off.
     internal static bool ZeroCost => ConfigurationManager.GetValue("PetCasting.ZeroCost", true);
-    // Pet casts (May Casts and Will Casts) go to the game as interrupts, out of the turn order (Niduus, 2026-10-29: "pets
-    // trigger another turn in terms of HoT and DoT procs"): sent as plain casts of the owner, the game took each for the
-    // owner's turn and played their over-time ticks again. The server ticks them once, on the owner's own turn.
+    // Pet casts (May Casts and Will Casts) go to the game as interrupts, out of the turn order: sent as plain casts of
+    // the owner, the game took each for the owner's turn and played their over-time ticks again. The server ticks them
+    // once, on the owner's own turn.
     internal static bool CastsAsInterrupt => ConfigurationManager.GetValue("PetCasting.CastsAsInterrupt", true);
     /// <summary>
     /// `.petcasttest` ways of sending the cast, to find the one the game plays (it skipped plain, forced, item card and
@@ -108,10 +108,9 @@ internal static class PetMayCasts {
     /// <summary>The chances in percent for a May Cast: when a spell is cast, damage is taken, healing is had, and a turn is passed.</summary>
     /// <param name="mayCast">The May Cast.</param>
     /// <param name="inDeckathalon">Whether the battle is a Deckathalon floor: the [PetCasting] Deckathalon chances,
-    /// when set, are used there instead of every other chance (Niduus, 2026-10-25: "add to maycast section in the
-    /// manager for Deckathalon's OWN % chance to casts"). Each May Cast can also have its own Deckathalon chances,
-    /// [PetCastingDeckathalon] &lt;card&gt;, which come before those (Niduus, 2026-10-27: "I want separat values of each
-    /// Maycast for Deckathalon").</param>
+    /// when set, are used there instead of every other chance. Each May Cast can also have its own Deckathalon
+    /// chances,
+    /// [PetCastingDeckathalon] &lt;card&gt;, which come before those.</param>
     internal static (int Cast, int Damage, int Heal, int Pass) Chances(MayCast mayCast, bool inDeckathalon = false) {
         var own = inDeckathalon ? ConfigurationManager.GetSetting($"PetCastingDeckathalon.{mayCast.Key}") : null;
         var text = (!string.IsNullOrWhiteSpace(own) ? own
@@ -184,9 +183,9 @@ internal static class PetMayCasts {
     }
 
     /// <summary>
-    /// The card for a May Cast: the game's pet copy of it ("Pet - Tower Shield", from PetTalentsTriggeredSpells.xml;
-    /// Niduus, 2026-10-20), else the card named in the talent's description, else that pet spell without its
-    /// "Pet - " name, else a card shown with the description's name.
+    /// The card for a May Cast: the game's pet copy of it ("Pet - Tower Shield", from
+    /// PetTalentsTriggeredSpells.xml), else the card named in the talent's description, else that pet spell without
+    /// its "Pet - " name, else a card shown with the description's name.
     /// </summary>
     private static string FindCard(string cardName, PetTalentTemplate talent) {
         var triggers = talent.m_effectList.OfType<ProvideCombatTriggerInfo>()

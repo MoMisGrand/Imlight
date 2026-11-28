@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// "Ahziael Overlay": the game overlay on its own, without Ahziael's window (Niduus, 2026-11-11: "create a version that is
-/// to load WITHOUT and WITH from Ahziael"). Imlight.exe --overlay runs only <see cref="OverlayHost"/>, with a sparkle
-/// icon by the clock (open the designer, stop), and the designer opens in a window of its own
-/// (<see cref="OverlayDesignerWindow"/>) from that icon or from the sparkle button on the game.
+/// "Ahziael Overlay": the game overlay on its own, without Ahziael's window. Imlight.exe --overlay runs only <see
+/// cref="OverlayHost"/>, with a sparkle icon by the clock (open the designer, stop), and the designer opens in a window of
+/// its own (<see cref="OverlayDesignerWindow"/>) from that icon or from the sparkle button on the game.
 /// </summary>
 internal static class OverlayStandalone {
 

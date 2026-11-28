@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Makes Zoom what Niduus asked for (2026-11-22: "he is to replicate True Form, so he is at max level and able to one shot
-/// all enemies"), before he logs in, as True Form is made (TrueFormMaker): the server's top level, Storm, Shadow Magic open,
-/// the title "Quest Scout", full health and mana, the best top-level Storm gear for hitting (BotStyle.GlassCannon), and every
+/// Makes Zoom, before he logs in, as True Form is made (TrueFormMaker): the server's top level, Storm, Shadow Magic open, the
+/// title "Quest Scout", full health and mana, the best top-level Storm gear for hitting (BotStyle.GlassCannon), and every
 /// spell in his book (TrueFormSpells), so the trainers have nothing left to teach him and his quests never wait on training.
 /// His school and level stay as they are made: his gear is never his reason to stop.
 /// </summary>
@@ -84,8 +83,7 @@ internal static class ZoomMaker {
 
                 TrueFormMaker.Dress(wizard, top, School.ToString(), BotStyle.GlassCannon, School.ToString());
                 // Every socket of what he wears gets the best jewel there is for his hitting setup, picked by the shared
-                // jewel picker every bot uses (BotJewelPicker), as True Form's are (Niduus, 2026-11-22: "Zoom has the slots
-                // open but nothing in them").
+                // jewel picker every bot uses (BotJewelPicker), as True Form's are.
                 TrueFormJewels.Fill(wizard, School.ToString(), BotStyle.GlassCannon);
                 // Every Storm spell and enchantment (ZoomSpells); when the game's spells are still being read, his director
                 // gives them as soon as they are (never the wait-and-give-up of True Form's maker).

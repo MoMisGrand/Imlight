@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// True Form, the helper bot anyone can call (Niduus, 2026-11-19: "EVERYONE"). ".trueform" (or ".tf") calls him to you;
-/// ".trueform attack" (defend, support, auto, evil) sets how he plays; ".trueform use Dragonblade" keeps a spell in his
-/// hand; ".trueform leave" sends him back to his spot; ".trueform where" says where he is and who he is with;
-/// ".trueform home" (QA) keeps the spot you stand on as his spot.
-/// One command with no group that reads its own words: a "trueform" group answered ".trueform" alone with the command
-/// list instead of calling him (Niduus, 2026-11-19: "not responding well with commands").
+/// True Form, the helper bot anyone can call. ".trueform" (or ".tf") calls him to you; ".trueform attack" (defend,
+/// support, auto, evil) sets how he plays; ".trueform use Dragonblade" keeps a spell in his hand; ".trueform leave"
+/// sends him back to his spot; ".trueform where" says where he is and who he is with; ".trueform home" (QA) keeps the
+/// spot you stand on as his spot. One command with no group that reads its own words: a "trueform" group answered
+/// ".trueform" alone with the command list instead of calling him.
 /// </summary>
 internal class CommandTrueForm : CommandProtocol {
 

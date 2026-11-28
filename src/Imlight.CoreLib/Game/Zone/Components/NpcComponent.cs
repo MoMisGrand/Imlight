@@ -147,8 +147,8 @@ internal sealed class NpcComponent : ZoneEntityComponent, IComponentFactory, ICl
     }
 
     // [Battle] EngageReach (live): how close a wizard walks to a monster to start a battle. The game files give most
-    // monsters 350 (m_npcProximity), which pulled wizards in from far off once every check counted (Niduus, 2026-10-27:
-    // "Holy pull range", "I wish the pull range was more tame and moderated"). 0 = the game files' reach.
+    // monsters 350 (m_npcProximity), which pulled wizards in from far off once every check counted. 0 = the game files'
+    // reach.
     internal static float EngageReach => ConfigurationManager.GetValue("Battle.EngageReach", 175f) is var reach && reach > 0
         ? Math.Clamp(reach, 25f, 1000f)
         : 0f;

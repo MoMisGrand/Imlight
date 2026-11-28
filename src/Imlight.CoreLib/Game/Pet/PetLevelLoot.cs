@@ -30,8 +30,8 @@
  *
  * The tables (PetLevel_Ancient_Common_01, PetLevel_Epic_<Elemental|Spirit|Balance>_01, PetLevel_Mega_<School>_01,
  * PetLevel_Ultra_<School>_01, Ultra_Pet_01) are ours, in spiraldb-extra/DropTables: the game's harvest reagents,
- * picked by age and school (Niduus, 2026-10-27: "Add pet reagent drops to each pet age on Ancient+"). The game files
- * only name them, so what they drop is a guess; change them in the app's drop table editor.
+ * picked by age and school. The game files only name them, so what they drop is a guess; change them in the app's
+ * drop table editor.
  *
  * Created by: Jay
  * Version: KALI 1.0

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,7 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The ladder: Ultimus, the TCO7 and the Kitharas Family learning from each other's quests (Niduus, 2026-11-20: "I want the
-/// Family to know Ultimus' success and failures, then compare them to TCO7's for the most optimal successes and failures for
-/// them to have ... this doesn't mean that TCO7 can't learn from the Family or Ultimus can't learn from TCO7 and/or the
-/// Family either. I want them to all work together to solidify the Hive Mind").
+/// The ladder: Ultimus, the TCO7 and the Kitharas Family learning from each other's quests.
 ///
 /// Every few minutes it reads every questing seat's quest times, issues and lessons and keeps, for each quest: the fastest
 /// finish on the whole ladder and who did it, the others' times, the lessons of the ones who finished it, and what went

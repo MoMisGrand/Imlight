@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A fight he keeps losing: he works out the best remedy himself (Niduus, 2026-11-14: "IF he continues to fail a fight, he
-/// should use logic to resort to what he thinks is the best method"), within his rules (main story only, quests like a
-/// human, no XP farming). From what the lost fights show he ranks the remedies and tries the best one not yet tried at that
-/// step, saying why:
+/// A fight he keeps losing: he works out the best remedy himself, within his rules (main story only, quests like a human,
+/// no XP farming). From what the lost fights show he ranks the remedies and tries the best one not yet tried at that step,
+/// saying why:
 ///   full     he went in hurt, low on mana or with no potions: next time full health, full mana and potions first (the
 ///            one case besides being under 25% where he goes out of his way to heal or buy potions).
 ///   gear     he has gold past his reserve: a shopping trip for a clear upgrade, even in push mode.

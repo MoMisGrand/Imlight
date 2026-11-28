@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// A quest thing that won't work yet because its boss or creatures are still standing (Niduus, 2026-11-14, Odji's Chamber:
-/// "he has to defeat the boss to get the quest item ... the bot should recognize that he would try for the item and if it
-/// fails, to fight the boss/mobs, if any, then try again after they are defeated"). A server-played wizard (Ultimus, the
-/// Quest Team) tries the thing first, as some bosses can be skipped; when the game offers nothing to click there, or the
-/// click does nothing, the creatures by it are fought, and then the thing is tried again. At most a few rounds a step.
+/// A quest thing that won't work yet because its boss or creatures are still standing. A server-played wizard (Ultimus,
+/// the Quest Team) tries the thing first, as some bosses can be skipped; when the game offers nothing to click there, or
+/// the click does nothing, the creatures by it are fought, and then the thing is tried again. At most a few rounds a step.
 /// </summary>
 internal static class BotUseGuards {
 
@@ -126,8 +124,8 @@ internal static class BotUseGuards {
         => s_rounds.TryGetValue(Key(charId, quest, goal), out var round) && (round.X != 0 || round.Y != 0);
 
     // ---------------------------------------------------------------------
-    // What needed a fight first, remembered (Niduus, 2026-11-14, approved): the next time, any bot fights the creatures by
-    // it before trying it. Kept in logs/bots/use-guards.json, so a restart or an update does not lose it.
+    // What needed a fight first, remembered: the next time, any bot fights the creatures by it before trying it. Kept in
+    // logs/bots/use-guards.json, so a restart or an update does not lose it.
     // ---------------------------------------------------------------------
 
     private const string FILE = "use-guards.json";

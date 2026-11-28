@@ -1,7 +1,7 @@
-# Live patch check (Niduus, 2026-11-20): every pull request that changes the server's own code (src/Imlight.CoreLib) is
-# tried as a live patch on a server built from the last full release, so it says before merging whether the fix can go
-# into running servers without a restart ("can go live") or has to wait for a full update ("needs a full update", with
-# the reason, e.g. a deleted field: keep the old one instead and it goes live).
+# Live patch check: every pull request that changes the server's own code (src/Imlight.CoreLib) is tried as a live
+# patch on a server built from the last full release, so it says before merging whether the fix can go into running
+# servers without a restart ("can go live") or has to wait for a full update ("needs a full update", with the reason,
+# e.g. a deleted field: keep the old one instead and it goes live).
 #
 # It never blocks a merge: a fix that needs a full update is still a fine fix; it shows as a warning on the pull request.
 # It needs the IMCODEC_GENERATOR_INPUTS secret (the game's network message files) to build a server; without it, the cloud

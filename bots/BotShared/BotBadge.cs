@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,8 +25,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The badge the Quest Team and Ultimus always show under their names: Essential (Niduus, 2026-11-13: "QT and Ultimus
-/// should have their badges locked to the Essential badge for display"). It replaces "the newest story badge".
+/// The badge the Quest Team and Ultimus always show under their names: Essential. It replaces "the newest story
+/// badge".
 /// </summary>
 internal static class BotBadge {
 

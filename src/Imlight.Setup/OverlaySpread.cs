@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,11 +25,10 @@ using Avalonia;
 namespace Imlight.Setup;
 
 /// <summary>
-/// "Spread out" (Niduus, 2026-11-19: "Overlay UI not really being fanned out and thus taking up a bit more space"): each
-/// piece goes to the corner of the game window it is nearest, and the pieces in one corner are laid side by side along
-/// the top or bottom edge (a new row only when a row would pass the middle of the window), close together, so they keep
-/// out of the middle of the game and never lap over each other. The room left at the window's edges stays as it was. Pieces set in the middle of an edge on purpose (like
-/// Bot Alerts at the top), locked pieces and pieces inside another piece stay where they are.
+/// "Spread out": each piece goes to the corner of the game window it is nearest, and the pieces in one corner are laid side by side along the top or bottom edge (a new
+/// row only when a row would pass the middle of the window), close together, so they keep out of the middle of the game and never lap over each other. The room left at
+/// the window's edges stays as it was. Pieces set in the middle of an edge on purpose (like Bot Alerts at the top), locked pieces and pieces inside another piece stay
+/// where they are.
 /// </summary>
 internal static class OverlaySpread {
 

@@ -112,8 +112,8 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_PCS_SEGDATA_REQUEST))]
     private void ReceiveCrownShopSegDataRequest(WIZARD_12_PROTOCOL.MSG_PCS_SEGDATA_REQUEST message) {
         var wizard = GetActiveWizard();
-        // An item window left open asks again while the game is still reconnecting, before a wizard is in
-        // (Niduus's log, 2026-11-13); it asks again once the wizard is back.
+        // An item window left open asks again while the game is still reconnecting, before a wizard is
+        // in; it asks again once the wizard is back.
         if (wizard?.MagicSchoolBehavior is null || wizard.Account is null) {
             return;
         }
@@ -689,8 +689,8 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
         itemCoreObject.m_primaryColor = texture;
         itemCoreObject.m_secondaryColor = decal;
 
-        // A Crown Shop item goes in the backpack even past its limit, as in the game (Niduus, 2026-10-25: "Crown items
-        // are the only items that can exceed the MAX count"). Snacks and reagents go in their bags.
+        // A Crown Shop item goes in the backpack even past its limit, as in the game. Snacks and reagents go in their
+        // bags.
         if (Wizard.IsBagStack(itemCoreObject)) {
             return ItemPlacement.Give(SessionActor.ActorRef, wizard, itemCoreObject) != Placement.Lost;
         }

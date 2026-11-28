@@ -24,7 +24,7 @@ namespace Imlight.CoreLib.Shared.Resources;
 /// The mini servers (Ultimus, Quest Team, Bot Players, the Bazaar bot) are this same program started again, so they
 /// got the game server's memory clean-up too: one heap per core (12 on Niduus's PC) sized for zones loading on every
 /// thread. They are small, mostly-waiting programs, so they use the ordinary one-heap clean-up, which keeps far less
-/// memory set aside (Niduus, 2026-11-15: "this is too much memory"). Nothing they do changes.
+/// memory set aside. Nothing they do changes.
 /// </summary>
 internal static class HelperProcessMemory {
 

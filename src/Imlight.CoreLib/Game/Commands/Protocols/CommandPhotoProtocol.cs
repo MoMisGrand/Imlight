@@ -4,8 +4,8 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.photo` opens the Photomancy camera tome anywhere (Niduus, 2026-10-24). The game's own tome stands in the Golem
-/// Tower, which is out of the way once the start of the game is done. [Photomancy] Command turns it off.
+/// `.photo` opens the Photomancy camera tome anywhere. The game's own tome stands in the Golem Tower, which is out
+/// of the way once the start of the game is done. [Photomancy] Command turns it off.
 /// </summary>
 internal class CommandPhotoProtocol : CommandProtocol {
 

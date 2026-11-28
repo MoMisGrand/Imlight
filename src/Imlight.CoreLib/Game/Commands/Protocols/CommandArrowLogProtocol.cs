@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,8 +24,8 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// `.arrowlog` makes the game write every step of its quest arrow search (QHLP lines) to WizardClient.log, for
-/// finding why the arrow does not show (Niduus, 2026-10-25). The server sends MSG_COMMAND "DebugQH", which the game
-/// runs as its own command (WizardClientModules::CommandDebugQH). Nothing in the game files changes.
+/// finding why the arrow does not show. The server sends MSG_COMMAND "DebugQH", which the game runs as its own
+/// command (WizardClientModules::CommandDebugQH). Nothing in the game files changes.
 /// </summary>
 internal class CommandArrowLogProtocol : CommandProtocol {
 

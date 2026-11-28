@@ -135,11 +135,10 @@ internal static class CombatWards {
     /// stands: the shields and traps put on before it count with the old school, the ones after it with the new one.
     /// </summary>
     /// <remarks>
-    /// A prism's m_sDamageType is the school it converts and m_effectParam the new school's name hash (Fire Prism:
-    /// Fire to 72777, Ice). The prism was read as a school index (so it did nothing) and went off on any school.
-    /// Before 2026-11-19 the prism always went first, so a trap put on before it (Storm Trap, then Storm Prism) was skipped
-    /// by the server while the game used it up: the bubbles and the damage disagreed (Niduus: "prism/sharpened/potent bug
-    /// stacking").
+    /// A prism's m_sDamageType is the school it converts and m_effectParam the new school's name hash (Fire Prism: Fire to
+    /// 72777, Ice). The prism was read as a school index (so it did nothing) and went off on any school. Before 2026-11-19
+    /// the prism always went first, so a trap put on before it (Storm Trap, then Storm Prism) was skipped by the server
+    /// while the game used it up: the bubbles and the damage disagreed.
     /// </remarks>
     internal static List<SpellEffect> GetWardsBySchool(SpellEffect[] wards, string school, out string finalSchool) {
         finalSchool = school;

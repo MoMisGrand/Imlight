@@ -83,8 +83,7 @@ internal sealed class InteractTrainerComponent(ZoneEntity entity) : ZoneEntityCo
     /// A test trainer teaches a whole kind of spell for free, at any level. In Ravenwood: Monstrologist Burke every
     /// Extract spell and Mellori the Shadow spells. The monster and boss spells (TestTrainerKind.Boss) are taught by
     /// the house set trainers and the Customs tab's preset; the Ravenwood Merle Ambrose who taught them is a quest copy
-    /// that stays hidden until a quest calls for him (Niduus 2026-10-25). Mr. Lincoln teaches nothing (he resets
-    /// training points).
+    /// that stays hidden until a quest calls for him. Mr. Lincoln teaches nothing (he resets training points).
     /// </summary>
     public bool IsTestTrainer { get; private set; }
 
@@ -140,11 +139,11 @@ internal sealed class InteractTrainerComponent(ZoneEntity entity) : ZoneEntityCo
                 // Lucky Hookline, in the Commons and at the party room: every fishing spell.
                 return TestTrainerKind.Fishing;
             case "WC_Pedestal_TobeOfFishing":
-                // The Tome of Fishing beside Lucky Hookline: every fishing and gardening spell (Niduus 2026-10-25).
+                // The Tome of Fishing beside Lucky Hookline: every fishing and gardening spell.
                 return TestTrainerKind.Tome;
         }
 
-        // Mr. Lincoln no longer teaches (Niduus 2026-10-25); he only resets training points (InteractRespecComponent).
+        // Mr. Lincoln no longer teaches; he only resets training points (InteractRespecComponent).
         return null;
     }
 
@@ -584,7 +583,7 @@ internal sealed class InteractTrainerComponent(ZoneEntity entity) : ZoneEntityCo
         // A quest goal here comes first, as in the real game: the talk plays, then the game opens the training window
         // by itself and ShowSpellsAfterGoal fills it. The "Spell List" choice this trainer used to show beside the goal
         // is opened by the game on its own, without asking the server, from the options it already holds, and those
-        // held no spells: Dworgyn's window was empty (page 1/0) until the goal was done (Niduus 2026-11-02).
+        // held no spells: Dworgyn's window was empty (page 1/0) until the goal was done.
         if (InteractPersonaGoalComponent.HasPendingGoalFor(Entity, wizard) && !_showingSpellOptions.Contains(wizard.CharId)) {
             return [];
         }
@@ -768,8 +767,8 @@ internal sealed class InteractTrainerComponent(ZoneEntity entity) : ZoneEntityCo
     /// <summary>
     /// A teacher's talk goal (Lydia Greyrose's "WC-COMMONS-MAIN-002-ICE") ends with the game opening the training
     /// window by itself, from the options it was sent last. Those held only the quest and one "Spell List" choice, so
-    /// the window opened empty (Niduus 2026-10-26). Right after such a goal the wizard is sent the spells themselves,
-    /// and they are kept for a short while even when the game asks for the options again as the dialog closes.
+    /// the window opened empty. Right after such a goal the wizard is sent the spells themselves, and they are kept
+    /// for a short while even when the game asks for the options again as the dialog closes.
     /// </summary>
     internal static void ShowSpellsAfterGoal(ZoneEntity entity, IActorRef playerActor, Wizard wizard) {
         if (wizard is null || entity.GetComponentOfType<InteractTrainerComponent>() is not { } trainer) {

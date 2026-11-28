@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -195,9 +195,7 @@ internal static class UltimusTactics {
         // The style of this fight, from his own results for its kind (UltimusFightStyles), picked on his first turn.
         var style = UltimusFightStyles.StyleFor(me, enemies);
         // A foe three or more of his best hits can't end (a boss): always stack and finish, whatever his results for the kind
-        // say (Niduus, 2026-11-21: "His combo here should be to trap and blade stack as much as possible, then hit with a full
-        // pip enchanted judgement for the kill"; at 21:39 he fought the Sea Lord with "plans two rounds" and cast Judgement in
-        // round 1 for about 572).
+        // say.
         if (focus is not null && style != UltimusFightStyles.STACK_UP) {
             var best = hand.Where(h => h.Card.Hit && !h.Card.Natural && !h.Card.HitsAll).Select(h => BotCore.Estimate(h.Card, me, focus)).DefaultIfEmpty(0).Max();
             if (best > 0 && RewrittenAI.Health(focus) >= best * BIG_FOE_HITS) {
@@ -250,12 +248,11 @@ internal static class UltimusTactics {
     }
 
     /// <summary>
-    /// "Stack up" (Niduus, 2026-11-21: "Train feint, use that feint, then a TC feint into a blade then hit"; "He needs to look
-    /// at the maximum outcome he can pump out"): every blade and trap that still stacks goes on first (BotCore.StackUp; a deck
-    /// blade, its treasure card, its item card and an enchanted one all count), then the biggest hit takes all of it. With a
-    /// stack up and the big hit one pip away, he saves the pip rather than spend the stack on a small hit. Against the Sea
-    /// Lord (6,400 health, 2026-11-21 20:04-20:19) he threw away Hex, Spirit Blade and Bladestorm for treasure cards and
-    /// cast Judgement for about 143 round after round; the one time pips and a blade stood behind it, it landed about 1,609.
+    /// "Stack up": every blade and trap that still stacks goes on first (BotCore.StackUp; a deck blade, its treasure card, its
+    /// item card and an enchanted one all count), then the biggest hit takes all of it. With a stack up and the big hit one
+    /// pip away, he saves the pip rather than spend the stack on a small hit. Against the Sea Lord (6,400 health, 2026-11-21
+    /// 20:04-20:19) he threw away Hex, Spirit Blade and Bladestorm for treasure cards and cast Judgement for about 143 round
+    /// after round; the one time pips and a blade stood behind it, it landed about 1,609.
     /// </summary>
     private static Choice StackUp(CombatDuelSubCircle me, List<InHand> hand, List<InHand> whole, CombatDuelSubCircle focus,
                                   List<CombatDuelSubCircle> enemies, string focusWhy) {
@@ -272,10 +269,8 @@ internal static class UltimusTactics {
         var now = hand.Where(h => h.Card.Hit && !h.Card.Natural && !h.Card.HitsAll)
             .Select(h => (Hand: h, Damage: Estimate(h.Card, me, focus))).OrderByDescending(x => x.Damage).FirstOrDefault();
 
-        // The finisher: an X-pip hit (Judgement) with every pip slot full, on top of the stack (Niduus, 2026-11-21: "trap and
-        // blade stack as much as possible, then hit with a full pip enchanted judgement for the kill"; "Judgement gets more
-        // damage the more pips he has": he cast it at 1 power pip on the Sea Lord for about 446). Cast now when it ends the
-        // foe or the slots are full; else his pips are saved for it while he is not hurt.
+        // The finisher: an X-pip hit (Judgement) with every pip slot full, on top of the stack. Cast now when it ends the foe
+        // or the slots are full; else his pips are saved for it while he is not hurt.
         var health = RewrittenAI.Health(focus);
         var x = hand.Where(h => h.Card.Hit && h.Card.XPip && !h.Card.Natural && !h.Card.HitsAll)
             .Select(h => (Hand: h, Now: Estimate(h.Card, me, focus), Full: BotCore.EstimateFull(h.Card, me, focus)))
@@ -293,10 +288,9 @@ internal static class UltimusTactics {
         // 244 Judgement).
         if (x.Hand is not null && BotCore.PipSlotsLeft(me) > 0 && now.Damage < health && x.Full > Math.Max(now.Damage, x.Now) * FULL_PIP_WAIT
             && RewrittenAI.HealthShare(me) >= DANGER) {
-            // The pips it needs to end the foe, counted from all he knows (Niduus, 2026-11-21: "He should mathmatically take all
-            // his damage into account ... saving and surviving for a Judge that kills"): his damage and pierce, every blade and
-            // trap and shield on both sides, the foe's resist and health (RewrittenAI.Estimate, BotCore.Estimate). It is cast
-            // as soon as his pips reach that number (above), not held for a full row.
+            // The pips it needs to end the foe, counted from all he knows: his damage and pierce, every blade and trap and
+            // shield on both sides, the foe's resist and health (RewrittenAI.Estimate, BotCore.Estimate). It is cast as soon as
+            // his pips reach that number (above), not held for a full row.
             var full = BotCore.FullPips(x.Hand.Card, me);
             var kills = Enumerable.Range(1, Math.Max(1, full)).FirstOrDefault(k => BotCore.Estimate(x.Hand.Card, me, focus, xPips: k) >= health);
             return Pass(kills > 0
@@ -488,10 +482,9 @@ internal static class UltimusTactics {
     private const double AOE_LEAN = 0.75;
 
     /// <summary>
-    /// Two or more enemies up and the pips for a hit on all of them: he leans to it (Niduus, 2026-11-17: "While in battles
-    /// that he's fighting 2 or more enemies and he has the pips to cast a AoE, he is more inclined to do so"). It is picked
-    /// when its damage over every enemy (each counted up to its health left) is at least three quarters of his best hit
-    /// on one; every enemy hurt at once shortens the fight.
+    /// Two or more enemies up and the pips for a hit on all of them: he leans to it. It is picked when its damage over
+    /// every enemy (each counted up to its health left) is at least three quarters of his best hit on one; every enemy hurt
+    /// at once shortens the fight.
     /// </summary>
     private static Choice HitAll(CombatDuelSubCircle me, List<InHand> hand, CombatDuelSubCircle focus, List<CombatDuelSubCircle> enemies) {
         if (enemies.Count < 2) {
@@ -574,9 +567,7 @@ internal static class UltimusTactics {
     private static float PierceOf(CombatDuelSubCircle circle, string school) => BotCore.PierceOf(circle, school);
 
     /// <summary>
-    /// Against creatures that resist Balance (Niduus, 2026-11-14: Balance Prism is not to be had, so "Ultimus would have to
-    /// choose to either go full pierce in a battle or to rely on offbrand damage (IE Hydra for the Ice, Fire, Storm as a
-    /// Balance Spell or offbrand Trained spells)"): the reason for the choice, by their resist, its pierce and its hand.
+    /// Against creatures that resist Balance: the reason for the choice, by their resist, its pierce and its hand.
     /// </summary>
     private static string BalanceResistReason(CombatDuelSubCircle me, Card card, List<CombatDuelSubCircle> targets) {
         var resist = targets.Select(t => RewrittenAI.ResistOf(t, "Balance")).DefaultIfEmpty(0).Max();

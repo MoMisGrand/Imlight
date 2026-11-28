@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -90,8 +90,8 @@ internal static class QuestTeamWire {
     internal static int LossesBeforeIssue => System.Math.Clamp(ConfigurationManager.GetValue("QuestTeam.LossesBeforeIssue", 2), 1, 20);
 
     /// <summary>How many minutes without any progress before the team counts as stuck.</summary>
-    // 8 was the old default; his logs (2026-11-13/14) showed the long stucks were the ones that waited this long to act,
-    // so 8 (never changed by hand) now means the new default of 5 (Niduus, 2026-11-15: "speed up his ability to fix problems").
+    // 8 was the old default; his logs (2026-11-13/14) showed the long stucks were the ones that waited this long to act, so 8
+    // (never changed by hand) now means the new default of 5.
     internal static int StuckMinutes => System.Math.Clamp(ConfigurationManager.GetValue("QuestTeam.StuckMinutes", 5) is var m && m == 8 ? 5 : m, 2, 120);
 
     private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.General);

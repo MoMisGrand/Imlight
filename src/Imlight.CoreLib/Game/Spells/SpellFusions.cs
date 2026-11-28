@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -100,8 +100,7 @@ internal static class SpellFusions {
 
     /// <summary>
     /// Reads the recipes now (BattleWarmUp), so the first battle after a start does not wait for them: read by the
-    /// first hand sent to the game, they held up the cards 6 to 12 seconds (Niduus, 2026-11-12: "battle takes a bit
-    /// longer to start and pop up the cards now"). Returns the number of recipes.
+    /// first hand sent to the game, they held up the cards 6 to 12 seconds. Returns the number of recipes.
     /// </summary>
     internal static int WarmUp() {
         EnsureLoaded();

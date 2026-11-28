@@ -13,19 +13,19 @@ using System.Text.Json;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Hellhound keeps itself up to date (Niduus, 2026-11-22: "Hellhound should auto update..."). It looks in the private bots
-/// repo (Niduus/ahziael-bots) for a newer hellhound-v&lt;major&gt;.&lt;minor&gt; release when it starts and every 30 minutes,
-/// downloads its Hellhound.exe, checks it against GitHub's own SHA-256 of the file, puts it in place of the running exe
-/// (the old one is renamed Hellhound.old.exe and removed next start) and starts it on the same address, so the open
-/// window carries on by itself. The repo is private, so this needs a read-only GitHub key that Niduus pastes into
-/// Hellhound once; it is kept only in %LOCALAPPDATA%\Hellhound\github-key.txt and sent only to api.github.com.
+/// Hellhound keeps itself up to date. It looks in the private bots repo (Niduus/ahziael-bots) for a newer
+/// hellhound-v&lt;major&gt;.&lt;minor&gt; release when it starts and every 30 minutes, downloads its Hellhound.exe, checks it
+/// against GitHub's own SHA-256 of the file, puts it in place of the running exe (the old one is renamed Hellhound.old.exe
+/// and removed next start) and starts it on the same address, so the open window carries on by itself. The repo is private,
+/// so this needs a read-only GitHub key that Niduus pastes into Hellhound once; it is kept only in
+/// %LOCALAPPDATA%\Hellhound\github-key.txt and sent only to api.github.com.
 /// </summary>
 internal static class HellhoundUpdate {
 
     /// <summary>What Hellhound was started with, passed on to the new copy.</summary>
     internal static string[] Args { get; set; } = [];
 
-    /// <summary>Hellhound's own number, major.minor (Niduus: "0 is major, 2 is minor; updating bot logic doesn't qualify").</summary>
+    /// <summary>Hellhound's own number, major.minor.</summary>
     internal static string CurrentVersion {
         get {
             var v = typeof(HellhoundUpdate).Assembly.GetName().Version;

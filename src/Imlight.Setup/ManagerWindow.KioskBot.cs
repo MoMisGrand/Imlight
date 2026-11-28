@@ -12,12 +12,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The kiosk bot card on the Shops and Codes page and its log on the Logs tab (Niduus, 2026-11-21: "have it be a mini
-/// server like Bazaar, only it activates the wake-up for it once it's interacted with. Same settings and behavior as
-/// Bazaar. Toggles and all"). The server starts the kiosk bot, a second copy of Imlight.Director, when a player uses a
-/// Pet Hatching Kiosk (Game/Pet/Kiosk/KioskBot). The bot writes its log and a status file in Server\logs\kiosk-bot; this
-/// card reads them. Its settings are [HatchKiosk] in Imlight.ini, which the server and the bot read again by themselves
-/// when saved.
+/// The kiosk bot card on the Shops and Codes page and its log on the Logs tab. The server starts the kiosk bot, a second
+/// copy of Imlight.Director, when a player uses a Pet Hatching Kiosk (Game/Pet/Kiosk/KioskBot). The bot writes its log
+/// and a status file in Server\logs\kiosk-bot; this card reads them. Its settings are [HatchKiosk] in Imlight.ini, which
+/// the server and the bot read again by themselves when saved.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

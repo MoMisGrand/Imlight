@@ -6,8 +6,7 @@
  * to Shoshun Village holds two doors on top of each other: "WaterDojoTrigger" (to the Water Dojo copy where the first
  * MooShu fight is, only while "MS-MAIN-C02-002" Goal 2 or Goal 3 is under way) and "ToPlagueHub" (to Shoshun Village,
  * always). The dojo door is the first one a wizard walks into, so with OpenAllDoors it took everybody back to that fight
- * for good, also long after the quest was done, and Shoshun Village could not be reached (a player's report, Niduus
- * 2026-11-19: stuck on "Talk to Sun Hing in Shoshun Village").
+ * for good, also long after the quest was done, and Shoshun Village could not be reached (a player's report).
  *
  * A door whose needs are not met, and whose needs only ask for steps of quests the wizard has already finished (and
  * does not hold again), now stays shut as in the real game, also with OpenAllDoors. The game files are not changed.

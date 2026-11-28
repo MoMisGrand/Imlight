@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,13 +30,12 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' kill switch (Niduus, 2026-11-22: "I want a killswitch file in the repo. This way if its on (= true) then the
-/// bots all won't work. Even with the key", and "the killswitch goes to the bots repo").
-/// The switch is killswitch.txt at the top of Niduus's private bots repo (Niduus/ahziael-bots). It says "on = true" or
-/// "on = false". The bots have no way to the internet and no login to that repo: every Bot Update round signs the switch
-/// into the Hive Mind file together with the brain (tools/hive-sign/sign.py) and copies that file to Server\bots, so the
-/// bots read the switch from the signed file. Only Niduus's key can sign it, so nobody can change it on their own PC.
-/// The bots may play only when all of this holds; otherwise none starts, and bots already playing log out:
+/// The bots' kill switch. The switch is killswitch.txt at the top of Niduus's private bots repo (Niduus/ahziael-bots). It
+/// says "on = true" or "on = false". The bots have no way to the internet and no login to that repo: every Bot Update
+/// round signs the switch into the Hive Mind file together with the brain (tools/hive-sign/sign.py) and copies that file
+/// to Server\bots, so the bots read the switch from the signed file. Only Niduus's key can sign it, so nobody can change
+/// it on their own PC. The bots may play only when all of this holds; otherwise none starts, and bots already playing log
+/// out:
 ///   - Server\bots\hive-mind.ahzhive is there and signed by Niduus, with nothing in it changed;
 ///   - it holds the switch, and the switch says "on = false";
 ///   - it was signed in the last <see cref="MAX_AGE_DAYS"/> days (an old copy of the file does not keep bots going forever).

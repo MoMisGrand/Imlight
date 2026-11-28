@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -173,8 +173,7 @@ internal sealed record CraftingStation(
 
     // The game's AlchemyStationBehavior keeps its station types as a list of strings (hash 0x9E4F2A12), which the
     // server type reads as one string (m_stringA): the Deckathalon Crafting Stations list "FireTT, CraftCardTT" and
-    // came out as "F", which crafted nothing of their own (Niduus, 2026-10-25: "acting like a crafting station in
-    // general instead of a specific crafting station"). So the list is read from the template's own file.
+    // came out as "F", which crafted nothing of their own. So the list is read from the template's own file.
     private const uint STATION_TYPES_HASH = 0x9E4F2A12;
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, string[]> s_fileTypes = new();
 
@@ -570,8 +569,7 @@ internal static class Crafting {
         };
 
         // The client reads this list as a versionable object (ClientAlchemyStationWindow: its serializer is made with
-        // versionable set), so a plain one came out empty and the window listed every recipe the wizard knows
-        // (Niduus, 2026-10-25: "Still being used as a universal crafting station instead of deckathalon").
+        // versionable set), so a plain one came out empty and the window listed every recipe the wizard knows.
         var serializer = new ObjectSerializer(Versionable: true, Behaviors: SerializerFlags.None);
         if (!serializer.Serialize(allowed, 4, out var data)) {
             Logger.Error("Crafting: could not write the recipes of station {0}.", Logger.Args(station.Name));
@@ -666,9 +664,8 @@ internal static class Crafting {
         // The Crafting Bonus member benefit takes the cooldowns away.
         var cooldown = station.NoCooldown || Tools.MemberBenefits.IsOn(Tools.MemberBenefits.CRAFTING) ? 0 : (long) Math.Round(Math.Max(0, RecipeChanges.CooldownOf(id, recipe.m_cookTime)) * s_timerMultiplier);
         quantity = Math.Clamp(quantity, 1, s_maxQuantity);
-        // Niduus (2026-10-24): "you can make as much as you want, it's just each craft takes a crafting slot for
-        // cooldown". As in the game, a recipe cooling down can be crafted again in another free slot; each item made
-        // fills one slot, so a craft makes at most as many as there are free slots.
+        // As in the game, a recipe cooling down can be crafted again in another free slot; each item made fills one
+        // slot, so a craft makes at most as many as there are free slots.
         if (cooldown > 0) {
             var free = s_slots - alchemy.Cooldowns.Count;
             if (free <= 0) {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,20 +28,19 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The Quest Team's AI chat (Niduus, 2026-11-15: "Allow for QT to have AI chats like Ultimus with each member able to be
-/// different models or an option to unify them into one model for responses"). A player's typed line said to the team, or
-/// whispered to one of them, is answered by that wizard in its own way of talking, worded by its own AI ([QuestTeam]
-/// AIProviderIce, AIModelIce and so on) or by one AI for all four ([QuestTeam] AIOneModel, AIProvider, AIModel). The same
-/// harness as Ultimus's chat: the day's limit, the AI hours, the pause, the per-player limit and mute, trick lines never
-/// sent, private details blanked, and an answer that leaks thrown away. What the AI answers about the game is kept for
-/// offline chat (UltimusAiLearned, shared with Ultimus). Nothing a player says changes the team's plan.
+/// The Quest Team's AI chat. A player's typed line said to the team, or whispered to one of them, is answered by that
+/// wizard in its own way of talking, worded by its own AI ([QuestTeam] AIProviderIce, AIModelIce and so on) or by one AI
+/// for all four ([QuestTeam] AIOneModel, AIProvider, AIModel). The same harness as Ultimus's chat: the day's limit, the
+/// AI hours, the pause, the per-player limit and mute, trick lines never sent, private details blanked, and an answer
+/// that leaks thrown away. What the AI answers about the game is kept for offline chat (UltimusAiLearned, shared with
+/// Ultimus). Nothing a player says changes the team's plan.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
     private static readonly TimeSpan s_typedGap = TimeSpan.FromSeconds(6);
     private const string LEARNED = "learned from the AI";
 
-    /// <summary>Each wizard's way of talking (the names and who they are are locked, Niduus 2026-11-14).</summary>
+    /// <summary>Each wizard's way of talking (the names and who they are are locked).</summary>
     internal static readonly Dictionary<string, (string Pronoun, string Way)> s_personality = new(StringComparer.OrdinalIgnoreCase) {
         ["Ice"] = ("she", "calm, cool and precise: few words, a dry wit, and you like a plan done right"),
         ["Death"] = ("he", "dry, deadpan and darkly funny: you joke about ghosts, gloom and the afterlife, but you are kind underneath"),

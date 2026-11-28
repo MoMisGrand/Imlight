@@ -1,6 +1,5 @@
 /*
- * What the game is shown of each cheat step (Niduus, 2026-11-04: "automated checks to cheats for player and boss ...
- * intended actions instead of open actions"). The game draws only what it is shown cast, so the server checks every
+ * What the game is shown of each cheat step. The game draws only what it is shown cast, so the server checks every
  * step and casts a real spell for what a step changes with no spell (CombatResolver.OpenChanges.cs). This list says,
  * in words for the cheat editor and Boss Test, which steps that check shows and which it can't. The Manager links this
  * file in (Imlight.Setup.csproj); the server's check does not read it.

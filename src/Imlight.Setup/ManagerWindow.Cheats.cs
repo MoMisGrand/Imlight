@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,12 +36,10 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Cheats section of the boss and custom editors (Niduus, 2026-10-21: "modify cheats like the spells that get
-/// cast? Default if unchanged"; 2026-10-22: "Custom Bosses so cheats can have their conditions and such able to be
-/// modified and created" and "'block'-like programming"). Each cheat is a script of snapped blocks: a When block, If
+/// The Cheats section of the boss and custom editors. Each cheat is a script of snapped blocks: a When block, If
 /// blocks and Do blocks, built from the palette at the side. The game's cheats can be changed, turned off or put back
-/// and new ones added; they are saved with the boss's other changes and its cheat file is never changed.
-/// The same editor shows the player cheats (Player Cheats tab), each one a cheat of the player's own.
+/// and new ones added; they are saved with the boss's other changes and its cheat file is never changed. The same
+/// editor shows the player cheats (Player Cheats tab), each one a cheat of the player's own.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -56,7 +54,7 @@ internal sealed partial class ManagerWindow {
         internal Section? Section { get; set; }
 
         // The cheat open on the edit page (null: the list of cheats shows). The edit page puts the palette right beside
-        // the cheat's blocks, each scrolling on its own (Niduus, 2026-10-22: blocks couldn't be dragged that far down).
+        // the cheat's blocks, each scrolling on its own.
         internal CheatRule? Editing { get; set; }
         internal CheatRule? Shown { get; set; }
         internal Control ListView { get; set; } = new Panel();
@@ -89,8 +87,8 @@ internal sealed partial class ManagerWindow {
         return _bossBoard.Section;
     }
 
-    // The Player Cheats tab (Niduus, 2026-10-25: "Make a new tab for player cheats in manager"); it was a sub-tab of
-    // Commands before. Its editor is made when the tab is first shown (PageChanged), as it reads the cheat files then.
+    // The Player Cheats tab; it was a sub-tab of Commands before. Its editor is made when the tab is first shown
+    // (PageChanged), as it reads the cheat files then.
     private readonly ContentControl _playerCheatsPage = new();
 
     private Control PlayerCheatsTab() => _playerCheatsPage;
@@ -251,8 +249,8 @@ internal sealed partial class ManagerWindow {
             }
         };
 
-        // One colour for each group of blocks (Niduus, 2026-11-19: more than 4 kinds). The Ifs (Who, Limits, If) all must
-        // hold; the Dos (Cast to Flow) go off top to bottom.
+        // One colour for each group of blocks. The Ifs (Who, Limits, If) all must hold; the Dos (Cast to Flow) go off top
+        // to bottom.
         Control Legends() {
             var legends = new WrapPanel();
             foreach (var group in BlockGroup.ALL) {
@@ -443,8 +441,8 @@ internal sealed partial class ManagerWindow {
         }
     }
 
-    // The edit page uses the window's room (Niduus, 2026-10-28: "allow for the UI to be cleaner and use up some more of
-    // the loose space"): on a wide window the palette shows two columns of blocks, and the blocks take the window's height.
+    // The edit page uses the window's room: on a wide window the palette shows two columns of blocks, and the blocks take
+    // the window's height.
     private void FitEditPage(CheatBoard board) {
         // By the room the editor has, not the window: the Customs page is narrower than the Player Cheats page.
         var room = board.EditGrid.Bounds.Width > 0 ? board.EditGrid.Bounds.Width : ClientSize.Width - 300;
@@ -457,8 +455,8 @@ internal sealed partial class ManagerWindow {
         board.EditGrid.Height = Math.Clamp(ClientSize.Height - 330, 420, 1400);
     }
 
-    // A player cheat's name and whether players may switch it for themselves in chat (Niduus, 2026-10-28: "How can we
-    // approach users using their own cheats? Phantom commands?"). The server reads them (PlayerCheatSwitches.cs).
+    // A player cheat's name and whether players may switch it for themselves in chat. The server reads them
+    // (PlayerCheatSwitches.cs).
     private Control PlayerSwitchBox(CheatBoard board, CheatRule rule) {
         var name = new TextBox { Text = rule.Name, Watermark = "Name players see and type, such as Free Blades (empty: \"Cheat 1\")", AcceptsReturn = false };
         name.TextChanged += (_, _) => {
@@ -632,8 +630,7 @@ internal sealed partial class ManagerWindow {
     }
 
     /// <summary>
-    /// What a cheat's blocks still need before the server can do them, and how to fill each in (Niduus, 2026-10-22: adding
-    /// "cast for free" or "show a banner" didn't say what was wrong or how to finish it).
+    /// What a cheat's blocks still need before the server can do them, and how to fill each in.
     /// </summary>
     private List<string> Unfinished(CheatBoard board, CheatRule rule) {
         var missing = new List<string>();
@@ -717,8 +714,7 @@ internal sealed partial class ManagerWindow {
             list.Insert(Math.Clamp(to, 0, list.Count), block);
             RenderCheats(board);
         });
-        // A palette block drags its whole palette entry; the block it makes is the entry's spec. (Niduus, 2026-11-19:
-        // dropping one threw "Specified cast is not valid", as the entry itself was taken for the spec.)
+        // A palette block drags its whole palette entry; the block it makes is the entry's spec.
         stack.Dropped += (payload, _, index) => Guarded(() => {
             if ((payload is PaletteEntry entry ? entry.Payload : payload) is CheatSpec spec) {
                 AddFromPalette(board, spec, rule, index);
@@ -917,8 +913,8 @@ internal sealed partial class ManagerWindow {
             }
         }
 
-        // A field its sentence forgets still gets a box at the end (remove effects' "even protected ones" had none,
-        // Niduus 2026-10-26).
+        // A field its sentence forgets still gets a box at the end (remove effects' "even protected ones" had
+        // none).
         var shown = new HashSet<string>(parts.Where((_, i) => i % 2 == 1));
         foreach (var field in spec.Fields.Where(f => !shown.Contains(f.Key) && !CheatFlow.Hidden(spec, f.Key))) {
             view.Field(FieldFor(board, rule, block, field, Changed));
@@ -930,8 +926,7 @@ internal sealed partial class ManagerWindow {
     /// <summary>
     /// "Add an effect of your own size": a warning when the spell cast for it (its cast animation, "shown as", or the
     /// one it falls back to) puts on an effect of another school than yours. The game then shows that one and uses it
-    /// on that school's hits, while the server uses yours, so they no longer go together (Niduus's log, 2026-10-25:
-    /// a Sun cast of a 666% Shadow blade kept its Sun Blade icon after the Shadow hit used the server's blade up).
+    /// on that school's hits, while the server uses yours, so they no longer go together.
     /// </summary>
     private string? AddCharmWarning(CheatBlock block) {
         var kind = block.Text("Kind");
@@ -993,8 +988,8 @@ internal sealed partial class ManagerWindow {
     }
 
     /// <summary>
-    /// What the game is shown of a Do block (Niduus, 2026-11-04: "intended actions instead of open actions"): the server
-    /// casts a real spell for what a step changes with no spell, and says here which ones the game still can't be shown.
+    /// What the game is shown of a Do block: the server casts a real spell for what a step changes with no spell, and
+    /// says here which ones the game still can't be shown.
     /// </summary>
     private static string? DisplayNote(CheatBlock block)
         => CheatDisplay.Check(CheatSpecs.DoOf(block.Spec), block.Text("Kind")) is { } shown
@@ -1246,8 +1241,8 @@ internal sealed partial class ManagerWindow {
         var panel = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 4 };
         var mode = block.Number("Round") > 0 && block.Number("Every") > 0 ? "both" : block.Number("Round") > 0 ? "round"
             : block.Number("Every") > 1 ? "every" : "each";
-        // A box writes only while its pick shows it (Niduus, 2026-10-26: "At the start of" kept changing): a hidden one
-        // must not bring its number back into the rule. Every shows the rule's own number (1 stays 1).
+        // A box writes only while its pick shows it: a hidden one must not bring its number back into the rule. Every
+        // shows the rule's own number (1 stays 1).
         var round = BlockFields.Number(Math.Max(1, block.Number("Round")), n => {
             if (mode is "round" or "both") {
                 block.Set("Round", n);
@@ -1310,7 +1305,7 @@ internal sealed partial class ManagerWindow {
         button = BlockFields.Picker(SchoolBadge(SchoolOf(), 18), Name(), flyout => {
             var search = new TextBox { Watermark = "Search a spell: Supernova, supnova, Steal Charm, or school:Fire kind:jinx pips:4", Width = 380, Text = block.Text("Spell") };
             var results = new StackPanel { Spacing = 4 };
-            // Niduus, 2026-10-25 ("search methods"): narrow by school, kind of card and pip cost; an empty name lists them.
+            // ("search methods"): narrow by school, kind of card and pip cost; an empty name lists them.
             var (pickSchool, pickKind, pickPips) = ("", "", "");
             var filters = new WrapPanel {
                 Children = {
@@ -1391,8 +1386,8 @@ internal sealed partial class ManagerWindow {
     private readonly System.Runtime.CompilerServices.ConditionalWeakTable<CheatBlock, Control> _enchantPickers = [];
 
     /// <summary>
-    /// The enchantments to put on an enchanted free cast (Niduus, 2026-10-22: "if enchant, allow select(s)"): tick one
-    /// or more; the server puts each on in the order picked, and with none picked the best one that fits.
+    /// The enchantments to put on an enchanted free cast: tick one or more; the server puts each on in the order
+    /// picked, and with none picked the best one that fits.
     /// </summary>
     private Control EnchantsField(CheatBlock block, Action changed) {
         Button? button = null;
@@ -1500,9 +1495,9 @@ internal sealed partial class ManagerWindow {
         ("Chromatic", "Chromatic: the school of whoever has the aura")];
 
     /// <summary>
-    /// An aura's stats (Niduus, 2026-10-26: "walk the player into what stats they want"): a pop-up of steps, one row a
-    /// stat (what it boosts and by how much, a minus number lowers it), and a button for another. Kept as the words the
-    /// server reads ("resist 20, accuracy 15"), so older cheats keep working.
+    /// An aura's stats: a pop-up of steps, one row a stat (what it boosts and by how much, a minus number lowers it),
+    /// and a button for another. Kept as the words the server reads ("resist 20, accuracy 15"), so older cheats keep
+    /// working.
     /// </summary>
     private Control AuraStatsField(CheatBlock block, Action changed) {
         Button? button = null;

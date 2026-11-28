@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Every creature Ultimus fought for a quest step, and how it went (Niduus, 2026-11-13: "I want Ultimus to learn from his
-/// enemies that he's fought ... to make better decisions"): fights, wins, losses, how much of its health a fight took and
-/// how long it lasted. A creature that beat it, or that takes most of its health, is a tough one: it goes in at full health
-/// and mana. Kept in logs/ultimus/foes.json, so it is not lost when the server restarts or updates.
+/// Every creature Ultimus fought for a quest step, and how it went: fights, wins, losses, how much of its health a fight
+/// took and how long it lasted. A creature that beat it, or that takes most of its health, is a tough one: it goes in at
+/// full health and mana. Kept in logs/ultimus/foes.json, so it is not lost when the server restarts or updates.
 /// </summary>
 internal static class UltimusFoes {
 
@@ -106,7 +105,7 @@ internal static class UltimusFoes {
     }
 
     /// <summary>
-    /// His rivals (Niduus, 2026-11-14, approved): the creatures that beat him, or that take most of his health, worst first.
+    /// His rivals: the creatures that beat him, or that take most of his health, worst first.
     /// </summary>
     internal static List<Foe> Rivals() {
         lock (s_lock) {
@@ -156,9 +155,9 @@ internal static class UltimusFoes {
         try {
             var path = Path.Combine(UltimusWire.SharedFolder, FILE);
             if (File.Exists(path) && JsonSerializer.Deserialize<List<Foe>>(File.ReadAllText(path)) is { } read) {
-                // Clean names (Niduus, 2026-11-15: only accurate data): foes were named by the quest step's words ("1 creatures",
-                // "1 Golden Key", "a fight for XP toward level 14"). Each is renamed to its real name from the game data, and
-                // his journal's old names are put right with them (a name shared by several creatures becomes "a creature").
+                // Clean names: foes were named by the quest step's words ("1 creatures", "1 Golden Key", "a fight for XP toward
+                // level 14"). Each is renamed to its real name from the game data, and his journal's old names are put right with
+                // them (a name shared by several creatures becomes "a creature").
                 var renamed = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
                 foreach (var foe in read.Where(f => f is not null && f.Template != 0)) {
                     foe.Name ??= "";

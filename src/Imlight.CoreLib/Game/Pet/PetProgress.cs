@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -435,7 +435,7 @@ internal static class PetProgress {
             return "Type an amount or max, such as .pet stats strength 150 or .pet stats will max.";
         }
 
-        // An amount above the maximum raises the maximum to it (Niduus, 2026-10-19: Strength 220 to 260).
+        // An amount above the maximum raises the maximum to it.
         var wanted = useMax ? 0 : Math.Max(0, int.Parse(amount));
         if (string.Equals(statName, "happiness", StringComparison.OrdinalIgnoreCase)) {
             if (!useMax && wanted > behavior.m_maximumHappiness) {
@@ -542,9 +542,8 @@ internal static class PetProgress {
     }
 
     /// <summary>
-    /// The experience a snack gives (Niduus, 2026-10-19): the stat numbers on its card added up (Decaversary Cake:
-    /// +15 Agility, +15 Intellect, +25 Power = 55), twice that with Double XP, times LikedSnackBonus for a snack the
-    /// pet likes.
+    /// The experience a snack gives: the stat numbers on its card added up (Decaversary Cake: +15 Agility, +15
+    /// Intellect, +25 Power = 55), twice that with Double XP, times LikedSnackBonus for a snack the pet likes.
     /// </summary>
     internal static uint SnackXp(WizClientObjectItem pet, PetSnackItemTemplate snack) {
         float xp = (snack?.m_statModifierSet?.m_modifications ?? []).Where(change => change is not null).Sum(change => Math.Max(0, change.m_change));
@@ -561,7 +560,7 @@ internal static class PetProgress {
 
     /// <summary>
     /// The stat changes a snack gives: the numbers on its card, twice those with Double XP &amp; Rewards and
-    /// DoubleSnackStats (Niduus, 2026-10-19).
+    /// DoubleSnackStats.
     /// </summary>
     internal static IEnumerable<PetStatModification> SnackStatChanges(PetSnackItemTemplate snack) {
         var changes = snack?.m_statModifierSet?.m_modifications ?? [];
@@ -648,7 +647,7 @@ internal static class PetProgress {
             yield return new ProvideSpellEffectInfo {
                 // The game looks the effect up by this name in its own list (WizardEffects.xml): "ProvideSpell" is the
                 // plain card-giving effect. A made-up name such as "PetPowerCard" matched nothing there, so the deck
-                // window never listed the card with the item cards (Niduus, 2026-10-19).
+                // window never listed the card with the item cards.
                 m_effectName = "ProvideSpell",
                 m_spellName = names[i],
                 m_numSpells = copies,
@@ -734,17 +733,16 @@ internal static class PetProgress {
             return;
         }
 
-        // Selfish talents raise the maximum: the pet's own and the one of a jewel in its socket (Mighty is +65
-        // Strength). Taking the jewel out puts the maximum back (Niduus, 2026-10-20).
-        // A `.pet stats` raise lifts the pet's own maximum and the talents add on top of it, so Mighty on a pet raised to
-        // 260 Strength gives 325 (Niduus, 2026-10-26: it used to give the base 220 + 65 = 285).
+        // Selfish talents raise the maximum: the pet's own and the one of a jewel in its socket (Mighty is +65 Strength).
+        // Taking the jewel out puts the maximum back. A `.pet stats` raise lifts the pet's own maximum and the talents
+        // add on top of it, so Mighty on a pet raised to 260 Strength gives 325.
         var pet = s_pets.TryGetValue(behavior, out var found) ? found : null;
         var petId = pet?.m_globalID.Full ?? 0UL;
         behavior.m_maxStats = [.. StatNames(template).Select(name => NewStat(name,
             Math.Max(BaseMaxStat(template, petId, name), petId == 0 ? 0 : CappedRaise(petId, name)) + TalentMaxBonus(behavior, pet, name)))];
 
-        // Selfish talents raise only the maximum; the stat itself still has to be trained up (Niduus, 2026-10-20).
-        // 0.10.17 added their points to the stat too, so those points are taken back once.
+        // Selfish talents raise only the maximum; the stat itself still has to be trained up. 0.10.17 added their
+        // points to the stat too, so those points are taken back once.
         foreach (var stat in behavior.m_currentStats ?? []) {
             if (petId != 0 && PetSelfishStats.Get(petId, stat.m_name) is var added and not 0) {
                 stat.m_value = Math.Max(0, stat.m_value - added);
@@ -768,7 +766,7 @@ internal static class PetProgress {
             .Sum(s => s.m_value);
 
     // A raised maximum never goes past the server's maximum ([Pets] MaxStrength and the others): only selfish talents
-    // do (Niduus, 2026-10-20). 0.10.58 hatching saved raises above it, which this also undoes.
+    // do. 0.10.58 hatching saved raises above it, which this also undoes.
     private static int CappedRaise(ulong petId, string name) {
         var raise = PetMaxRaises.Get(petId, name);
         var most = PetRules.MaxStat(name);
@@ -778,8 +776,8 @@ internal static class PetProgress {
 
     // The pet's own maximum (its kind's, or its parents' from hatching) under the server's ceiling ([Pets] MaxStrength
     // and the others, 260 by default). Until 2026-10-22 the ceiling itself was every pet's maximum, so a new pet showed
-    // 260 everywhere (Niduus, 2026-10-22). A pet from before then has no own maximum saved and keeps the ceiling it
-    // had, so no pet loses stats.
+    // 260 everywhere. A pet from before then has no own maximum saved and keeps the ceiling it had, so no pet loses
+    // stats.
     private static int BaseMaxStat(PetItemBehaviorTemplate template, ulong petId, string name) {
         var ceiling = PetRules.MaxStat(name);
         var own = petId == 0 ? 0 : PetOwnMaxStats.Get(petId, name);

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,9 +39,9 @@ using Avalonia.VisualTree;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Play > Overlay (Niduus, 2026-11-11): what Ahziael draws over the Wizard101 window (<see cref="OverlayHost"/>), a
-/// no-code designer for it ("No code programming with full customization including font, color, gradients and so on.
-/// The works, all of it"), and the server's switch that turns away players without it ([Overlay] RequiredToPlay).
+/// Play > Overlay: what Ahziael draws over the Wizard101 window (<see cref="OverlayHost"/>), a no-code designer for
+/// it ("No code programming with full customization including font, color, gradients and so on. The works, all of
+/// it"), and the server's switch that turns away players without it ([Overlay] RequiredToPlay).
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -52,7 +52,7 @@ internal sealed partial class ManagerWindow {
     private readonly TextBlock _ovStatus = Sub("");
     private readonly DispatcherTimer _ovTimer = new() { Interval = TimeSpan.FromSeconds(1) };
 
-    // The whole overlay on or off on this PC (Niduus, 2026-11-24: "add a setting to Ahziael to turn off the Overlay").
+    // The whole overlay on or off on this PC.
     private readonly ToggleSwitch _ovOn = new() { OnContent = "On", OffContent = "Off" };
 
     // The server's rule.
@@ -151,8 +151,8 @@ internal sealed partial class ManagerWindow {
             }
         };
 
-        // One short card on top (Niduus, 2026-11-15: "Compress view the Overlay UI"): the switch, what it draws now, and the
-        // overlay on its own; the longer words sit behind the "?".
+        // One short card on top: the switch, what it draws now, and the overlay on its own; the longer words sit behind the
+        // "?".
         return WidePage(
             Fold("sparkle", "Play", "Game overlay", "What Ahziael draws over the Wizard101 window.",
                 SwitchRow("Game overlay", _ovOn,
@@ -263,9 +263,8 @@ internal sealed partial class ManagerWindow {
     /// </summary>
     internal sealed class OverlayEditor {
 
-        // The picture is the game window as the design sees it (Niduus, 2026-11-11: "only be able to be placed within the
-        // regions of the client UI size ... multi clients too with odd res"): a running game window's own shape, or a
-        // size picked from the list, in design pixels (OverlayDesign.Fit).
+        // The picture is the game window as the design sees it: a running game window's own shape, or a size picked from
+        // the list, in design pixels (OverlayDesign.Fit).
         private double PREVIEW_W = OverlayDesign.REFERENCE_W;
         private double PREVIEW_H = OverlayDesign.REFERENCE_H;
         private readonly ComboBox _ovSize = new() { MinWidth = 260 };
@@ -279,9 +278,8 @@ internal sealed partial class ManagerWindow {
         /// <summary>The file of this PC's server's own overlay, or null when this PC has no server.</summary>
         private readonly Func<string?> _serverFile;
 
-        // Niduus, 2026-11-11: "create 2 seperate sections in the UI overlay: Server and Client". The player's own design
-        // (overlay.json) and the server's (ServerOverlay.json, sent to everyone who plays there); _ovDesign is the one
-        // being changed. Both share the one Ahziael line.
+        // The player's own design (overlay.json) and the server's (ServerOverlay.json, sent to everyone who plays
+        // there); _ovDesign is the one being changed. Both share the one Ahziael line.
         private OverlayDesign _ovClient;
         private OverlayDesign? _ovServer;
         private bool _ovServerPart;
@@ -338,8 +336,7 @@ internal sealed partial class ManagerWindow {
                         : "Your texts and boxes are hidden. The Ahziael line, the server's texts and boxes and the sparkle button always show.");
                 }
             };
-            // Niduus, 2026-11-11: "if this is mandatory, it's counter productive to turn it off". While the server you play
-            // on needs the overlay, the switch stays on and can't be changed.
+            // While the server you play on needs the overlay, the switch stays on and can't be changed.
             _ovLockTimer.Tick += (_, _) => ShowLock();
             _ovSize.SelectionChanged += (_, _) => {
                 if (!_ovFilling) {
@@ -488,8 +485,8 @@ internal sealed partial class ManagerWindow {
 
             // What the linked server sends changed: the picture shows it.
             var seen = OverlayHost.ServerElements.GetHashCode();
-            // The live quests and the watched Ultimus or Quest Team wizard changed: the picture shows them as the game does
-            // (Niduus, 2026-11-15), every few seconds at most, and never in the middle of a drag.
+            // The live quests and the watched Ultimus or Quest Team wizard changed: the picture shows them as the game
+            // does, every few seconds at most, and never in the middle of a drag.
             var live = HashCode.Combine(OverlayQuestData.Version, OverlayUltimusData.Version);
             var liveDue = live != _ovLiveSeen && DateTime.UtcNow - _ovLiveDrawn > TimeSpan.FromSeconds(3);
             if (seen != _ovServerSeen || liveDue) {
@@ -634,14 +631,13 @@ internal sealed partial class ManagerWindow {
         }
 
         /// <summary>
-        /// The editor right on the game (Niduus, 2026-11-11: "I was also hoping to click the edit button over the game to
-        /// make the UI in the game ... I want both methods to work"): the design over the game, pick, drag and size there,
-        /// and a small bar to add, remove, change words, or open the full designer.
+        /// The editor right on the game: the design over the game, pick, drag and size there, and a small bar to add,
+        /// remove, change words, or open the full designer.
         /// </summary>
         internal Control BuildInGame(Action fullDesigner, Action done) {
-            // Cleaner and shorter (Niduus, 2026-11-15: "Improve Overlay UI menu"): two rows of labelled groups. Top: whose
-            // overlay, what to add (the plain pieces, then everything from the plugins in one drop-down), and Done. Bottom:
-            // the picked piece (its words, its parent, Remove), the grid, and the full designer.
+            // Cleaner and shorter: two rows of labelled groups. Top: whose overlay, what to add (the plain pieces, then
+            // everything from the plugins in one drop-down), and Done. Bottom: the picked piece (its words, its parent,
+            // Remove), the grid, and the full designer.
             var remove = Danger(Action(Plain("Remove"), RemoveOverlayElement));
             ToolTip.SetTip(remove, "Take the picked piece off the overlay.");
             var full = Plain("Full designer");
@@ -863,8 +859,7 @@ internal sealed partial class ManagerWindow {
         // Plugins: one drop-down of every piece the add-ons (UI plugins) have
         // ---------------------------------------------------------------------
 
-        // Niduus, 2026-11-15: "allowing for a PLUGINS UI that will give a drop down listing of UI elements from plugins to put
-        // on the overlay". Every widget of the add-ons on this PC, then Niduus's not downloaded yet, each saying whether it is on.
+        // Every widget of the add-ons on this PC, then Niduus's not downloaded yet, each saying whether it is on.
         private sealed record PluginPiece(string Label, OverlayAddon? Addon, OverlayWidget? Widget, OverlayAddonShelf.Item? Shelf, string WidgetName);
 
         private readonly ComboBox _ovPlugins = new() { MinWidth = 340, PlaceholderText = "Pick a plugin piece" };
@@ -1119,8 +1114,8 @@ internal sealed partial class ManagerWindow {
         }
 
         /// <summary>
-        /// The add-ons, each widget with a tick when it is on the overlay being changed now (Niduus, 2026-11-13: "Overlay UI
-        /// is not saying what I have active"). Ticking puts it on, unticking takes it off.
+        /// The add-ons, each widget with a tick when it is on the overlay being changed now. Ticking puts it on, unticking
+        /// takes it off.
         /// </summary>
         private void ShowAddons() {
             FillPlugins();
@@ -1191,8 +1186,8 @@ internal sealed partial class ManagerWindow {
                 throw new PanelException($"The overlay holds up to {OverlayDesign.MAX_ELEMENTS} texts, boxes and pictures; that widget doesn't fit.");
             }
 
-            // An add-on that needs another (Ultimus Spectator needs the Minimap) needs it downloaded, not on the overlay
-            // (Niduus, 2026-11-14: "Minimap was required ... for install, for Spectate to work").
+            // An add-on that needs another (Ultimus Spectator needs the Minimap) needs it downloaded, not on the
+            // overlay.
             foreach (var needed in addon.Requires) {
                 if (!_ovAddonList.Any(a => a.Name.Equals(needed, StringComparison.OrdinalIgnoreCase))) {
                     throw new PanelException($"\"{addon.Name}\" needs the {needed} add-on downloaded. Download it first under Niduus's add-ons, then tick this again.");
@@ -2040,8 +2035,7 @@ internal sealed partial class ManagerWindow {
         private List<(OverlayElement Element, OverlayAnchor Anchor, double X, double Y, double Spacing)>? _ovBeforeSpread;
 
         /// <summary>
-        /// "Spread out" (Niduus, 2026-11-19: "Overlay UI not really being fanned out and thus taking up a bit more space"):
-        /// the pieces of the part being changed go side by side into their nearest corners (OverlaySpread).
+        /// "Spread out": the pieces of the part being changed go side by side into their nearest corners (OverlaySpread).
         /// </summary>
         private Task SpreadOutOverlay() {
             if (_ovCanvas is null) {
@@ -2191,8 +2185,8 @@ internal sealed partial class ManagerWindow {
         // ---------------------------------------------------------------------
 
         /// <summary>
-        /// What a button does (Niduus, 2026-11-11): one of a few fixed choices, filled in with words, never code. A command
-        /// or cheat runs on the server the game is linked to, as whoever clicks it, with their own rights.
+        /// What a button does: one of a few fixed choices, filled in with words, never code. A command or cheat runs on the
+        /// server the game is linked to, as whoever clicks it, with their own rights.
         /// </summary>
         private Control ButtonActionEditor(OverlayElement e) {
             var panel = new StackPanel { Spacing = 8 };
@@ -2369,8 +2363,7 @@ internal sealed partial class ManagerWindow {
             return panel;
         }
 
-        // The minimap's own choices (Niduus, 2026-11-12: "mini map that is very detailed"): how it turns and zooms, what it
-        // shows, and each kind's colour.
+        // The minimap's own choices: how it turns and zooms, what it shows, and each kind's colour.
         private void MinimapEditor(OverlayElement e, Action changed) {
             var map = e.Map ??= new OverlayMap();
             void Set(Action change) {
@@ -2379,8 +2372,7 @@ internal sealed partial class ManagerWindow {
             }
 
             var how = new WrapPanel();
-            // One choice for how much it shows; every part can still be changed by itself below (Niduus, 2026-11-12:
-            // "Get in detail, then get in more detail").
+            // One choice for how much it shows; every part can still be changed by itself below.
             how.Children.Add(OvField("How much it shows (sets the choices below)", OvCombo(["Just the map", "Normal", "Detailed", "Everything"], -1,
                 i => { if (i >= 0) { Set(() => map.Detail(i)); } }, 160)));
             how.Children.Add(OvField("Turns with me", OvCheck("The way I face is up", map.Turn, v => Set(() => map.Turn = v))));
@@ -2439,7 +2431,7 @@ internal sealed partial class ManagerWindow {
                 },
             }));
 
-            // Everything else about its look (Niduus, 2026-11-12: "Allow for the Mini Map UI to also be customizable to any and all extent").
+            // Everything else about its look.
             var look = new WrapPanel();
             look.Children.Add(OvField("Movement", OvCheck("Glide smoothly between updates", map.Glide, v => Set(() => map.Glide = v))));
             look.Children.Add(OvField("North marker", Row(OvCheck("Show", map.ShowNorth, v => Set(() => map.ShowNorth = v)), OvColor(map.NorthColor, v => Set(() => map.NorthColor = v)))));
@@ -2521,8 +2513,7 @@ internal sealed partial class ManagerWindow {
             }));
         }
 
-        // The Quest Tracker's own choices (Niduus, 2026-11-12: "show all your quest in catagory in the UI. Story, Main and Side
-        // quests ... click the quest and it will visually draw lines of where you have to go").
+        // The Quest Tracker's own choices.
         private void QuestTrackerEditor(OverlayElement e, Action changed) {
             var list = e.Quests ??= new OverlayQuestList();
             void Set(Action change) {
@@ -2596,8 +2587,8 @@ internal sealed partial class ManagerWindow {
             // What and where.
             var what = new WrapPanel();
             if (credit) {
-                // Niduus, 2026-11-11: "It can not be repositioned or disabled or moved in anyway", then "allow customization of
-                // the Ahziael UI but not the ability to modify it's text. It stays the same no matter what".
+                // Then "allow customization of the Ahziael UI but not the ability to modify it's text. It stays the same no
+                // matter what".
                 _ovEditor.Children.Add(Sub("The Ahziael line: \"" + OverlayDesign.CreditLine(OverlayHost.Version) + "\". You can change how it " +
                     "looks (font, size, colours, background, edges, shadow), but its words never change, and it always sits in the bottom-left " +
                     "corner, in full, on top of everything: it can't be moved or turned off. The server's texts and boxes, then yours, are " +

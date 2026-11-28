@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -152,8 +152,7 @@ internal sealed class SpellCard {
 
     /// <summary>
     /// What the code does, in Imlight's words written from the spell's effects, shown in braces after the game's text only
-    /// when that text is blank or wrong, such as Abominable Weaver's "1000% Shield" for -75% (Niduus, 2026-10-22: "I only
-    /// want the {code} context if the face description is inaccurate"), or "".
+    /// when that text is blank or wrong, such as Abominable Weaver's "1000% Shield" for -75%, or "".
     /// </summary>
     internal string Corrected { get; set; } = "";
 

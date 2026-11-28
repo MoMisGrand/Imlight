@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.CoreLib.Game.Quests;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Clean fight data (Niduus, 2026-11-15: "only accurate data being drawn, documented and saved ... as accurate as humanly
-/// possible. NO EXCEPTIONS"). What really stood in each of his battles, read from the battle itself (never from his quest
-/// step's words, which named foes "1 creatures", "1 Golden Key" or "a fight for XP toward level 14"): every enemy's
-/// creature id, its real name from the game data, its health, and who fought on his side. The battle writes it each
-/// round (CombatDuelComponent.Ultimus); the director takes it when the fight ends and saves one full line per fight to
+/// Clean fight data. What really stood in each of his battles, read from the battle itself (never from his quest step's
+/// words, which named foes "1 creatures", "1 Golden Key" or "a fight for XP toward level 14"): every enemy's creature id,
+/// its real name from the game data, its health, and who fought on his side. The battle writes it each round
+/// (CombatDuelComponent.Ultimus); the director takes it when the fight ends and saves one full line per fight to
 /// logs/ultimus/fights.jsonl, the raw record later bots (the Quest Team, then the general bots) are built from.
 /// </summary>
 internal static class UltimusFights {

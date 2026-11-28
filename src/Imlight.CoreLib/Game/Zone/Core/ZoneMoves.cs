@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * ZONE MOVES
  * ========================================================================
  *
- * PURPOSE:
- * Moves of a zone's OWN objects and NPCs (the ones in its gamedata.bin), made in Blood Moon, Niduus's 3D zone viewer
- * (Niduus, 2026-11-22: "moving certain NPC's update to Ahziael in real time"). Read from
- * spiraldb-extra/Customs/ZoneMoves.json, which Blood Moon writes; the game files are never changed. The file:
+ * PURPOSE: Moves of a zone's OWN objects and NPCs (the ones in its gamedata.bin), made in Blood Moon, Niduus's 3D
+ * zone viewer. Read from spiraldb-extra/Customs/ZoneMoves.json, which Blood Moon writes; the game files are never
+ * changed. The file:
  *   { "WizardCity/WC_Hub": { "88:77892": { "X": .., "Y": .., "Z": .., "Yaw": .., "Pitch": .., "Roll": .., "Scale": .., "Name": "..", "TemplateID": 77892 } } }
  * A key is the object's place in the zone's own object list (gamedata.bin m_objectList, empty entries counted) and its
  * template id; the template must match, so a game update that reorders the list moves nothing by mistake. Yaw, Pitch

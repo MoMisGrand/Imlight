@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,12 +19,10 @@
  * HOUSE GAUNTLETS
  * ========================================================================
  *
- * PURPOSE:
- * The housing gauntlets, Skeleton Key duels and rematches placed in a house (items with a HousingSigilBehaviorTemplate,
- * Niduus, 2026-10-23: "Make sure they have Sigils and programmed as best as you can get them"). Each one gets a dungeon
- * sigil pad in front of it, the glowing sigil of the game: a player who stands on it and presses X counts down into a
- * private copy of its dungeon, with up to three others. A one-shot (m_usedDisposableDungeonTemplateID set) becomes its
- * trophy where it stands once its boss is beaten.
+ * PURPOSE: The housing gauntlets, Skeleton Key duels and rematches placed in a house (items with a
+ * HousingSigilBehaviorTemplate). Each one gets a dungeon sigil pad in front of it, the glowing sigil of the game: a
+ * player who stands on it and presses X counts down into a private copy of its dungeon, with up to three others. A
+ * one-shot (m_usedDisposableDungeonTemplateID set) becomes its trophy where it stands once its boss is beaten.
  *
  * USAGE EXAMPLE:
  * HouseGauntlets.Sync(zoneActor, house);       // a player enters the house, or an object is placed, moved or picked up
@@ -42,24 +40,22 @@
  *   (MinigameSemiCircleSigil4Actor, so a team of 4 can go), added to the running house zone with
  *   MSG_ZONEOBJECTSCHANGED (ZoneObjects.MakeRuntimeObject) and made a press-X sigil by InteractDungeonSigilComponent.
  *   Round 6 watched for a step onto the gauntlet itself, which its solid collision keeps players off, so nothing fired.
- * - Where the pad goes (round 8, Niduus, 2026-10-23: "a lot of these sigils are wrong / also lacking or even inaccurate
- *   prompt position"): no gauntlet template names a sigil object, offset or facing (all 41 HousingSigilBehavior items of
- *   Root.wad were read: render, collision, furniture info, sounds, dependent resources; the models' .col.xml files are
- *   in HousingObject*-WorldData, which is not here). The semicircle pad's circles stand 270 from its centre in an arc, so
- *   round 7, which put the centre 250 to one side of the model, left the circles beside or under it, and the prompt (over
- *   the centre) away from them; its 200 reach also missed the circles. Now the centre goes to the model's front, with
- *   the model's yaw, so the arc stands before it, and the reach is the pad's own 370. The front distance of each model
- *   is a guess by its kind (s_fronts); Housing.GauntletSigilDistance.<template id>, Housing.GauntletSigilDistanceScale,
- *   Housing.GauntletSigilAngle, Housing.GauntletSigilRadius and Housing.GauntletSigilScale correct it without a rebuild.
- *   Round 9: the centre had stood inside a small model (40 from a pedestal's middle), where the game draws the pad's
- *   countdown and its prompt, so they were hidden; it now stands Housing.GauntletSigilMargin beyond the model's front.
- *   Round 10 (Niduus, 2026-10-24, pictures of the game's own placements): the gauntlets he showed, and every Skeleton
- *   Key one-shot and rematch pedestal, take a tuned distance, a height (the deck, porch, step or platform the circles
- *   lie on) and a size (s_tuned, s_tunedModels); a smaller pad's face slots and reach shrink with it (ZoneService).
- *   Round 12 (Niduus, 2026-10-24: "Can we make a feature so I can manually adjust the sigil?"): .sigil (CommandSigil)
- *   sets a template's pad by hand in the game; GauntletSigils (gauntlet-sigils.json) keeps it and beats every default.
- *   Its global id comes from the lot, the item, its template, its placement and its front, so a moved gauntlet's pad goes
- *   and comes back, and a trophy (no sigil behavior, or named _Trophy) has none.
+ * Where the pad goes (round 8): no gauntlet template names a sigil object, offset or facing (all 41 HousingSigilBehavior
+ *   items of Root.wad were read: render, collision, furniture info, sounds, dependent resources; the models'.col.xml
+ *   files are in HousingObject*-WorldData, which is not here). The semicircle pad's circles stand 270 from its centre in
+ *   an arc, so round 7, which put the centre 250 to one side of the model, left the circles beside or under it, and the
+ *   prompt (over the centre) away from them; its 200 reach also missed the circles. Now the centre goes to the model's
+ *   front, with the model's yaw, so the arc stands before it, and the reach is the pad's own 370. The front distance of
+ *   each model is a guess by its kind (s_fronts); Housing.GauntletSigilDistance.<template id>,
+ *   Housing.GauntletSigilDistanceScale, Housing.GauntletSigilAngle, Housing.GauntletSigilRadius and
+ *   Housing.GauntletSigilScale correct it without a rebuild. Round 9: the centre had stood inside a small model (40 from
+ *   a pedestal's middle), where the game draws the pad's countdown and its prompt, so they were hidden; it now stands
+ *   Housing.GauntletSigilMargin beyond the model's front. Round 10: the gauntlets he showed, and every Skeleton Key
+ *   one-shot and rematch pedestal, take a tuned distance, a height (the deck, porch, step or platform the circles lie on)
+ *   and a size (s_tuned, s_tunedModels); a smaller pad's face slots and reach shrink with it (ZoneService). Round
+ *   12:.sigil (CommandSigil) sets a template's pad by hand in the game; GauntletSigils (gauntlet-sigils.json) keeps it
+ *   and beats every default. Its global id comes from the lot, the item, its template, its placement and its front, so a
+ *   moved gauntlet's pad goes and comes back, and a trophy (no sigil behavior, or named _Trophy) has none.
  * - The dungeon is the template's m_sigilZoneInfoList: the first zone whose m_maximumLevel is at least the level of the
  *   player who starts the countdown (19, 39, ... 999 for the tiered gauntlets); the others go into that copy. A rematch
  *   lists its _STRD zone first and the other second, both 999, so the first is used. The zones are ordinary zones with
@@ -147,8 +143,8 @@ internal static class HouseGauntlets {
     // How far the front of each gauntlet model is from where it stands (about half its depth), by the model's file name
     // (a part of it). The pad's centre goes Housing.GauntletSigilMargin (default 60) beyond it, so the centre, where the
     // game draws the "Press X" prompt and the pad's countdown, is never inside the model. Guessed from the models' kinds
-    // and the screenshots (Niduus, 2026-10-23); Housing.GauntletSigilDistance.<template id> overrides one (the whole
-    // distance from the gauntlet to the pad's centre).
+    // and the screenshots; Housing.GauntletSigilDistance.<template id> overrides one (the whole distance from the
+    // gauntlet to the pad's centre).
     private static readonly (string Model, float Front)[] s_fronts = [
         ("SP_UltraDungeon_", 110f), ("SP_Rematch", 110f), ("SP_OneShot_", 110f), ("UnreadableBook", 80f),
         ("SP_RpgBlind", 120f), ("Gauntlet26_Teleporter", 100f), ("TicketBooth", 120f), ("DoomsdayKrok", 150f),
@@ -158,10 +154,10 @@ internal static class HouseGauntlets {
     ];
     private static float s_margin => ConfigurationManager.GetValue("Housing.GauntletSigilMargin", 60f);
 
-    // The gauntlets tuned from the game's own pictures (Niduus, 2026-10-24: "Gauntlet images for sigil placements"): the
-    // whole distance from the gauntlet to the pad's centre, how high the pad stands over the gauntlet's floor (a deck,
-    // porch or step of the model), and the pad's size. Housing.GauntletSigilDistance.<id>, Housing.GauntletSigilHeight.<id>
-    // and Housing.GauntletSigilScale.<id> override them. Accursed Play (1441117) is "perfect" at v0.10.218's 180.
+    // The gauntlets tuned from the game's own pictures: the whole distance from the gauntlet to the pad's centre, how high
+    // the pad stands over the gauntlet's floor (a deck, porch or step of the model), and the pad's size.
+    // Housing.GauntletSigilDistance.<id>, Housing.GauntletSigilHeight.<id> and Housing.GauntletSigilScale.<id> override
+    // them. Accursed Play (1441117) is "perfect" at v0.10.218's 180.
     private static readonly Dictionary<uint, (float Distance, float Height, float Scale, float Turn)> s_tuned = new() {
         [1441117] = (180f, 0f, 1f, 0f),    // HOUSE_SP_TheaterGauntlet, Accursed Play: kept as it was
         [1392811] = (200f, 25f, 1f, 0f),   // CL_ExplorersGauntlet, ship wheel: wide arc on the deck at the foot of the stairs
@@ -169,17 +165,15 @@ internal static class HouseGauntlets {
         [1381017] = (60f, 0f, 1f, 0f),     // VA_Gauntlet_Clock, Great Clock: arc against the door, outer circles past the corners
         [664085] = (100f, 0f, 0.6f, 0f),   // MS_Pagoda_Gauntlet: small circles at the base, almost touching it
         [1217443] = (210f, 30f, 1f, 0f),   // PA_SpiralCupGauntlet: the place was close; raised to the fountain's step
-        // GH_WinterbaneHallGauntlet: on the porch deck before the door, bowing outward. Round 12 (Niduus, 2026-10-24, the
-        // picture of the arc on the grass to the hall's left): this model's front is a quarter turn from its yaw, so the
-        // pad turns -90 degrees round the hall, and comes nearer (280 along the side had been past the side wall).
+        // GH_WinterbaneHallGauntlet: on the porch deck before the door, bowing outward. Round 12: this model's front is a
+        // quarter turn from its yaw, so the pad turns -90 degrees round the hall, and comes nearer (280 along the side
+        // had been past the side wall).
         [701493] = (200f, 40f, 1f, -90f),
-        // Niduus, 2026-10-24, "Battle of the Bands with Tanglewood Terror":
         [1217598] = (30f, 15f, 0.8f, 0f),  // DD_DS01_Gauntlet, Battle of the Bands: on the hexagonal brick base before the goblet
         [1346015] = (40f, 8f, 1f, 0f),     // DD_PA01_Fountain, Tanglewood Terror: on the round white platform before the fountain
     };
 
-    // The Skeleton Key one-shots and the rematches (Niduus, 2026-10-24, the Rattlebones Exalted Duel picture: the pedestal
-    // stands at the back of a tiled platform and the circles lie flat on it before the pedestal, close to it): by model.
+    // The Skeleton Key one-shots and the rematches: by model.
     private static readonly (string Model, float Distance, float Height, float Scale)[] s_tunedModels = [
         ("SP_UltraDungeon_", 40f, 8f, 0.6f), ("SP_Rematch", 40f, 8f, 0.6f), ("SP_OneShot_", 40f, 8f, 0.6f),
     ];
@@ -314,11 +308,11 @@ internal static class HouseGauntlets {
     internal static int CountIn(HouseState house) => house is null ? 0 : PadsOf(house).Count;
 
     // Where the pad of a gauntlet stands. The pad is the semicircle sigil of the towers (107081, MinigameSemiCircleSigil4Actor):
-    // its four circles stand 270 from its centre, at 126 to 236 degrees of its sigil (ZoneService.TryGetSigilFaceSlot),
-    // which is (-cos yaw, sin yaw) from the centre for a pad of that yaw. A gauntlet model faces that same way (round 7
-    // put the centre along (-sin yaw, -cos yaw), and the circles showed beside the clock tower, Niduus, 2026-10-23), so
-    // the pad takes the gauntlet's yaw and its centre goes to the model's front: the circles stand before the model, and
-    // the game's "Press X" shows over the centre, at the model's door, as at a tower.
+    // its four circles stand 270 from its centre, at 126 to 236 degrees of its sigil (ZoneService.TryGetSigilFaceSlot), which is
+    // (-cos yaw, sin yaw) from the centre for a pad of that yaw. A gauntlet model faces that same way (round 7 put the centre
+    // along (-sin yaw, -cos yaw), and the circles showed beside the clock tower), so the pad takes the gauntlet's yaw and its
+    // centre goes to the model's front: the circles stand before the model, and the game's "Press X" shows over the centre, at
+    // the model's door, as at a tower.
     private static ZoneObjects.ZoneObject PadOf(HouseGauntlet gauntlet, string zoneName) {
         var place = PlaceOf(gauntlet);
         var scale = place.Scale;

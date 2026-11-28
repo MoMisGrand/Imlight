@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -49,7 +49,7 @@ internal static class BotSocialChecks {
         new("You're not allowed to hatch!", true, false, BotSocial.RULES, ["never hatch", "don't do that"], s_fillers),
         new("wanna hatch pets?", true, false, BotSocial.GROUP, ["solo", "Kind of you", "sorry", "Sorry"], s_fillers),
         new("can I join your battle?", true, true, BotSocial.GROUP, ["jump in", "come help", "Join in"], s_fillers),
-        // Niduus, 2026-11-14: conversations. Short follow-ups take the last topic; a full new question starts a new one.
+        // Conversations. Short follow-ups take the last topic; a full new question starts a new one.
         new("What about ice?", true, false, BotSocial.LIKE, ["ice", "Ice"], ["Not sure"], Before: "What's your favorite school?"),
         new("why?", true, false, BotSocial.LIKE, ["really happened"], ["Not sure"], Before: "What's your least favorite school?"),
         new("What's your favorite school?", true, false, BotSocial.LIKE, ["Balance", "haven't seen enough"], ["gold"], Before: "How much gold do you have?"),
@@ -150,7 +150,7 @@ internal static class BotSocialChecks {
                 }
             }
 
-            // Step words read as a sentence after "I'm" (Niduus, 2026-11-14: "I'm Go to Krokotopia,Throne Room of Fire").
+            // Step words read as a sentence after "I'm".
             foreach (var (raw, want) in new[] {
                          ("Go to Krokotopia,Throne Room of Fire (\"Into the Map Room\")", "heading to Throne Room of Fire in Krokotopia"),
                          ("Defeat 1 creatures", "defeating a creature"),

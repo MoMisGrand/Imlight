@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -61,7 +61,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly Border _dot = new() { Width = 9, Height = 9, CornerRadius = new CornerRadius(5), Background = MUTED, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _statusText = new() { Text = "Checking…", Foreground = MUTED, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
     private readonly Border _statusBadge;
-    // At most a few lines: a copied log shown here in full once covered the whole window (Niduus, 2026-10-20).
+    // At most a few lines: a copied log shown here in full once covered the whole window.
     private readonly TextBlock _message = new() { TextWrapping = TextWrapping.Wrap, MaxLines = 4, TextTrimming = TextTrimming.CharacterEllipsis };
     // Shows what a background update is doing on the button itself (downloading 40%, building...).
     private readonly Button _updateButton = Primary("Update Ahziael");
@@ -77,8 +77,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly SelectableTextBlock _friendAddress = new() { Text = "Finding your address…", FontSize = 16, FontWeight = FontWeight.SemiBold };
     private readonly TextBlock _friendResult = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false };
     private string? _publicIp;
-    // Addresses and ports stay hidden until shown, and hidden again each time the app opens (Niduus, 2026-10-23:
-    // "have IP and port hidden unless revealed").
+    // Addresses and ports stay hidden until shown, and hidden again each time the app opens.
     private bool _showFriendAddress;
     private readonly Button _friendAddressToggle = Plain("Show");
     private List<string> _friendResultLines = [];
@@ -93,7 +92,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly ToggleSwitch _randomizer = new() { OnContent = "On", OffContent = "Off" };
     private readonly CheckBox _hideDebug = new() { Content = "Hide debug lines", IsChecked = true };
     private readonly CheckBox _hideWarnings = new() { Content = "Hide warnings" };
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's; the logs had no search at all.
+    // every search with filters like the Gear tab's; the logs had no search at all.
     private readonly TextBox _logSearch = new() { Watermark = "Search the server log, such as error, a wizard's name or a zone" };
     private readonly ComboBox _logLevel = FilterCombo([ANY_FILTER, "Errors", "Warnings", "Warnings and errors", "Information", "Debug"], 180);
     private readonly CheckBox _logRepeated = new() { Content = "Only lines that repeated" };
@@ -232,7 +231,7 @@ internal sealed partial class ManagerWindow : Window {
 
     // Settings.
     private readonly TextBox _settingSearch = new() { Watermark = "Search settings by name, what they do or their value" };
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's.
+    // every search with filters like the Gear tab's.
     private static readonly string[] s_settingKinds = [ANY_FILTER, "On/off switches", "Switches that are on", "Switches that are off", "Numbers", "Words", "Empty"];
     private readonly ComboBox _settingSection = FilterCombo([ANY_FILTER], 180);
     private readonly ComboBox _settingKind = FilterCombo(s_settingKinds, 180);
@@ -245,8 +244,8 @@ internal sealed partial class ManagerWindow : Window {
     private const string PET_CASTING = "PetCasting";
     private readonly TextBox _petCastSearch = new() { Watermark = "Search May Cast cards, such as Aura, Ward, trap, Fire or Tower Shield" };
     private readonly StackPanel _petCastRows = new();
-    // The four May Cast chances show as one table: the normal (PvE) chance and the Deckathalon chance side by side
-    // (Niduus, 2026-10-25: "shows in the same sequence the PvE | Deckathalon %'s next to one another").
+    // The four May Cast chances show as one table: the normal (PvE) chance and the Deckathalon chance side by
+    // side.
     private const string PET_CHANCES = "Chances";
     private const string PET_DECKATHALON = "Deckathalon";
     // Each May Cast's own Deckathalon chances; shown next to its [PetCasting] row, not as a section of their own.
@@ -262,7 +261,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly ComboBox _newLevel = new() { Width = 180 };
     private readonly StackPanel _accountRows = new() { Spacing = 6 };
     private readonly TextBlock _accountsNote = Sub("");
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's.
+    // every search with filters like the Gear tab's.
     private readonly TextBox _accountSearch = new() { Watermark = "Search accounts by username or account ID" };
     private readonly ComboBox _accountLevel = FilterCombo(new[] { ANY_FILTER }.Concat(PlayerAccounts.AUTH_LEVELS.Select(LevelName)), 170);
     private readonly ComboBox _accountLocked = FilterCombo([ANY_FILTER, "Can log in", "Locked"], 130);
@@ -277,7 +276,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly TextBox _lookupSearch = new() { Watermark = "Search by name, ID or what it does, such as gold, Fire Cat or 1317127" };
     private readonly ComboBox _lookupKind = new() { ItemsSource = Lookup.KINDS, SelectedIndex = 0, Width = 150 };
     private readonly TextBlock _lookupCount = Sub("");
-    // The Lookup tab's filters (Niduus, 2026-10-25: "have all searches be in detail like the gear search").
+    // The Lookup tab's filters.
     private readonly ComboBox _lookupSchool = FilterCombo([ANY_FILTER], 130);
     private readonly NumericUpDown _lookupLevelMin = FilterNumber(10);
     private readonly NumericUpDown _lookupLevelMax = FilterNumber(10);
@@ -288,7 +287,7 @@ internal sealed partial class ManagerWindow : Window {
     private readonly ComboBox _lookupSort = FilterCombo(Lookup.SORTS, 160);
     private readonly CheckBox _lookupHasCommand = new() { Content = "Only ones with a command" };
     private readonly CheckBox _lookupFavoritesOnly = FavoritesOnlyTick();
-    // Teleport areas (Niduus, 2026-10-26: "add teleport area list to manager in look up").
+    // Teleport areas.
     private readonly ComboBox _lookupWorld = FilterCombo([ANY_FILTER], 150);
     private readonly ComboBox _lookupArea = FilterCombo([ANY_FILTER], 160);
     private readonly ComboBox _lookupAccess = FilterCombo([ANY_FILTER], 140);
@@ -311,9 +310,9 @@ internal sealed partial class ManagerWindow : Window {
     internal ManagerWindow(ServerManager manager) {
         _manager = manager;
         s_shown = this;
-        // The saved overlay (design, grid and add-ons) is read before any page is built (Niduus, 2026-11-15: "Overlay UI
-        // doesn't automatically draw from saves or turn on after an update"). The Overlay page used to be built first, with an
-        // empty design: it showed nothing on, and the first change made there saved that empty design over the real one.
+        // The saved overlay (design, grid and add-ons) is read before any page is built. The Overlay page used to be built
+        // first, with an empty design: it showed nothing on, and the first change made there saved that empty design over the
+        // real one.
         OverlayHost.LoadOnly(manager.InstallFolder);
         _gameFiles = new GameFiles(manager.InstallFolder);
         Title = Edition.NAME;
@@ -390,8 +389,7 @@ internal sealed partial class ManagerWindow : Window {
 
         var tabs = new List<TabItem> {
 #if HELLHOUND
-            // Hellhound holds only the bots' pages (Niduus, 2026-11-22: "ALL BOT RELATED CONTENT GOES TO HELLHOUND"), with its
-            // own Watch and Hellhound pages (ManagerWindow.Hellhound.cs).
+            // Hellhound holds only the bots' pages, with its own Watch and Hellhound pages (ManagerWindow.Hellhound.cs).
             Tab(WATCH_TAB, WatchTab),
             Tab(HELLHOUND_TAB, HellhoundTab),
 #else
@@ -467,9 +465,8 @@ internal sealed partial class ManagerWindow : Window {
         var nav = Navigation(tabs);
         AddHandler(KeyDownEvent, OnShortcutKey, Avalonia.Interactivity.RoutingStrategies.Tunnel);
 
-        // The header (ManagerWindow.Glass.cs): the app's name with "Created by Niduus" in one panel (Niduus, 2026-10-26:
-        // "Keep name and created by in the same visual section"), the update panel in the middle, the server's state on
-        // the right as a badge.
+        // The header (ManagerWindow.Glass.cs): the app's name with "Created by Niduus" in one panel, the update panel in
+        // the middle, the server's state on the right as a badge.
         _statusBadge = ManagerTheme.Badge(_dot, _statusText);
         ToolTip.SetTip(_statusBadge, "The server on this computer. Start and stop it on the Server tab, or on Home.");
         ManagerTheme.PaintBadge(_statusBadge, _statusText, MUTED);
@@ -491,8 +488,8 @@ internal sealed partial class ManagerWindow : Window {
         _saveBar.BorderBrush = LINE;
         _saveBar.BorderThickness = new Thickness(0, 1, 0, 0);
 
-        // Every page and tab in a side bar on the left (Niduus, 2026-11-09, mockup "Navigation 1"), with Back, Forward and
-        // where you are over the tab, over the drifting colours behind everything.
+        // Every page and tab in a side bar on the left, with Back, Forward and where you are over the tab, over the
+        // drifting colours behind everything.
         var body = SideBarLayout(nav);
 
         Content = new Panel {
@@ -503,7 +500,7 @@ internal sealed partial class ManagerWindow : Window {
                         WithDock(header, Dock.Top),
                         WithDock(RemoteBanner() ?? new Panel(), Dock.Top),
 #if HELLHOUND
-                        // "If a issue occures, it will announce it in Ahziael" (Niduus, 2026-11-12): the Quest Team's banner.
+                        // "If a issue occures, it will announce it in Ahziael": the Quest Team's banner.
                         WithDock(QuestTeamBanner(), Dock.Top),
 #endif
                         WithDock(UltimusBanner(), Dock.Top),
@@ -804,7 +801,7 @@ internal sealed partial class ManagerWindow : Window {
 
         var custom = new TabItem { Content = _customCommands, FontSize = 15 };
         var imlight = new TabItem { Content = _imlightCommands, FontSize = 15 };
-        // Niduus, 2026-10-25: every search with filters like the Gear tab's.
+        // every search with filters like the Gear tab's.
         var who = FilterCombo(new[] { ANY_FILTER }.Concat(Lookup.COMMANDS.Select(c => c.Who).Distinct()), 220);
         var needs = FilterCombo([ANY_FILTER, "Nothing after it", "Something after it (a name, number or time)", "Clicking a player first"], 230);
         var sort = FilterCombo(["The usual order", "Name (A to Z)", "Command (A to Z)"], 170);
@@ -896,7 +893,7 @@ internal sealed partial class ManagerWindow : Window {
             SearchTick(_lookupHasCommand),
             SearchTick(_lookupFavoritesOnly));
 
-        // The whole width, as the Database's other tabs (Niduus, 2026-10-28: "use up some more of the loose space").
+        // The whole width, as the Database's other tabs.
         return new DockPanel {
             Margin = new Thickness(18, 10, 18, 14),
             Children = {
@@ -989,8 +986,8 @@ internal sealed partial class ManagerWindow : Window {
             ServerSourceCard());
     }
 
-    // The Game Rules page (Niduus, 2026-10-30: "make it less confusing and more organized"): the cards that change how
-    // the game plays, which all sat on the Server tab, a tab for each kind.
+    // The Game Rules page: the cards that change how the game plays, which all sat on the Server tab, a tab for each
+    // kind.
     private Control GameModesTab() => Page(RulesWaitNote(), _modesCard, _trainersCard);
 
     private Control BattlesTab() => Page(RulesWaitNote(), _battleCard, TamedDropsCard(), PlantGrowthCard());
@@ -1371,8 +1368,7 @@ internal sealed partial class ManagerWindow : Window {
         WhenFiltersChange(RefreshLog, _logSearch, _logLevel, _logRepeated);
         WhenFiltersChange(RefreshClientLog, _clientLogSearch);
 
-        // Both logs start folded shut (Niduus, 2026-10-26: "Have server and client logs innate hidden unless revealed"):
-        // click a log's title to show it.
+        // Both logs start folded shut: click a log's title to show it.
         return Page(
             AhziaelLogsCard(),
             CrashLogsCard(),
@@ -1459,8 +1455,8 @@ internal sealed partial class ManagerWindow : Window {
     private readonly CheckBox _announceChat = new() { Content = "Chat line", IsChecked = true };
 
     /// <summary>
-    /// Tells everyone playing on the server something (Niduus, 2026-10-23: "add a announcement to the manager so I can
-    /// announce something to the whole server"): the game's message box in the middle of the screen, a chat line, or both.
+    /// Tells everyone playing on the server something: the game's message box in the middle of the screen, a chat line, or
+    /// both.
     /// </summary>
     private Control AnnouncementCard() {
         async Task SendAsync() {
@@ -2055,7 +2051,7 @@ internal sealed partial class ManagerWindow : Window {
     private Control LookupRow(LookupEntry entry) {
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
         if (entry.Kind == "Bundle" && entry.Typed is not null) {
-            // Runs .bundle for the wizard playing on this PC (Niduus, 2026-10-21: bundles picked in the app).
+            // Runs.bundle for the wizard playing on this PC.
             buttons.Children.Add(Action(Plain("Send to my gifts"), () => {
                 _manager.SendCommand(entry.Typed);
                 Say($"Sent {entry.Name} to your gifts. Click the gift button in the game to claim it.");
@@ -2123,8 +2119,8 @@ internal sealed partial class ManagerWindow : Window {
     }
 
     /// <summary>
-    /// The logs folder (Niduus, 2026-11-09): Ahziael's errors and the server's crash reports in one place, and one zip
-    /// with everything a tester sends in.
+    /// The logs folder: Ahziael's errors and the server's crash reports in one place, and one zip with everything a
+    /// tester sends in.
     /// </summary>
     private Control CrashLogsCard() => Fold("info", "Server", "Crash and error logs",
         "Ahziael and the server write every crash and error here by themselves.",
@@ -2236,7 +2232,7 @@ internal sealed partial class ManagerWindow : Window {
 
     /// <summary>
     /// Whether the server was built by a different Ahziael than this one, with nothing waiting to fix it: an update that
-    /// got mixed up with another (Niduus, 2026-11-13) or stopped halfway. Building it again with this version repairs it.
+    /// got mixed up with another or stopped halfway. Building it again with this version repairs it.
     /// </summary>
     private bool ServerIsOtherVersion() {
         var folder = _manager.InstallFolder;
@@ -2328,7 +2324,7 @@ internal sealed partial class ManagerWindow : Window {
             var progress = new Progress<int>(percent => _updateButton.Content = percent >= 0 ? $"Downloading {percent}%" : "Downloading...");
             (Version Version, string Path)? download;
             // One update at a time: the download holds the lock, then the hidden build takes it over. A release that
-            // comes out meanwhile waits until this one is in (Niduus, 2026-11-13).
+            // comes out meanwhile waits until this one is in.
             using (var updateLock = UpdateLock.TryTake(_manager.InstallFolder, "Downloading an update")) {
                 if (updateLock is null) {
                     Say("Another Ahziael update is still being put together on this PC, so this one waits. Click Update Ahziael " +
@@ -2467,7 +2463,7 @@ internal sealed partial class ManagerWindow : Window {
         await process.WaitForExitAsync();
         if (process.ExitCode == 3) {
             // Another setup (usually the last update still installing, which makes a backup first) has the log open: not a
-            // failed build (Niduus, 2026-11-12: "0.10.814 could not be built" with an empty setup-log.txt).
+            // failed build.
             Say($"{name} waits: another update is still installing. Click Update Ahziael at the top in a few minutes to build it.");
 
             return;
@@ -2479,7 +2475,7 @@ internal sealed partial class ManagerWindow : Window {
             return;
         }
 
-        // The build in the Pending folder must be the one just made, never another update's (Niduus, 2026-11-13).
+        // The build in the Pending folder must be the one just made, never another update's.
         var expected = version ?? SelfUpdate.CurrentVersion;
         var pendingServer = Path.Combine(_manager.InstallFolder, "Pending", "Server");
         if (Directory.Exists(pendingServer) && SetupSteps.BuiltBy(pendingServer) is { } built && built != expected) {
@@ -2565,7 +2561,7 @@ internal sealed partial class ManagerWindow : Window {
     // ---------------------------------------------------------------------
 
     private void LoadSettings() {
-        // Each May Cast card's key gets what the card does, so it can be searched by kind (Niduus: typing Aura shows every aura).
+        // Each May Cast card's key gets what the card does, so it can be searched by kind.
         var read = _manager.ReadSettings();
         _petTowerSettings.Clear();
         foreach (var tower in read.Where(group => group.Section == PET_CASTING_DECKATHALON).SelectMany(group => group.Settings)) {
@@ -2970,7 +2966,7 @@ internal sealed partial class ManagerWindow : Window {
             }
         };
 
-        // Niduus, 2026-10-26: menu chat only, text chat (only words on the game's list), or open chat (the default).
+        // Menu chat only, text chat (only words on the game's list), or open chat (the default).
         var chat = new ComboBox { ItemsSource = PlayerAccounts.CHAT_MODES.Select(ChatModeName).ToList(), Width = 130 };
         ToolTip.SetTip(chat, "Menu chat: only the chat menu, no typing.\nText chat: typing, but any yellow or red word turns the message into \"...\".\n" +
             "Open chat: typing; red words turn the message into \"...\" unless Enforce chat whitelist is off.");
@@ -3022,7 +3018,7 @@ internal sealed partial class ManagerWindow : Window {
             Foreground = account.IsLocked ? BAD : MUTED, TextWrapping = TextWrapping.Wrap,
         };
 
-        // Each account's id, the number the server knows it by (Niduus, 2026-10-23: "give them ID's as well").
+        // Each account's id, the number the server knows it by.
         var copyId = Action(Plain("Copy ID"), () => CopyAsync(account.AccountId));
         copyId.Padding = new Thickness(6, 1);
         copyId.FontSize = 11;
@@ -3305,8 +3301,7 @@ internal sealed partial class ManagerWindow : Window {
 
     /// <summary>
     /// A tab inside one of the menu's pages: its icon and name along the top, and its one line on what it is for, small,
-    /// over the tab (Niduus, 2026-10-26, mockup L: no big title block over each tab, so the tab has the room; 2026-10-30:
-    /// "make it less confusing", so the line shows without pointing at the tab).
+    /// over the tab.
     /// </summary>
     private static TabItem Tab(string header, Func<Control> build) {
         Control content;
@@ -3342,9 +3337,7 @@ internal sealed partial class ManagerWindow : Window {
         return tab;
     }
 
-    // Tabs made for testing Imlight itself while it is built (Niduus, 2026-11-19: "Reports of people using my tools built in,
-    // this is confusing people. Either add a disclaimer or remove tools we no longer use"). They say so at the top.
-    // Niduus, 2026-11-19: "Quest Testing, Boss Test, Shop research - remove them": those are out of the app.
+    // Tabs made for testing Imlight itself while it is built. They say so at the top. Those are out of the app.
     private static readonly HashSet<string> s_testingTools = [QUEST_TEAM_ISSUES_TAB, ULTIMUS_ISSUES_TAB];
 
     private static Control TestingToolNote() => new Border {
@@ -3358,7 +3351,7 @@ internal sealed partial class ManagerWindow : Window {
         },
     };
 
-    // Niduus, 2026-11-19: "lots of empty space": on a wide window the cards go in two columns (CardColumns), from the left.
+    // On a wide window the cards go in two columns (CardColumns), from the left.
     private static Control Page(params Control[] cards) {
         var stack = new CardColumns {
             Margin = new Thickness(24, 12, 24, 24), MaxWidth = ManagerTheme.TWO_COLUMN_MAX_WIDTH,

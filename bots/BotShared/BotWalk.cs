@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,10 +23,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// How a server-played wizard (the Quest Team and Ultimus) walks (Niduus, 2026-11-13: "don't seem to be using their full
-/// movement speed. IF they are, it's a choppy rendition instead of a smooth one"): at a player's running pace, a small
-/// step ten times a second as a player's game sends its moves, the step measured by the time that really passed, and a
-/// corner of the route taken without stopping on it.
+/// How a server-played wizard (the Quest Team and Ultimus) walks: at a player's running pace, a small step ten times a
+/// second as a player's game sends its moves, the step measured by the time that really passed, and a corner of the
+/// route taken without stopping on it.
 /// </summary>
 internal static class BotWalk {
 
@@ -64,7 +63,7 @@ internal static class BotWalk {
             stride = 0;
         }
 
-        // Facing where it walks: a wizard with yaw w faces (-sin w, -cos w) (Niduus, 2026-11-12: they were "shuffling sideways").
+        // Facing where it walks: a wizard with yaw w faces (-sin w, -cos w).
         var (dx, dy) = Far(startX, startY, x, y) > 1 ? (x - startX, y - startY) : (face.X - x, face.Y - y);
         var yaw = MathF.Atan2(-dx, -dy);
         if (yaw < 0) {

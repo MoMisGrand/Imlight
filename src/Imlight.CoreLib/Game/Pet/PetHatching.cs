@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * PET HATCHING
  * ========================================================================
  *
- * PURPOSE:
- * Breeds two pets into an egg: the species of one parent, talents and derby talents from both
- * parents' genes, maximum stats near the parents' average. Nothing here saves or sends; PetService
- * adds the egg to the backpack, starts its timer and tells the game (Niduus, 2026-10-20).
+ * PURPOSE: Breeds two pets into an egg: the species of one parent, talents and derby talents from
+ * both parents' genes, maximum stats near the parents' average. Nothing here saves or sends;
+ * PetService adds the egg to the backpack, starts its timer and tells the game.
  *
  * USAGE EXAMPLE:
  * var egg = PetHatching.MakeEgg(wizard.CharId, PetHatching.Snapshot(petA, id), PetHatching.Snapshot(petB, id), Random.Shared, out var seconds, out var problem);
@@ -304,10 +303,10 @@ internal static class PetHatching {
         behavior.m_maxStats = AverageStats(template, a, b, random);
 
         // The egg's own maximum, which the hatched pet keeps; before 2026-10-22 hatching replaced it with 260 for every
-        // stat (Niduus, 2026-10-22).
+        // stat.
         PetProgress.RememberOwnMaxStats(egg, behavior.m_maxStats);
 
-        // A new pet gets a name of its own; with none, every pet showed the first name in the tables (Niduus, 2026-10-20).
+        // A new pet gets a name of its own; with none, every pet showed the first name in the tables.
         PetFactory.TrySetPetName(egg, WizardNameBank.RandomPetName(random));
 
         // The species parent's colors are colors that kind can have.
@@ -331,7 +330,7 @@ internal static class PetHatching {
     internal const int KIOSK_SHOWN_TALENTS = 10;
 
     /// <summary>
-    /// The most talents a pet shows revealed (Niduus, 2026-11-21: "only 5 talents can be revealed at a time").
+    /// The most talents a pet shows revealed.
     /// </summary>
     internal const int MOST_REVEALED = 5;
 
@@ -346,8 +345,7 @@ internal static class PetHatching {
     /// <summary>
     /// The talents another player's kiosk pet shows in the hatch window: its revealed talents, then random common
     /// selfish talents in the slots that would be blank, the same ones every time for the same pet. Hatching with the
-    /// pet uses these too, so what a player sees is what the egg can get (Niduus, 2026-11-21: "the blanks on the right
-    /// should be just random selfish common talents").
+    /// pet uses these too, so what a player sees is what the egg can get.
     /// </summary>
     internal static List<uint> KioskShownTalents(PetParent parent) {
         var shown = new List<uint>(KIOSK_SHOWN_TALENTS);
@@ -510,7 +508,7 @@ internal static class PetHatching {
                 ? (int) Math.Round(values.Average()) + random.Next(-STAT_SPREAD, STAT_SPREAD + 1)
                 : OwnMaxStat(template, name);
 
-            // Never above the server's maximum: only selfish talents raise that (Niduus, 2026-10-20).
+            // Never above the server's maximum: only selfish talents raise that.
             stats.Add(new PetStat { m_name = name, m_statID = StringHash.Compute(name), m_value = Math.Clamp(value, 1, Math.Max(1, most)) });
         }
 

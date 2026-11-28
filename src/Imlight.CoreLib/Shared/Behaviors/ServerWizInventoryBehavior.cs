@@ -61,7 +61,7 @@ public class ServerWizInventoryBehavior : IClientBehaviorProvider<ClientWizInven
 
     /// <summary>
     /// The Expand Backpack Elixirs used, also for saves from before <see cref="ElixirsUsed"/>, when one elixir gave
-    /// 10 slots (Niduus, 2026-11-04: "backpack elixir is giving +10 when it should be +50").
+    /// 10 slots.
     /// </summary>
     [JsonIgnore] public int ElixirsCounted
         => ElixirsUsed > 0 ? ElixirsUsed : (Math.Max(0, ExtraSlots) + BackpackElixirs.OldAmount - 1) / BackpackElixirs.OldAmount;
@@ -74,7 +74,7 @@ public class ServerWizInventoryBehavior : IClientBehaviorProvider<ClientWizInven
         => BackpackElixirs.SlotsFor(ElixirsCounted, BaseLimit);
 
     /// <summary>
-    /// The smallest backpack any wizard has (Niduus, 2026-10-26: "Universal backpack MINIMUM is 80"). A lower
+    /// The smallest backpack any wizard has. A lower
     /// [Character] MaxInventoryItems or .backpack size gives this.
     /// </summary>
     public const int MinimumLimit = s_maxItemsAllowedDefault;
@@ -141,8 +141,8 @@ public class ServerWizInventoryBehavior : IClientBehaviorProvider<ClientWizInven
     }
 
     /// <summary>
-    /// Puts an item the wizard already owns back in the backpack, such as one taken off or one whose move failed.
-    /// The limit is not checked: it was the wizard's before, and refusing it here would lose it (Niduus, 2026-10-28).
+    /// Puts an item the wizard already owns back in the backpack, such as one taken off or one whose move failed. The
+    /// limit is not checked: it was the wizard's before, and refusing it here would lose it.
     /// </summary>
     /// <param name="item">The item to put back.</param>
     /// <returns>False only when the backpack already holds it.</returns>
@@ -198,8 +198,7 @@ public class ServerWizInventoryBehavior : IClientBehaviorProvider<ClientWizInven
 
     /// <summary>
     /// An item the game cannot make (no such template, or a bundle, which is only ever claimed, never held) makes it
-    /// drop the whole backpack and the connection at login (Niduus, 2026-10-21: "can't load my character"). Such items
-    /// are left out of what the game is sent.
+    /// drop the whole backpack and the connection at login. Such items are left out of what the game is sent.
     /// </summary>
     private static bool CanSendToGame(WizClientObjectItem item) => CanSendToGame(item, report: true);
 

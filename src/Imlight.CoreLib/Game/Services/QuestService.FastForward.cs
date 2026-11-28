@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,14 +39,12 @@ using System.Text;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// Fast Forward (Niduus, 2026-10-29: "if I want to be level 10, it does all the main quests for me to get to level 10. If
-/// I want to complete wizard city, it will complete all wizard city quests for me (Choice of Side or main) with rewards
-/// ... I don't want to bunker up XP"). The Manager's Fast Forward tab writes a plan, fast-forward/&lt;wizard id&gt;.txt
-/// beside the server, and sends '.quest fastforward'. The quests of the plan are finished here in order, the way a
-/// player would finish them: every step's and the quest's own results run (progress flags, spells, badges) and each
-/// quest gives its own rewards, so the XP is only what those quests give. A level target stops before the first quest
-/// once the wizard would have that level. Nothing is shown for each quest (no dialogs, no loot windows); a summary is
-/// said in chat at the end and written to fast-forward/&lt;wizard id&gt;-result.txt for the Manager.
+/// Fast Forward. The Manager's Fast Forward tab writes a plan, fast-forward/&lt;wizard id&gt;.txt beside the server, and
+/// sends '.quest fastforward'. The quests of the plan are finished here in order, the way a player would finish them:
+/// every step's and the quest's own results run (progress flags, spells, badges) and each quest gives its own rewards, so
+/// the XP is only what those quests give. A level target stops before the first quest once the wizard would have that
+/// level. Nothing is shown for each quest (no dialogs, no loot windows); a summary is said in chat at the end and written
+/// to fast-forward/&lt;wizard id&gt;-result.txt for the Manager.
 /// </summary>
 internal partial class QuestService {
 

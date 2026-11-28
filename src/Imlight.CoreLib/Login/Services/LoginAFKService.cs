@@ -91,7 +91,7 @@ internal class LoginAFKService : MessageService {
 
     // The game's own MSG_NOT_AFK, sent here at character select: by the Idle button of the Options book (which then
     // repeats it every 5 minutes) or by the patcher while it downloads. It only counts as activity; it no longer opens
-    // the promo code window (Niduus, 2026-10-24: "Completely remove Promo Code UI usage on the server").
+    // the promo code window.
     [MessageHandler(typeof(GAME_5_PROTOCOL.MSG_NOT_AFK))]
     private void ReceiveNotAfk(GAME_5_PROTOCOL.MSG_NOT_AFK message) {
         _lastReceivedSeconds = DateTimeOffset.UtcNow.ToUnixTimeSeconds();

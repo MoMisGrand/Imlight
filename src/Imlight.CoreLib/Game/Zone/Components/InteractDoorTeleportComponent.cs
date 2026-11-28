@@ -185,8 +185,8 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
             return;
         }
 
-        // The teleporter's trigger in the game's zone files says which quest opens it (Niduus 2026-10-27: "when
-        // teleport access is given via quests"); walking into a teleport volume already checks this.
+        // The teleporter's trigger in the game's zone files says which quest opens it; walking into a teleport
+        // volume already checks this.
         if (!TriggerAllows(playerActor, playerCharacter, playerObject)) {
             Logger.Debug("Zone {0}: teleporter {1} refused {2}: its quest requirements are not met.",
                 Logger.Args(Entity.Zone?.ZonePath, (Entity.Template as GameObjectTemplate)?.m_objectName, playerCharacter?.CharId));

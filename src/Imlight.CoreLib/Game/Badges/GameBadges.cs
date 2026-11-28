@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,14 +22,12 @@
  * PURPOSE:
  * The game's own badge templates (Root.wad Badges/*.xml, BadgeTemplate), merged over SpiralDB's badge list.
  *
- * NOTE:
- * SpiralDB had 2,074 of the game's 2,308 badges (Niduus, 2026-11-13: "I think we are missing a FUCK ton of badges";
- * the badge book said 1511/1524 and showed two 0/0 PvP groups). The 234 it lacked (124 Ahmarra, 33 PvP ranks, 24 pet,
- * 22 event and more) now come from the game, and the game's own values win for the badges both have: 13 Battlegrounds
- * badges SpiralDB called normal are extra credit in the game (the 13 of 1511/1524), 7 Quartermaster badges are in
- * another group, and SpiralDB had no adjectives (so no kill counters), no requirements and no reward loot tables.
- * SpiralDB's English names and descriptions are kept; a badge it lacks gets its English text from the game's locale.
- * The game reads its own copy of these templates, so whatever this game version has is what the client shows.
+ * NOTE: SpiralDB had 2,074 of the game's 2,308 badges. The 234 it lacked (124 Ahmarra, 33 PvP ranks, 24 pet, 22 event
+ * and more) now come from the game, and the game's own values win for the badges both have: 13 Battlegrounds badges
+ * SpiralDB called normal are extra credit in the game (the 13 of 1511/1524), 7 Quartermaster badges are in another
+ * group, and SpiralDB had no adjectives (so no kill counters), no requirements and no reward loot tables. SpiralDB's
+ * English names and descriptions are kept; a badge it lacks gets its English text from the game's locale. The game
+ * reads its own copy of these templates, so whatever this game version has is what the client shows.
  */
 
 using System;

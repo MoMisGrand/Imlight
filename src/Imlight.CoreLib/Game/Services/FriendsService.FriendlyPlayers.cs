@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -41,11 +41,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// The game's Friendly Players window (its own list, not the friends list). Niduus, 2026-11-21: "mark all bots as
-/// friendly players, this way they show up in this listing". The window asks with MSG_REQUESTFRIENDLYPLAYERS and is
-/// answered with the same message holding a FriendlyPlayerInfoList, the way the Recent tab is answered. Every bot wizard
-/// that is on (OnlineList.IsBotWizard: Ultimus, the TCO7, True Form, the Quest Team and the Kitharas Family) is listed with
-/// its level, school and where it is. Nothing is saved and the friends list is not touched.
+/// The game's Friendly Players window (its own list, not the friends list). The window asks with MSG_REQUESTFRIENDLYPLAYERS
+/// and is answered with the same message holding a FriendlyPlayerInfoList, the way the Recent tab is answered. Every bot
+/// wizard that is on (OnlineList.IsBotWizard: Ultimus, the TCO7, True Form, the Quest Team and the Kitharas Family) is
+/// listed with its level, school and where it is. Nothing is saved and the friends list is not touched.
 /// </summary>
 internal partial class FriendsService {
 
@@ -115,10 +114,10 @@ internal partial class FriendsService {
     }
 
     /// <summary>
-    /// The window's "Current Quest" boxes (Niduus, 2026-11-21: "not showing their quests"): it asks with
-    /// MSG_REQUESTFRIENDLYPLAYERQUEST for the wizards on the page and is answered with the same message holding a
-    /// FriendlyPlayerQuestInfo (character ids and quest titles, as game text keys like the quest journal's). A bot's quest is
-    /// read from its own session: its main story quest when it has one, else the first quest it holds.
+    /// The window's "Current Quest" boxes: it asks with MSG_REQUESTFRIENDLYPLAYERQUEST for the wizards on the page and is
+    /// answered with the same message holding a FriendlyPlayerQuestInfo (character ids and quest titles, as game text keys
+    /// like the quest journal's). A bot's quest is read from its own session: its main story quest when it has one, else the
+    /// first quest it holds.
     /// </summary>
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_REQUESTFRIENDLYPLAYERQUEST))]
     private void ReceiveRequestFriendlyPlayerQuest(WIZARD_12_PROTOCOL.MSG_REQUESTFRIENDLYPLAYERQUEST message) {

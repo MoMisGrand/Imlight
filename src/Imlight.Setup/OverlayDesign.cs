@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using System.Text.Json.Serialization;
 namespace Imlight.Setup;
 
 /// <summary>
-/// What the game overlay shows (Niduus, 2026-11-11: "this UI will be sandboxed too. No code programming with full
-/// customization including font, color, gradients and so on"). Plain data only: texts and boxes with their look. Nothing
-/// in it runs; a design read from a file is checked and every number kept in range (<see cref="Clean"/>), so a shared
-/// design can never do more than draw.
+/// What the game overlay shows. Plain data only: texts and boxes with their look. Nothing in it runs; a design read from
+/// a file is checked and every number kept in range (<see cref="Clean"/>), so a shared design can never do more than
+/// draw.
 /// </summary>
 internal sealed class OverlayDesign {
 
@@ -49,9 +48,8 @@ internal sealed class OverlayDesign {
     internal const double REFERENCE_H = 720;
 
     /// <summary>
-    /// How much bigger a game window of this size (device-independent pixels) draws the design than the 1280 x 720 one
-    /// it is set up on (Niduus, 2026-11-11: "multi clients too with odd res from one another. This way, it's still set up
-    /// as projected"). The same for width and height, so nothing is stretched; corners and sides keep their pieces.
+    /// How much bigger a game window of this size (device-independent pixels) draws the design than the 1280 x 720 one it
+    /// is set up on. The same for width and height, so nothing is stretched; corners and sides keep their pieces.
     /// </summary>
     internal static double Fit(double width, double height)
         => width <= 0 || height <= 0 ? 1 : Math.Clamp(Math.Min(width / REFERENCE_W, height / REFERENCE_H), 0.6, 4);
@@ -60,8 +58,7 @@ internal sealed class OverlayDesign {
     internal const double CREDIT_CLEARANCE = 4;
 
     /// <summary>
-    /// Off: the texts and boxes you made are hidden. The Ahziael line and the sparkle button always show (Niduus,
-    /// 2026-11-11: "the Ahziael one can't be turned off either").
+    /// Off: the texts and boxes you made are hidden. The Ahziael line and the sparkle button always show.
     /// </summary>
     public bool Enabled { get; set; } = true;
 
@@ -95,7 +92,7 @@ internal sealed class OverlayDesign {
 
     internal static string PathIn(string installFolder) => Path.Combine(installFolder, FILE);
 
-    /// <summary>Where saved design files go by default: Ahziael's own folder, never the desktop (Niduus, 2026-11-11).</summary>
+    /// <summary>Where saved design files go by default: Ahziael's own folder, never the desktop.</summary>
     internal static string DesignsFolder(string installFolder) {
         var folder = Path.Combine(installFolder, "Overlay designs");
         try {
@@ -112,9 +109,8 @@ internal sealed class OverlayDesign {
 
     /// <summary>
     /// The design in the file; a new one only when there is no file. A file that can't be read (another copy of Ahziael
-    /// writing it, an update's backup or a virus checker holding it, or a broken file) never comes back empty (Niduus,
-    /// 2026-11-13: the Minimap and Quest Tracker had to be put back on after every update): the last good copy beside it
-    /// is used, and the unreadable one is kept aside before anything can be saved over it.
+    /// writing it, an update's backup or a virus checker holding it, or a broken file) never comes back empty: the last
+    /// good copy beside it is used, and the unreadable one is kept aside before anything can be saved over it.
     /// </summary>
     internal static OverlayDesign LoadFile(string path) {
         if (TryLoadFile(path) is { } design) {
@@ -290,10 +286,8 @@ internal sealed class OverlayDesign {
     internal OverlayDesign Copy() => FromJson(ToJson()) ?? new OverlayDesign();
 
     /// <summary>
-    /// Every value back in range. The credit line keeps the look people gave it (Niduus, 2026-11-11: "allow customization
-    /// of the Ahziael UI but not the ability to modify it's text. It stays the same no matter what"), but its words, its
-    /// place and that it is shown always come from the program ("It can not be repositioned or disabled or moved in
-    /// anyway").
+    /// Every value back in range. The credit line keeps the look people gave it, but its words, its place and that it is
+    /// shown always come from the program ("It can not be repositioned or disabled or moved in anyway").
     /// </summary>
     internal OverlayDesign Clean() {
         // The same object stays (the designer keeps hold of it).
@@ -363,38 +357,34 @@ internal sealed class OverlayElement {
     internal const string PICTURE = "Picture";
 
     /// <summary>
-    /// A text that can be clicked in game (Niduus, 2026-11-11): it runs its <see cref="Action"/>. Only buttons take
-    /// clicks; everything else on the overlay lets them through to the game.
+    /// A text that can be clicked in game: it runs its <see cref="Action"/>. Only buttons take clicks; everything
+    /// else on the overlay lets them through to the game.
     /// </summary>
     internal const string BUTTON = "Button";
 
     /// <summary>
-    /// The minimap (Niduus, 2026-11-12: "mini map that is very detailed"): a map of what is around the wizard in this game
-    /// window, from the server (quest steps, quest givers, mobs, bosses, sigils, doors, other wizards). How it looks and
-    /// what it shows is in <see cref="Map"/>. Like a box it has no words and lets clicks through to the game.
+    /// The minimap: a map of what is around the wizard in this game window, from the server (quest steps, quest givers,
+    /// mobs, bosses, sigils, doors, other wizards). How it looks and what it shows is in <see cref="Map"/>. Like a box it
+    /// has no words and lets clicks through to the game.
     /// </summary>
     internal const string MINIMAP = "Minimap";
 
     /// <summary>
-    /// The Quest Tracker (Niduus, 2026-11-12: "show all your quest in catagory in the UI. Story, Main and Side quests ...
-    /// click the quest and it will visually draw lines of where you have to go"): the wizard's quests in this game window,
-    /// from the server. Clicking a quest picks it; its way is drawn on the Minimap only. Its choices are in <see cref="Quests"/>.
+    /// The Quest Tracker: the wizard's quests in this game window, from the server. Clicking a quest picks it; its way is drawn
+    /// on the Minimap only. Its choices are in <see cref="Quests"/>.
     /// </summary>
     internal const string QUEST_TRACKER = "QuestTracker";
 
     /// <summary>
-    /// Bot Alerts (Niduus, 2026-11-13: "Should be a Addon for QT and Ultimus"): where the Quest Team's and Ultimus's
-    /// alerts show on a game, and how they look. Over a game it draws nothing itself; a new alert shows at the top in the
-    /// middle in its look, wrapped to stay inside the window, with an Acknowledge button that takes it away. Without one in
-    /// the design, alerts show in Ahziael only.
+    /// Bot Alerts: where the Quest Team's and Ultimus's alerts show on a game, and how they look. Over a game it draws
+    /// nothing itself; a new alert shows at the top in the middle in its look, wrapped to stay inside the window, with an
+    /// Acknowledge button that takes it away. Without one in the design, alerts show in Ahziael only.
     /// </summary>
     internal const string BOT_ALERTS = "BotAlerts";
 
     /// <summary>
-    /// The Ultimus Spectator add-on (Niduus, 2026-11-13: "Spectate Ultimus ... It allows it's own Ultimus Minimap and will
-    /// always show the Quest Tracking of Ultimus' Quests and NOT the players"): a second minimap, centred on Ultimus where he
-    /// is, with his quest's way on it. It never replaces the player's Minimap, and needs one on the overlay too. Its look is
-    /// in <see cref="Map"/>, like a minimap's.
+    /// The Ultimus Spectator add-on: a second minimap, centred on Ultimus where he is, with his quest's way on it. It never
+    /// replaces the player's Minimap, and needs one on the overlay too. Its look is in <see cref="Map"/>, like a minimap's.
     /// </summary>
     internal const string ULTIMUS_MAP = "UltimusMap";
 
@@ -402,8 +392,8 @@ internal sealed class OverlayElement {
     internal const string ULTIMUS_QUEST = "UltimusQuest";
 
     /// <summary>
-    /// The Ultimus Spectator's battle box (Niduus: "when in battle, able to see his spells in a new UI module"): his hand, pips,
-    /// what he casts and why, and the enemies. Over a game it shows only while Ultimus is in a battle.
+    /// The Ultimus Spectator's battle box: his hand, pips, what he casts and why, and the enemies. Over a game it shows only
+    /// while Ultimus is in a battle.
     /// </summary>
     internal const string ULTIMUS_SPELLS = "UltimusSpells";
 
@@ -434,9 +424,8 @@ internal sealed class OverlayElement {
     public string Id { get; set; } = "";
 
     /// <summary>
-    /// The Id of the piece it belongs to, or empty for the game window (Niduus, 2026-11-11: "make sure parenting and
-    /// childing is supported for the UI's ... Children moving with parents"). A child is pinned to a corner or side of
-    /// its parent instead of the window, so it moves with it, and is hidden when its parent is.
+    /// The Id of the piece it belongs to, or empty for the game window. A child is pinned to a corner or side of its
+    /// parent instead of the window, so it moves with it, and is hidden when its parent is.
     /// </summary>
     public string Parent { get; set; } = "";
 
@@ -523,9 +512,9 @@ internal sealed class OverlayElement {
 
     /// <summary>
     /// For an Ultimus Spectator piece: who it watches. Empty is Ultimus; <see cref="WATCH_TEAM"/> is the Quest Team
-    /// Spectator (Niduus, 2026-11-15), which shows one Quest Team wizard at a time, picked with the "Next Quest Team
-    /// member" button. Its own feed, map and quest box (Niduus, 2026-11-15: separate add-ons), so it never changes what the
-    /// Ultimus Spectator shows, and both can be on the overlay at once.
+    /// Spectator, which shows one Quest Team wizard at a time, picked with the "Next Quest Team member" button. Its own
+    /// feed, map and quest box, so it never changes what the Ultimus Spectator shows, and both can be on the overlay at
+    /// once.
     /// </summary>
     public string Watch { get; set; } = "";
 
@@ -534,8 +523,8 @@ internal sealed class OverlayElement {
     internal bool WatchesTeam => IsUltimus && Watch == WATCH_TEAM;
 
     /// <summary>
-    /// The Spectate Anyone add-on (Niduus, 2026-11-16): the host, on the server's own PC, watches anyone in the game (players,
-    /// Ultimus, the TCO7 and the Quest Team), one at a time, with its own feed, map and quest box.
+    /// The Spectate Anyone add-on: the host, on the server's own PC, watches anyone in the game (players, Ultimus, the TCO7
+    /// and the Quest Team), one at a time, with its own feed, map and quest box.
     /// </summary>
     internal const string WATCH_ANYONE = "Anyone";
 
@@ -650,8 +639,7 @@ internal static class OverlayAction {
     internal const string CHEAT = "Cheat";
 
     /// <summary>
-    /// Presses a mob (creature) cheat whose When is "pressed", by name, in the battle of the wizard who clicked (Niduus,
-    /// 2026-11-11: "link to player/mob cheats").
+    /// Presses a mob (creature) cheat whose When is "pressed", by name, in the battle of the wizard who clicked.
     /// </summary>
     internal const string MOB_CHEAT = "MobCheat";
 
@@ -667,18 +655,18 @@ internal static class OverlayAction {
     /// <summary>The Quest Team Spectator: watch the next Quest Team wizard (Ice, Life, Death, Storm, then Ice again).</summary>
     internal const string TEAM_NEXT = "TeamNext";
 
-    /// <summary>Pauses Ultimus's AI for an hour, or resumes it (Niduus, 2026-11-15). Only on the PC that runs the server.</summary>
+    /// <summary>Pauses Ultimus's AI for an hour, or resumes it. Only on the PC that runs the server.</summary>
     internal const string PAUSE_AI = "PauseAI";
 
     /// <summary>
-    /// The Quest Team Spectator: watch one chosen member (Niduus, 2026-11-15: "have it able so they can spectate the
-    /// desired"). The button's Command names it: Freya, Terra, Anubis or Chaac (or its school: Ice, Life, Death, Storm).
+    /// The Quest Team Spectator: watch one chosen member. The button's Command names it: Freya, Terra, Anubis or Chaac
+    /// (or its school: Ice, Life, Death, Storm).
     /// </summary>
     internal const string TEAM_WATCH = "TeamWatch";
 
     /// <summary>
-    /// The spectators' Go to button (Niduus, 2026-11-15): takes the wizard in that game window right next to the bot watched
-    /// (.ultimus tp, or .questteam tp and the member watched now). Command: "ultimus" or "questteam".
+    /// The spectators' Go to button: takes the wizard in that game window right next to the bot watched (.ultimus tp,
+    /// or.questteam tp and the member watched now). Command: "ultimus" or "questteam".
     /// </summary>
     internal const string SPECTATE_GOTO = "SpectateGoTo";
 
@@ -702,14 +690,14 @@ internal static class OverlayAction {
     internal const string QUEST_SCROLL = "QuestScroll";
 
     // A spectator quest box's Track line (not a choice in the designer): Command "ultimus|<choice>" or "team|<choice>", the
-    // choice "main" or a dungeon quest's id (Niduus, 2026-11-15).
+    // choice "main" or a dungeon quest's id.
     internal const string SPECTATE_TRACK = "SpectateTrack";
 
     // A spectator box's top line (not a choice in the designer): folds the quest or spells box down to it. Command
-    // "ultimus|quest", "team|spells" and so on (Niduus, 2026-11-19).
+    // "ultimus|quest", "team|spells" and so on.
     internal const string BOX_FOLD = "BoxFold";
 
-    // The OK button under an Ahziael note on a game (a Quest Team alert): takes the note away (Niduus, 2026-11-12).
+    // The OK button under an Ahziael note on a game (a Quest Team alert): takes the note away.
     internal const string DISMISS_NOTE = "DismissNote";
 
     /// <summary>The words for each kind in the designer.</summary>
@@ -786,8 +774,7 @@ internal sealed class OverlayPaint {
 }
 
 /// <summary>
-/// What a minimap shows and how (Niduus, 2026-11-12: "Showing main quest objectives, Side Quest zones, objectives and so
-/// on. Icons of where mobs are or boss locations as well with Sigils and so on"). Plain choices and colours only.
+/// What a minimap shows and how. Plain choices and colours only.
 /// </summary>
 internal sealed class OverlayMap {
 
@@ -848,7 +835,7 @@ internal sealed class OverlayMap {
     public string YouColor { get; set; } = "#FFFFFFFF";
     public string TextColor { get; set; } = "#FFFFFFFF";
 
-    // Everything else about its look (Niduus, 2026-11-12: "Allow for the Mini Map UI to also be customizable to any and all extent").
+    // Everything else about its look.
 
     /// <summary>Creatures, wizards and the map glide between updates (off: they jump to each new spot).</summary>
     public bool Glide { get; set; } = true;
@@ -890,7 +877,7 @@ internal sealed class OverlayMap {
     public bool Trees { get; set; } = true;
     public string TreeColor { get; set; } = "#B0213A26";
 
-    // More detail (Niduus, 2026-11-12: "highlight areas of mobs, show names of mobs and so on. Chest reveals and where").
+    // More detail.
 
     /// <summary>A soft patch round every creature, joined into areas.</summary>
     public bool MobAreas { get; set; } = true;
@@ -904,8 +891,8 @@ internal sealed class OverlayMap {
     public bool MobAreaCount { get; set; } = true;
 
     /// <summary>
-    /// Each street's mob areas from the game's spawn data (Niduus, 2026-11-13: "highlights of where mob spawns are on the
-    /// street and where they end"): one outlined area round each group of mobs, there even while they wait to respawn.
+    /// Each street's mob areas from the game's spawn data: one outlined area round each group of mobs, there even while
+    /// they wait to respawn.
     /// </summary>
     public bool SpawnAreas { get; set; } = true;
 
@@ -936,7 +923,7 @@ internal sealed class OverlayMap {
     /// <summary>A name that would cover another moves above its icon, or is left out.</summary>
     public bool TidyNames { get; set; } = true;
 
-    // Zoom and more (Niduus, 2026-11-12: "Allow for Mini Map to have custom zoom options and more in depth options").
+    // Zoom and more.
 
     /// <summary>+ and - buttons on the minimap's corner, to see closer or farther in the game (kept on this PC).</summary>
     public bool ZoomButtons { get; set; } = true;
@@ -982,7 +969,7 @@ internal sealed class OverlayMap {
     /// <summary>How far the full screen map shows (game units); 0 = 2.5 times the minimap. Kept as you zoom it.</summary>
     public double FullZoom { get; set; }
 
-    // Even more detail (Niduus, 2026-11-19: "Reports of minimap lacking detail").
+    // Even more detail.
 
     /// <summary>Shops, trainers, potions, the bank, the Bazaar and other NPCs with a job get a lettered badge in their own colour.</summary>
     public bool NpcJobs { get; set; } = true;
@@ -1063,7 +1050,7 @@ internal sealed class OverlayMap {
         NorthColor = OverlayPaint.CleanColor(NorthColor, "#FFFF6B6B");
         RingColor = OverlayPaint.CleanColor(RingColor, "#30FFFFFF");
         OutlineColor = OverlayPaint.CleanColor(OutlineColor, "#D0000000");
-        // Trees in a dark green, not the walls' near black (Niduus, 2026-11-12: "blob textures"); the old default moves over.
+        // Trees in a dark green, not the walls' near black; the old default moves over.
         TreeColor = OverlayPaint.CleanColor(TreeColor == "#D91C1C26" ? "#B0213A26" : TreeColor, "#B0213A26");
         FullBackground = OverlayPaint.CleanColor(FullBackground, "#F00C101C");
         MobAreaColor = OverlayPaint.CleanColor(MobAreaColor, "#33FF5050");

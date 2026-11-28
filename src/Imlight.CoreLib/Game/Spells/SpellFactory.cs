@@ -125,7 +125,7 @@ internal class SpellFactory : RootDirectoryResourceSingleton<SpellFactory>, IMem
 
     /// <summary>
     /// The template ID of a spell template, found by its name (0 if none), kept once found: a cheat's spell typed as its
-    /// ID ("857718733") is matched against it (Niduus, 2026-10-26: "Do blocks accept spell ID's?").
+    /// ID ("857718733") is matched against it.
     /// </summary>
     internal static uint TemplateIdOf(SpellTemplate template) {
         // The spell as the game's cheats see it was loaded by its ID: that ID.
@@ -155,8 +155,8 @@ internal class SpellFactory : RootDirectoryResourceSingleton<SpellFactory>, IMem
     internal static Spell GetSpell(string spellName) {
         var stringHash = StringHash.Compute(spellName);
         if (!s_spellTemplates.TryGetValue(stringHash, out var spellTemplate)) {
-            // Some creatures' game data name a card that does not exist (a typo like "Natural Fire Ellf"); every spawn asked
-            // again and filled the server log with the same line hundreds of times a day (Niduus's log, 2026-11-14). Once is enough.
+            // Some creatures' game data name a card that does not exist (a typo like "Natural Fire Ellf"); every spawn asked again
+            // and filled the server log with the same line hundreds of times a day. Once is enough.
             if (s_missingNamesTold.TryAdd(spellName ?? "", 0)) {
                 Logger.Warning("Could not find spell template with name {0}. (Told once per name until the server restarts.)", Logger.Args(spellName));
             }

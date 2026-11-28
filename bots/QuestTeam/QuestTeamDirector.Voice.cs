@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,10 +28,9 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The team's voices (Niduus, 2026-11-13): Menu Chat to plan with each other, kept tame (a line now and then, never a
-/// stream). They answer a player's Menu Chat, but a player's ask never changes what they do: they turn it down, take
-/// orders only from each other and never help a player.
-/// Niduus, 2026-11-15 ("Allow for QT to have AI chats like Ultimus with each member able to be different models or an
+/// The team's voices: Menu Chat to plan with each other, kept tame (a line now and then, never a stream). They answer a
+/// player's Menu Chat, but a player's ask never changes what they do: they turn it down, take orders only from each other
+/// and never help a player. ("Allow for QT to have AI chats like Ultimus with each member able to be different models or an
 /// option to unify them into one model"): with [QuestTeam] AIChat on, players' typed chat near them and whispers to them get
 /// a typed answer worded by the AI, each wizard in its own way of talking and with its own model, or all with one.
 /// </summary>
@@ -106,8 +105,7 @@ internal sealed partial class QuestTeamDirectorActor {
             return;
         }
 
-        // The phrase that is just the words first: one that only starts with them names places the team is not going
-        // (Niduus's log, 2026-11-15: level 1 Freya in Unicorn Way said "Let's go to MooShu" and "Let's go to Ahmarra").
+        // The phrase that is just the words first: one that only starts with them names places the team is not going.
         var words = s_moments.GetValueOrDefault(moment) ?? [];
         if ((MenuChatBook.Exact(_voiceRandom, words) ?? MenuChatBook.Find(_voiceRandom, s_placeWords, words)) is not { } phrase) {
             return;
@@ -170,7 +168,7 @@ internal sealed partial class QuestTeamDirectorActor {
                 continue;
             }
 
-            // Server data first (BotDataFirst, Niduus 2026-11-19): what the bots learned before is said before any AI is asked.
+            // Server data first (BotDataFirst): what the bots learned before is said before any AI is asked.
             if (heard.Typed && moment is null && BotShared.BotDataFirst.On && UltimusAiLearned.Find(text) is { } knownFirst) {
                 _answeredAt[heard.SpeakerCharId] = DateTime.UtcNow;
                 Note("Team", $"{heard.SpeakerName} {how}: \"{QuestTeamText.Short(text, 80)}\"; answered from what the bots already know.");
@@ -219,7 +217,7 @@ internal sealed partial class QuestTeamDirectorActor {
         }
     }
 
-    // ---- Menu Chat through the AI (Niduus, 2026-11-15, "all" to the ideas) ----
+    // --- Menu Chat through the AI ----
 
     /// <summary>
     /// [QuestTeam] AIChat: the team's AI chat. Typed chat and whispers get typed answers worded by each wizard's AI, and

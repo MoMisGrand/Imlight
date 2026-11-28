@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Shared.Networking;
 
 /// <summary>
-/// One plain line for every time a player's game is disconnected, with whose side it came from (Niduus, 2026-11-16: a
-/// player asked "any place where logs could tell me if I'm just dropping connection or if there is something wrong on
-/// the server end"). Each line goes in the server log ("Disconnect: ...") and in logs/disconnects/disconnects-DATE.txt,
-/// which holds nothing else. Zone changes and the login screen handing the game to the game server are normal and not
-/// listed. The server stopping or starting is listed too, since that disconnects everyone.
+/// One plain line for every time a player's game is disconnected, with whose side it came from. Each line goes in the
+/// server log ("Disconnect:...") and in logs/disconnects/disconnects-DATE.txt, which holds nothing else. Zone changes
+/// and the login screen handing the game to the game server are normal and not listed. The server stopping or starting
+/// is listed too, since that disconnects everyone.
 /// </summary>
 internal static class DisconnectLog {
 

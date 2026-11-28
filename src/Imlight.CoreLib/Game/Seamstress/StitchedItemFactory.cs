@@ -74,8 +74,8 @@ internal static class StitchedItemFactory {
         => TryCreate(wizard, plan.TemplateId, plan.PrimaryColor, plan.SecondaryColor, plan.Pattern, out item);
 
     /// <summary>
-    /// Gives an item the jewel sockets of another: unlocked sockets stay unlocked and socketed jewels stay
-    /// (Niduus, 2026-10-20: stitched wands came back with their sockets locked again).
+    /// Gives an item the jewel sockets of another: unlocked sockets stay unlocked and socketed jewels
+    /// stay.
     /// </summary>
     /// <param name="from">The item whose sockets are kept.</param>
     /// <param name="to">The new item.</param>
@@ -118,7 +118,7 @@ internal static class StitchedItemFactory {
         }
 
         // A new item has no behaviors until they are made from its template, and without them there is no socket
-        // slot, so the sockets of the stats item were dropped (Niduus, 2026-10-29: stitching still lost jewels/pins).
+        // slot, so the sockets of the stats item were dropped.
         CoreObjectFactory.InitializeCoreObjectBehaviors(item, item.m_templateID);
         item.m_characterId = wizard.CharId;
         item.m_primaryColor = primaryColor;

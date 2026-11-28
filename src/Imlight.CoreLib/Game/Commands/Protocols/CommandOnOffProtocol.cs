@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,9 +32,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.onoff`: Ahziael's Game Rules > On and Off from the game's chat (Niduus, 2026-11-04, chat commands for Ahziael's
-/// features). It changes spiraldb-extra/Customs/TurnedOff.json, the file the tab writes; the server watches it, so the
-/// change counts at once (<see cref="TurnedOff"/>). Administrators only.
+/// `.onoff`: Ahziael's Game Rules > On and Off from the game's chat. It changes spiraldb-extra/Customs/TurnedOff.json,
+/// the file the tab writes; the server watches it, so the change counts at once (<see cref="TurnedOff"/>).
+/// Administrators only.
 /// <list type="bullet">
 /// <item>.onoff: what is turned off now.</item>
 /// <item>.onoff off Gobbler / .onoff on Gobbler: every NPC or creature with that exact name (or a template ID).</item>

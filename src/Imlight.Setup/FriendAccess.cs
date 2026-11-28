@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -355,7 +355,7 @@ internal static class FriendAccess {
                 if (await Task.WhenAny(receive, Task.Delay(until - DateTime.UtcNow)) != receive) {
                     // The wait is over: closing the socket below cancels this receive, which then fails with "I/O operation
                     // aborted". Nobody looked at that failure, so it surfaced later as "An error in the background" in
-                    // Ahziael's crash list (Niduus's log, 2026-11-14). Look at it here so it stays quiet.
+                    // Ahziael's crash list. Look at it here so it stays quiet.
                     _ = receive.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously);
                     break;
                 }

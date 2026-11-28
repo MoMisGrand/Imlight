@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,8 @@
  * TURNED OFF
  * ========================================================================
  *
- * PURPOSE:
- * Turns any NPC, creature, zone or world off and on again (Niduus, 2026-10-31: "allow free customizations of enabling or
- * disabling NPC/creatures/zones/areas across the board, including normal and custom"), from the app's Game Rules >
- * On and Off tab, read from spiraldb-extra/Customs/TurnedOff.json. The game files are never changed. Fields:
+ * PURPOSE: Turns any NPC, creature, zone or world off and on again, from the app's Game Rules > On and Off tab, read
+ * from spiraldb-extra/Customs/TurnedOff.json. The game files are never changed. Fields:
  *   Templates   template ids: NPCs, creatures and other objects of these are not in any zone. A spawner that can spawn
  *               other creatures too spawns only those.
  *   Customs     custom creatures of the Customs tab (their numbers): a creature placed as one is not there, and a

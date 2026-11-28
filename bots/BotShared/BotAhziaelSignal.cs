@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' ear for the Ahziael signal (Niduus, 2026-11-22: "Bots can only run while receiving a Ahziael signal from the
-/// LOCAL HOST"). Ahziael (src/Imlight.Setup/AhziaelSignal.cs) starts the server with a random token in
+/// The bots' ear for the Ahziael signal. Ahziael (src/Imlight.Setup/AhziaelSignal.cs) starts the server with a random token in
 /// IMLIGHT_AHZIAEL_TOKEN and answers on 127.0.0.1 ([Bots] AhziaelSignalPort, default 12395): the bots send a random challenge,
-/// and only the Ahziael that started this server can answer it right (HMAC-SHA256 of the challenge with the token).
-/// Phase 1 (now): the bots only listen and say what they hear (server log and logs/bots/ahziael-signal.txt) every 5 minutes;
-/// nothing about how they play changes. Phase 2 (a later bot update, Niduus's go): no signal means no bots.
+/// and only the Ahziael that started this server can answer it right (HMAC-SHA256 of the challenge with the token). Phase 1
+/// (now): the bots only listen and say what they hear (server log and logs/bots/ahziael-signal.txt) every 5 minutes; nothing
+/// about how they play changes. Phase 2 (a later bot update, Niduus's go): no signal means no bots.
 /// </summary>
 internal static class BotAhziaelSignal {
 

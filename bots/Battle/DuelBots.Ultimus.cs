@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,8 +35,7 @@ namespace Imlight.CoreLib.Game.Zone.Components;
 /// a real wizard on a players' circle whose game is the server's own, so its picks are made here (UltimusTactics), after
 /// any real player before it on its side has picked. Unlike the Quest Team it welcomes players into its battle (no
 /// formation, nobody flees), and it joins a player's battle when its quest's creature is in it. It never shares a battle
-/// with the Quest Team: neither joins the other's (Niduus, 2026-11-12: "He will never attempt to join QT and they will
-/// always attempt to avoid colliding with Ultimus").
+/// with the Quest Team: neither joins the other's.
 /// </summary>
 internal sealed partial class DuelBots {
 
@@ -106,9 +105,9 @@ internal sealed partial class DuelBots {
             ?.ParticipantObject?.m_debugName;
 
     /// <summary>
-    /// The quest scouts keep apart from other bots' fights (Niduus, 2026-11-22: "keep Savitar and Zoom away from the fights of
-    /// other bots"): a scout never joins a battle another server-run wizard is in, and no other bot joins a scout's battle.
-    /// Walking past one, they keep walking. A real player may still join a scout, and a scout a real player's battle.
+    /// The quest scouts keep apart from other bots' fights: a scout never joins a battle another server-run wizard is in, and
+    /// no other bot joins a scout's battle. Walking past one, they keep walking. A real player may still join a scout, and a
+    /// scout a real player's battle.
     /// </summary>
     private bool ScoutRefusesBattle(Imcodec.ObjectProperty.TypeCache.CoreObject joiner) {
         var id = joiner.m_globalID.Full;
@@ -195,8 +194,8 @@ internal sealed partial class DuelBots {
                     return false;
                 }
 
-                // A TCO7 member counts another TCO7 member as a player here: they join each other's fights as two players do
-                // (Niduus, 2026-11-16: "I want them to quest either alone or with someone").
+                // A TCO7 member counts another TCO7 member as a player here: they join each other's fights as two players
+                // do.
                 var me = UltimusSeat.Current;
                 var player = circles.FirstOrDefault(c => c is { Occupied: true, IsHumanPlayer: true, IsSummonedMinion: false }
                                                          && ((UltimusRole(c) is null && !IsBot(c))
@@ -279,8 +278,8 @@ internal sealed partial class DuelBots {
             return false;
         }
 
-        // Nearly won (no boss, every enemy under a quarter of its health): a treasure card is kept for a fight that needs it
-        // (Niduus, 2026-11-17: "what to use, when").
+        // Nearly won (no boss, every enemy under a quarter of its health): a treasure card is kept for a fight that needs
+        // it.
         if (!enemies.Any(RewrittenAI.IsBoss) && enemies.All(e => RewrittenAI.HealthShare(e) < 0.25f)) {
             return false;
         }
@@ -290,11 +289,9 @@ internal sealed partial class DuelBots {
     }
 
     /// <summary>
-    /// Digging for an enchantment (Niduus, 2026-11-17: "If he has a enchant in his TC, he discard cards to dig for it, while
-    /// also still planning his next stage plan, careful not to discard too much"): his treasure cards hold a damage
-    /// enchantment, none is in his hand, he holds a hit to put it on, the fight is not nearly won, and he has dug fewer than
-    /// ULTIMUS_DIGS times this fight. One draw a round; with a full hand only his least useful card goes, never a hit he
-    /// plans to cast (UltimusRoomForTreasure).
+    /// Digging for an enchantment: his treasure cards hold a damage enchantment, none is in his hand, he holds a hit to put
+    /// it on, the fight is not nearly won, and he has dug fewer than ULTIMUS_DIGS times this fight. One draw a round; with a
+    /// full hand only his least useful card goes, never a hit he plans to cast (UltimusRoomForTreasure).
     /// </summary>
     private bool UltimusDigForEnchant(CombatDuelSubCircle me, IReadOnlyList<CombatDuelSubCircle> circles) {
         var enemies = circles.Where(c => c.OccupiedTeam != me.OccupiedTeam && c.IsAlive).ToList();
@@ -331,9 +328,9 @@ internal sealed partial class DuelBots {
         // Kitharas threw away Fairy at 46% health (2026-11-21 18:34, 19:41, 19:45).
         var useless = BotCards.Discards(me, circles, BotStyle.Backup, c => UltimusTactics.UselessShield(c, threat))
             .Where(i => cards.Any(c => c.Index == i && !(c.Card.Heal && !c.Card.Hit) && !(c.Card.Hit && c.Card.XPip && !c.Card.HitsAll))).ToList();
-        // Nor is a blade or trap that would still stack (Niduus, 2026-11-21: "normal blades can stack with TC ones, traps
-        // too"): against the Sea Lord he threw away Hex, Spirit Blade and Bladestorm for treasure cards round after round
-        // (20:04-20:16) and kept Minor Crusade. With three or more hits in hand the weakest hit goes before a stacking charm.
+        // Nor is a blade or trap that would still stack: against the Sea Lord he threw away Hex, Spirit Blade and Bladestorm
+        // for treasure cards round after round (20:04-20:16) and kept Minor Crusade. With three or more hits in hand the
+        // weakest hit goes before a stacking charm.
         var foes = circles.Where(c => c.OccupiedTeam != me.OccupiedTeam && c.IsAlive).ToList();
         bool Stacking(RewrittenAI.Card c) => !c.Hit && ((c.Blade && BotCore.Stacks(me, c)) || (c.Trap && foes.Any(f => BotCore.Stacks(f, c))));
         bool Keeper(RewrittenAI.Card c) => c.Heal || (c.Shield && !UltimusTactics.UselessShield(c, threat));
@@ -393,9 +390,8 @@ internal sealed partial class DuelBots {
     private const int ULTIMUS_DOWN_ROUNDS = 4;
 
     /// <summary>
-    /// Niduus, 2026-11-14: "if dead in battle, Ultimus will stay for 4 rounds. At the start of the 5th, he will leave. Also
-    /// noting this in chat". Downed, he says so and waits 4 rounds for a revive; at the start of the 5th he presses Flee
-    /// himself, through his own game (nobody takes him out). Revived, he thanks them.
+    /// Downed, he says so and waits 4 rounds for a revive; at the start of the 5th he presses Flee himself, through his own
+    /// game (nobody takes him out). Revived, he thanks them.
     /// </summary>
     private void UltimusDownedRound() {
         if (D.IsPvPDuel) {
@@ -427,7 +423,7 @@ internal sealed partial class DuelBots {
             }
 
             // In a dungeon or instance a flee loses the whole run, so he never presses it there: he stays down and waits for a
-            // revive or the battle's end (Niduus, 2026-11-16: "see fleeing a Dungeon/Instance as a punishment").
+            // revive or the battle's end.
             if (D.Duel.m_roundNum - since >= ULTIMUS_DOWN_ROUNDS && circle._wizard is { } downed && Imlight.CoreLib.Game.World.DungeonRecall.IsInDungeon(downed.CharId)) {
                 if (D.Duel.m_roundNum - since == ULTIMUS_DOWN_ROUNDS) {
                     wizard.Tell(new UltimusMember.SayText("I won't flee: in here that would lose the whole dungeon. I'll wait for a revive or the end of the fight."),
@@ -465,7 +461,7 @@ internal sealed partial class DuelBots {
     // A real player picked or changed their mind: Ultimus looks again.
     private void UltimusNoticeMove(CombatDuelSubCircle caster) {
         // Only a real player's pick, in planning: creatures pick as the round opens, and a look then had Ultimus pick
-        // before planning began, which ended the round early (Niduus, 2026-11-13).
+        // before planning began, which ended the round early.
         if (caster is null || !caster.IsHumanPlayer || IsBot(caster) || UltimusRole(caster) is not null || D.IsPvPDuel
             || !D.PlanningMayEnd || !UltimusCircles.Any()) {
             return;
@@ -510,8 +506,7 @@ internal sealed partial class DuelBots {
             var dealt = trueForm || zoom;
 
             // The card thrown away to make room for a treasure card is not out of his hand yet: he picks once it is, on the
-            // hand as it really is (Niduus, 2026-11-16: "Ultimus just hit himself": he looked again before the discard
-            // landed, and his pick's place in the hand then held another card, cast on himself).
+            // hand as it really is.
             if (!dealt && !message.Deadline && _ultimusRoomMade.Contains((D.Duel.m_roundNum, member.SlotIndex)) && member.HandCount >= 7
                 && !_ultimusDrew.Contains((D.Duel.m_roundNum, member.SlotIndex))) {
                 D.BotTimer(ULTIMUS_THINK_KEY, new UltimusThink(D.Duel.m_roundNum, false), TimeSpan.FromSeconds(1));
@@ -519,8 +514,7 @@ internal sealed partial class DuelBots {
             }
 
             // A tough fight, treasure cards waiting and a full hand: the Draw button does nothing with seven cards in hand, so
-            // he had never drawn one (Niduus, 2026-11-16: "if he's not using Treasure cards in battle, have him use them";
-            // his logs: no draw in any fight). As a player does, he throws away his least useful card first, then draws.
+            // he had never drawn one. As a player does, he throws away his least useful card first, then draws.
             var digging = !dealt && UltimusDigForEnchant(member, circles);
             if (!dealt && !message.Deadline && ((UltimusToughFight(member, circles) && member.VaultRemainingCount > 0 && (member.TreasureCardsInHand == 0 || UltimusOutOfHits(member))) || digging)
                 && member.HandCount >= 7 && !_ultimusDrew.Contains((D.Duel.m_roundNum, member.SlotIndex))
@@ -537,9 +531,8 @@ internal sealed partial class DuelBots {
                 continue;
             }
 
-            // Niduus, 2026-11-15: "Let him buy a few treasure cards and play them in tough fights". In a tough fight, with
-            // treasure cards in his deck, none in hand and room for one, he presses Draw (his own game's button, once a
-            // round) and looks at the hand again a moment later, when the card is in it.
+            // In a tough fight, with treasure cards in his deck, none in hand and room for one, he presses Draw (his own
+            // game's button, once a round) and looks at the hand again a moment later, when the card is in it.
             if (!dealt && !message.Deadline && ((UltimusToughFight(member, circles) && member.VaultRemainingCount > 0 && (member.TreasureCardsInHand == 0 || UltimusOutOfHits(member))) || digging)
                 && member.HandCount < 7 && _ultimusDrew.Add((D.Duel.m_roundNum, member.SlotIndex))
                 && UltimusDirector.ActorOf(UltimusRole(member)) is { } drawer) {
@@ -615,7 +608,7 @@ internal sealed partial class DuelBots {
 
             _ultimusPicks[member.SlotIndex] = pick;
             UltimusLink.Note(UltimusRoster.NAME, $"round {D.Duel.m_roundNum}: {choice.Why}");
-            // How likely he plays each card, learned from his own fights (UltimusCardUse; Niduus, 2026-11-18).
+            // How likely he plays each card, learned from his own fights (UltimusCardUse).
             UltimusCardUseRound(member, choice);
             // What the overlay's Ultimus Spectator shows of this round (read only).
             UltimusSpectate.NoteRound(D.Duel.m_duelID.Full, D.Duel.m_roundNum, member, circles, choice,

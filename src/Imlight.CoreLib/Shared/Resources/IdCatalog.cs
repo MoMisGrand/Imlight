@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -368,8 +368,7 @@ public static class IdCatalog {
 
     // What the files were built from: the game revision, the list's own version and what the creature decks come from.
     // The decks are not in the game files (SpiralDB and spiraldb-extra add them), so the list is built again when they
-    // change (Niduus, 2026-11-03: the Bosses tab still showed decks from before the Wizard404 decks were added).
-    // Version 2: bosses also by the game's "Boss" title (BossRank).
+    // change. Version 2: bosses also by the game's "Boss" title (BossRank).
     private const int CATALOG_VERSION = 2;
 
     private static string CatalogStamp {
@@ -444,8 +443,8 @@ public static class IdCatalog {
             }
             File.WriteAllText(Path.Combine(OutputPath, QUESTS_NAME), quests.ToString());
 
-            // The game's own lines for .ca, numbered (Niduus, 2026-10-20: `.ca 1` plays the first phrase).
-            // New: 1 for a line the latest game update added (the Phrases tab's "New in the last game update").
+            // The game's own lines for.ca, numbered. New: 1 for a line the latest game update added (the
+            // Phrases tab's "New in the last game update").
             var phrases = new StringBuilder().AppendLine("Number,Text,Key,New");
             var number = 0;
             foreach (var (key, text) in Locale.Phrases) {
@@ -463,7 +462,7 @@ public static class IdCatalog {
             Logger.Warning("Could not write the zone and quest lists for the app. {Exception}", Logger.Args(ex));
         }
 
-        // The bundle list for the app's Lookup tab (Niduus, 2026-10-21: the list moved out of the game's chat).
+        // The bundle list for the app's Lookup tab.
         try {
             var bundles = new StringBuilder().AppendLine("Name,Gifts");
             foreach (var family in Imlight.CoreLib.Game.Commands.Protocols.BundleCatalog.Families) {

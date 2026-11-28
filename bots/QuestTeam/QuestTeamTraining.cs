@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,20 +30,18 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The team's trips to the school trainers in Ravenwood (Niduus, 2026-11-12: "They will walk to their school trainers and
-/// learn their spells. They will also adapt, having say the Ice go train Feint"). Each wizard learns its school's spells
-/// as its level allows them, and spends training points on the spells its job needs: Ice (tank and support) Feint, Life
-/// (heal and support) Tower Shield; Death and Storm keep theirs. Nothing is given: they walk there and train like a player,
-/// by the game's own trainer rules.
+/// The team's trips to the school trainers in Ravenwood. Each wizard learns its school's spells as its level allows them,
+/// and spends training points on the spells its job needs: Ice (tank and support) Feint, Life (heal and support) Tower
+/// Shield; Death and Storm keep theirs. Nothing is given: they walk there and train like a player, by the game's own
+/// trainer rules.
 /// </summary>
 internal static class QuestTeamTraining {
 
     internal const string TRAINER_ZONE = "WizardCity/WC_Ravenwood";
 
     // The spells each job leans toward outside its school: only a tie-breaker now; what each one trains comes from its own
-    // fights (BotTrainingPlan, Niduus, 2026-11-15). Training follows the team role, and every
-    // one of them can also fight alone for the solo story instances (Niduus, 2026-11-12: "Life heals, Ice protects and
-    // supplies, all must be able to solo later"): each has a heal and a shield of its own.
+    // fights (BotTrainingPlan). Training follows the team role, and every one of them can also fight alone for the solo
+    // story instances: each has a heal and a shield of its own.
     private static readonly Dictionary<string, string[]> s_extra = new(StringComparer.OrdinalIgnoreCase) {
         ["Ice"] = ["Feint", "Tower Shield", "Sprite", "Fairy"],
         ["Life"] = ["Tower Shield", "Feint"],
@@ -51,7 +49,7 @@ internal static class QuestTeamTraining {
         ["Storm"] = ["Sprite", "Tower Shield", "Fairy"],
     };
 
-    // The team as last seen, so each one's plan skips what a teammate already brings (Niduus, 2026-11-15, "all").
+    // The team as last seen, so each one's plan skips what a teammate already brings.
     private static volatile List<(Imlight.CoreLib.WizardData.Models.Player.Wizard Wizard, ulong CharId)> s_team = [];
 
     /// <summary>The team now (its members' wizards), for the spells one of them already covers.</summary>
@@ -72,8 +70,7 @@ internal static class QuestTeamTraining {
 
     /// <summary>
     /// What this wizard can learn right now, own school first: at the trainers of the area it stands in (any trainer the
-    /// team can reach, Niduus, 2026-11-12: "able to visit other trainers that are accessible and learn spells that are
-    /// accessible at their level and if they have a training point"), then at the Ravenwood trainers.
+    /// team can reach), then at the Ravenwood trainers.
     /// </summary>
     internal static List<Lesson> Learnable(QuestTeamMember.Status member) {
         var lessons = new List<Lesson>();

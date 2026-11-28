@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,11 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Database's Pet Talents and Pet Derby tabs (Niduus, 2026-10-27: "add to database pet talents and derby. Allow for
-/// the ability to use the .pet commands as well easily in that UI"): every pet talent (May Casts, Will Casts, cards, stat
-/// talents, pet powers) and every derby racing talent, with its rarity, what it does and which pets can have it, listed in
-/// full when nothing is typed. The server writes the list (pet-talents.json in the ID lookup folder). Beside the list,
-/// buttons run the .pet commands on the pet the picked wizard wears, and a picked talent can go straight into a slot.
-/// Pet Derby races themselves are not built on the server, so the derby tab is for looking and for setting talents.
+/// The Database's Pet Talents and Pet Derby tabs: every pet talent (May Casts, Will Casts, cards, stat talents, pet
+/// powers) and every derby racing talent, with its rarity, what it does and which pets can have it, listed in full when
+/// nothing is typed. The server writes the list (pet-talents.json in the ID lookup folder). Beside the list, buttons run
+/// the.pet commands on the pet the picked wizard wears, and a picked talent can go straight into a slot. Pet Derby races
+/// themselves are not built on the server, so the derby tab is for looking and for setting talents.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

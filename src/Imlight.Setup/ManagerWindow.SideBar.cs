@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The side bar (Niduus, 2026-11-09, mockup "Navigation 1": "Begin making the UI easier to navigate"): every page and tab
-/// is always listed on the left, so nothing hides behind a menu. Pages starred with the star over a tab are pinned at the
-/// top, the last few tabs opened are under Recent, and the bar over each tab has Back and Forward and says where you are
-/// ("Quests › My Quests"). The pages' own tab strips are hidden (ManagerTheme), but the tabs are the same TabControls, so
-/// SelectTab and PageChanged work as before.
+/// The side bar: every page and tab is always listed on the left, so nothing hides behind a menu. Pages starred with the
+/// star over a tab are pinned at the top, the last few tabs opened are under Recent, and the bar over each tab has Back
+/// and Forward and says where you are ("Quests › My Quests"). The pages' own tab strips are hidden (ManagerTheme), but
+/// the tabs are the same TabControls, so SelectTab and PageChanged work as before.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -52,8 +51,8 @@ internal sealed partial class ManagerWindow {
     private bool _historyMove;
     private string? _lastShown;
 
-    // Niduus, 2026-11-19 ("the side bar in Ahziael not having spacing, thus having low menu options almost impossible to
-    // click"): a little room between rows, and room under the last one so it can scroll clear of the window's bottom edge.
+    // ("the side bar in Ahziael not having spacing, thus having low menu options almost impossible to click"): a little
+    // room between rows, and room under the last one so it can scroll clear of the window's bottom edge.
     private const double SIDE_ROW_GAP = 3;
     private const double SIDE_BOTTOM_ROOM = 72;
 
@@ -98,7 +97,7 @@ internal sealed partial class ManagerWindow {
         };
 
         // The room under the last row is the list's own margin, not the scroll viewer's padding: padding was left out of how
-        // far the list scrolls, so the last row (Help > Guides) stayed half under the bottom edge (Niduus, 2026-11-19).
+        // far the list scrolls, so the last row (Help > Guides) stayed half under the bottom edge.
         _sideScroll.Padding = new Thickness(8, 8, 8, 0);
         // The scroll bar stays in sight whenever the list is longer than the window, so it is plain the list goes on below;
         // the rows keep clear of it on the right.
@@ -391,7 +390,7 @@ internal sealed partial class ManagerWindow {
     /// <summary>
     /// Makes the window no bigger than the screen it opened on (less the taskbar). It opens 1240 by 840; on a laptop screen,
     /// or with Windows' text made bigger, that ran past the bottom of the screen, so the side bar's last rows were under the
-    /// taskbar and could not be clicked or scrolled to (Niduus, 2026-11-19).
+    /// taskbar and could not be clicked or scrolled to.
     /// </summary>
     private void FitToScreen() {
         try {

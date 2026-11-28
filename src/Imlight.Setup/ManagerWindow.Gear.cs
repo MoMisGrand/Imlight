@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,11 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Gear tab (Niduus, 2026-10-22: "Make a Gear category in the manager and have it portray gear as it would in game.
-/// Speed and icon, marks such as no sell, no auction, no trade, crowns etc."): every hat, robe, boots, wand, athame,
-/// amulet, ring, deck, mount and pet, searchable and filtered by slot, school, level and Crowns. Clicking one shows the
-/// game's item tooltip as the game draws it: the name in cyan, each stat in yellow with the game's own stat icon, the
-/// item cards, sockets, the level needed in red and the marks at the bottom, each explained when pointed at. Its
-/// cards are painted below, as on the Spells tab, with its ID and a button that gives it to the wizard playing here.
+/// The Gear tab: every hat, robe, boots, wand, athame, amulet, ring, deck, mount and pet, searchable and filtered by
+/// slot, school, level and Crowns. Clicking one shows the game's item tooltip as the game draws it: the name in cyan,
+/// each stat in yellow with the game's own stat icon, the item cards, sockets, the level needed in red and the marks at
+/// the bottom, each explained when pointed at. Its cards are painted below, as on the Spells tab, with its ID and a
+/// button that gives it to the wizard playing here.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -70,7 +69,7 @@ internal sealed partial class ManagerWindow {
     private readonly ComboBox _gearSort = new() { ItemsSource = s_gearSorts, SelectedIndex = 0, MinWidth = 160 };
     private readonly CheckBox _gearCrowns = new() { Content = "Crowns only" };
     private readonly CheckBox _gearUnnamed = new() { Content = "Unnamed and test items" };
-    // Niduus, 2026-10-25 ("Cover every single detail possible to search for"): more of an item's details to filter by.
+    // ("Cover every single detail possible to search for"): more of an item's details to filter by.
     private readonly ComboBox _gearRarity = FilterCombo([ANY_FILTER], 120);
     private readonly ComboBox _gearMark = FilterCombo([ANY_FILTER], 160);
     private readonly ComboBox _gearCardSchool = FilterCombo([ANY_FILTER], 130);
@@ -88,7 +87,7 @@ internal sealed partial class ManagerWindow {
     private readonly TextBlock _gearCount = new() { TextWrapping = TextWrapping.Wrap };
     private readonly ListBox _gearList = new() { Background = Brushes.Transparent, Classes = { "compact" } };
     private readonly Border _gearTooltipHost = new() { HorizontalAlignment = HorizontalAlignment.Center };
-    // Bundle contents and spell cards, each row centered under the tooltip (Niduus, 2026-10-22: "always have spells centered").
+    // Bundle contents and spell cards, each row centered under the tooltip.
     private readonly StackPanel _gearCards = new() { HorizontalAlignment = HorizontalAlignment.Center };
     private readonly StackPanel _gearDetails = new() { Spacing = 4 };
     private readonly DispatcherTimer _gearDelay = new() { Interval = TimeSpan.FromMilliseconds(220) };
@@ -880,7 +879,7 @@ internal sealed partial class ManagerWindow {
     };
 
     // When none of a stat's pictures above is in the game files, the first picture whose name holds all of one of
-    // these word sets is used (Niduus, 2026-10-22: the pet icons weren't the game's), before the drawn stand-in.
+    // these word sets is used, before the drawn stand-in.
     private static readonly Dictionary<string, string[][]> s_gearIconSearch = new(StringComparer.OrdinalIgnoreCase) {
         ["strength"] = [["Pet", "Strength"], ["Icon", "Strength"]],
         ["intellect"] = [["Pet", "Intellect"], ["Icon", "Intellect"]],
@@ -928,10 +927,8 @@ internal sealed partial class ManagerWindow {
     /// <summary>A stat icon, the game's own picture when it is in the game files, pointing at it says what it is.</summary>
     private Control GearIcon(string key, string tip, double size = 20) {
         Control icon;
-        // Health, mana and energy use the game's globes first (Niduus, 2026-11-13: "these are the proper health and
-        // mana icons with a green version in the files for energy"), shortest file name holding the words.
-        // Niduus's picks (2026-11-13: "1 + 4 for HP, 2 + 4 for Mana and 3 + 5 for Energy"): the HUD's liquid ball inside its
-        // glass globe, put together from the game files as the game's own HUD shows them.
+        // Health, mana and energy use the game's globes first, shortest file name holding the words. Niduus's picks: the
+        // HUD's liquid ball inside its glass globe, put together from the game files as the game's own HUD shows them.
         var picture = GlobePicture(key);
         picture ??= _spellBook is { } globeBook && s_gearIconGlobes.TryGetValue(key, out var globeWords)
             ? globeWords.SelectMany(words => globeBook.FindImages(words).Where(n => n.EndsWith(".dds", StringComparison.OrdinalIgnoreCase)).Take(1))
@@ -962,9 +959,8 @@ internal sealed partial class ManagerWindow {
         ["energy"] = ("Energy_Back.dds", "Energy_Liquid.dds"),
     };
 
-    // Where the liquid sits behind the glass (out of 128), wide enough to fill the ball's sides and trimmed off the top
-    // (Niduus, 2026-11-13: "need a bit of filling on the sides, little trim of the top and have the globes in front of the
-    // liquids in terms of layers"), and over it only the glass's shine and dark outline stay, so the colour is as lively as in the game.
+    // Where the liquid sits behind the glass (out of 128), wide enough to fill the ball's sides and trimmed off the top, and over it
+    // only the glass's shine and dark outline stay, so the colour is as lively as in the game.
     private const double GLOBE_LIQUID_WIDTH = 92 / 128.0;
     private const double GLOBE_LIQUID_HEIGHT = 72 / 128.0;
     private const double GLOBE_LIQUID_LEFT = 18 / 128.0;
@@ -989,8 +985,8 @@ internal sealed partial class ManagerWindow {
         Bitmap? bitmap = null;
         try {
             if (book.Image(parts.Glass) is { } glass && book.Image(parts.Liquid) is { } liquid) {
-                // Health full red, as the game shows it (Niduus, 2026-11-13: "the red is slightly green when it should be
-                // full red"): the file's liquid fades to olive at the bottom, which the game tints red.
+                // Health full red, as the game shows it: the file's liquid fades to olive at the bottom, which the game
+                // tints red.
                 bitmap = ToBitmap(Globe(glass, key.Equals("health", StringComparison.OrdinalIgnoreCase) ? AllRed(liquid) : liquid));
             }
         }
@@ -1066,8 +1062,7 @@ internal sealed partial class ManagerWindow {
                                             + (At(x0, y0 + 1, k) * (1 - dx) * dy) + (At(x0 + 1, y0 + 1, k) * dx * dy);
 
                     (lr, lg, lb) = (Sample(0), Sample(1), Sample(2));
-                    // Solid inside the globe (the glass's milky body is only part opaque, so its alpha alone left the
-                    // liquid see-through: Niduus, 2026-11-13, "more transparent now instead of lively like in game").
+                    // Solid inside the globe (the glass's milky body is only part opaque).
                     la = Sample(3) / 255.0 * Math.Clamp(glass.Pixels[o + 3] / 255.0 / GLOBE_MASK_FULL, 0, 1);
                 }
 

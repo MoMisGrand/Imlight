@@ -27,10 +27,10 @@
  * transfer, owned by ZoneService).
  *
  * A pad for several players (MinigameSemiCircleSigil4Actor: 4) sends the players who press it during one
- * countdown into one fresh private copy together, as the hatching duo pad does (Niduus, 2026-10-22): the
- * first starts the countdown and owns the copy; each other one joins that countdown on a face of their own
- * and arrives a second after the owner, in the owner's copy. A player who steps off the pad or leaves the
- * zone drops out; when the owner does, the next player takes the copy over.
+ * countdown into one fresh private copy together, as the hatching duo pad does: the first starts the
+ * countdown and owns the copy; each other one joins that countdown on a face of their own and arrives a
+ * second after the owner, in the owner's copy. A player who steps off the pad or leaves the zone drops
+ * out; when the owner does, the next player takes the copy over.
  * 
  * USAGE EXAMPLE:
  * Attaches automatically to sigil-pad templates (ShouldAttachToEntity); a pad with no resolvable
@@ -89,7 +89,7 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
     public string ServiceName => "Interact";
     public string NpcIcon => "";
     // The prompt names the dungeon by its zone's own name (WizardZone_*), the same text as the game's sigil names
-    // (SigilText.lang); without it the pad said only "Press X to Talk" (Niduus, 2026-10-25).
+    // (SigilText.lang); without it the pad said only "Press X to Talk".
     /// <summary>The dungeon zone this sigil sends you to, or empty (for the Quest Tracker's way).</summary>
     internal string DestinationZoneName {
         get {
@@ -427,7 +427,7 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
     }
 
     // The join-time state may be sent before the game has the pad, which leaves it Off, so it goes once more on the
-    // player's first move, as the hatching pads do (Niduus, 2026-10-21: the Ravenwood sigil showed Off).
+    // player's first move, as the hatching pads do.
     public override void OnPlayerMove(CoreObject playerObj, IActorRef playerActor, Wizard playerWizard) {
         if (playerWizard is not null) {
             _players.Add(playerActor);
@@ -499,8 +499,7 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
     }
 
     // Lights the pad for a player who may go in, and keeps it dark for one who may not yet: a side quest's dungeon
-    // glowed before its quest was taken (Niduus 2026-10-28: "still have their sigils lit when they shouldn't be unless
-    // able to interact with them per the condition they may enter").
+    // glowed before its quest was taken.
     private void Show(IActorRef playerActor, Wizard wizard, string why) {
         if (playerActor is null) {
             return;
@@ -714,11 +713,10 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
     }
 
     // The pad's own requirements in the zone file, as the game has them: the Olde Town Drains want the quest "Dog Gone
-    // Doug" given or done (Niduus, 2026-10-27: dungeons let him in before their quest). [World] AccessAllWorlds opens
-    // every pad; a pad the Customs tab added has none.
-    // Requirements the server can never make true (a quest rebuilt under a name of its own, a "QT-" entry no quest of
-    // the server sets) count as met, or as the quest they name when the server knows it, so no pad stays shut for good
-    // (SigilRequirements; Niduus 2026-10-28: "sigils via main quests are not interactable", Galvanost Tower).
+    // Doug" given or done. [World] AccessAllWorlds opens every pad; a pad the Customs tab added has none. Requirements
+    // the server can never make true (a quest rebuilt under a name of its own, a "QT-" entry no quest of the server
+    // sets) count as met, or as the quest they name when the server knows it, so no pad stays shut for good
+    // (SigilRequirements).
     private bool MayEnter(Wizard wizard) {
         var requirements = SigilInfo?.m_requirements;
         if (wizard is null || requirements?.m_requirements is not { Count: > 0 } || World.WorldAccess.AllOpen) {
@@ -847,9 +845,9 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
         var tag = SigilInfo.m_zoneTag2.ToString() ?? "";
         var zoneData = ZoneDataCollection.GetZoneData(zonePath);
 
-        // The pad's own zone file names where it leads (Grand Arena "Trophy Room" for Oka's Chest, Niduus 2026-11-04). It comes
-        // before DungeonTeleports/GameFiles.json, whose sigils were guessed from names: District of the Stars' underground
-        // pad was guessed into the wrong room, so Teeth of the Shark could never reach Brutus Starkwave (2026-11-24).
+        // The pad's own zone file names where it leads (Grand Arena "Trophy Room" for Oka's Chest). It comes before
+        // DungeonTeleports/GameFiles.json, whose sigils were guessed from names: District of the Stars' underground pad was
+        // guessed into the wrong room, so Teeth of the Shark could never reach Brutus Starkwave (2026-11-24).
         if (SigilFileDestinations.TryGet(zonePath, tag, out var fromFile)) {
             _resolved = new ResolvedSigil(fromFile.Zone, fromFile.Loc);
             sigil = _resolved;

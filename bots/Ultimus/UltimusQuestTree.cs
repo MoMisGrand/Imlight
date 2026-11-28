@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,12 +31,12 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The whole main story quest tree, kept in Ultimus (Niduus, 2026-11-15: "make sure Ultimus has the entire quest tree
-/// noted in him"): for each of the main worlds, in order, every quest he plays there (the story, its dungeons and the
-/// side quests the story needs), in the order the game's requirements allow, with what each needs first, what it opens,
-/// who gives it and where, its steps (from the Quest Atlas: area, person), which quests open the next world and which one
-/// ends the world. Read only from the game's own quest files, nothing guessed; built once after the Quest Atlas.
-/// Written to logs/ultimus/quest-tree.json (the full record) and quest-tree.txt (by world, for Niduus).
+/// The whole main story quest tree, kept in Ultimus: for each of the main worlds, in order, every quest he plays there
+/// (the story, its dungeons and the side quests the story needs), in the order the game's requirements allow, with what
+/// each needs first, what it opens, who gives it and where, its steps (from the Quest Atlas: area, person), which quests
+/// open the next world and which one ends the world. Read only from the game's own quest files, nothing guessed; built
+/// once after the Quest Atlas. Written to logs/ultimus/quest-tree.json (the full record) and quest-tree.txt (by world,
+/// for Niduus).
 /// </summary>
 internal static class UltimusQuestTree {
 

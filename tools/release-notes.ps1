@@ -1,5 +1,5 @@
 # The patch notes between two points of history, one line per change, for the release's "What's new" list and the
-# notes built into the app (Niduus, 2026-11-09: "Have actual notes for patches").
+# notes built into the app.
 #
 # A change that added a note file under docs/release-notes/ (see the README there) gives that note's lines, written as
 # "New: Title. What it does | Where: Game Rules > What NPCs Give | Test: how to try it". Any other merged change gives
@@ -8,8 +8,7 @@
 #   pwsh tools/release-notes.ps1 -From v0.10.741 -To HEAD
 
 #
-# Bot updates (Niduus, 2026-11-19: "complaints about the updates being solely for just the bots ... lowers the bloat in patch
-# notes"): a change that only touches the bots folder is left out of the app's notes; -Bots lists only changes that touch
+# Bot updates: a change that only touches the bots folder is left out of the app's notes; -Bots lists only changes that touch
 # it, from the notes in bots/bot-notes/, for the Publish bot update release.
 #
 #   pwsh tools/release-notes.ps1 -From bots-v3 -To HEAD -Bots
@@ -28,11 +27,10 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 $notesFolders = @('docs/release-notes', 'bots/bot-notes')
 
 # One note file's notes: blocks split by empty lines; a block's first line is "New: Title", then lines of what it does,
-# a "Where:" line and a "Test:" (or "How to test:") line (see docs/release-notes/README.md).
-# Notes written another way still read cleanly (Niduus, 2026-11-14: the patch notes "seem to become more... cryptic"):
-# "# Heading" lines are left out, **bold** loses its stars, a "Where:" or "Test:" block on its own belongs to the note
-# above it, steps under "Test:" (1. 2. 3.) are joined into one line, a "New:" with nothing after it gives each of its
-# "- " lines as its own note, and any other block carries on the note above it.
+# a "Where:" line and a "Test:" (or "How to test:") line (see docs/release-notes/README.md). Notes written another way
+# still read cleanly: "# Heading" lines are left out, **bold** loses its stars, a "Where:" or "Test:" block on its own
+# belongs to the note above it, steps under "Test:" (1. 2. 3.) are joined into one line, a "New:" with nothing after it
+# gives each of its "- " lines as its own note, and any other block carries on the note above it.
 function Read-NoteFile([string]$text) {
     $notes = [System.Collections.Generic.List[object]]::new()
     $kinds = '^(New|Fixed|Changed):\s*(.*)$'
@@ -130,9 +128,8 @@ foreach ($record in ($log -split [char]0x1e)) {
     if ($subject -match '\(#(\d+)\)\s*$' -and $skip.ContainsKey($Matches[1])) { continue }
     if ($subject -match '^Merge pull request #(\d+)' -and $skip.ContainsKey($Matches[1])) { continue }
 
-    # Bot changes go in the bot update's notes, everything else in the app's.
-    # Which code a change touched: note files, tools and the generated message list do not count (Niduus, 2026-11-19: every
-    # bot fix goes out as a bot update, so a bot fix whose note sat in docs/release-notes must not land in the app's notes).
+    # Bot changes go in the bot update's notes, everything else in the app's. Which code a change touched: note files, tools
+    # and the generated message list do not count.
     $files = @(git diff-tree --no-commit-id --name-only -r -m --first-parent $hash | Where-Object { $_ })
     $code = @($files | Where-Object {
         -not $_.StartsWith('docs/release-notes/') -and -not $_.StartsWith('bots/bot-notes/') -and -not $_.StartsWith('tools/') -and
@@ -143,9 +140,8 @@ foreach ($record in ($log -split [char]0x1e)) {
     if ($Bots -and $botFiles.Count -eq 0 -and -not $botNotesOnly) { continue }
     if (-not $Bots -and $botOnly) { continue }
 
-    # Kept out of the app's notes (Niduus, 2026-11-22: "DO NOT MENTION ANY OF THESE CHANGES IN THE CHANGE LOG TO AHZIAEL.
-    # ESPECIALLY THE DEPRECATION/KILLSWITCH"): Hellhound, the bots' own app (src/Hellhound, with the build files that only
-    # build it), and any change whose message has a "No app notes" line.
+    # Kept out of the app's notes: Hellhound, the bots' own app (src/Hellhound, with the build files that only build it),
+    # and any change whose message has a "No app notes" line.
     $notApp = @($code | Where-Object { -not $_.StartsWith('src/Hellhound/') -and $_ -notmatch '^src/Imlight\.Setup/(ManagerWindow\.)?Hellhound' -and -not $_.StartsWith('bots/') -and
         $_ -ne 'src/Imlight.sln' -and -not $_.StartsWith('.github/') })
     $hellhound = @($code | Where-Object { $_.StartsWith('src/Hellhound/') -or $_ -match '^src/Imlight\.Setup/(ManagerWindow\.)?Hellhound' }).Count -gt 0
@@ -174,9 +170,8 @@ foreach ($record in ($log -split [char]0x1e)) {
     if ($title) { $result += ($title.Trim() -replace '\s*\(#\d+\)\s*$', '') }
 }
 
-# Private changes never appear in any notes Ahziael shows (Niduus, 2026-11-22: "DO NOT MENTION ANY OF THESE CHANGES IN THE
-# CHANGE LOG TO AHZIAEL. ESPECIALLY THE DEPRECATION/KILLSWITCH"): the bot lock, Ahziael's signal, the signed Hive Mind,
-# the kill switches, Hellhound and the deprecation. Their notes stay in the repository; they are only left out here.
+# Private changes never appear in any notes Ahziael shows: the bot lock, Ahziael's signal, the signed Hive Mind, the kill
+# switches, Hellhound and the deprecation. Their notes stay in the repository; they are only left out here.
 $privateTopics = '(?i)kill ?switch|killswitch|signed hive mind|hive mind file|hive-mind\.ahzhive|hive-mind-check|hive mind (ok|not valid)|' +
     'ahziael''?s signal|ahziael signal|ahziael-signal|home-guard|homeguard|bots locked|bot lock|lock the bots|lock out|' +
     'only ever play on your own|official game|hellhound|deprecat'

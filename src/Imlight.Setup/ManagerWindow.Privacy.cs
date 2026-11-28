@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,9 +25,9 @@ using Avalonia.Controls;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Privacy card on the Ahziael tab (Niduus, 2026-10-30: users must not be traceable for playing on a private
-/// server). It says plainly what Ahziael sends and keeps, and its Clean up button removes Ahziael's leftovers
-/// (<see cref="PrivacyCleanup"/>) and undoes "Let friends connect". It never touches Wizard101's own files.
+/// The Privacy card on the Ahziael tab. It says plainly what Ahziael sends and keeps, and its Clean up button
+/// removes Ahziael's leftovers (<see cref="PrivacyCleanup"/>) and undoes "Let friends connect". It never touches
+/// Wizard101's own files.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

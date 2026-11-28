@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,9 +22,9 @@ using System.Text;
 namespace Imlight.Setup;
 
 /// <summary>
-/// How every search box in the app reads what is typed (Niduus, 2026-10-25: "Expand on existing ... search methods"):
-/// the words in any order, any case, and without apostrophes or punctuation, so "trickster jacks", "Trickster Jack's"
-/// and "jack trickster" all find Trickster Jack's, and "cl main" finds CL-MAIN.
+/// How every search box in the app reads what is typed: the words in any order, any case, and without apostrophes or
+/// punctuation, so "trickster jacks", "Trickster Jack's" and "jack trickster" all find Trickster Jack's, and "cl
+/// main" finds CL-MAIN.
 /// </summary>
 internal static class SearchText {
 

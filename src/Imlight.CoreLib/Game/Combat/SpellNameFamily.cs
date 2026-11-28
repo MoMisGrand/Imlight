@@ -1,8 +1,7 @@
 /*
- * Spell name families (Niduus, 2026-10-22: "instead of labeling all of 'Scald' for example, I can just type 'Scald' and
- * it will include all cards named Scald"). A plain name such as "Scald" stands for every spell that is that spell or a
- * version of it: "Scald", "Scald (Treasure Card)", "Scald - Item Card", "Scald - Mob", "Scald_TC", "Scald TC"... but
- * not another spell whose name only starts the same ("Scalding Fury").
+ * Spell name families. A plain name such as "Scald" stands for every spell that is that spell or a version of it:
+ * "Scald", "Scald (Treasure Card)", "Scald - Item Card", "Scald - Mob", "Scald_TC", "Scald TC"... But not another spell
+ * whose name only starts the same ("Scalding Fury").
  *
  * The server (boss and player cheats) and the Manager (its "matches 7 spells" count) both use this one file, so they
  * agree on what a name covers. The Manager links it in (Imlight.Setup.csproj).
@@ -101,7 +100,7 @@ internal static class SpellNameFamily {
            || wanted.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                .Any(w => kindsOfSpell.Contains(KindSynonym(w), StringComparer.OrdinalIgnoreCase));
 
-    // Wizard404's and the players' words for kinds (Niduus, 2026-10-25: "jinx=trap, curse=weakness").
+    // Wizard404's and the players' words for kinds.
     private static readonly Dictionary<string, string> s_kindSynonyms = new(StringComparer.OrdinalIgnoreCase) {
         ["Jinx"] = "Trap", ["Jinxes"] = "Trap", ["Traps"] = "Trap", ["Curse"] = "Weakness", ["Curses"] = "Weakness",
         ["Weaknesses"] = "Weakness", ["Blades"] = "Blade", ["Shields"] = "Shield", ["Charms"] = "Charm", ["Wards"] = "Ward",

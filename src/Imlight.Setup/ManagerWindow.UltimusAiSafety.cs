@@ -10,10 +10,10 @@ using Avalonia.Media;
 
 namespace Imlight.Setup;
 
-// The AI safety check on Ahziael's Ultimus AI Chat page (Niduus, 2026-11-15, "all" to the four ideas): today's online AI
-// answers against [Ultimus] AIDailyLimit (the [QuestTeam] AIChat switch lives in ManagerWindow.QuestTeamAiChat.cs), a "Try a
-// trick" button (ultimus-ai-trick-request.txt beside the server, answered in logs\ultimus\ai-trick-test.txt) and the
-// safety check log (logs\ultimus\ai-safety-log.jsonl), whose lines the server already wrote with private parts hidden.
+// The AI safety check on Ahziael's Ultimus AI Chat page: today's online AI answers against [Ultimus] AIDailyLimit (the
+// [QuestTeam] AIChat switch lives in ManagerWindow.QuestTeamAiChat.cs), a "Try a trick" button (ultimus-ai-trick-request.txt
+// beside the server, answered in logs\ultimus\ai-trick-test.txt) and the safety check log
+// (logs\ultimus\ai-safety-log.jsonl), whose lines the server already wrote with private parts hidden.
 internal sealed partial class ManagerWindow {
 
     private const string AI_SAFETY_LOG = "ai-safety-log.jsonl";

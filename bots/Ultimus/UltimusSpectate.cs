@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ using Akka.Actor;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What the overlay's Ultimus Spectator add-on shows (Niduus, 2026-11-13: "Spectate Ultimus, able to view his location and
-/// quests via Minimap ... and when in battle, able to see his spells in a new UI module"). Read only: Ultimus's Director and
-/// his battle write here what they already know (his quest and step, his hand and his pick each round), and the overlay
-/// link reads it. Nothing here changes what Ultimus does.
+/// What the overlay's Ultimus Spectator add-on shows. Read only: Ultimus's Director and his battle write here what they
+/// already know (his quest and step, his hand and his pick each round), and the overlay link reads it. Nothing here changes
+/// what Ultimus does.
 /// </summary>
 internal static class UltimusSpectate {
 
@@ -72,10 +71,9 @@ internal static class UltimusSpectate {
     internal static string Doing => s_now.Doing;
 
     /// <summary>
-    /// The way drawn on Ultimus's own minimap (Niduus, 2026-11-14: "have it draw to the quest like how it does for the
-    /// player in the normal UI"): the Quest Tracker's own route of his quest (the shared route finder: legal walk,
-    /// teleporters, doors and exits toward the step's area), from where he stands. When that finds no spot for the step
-    /// here, the spot Ultimus himself is heading to for it, along the same legal walk.
+    /// The way drawn on Ultimus's own minimap: the Quest Tracker's own route of his quest (the shared route finder:
+    /// legal walk, teleporters, doors and exits toward the step's area), from where he stands. When that finds no spot
+    /// for the step here, the spot Ultimus himself is heading to for it, along the same legal walk.
     /// </summary>
     internal static JsonObject Route(Wizard wizard, IActorRef zone) {
         var now = s_now;
@@ -125,8 +123,7 @@ internal static class UltimusSpectate {
 
     private static readonly object s_lock = new();
 
-    // One battle book per wizard watched (Niduus, 2026-11-15: the Quest Team Spectator gets a battle box too): "" is
-    // Ultimus, a role (Ice, Life, Death, Storm) a Quest Team wizard.
+    // One battle book per wizard watched is Ultimus, a role (Ice, Life, Death, Storm) a Quest Team wizard.
     private sealed class Book {
         public JsonObject Round;
         public ulong Battle;

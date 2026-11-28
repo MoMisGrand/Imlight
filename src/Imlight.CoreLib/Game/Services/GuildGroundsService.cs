@@ -8,10 +8,10 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// Shows the floating islands of the guild grounds (Niduus, 2026-10-25). When the grounds load, the game hides every
-/// Island_0N of the scene and asks the server who is visiting (MSG_GUILDVISITORREQUEST, or MSG_UNLOCKTRIGGERDATA for
-/// a member). Its social-systems answer MSG_SOCIALCONTROL with Data "unlockall" shows them all again, so the islands
-/// float in view and the pads to them land on ground, guild or not (a guild house deed in the backpack works too).
+/// Shows the floating islands of the guild grounds. When the grounds load, the game hides every Island_0N of the
+/// scene and asks the server who is visiting (MSG_GUILDVISITORREQUEST, or MSG_UNLOCKTRIGGERDATA for a member). Its
+/// social-systems answer MSG_SOCIALCONTROL with Data "unlockall" shows them all again, so the islands float in view
+/// and the pads to them land on ground, guild or not (a guild house deed in the backpack works too).
 /// </summary>
 internal class GuildGroundsService(SessionActor sessionActor) : MessageService(sessionActor) {
 

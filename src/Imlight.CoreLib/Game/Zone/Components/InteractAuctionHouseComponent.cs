@@ -65,8 +65,7 @@ internal sealed class InteractAuctionHouseComponent(ZoneEntity entity)
         ];
 
     public void OnServiceInteraction(IActorRef playerActor, Wizard playerCharacter, CoreObject playerObject, uint serviceOptionIndex) {
-        // The Bazaar bot is turned off in Ahziael (Niduus, 2026-11-14: "If Bazaar bot is off, interacting with Elik states
-        // the Bazaar is disabled"). Otherwise a visit wakes the bot if it sleeps.
+        // The Bazaar bot is turned off in Ahziael. Otherwise a visit wakes the bot if it sleeps.
         if (Bazaar.BazaarLink.Visit() == Bazaar.BazaarState.Disabled) {
             if (Imlight.CoreLib.Game.Services.AuctionHouseService.RefusalText(Bazaar.BazaarState.Disabled) is { Length: > 0 } text) {
                 playerActor.Tell(new EXTENDEDBASE_2_PROTOCOL.MSG_SERVERMESSAGE { Message = text, Modal = 1 });

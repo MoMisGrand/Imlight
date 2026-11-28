@@ -1,5 +1,5 @@
 /*
- * Gives items by kind and name or ID (Niduus, 2026-10-20):
+ * Gives items by kind and name or ID:
  *   .hat 1 Malistaire Veil    .hat 1 60 Malistaire Veil    .pet 1 Chromatic Pet    .robe 2 1234567
  * Kinds: hat, robe, boot, wand, athame, amulet, ring, pet, gear (any item), deck, potion.
  * Form: .<kind> [amount] [level] <name or ID>. The amount is optional (1 when left out). With a name, the best match
@@ -7,7 +7,7 @@
  * levels under one name gives the version for that level, or the highest level when no level is typed; every
  * version with that name and level (such as one per socket shape) is given.
  *
- * House items (Niduus, 2026-10-28: "a furniture browser with a .furniture command for it"):
+ * House items:
  *   .furniture 1 Crimson Scroll Stand    .furniture 3 82947    .furniture find scroll stand
  * Any item with the game's Housing mark: furniture, decorations, wall hangings, outdoor items, plants, music scrolls,
  * castle blocks, wallpapers and the rest. find lists the first matches with their IDs instead of giving one.
@@ -130,7 +130,7 @@ internal class CommandGearProtocol : CommandProtocol {
         }
 
         // Several versions with one name and level (such as Bound Spirit's Cards with a triangle, square or tear
-        // socket) are all given, to pick from (Niduus, 2026-10-20).
+        // socket) are all given, to pick from.
         foreach (var template in templates) {
             GiveCopies(template, copies);
         }

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -17,8 +17,7 @@
  */
 
 /*
- * The one place drop chances are tuned (Niduus, 2026-10-24: the gauntlets' drops from Wizard404, which lists what each
- * creature drops but not how often). spiraldb-extra/DropOdds.json gives a percent for each rank of creature (Boss,
+ * The one place drop chances are tuned. spiraldb-extra/DropOdds.json gives a percent for each rank of creature (Boss,
  * Elite, Normal) and kind of drop (Gear, Jewel, TreasureCard...). A drop table whose Odds names one ("Boss/Gear") rolls
  * at that percent instead of its own RollChance, which then only counts while the file has no such entry. The file is
  * read again whenever it changes, so a change counts from the next roll without a restart. Scale multiplies them all.

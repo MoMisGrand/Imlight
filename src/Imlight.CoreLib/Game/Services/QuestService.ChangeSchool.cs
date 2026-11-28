@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,8 +31,7 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// `.changeschool &lt;school&gt;` (Niduus, 2026-11-04: "converts the wizard into that school along with their spells,
-/// unlearning previous schools spells in favor of learning the new schools spells").
+/// `.changeschool &lt;school&gt;`.
 ///
 /// 1. The old school's spells leave the spellbook and decks (with Spellement upgrades of them). Cantrips, fishing,
 ///    gardening and monster magic spells, spells creatures drop (lore spells) and boss and dev spells stay. Any training

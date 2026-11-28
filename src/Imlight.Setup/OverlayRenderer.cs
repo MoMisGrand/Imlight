@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -40,11 +40,10 @@ internal static class OverlayRenderer {
         => design.Elements.Any(e => e.Visible && !e.IsBox && (e.Text.Contains("{time}") || e.Text.Contains("{date}")));
 
     /// <summary>
-    /// The whole overlay, filling a game window of this size (in device-independent pixels), in three parts (Niduus,
-    /// 2026-11-11: "Ahziael is always loaded first and always in it's designated position first ... Server always loads
-    /// first and positions itself first. Client loads second"): the Ahziael line, then the server's texts and boxes
-    /// (<paramref name="server"/>), then the player's own. Each part is placed around the ones before it and drawn under
-    /// them, so the player's never cover the server's and nothing covers the Ahziael line.
+    /// The whole overlay, filling a game window of this size (in device-independent pixels), in three parts: the Ahziael
+    /// line, then the server's texts and boxes (<paramref name="server"/>), then the player's own. Each part is placed
+    /// around the ones before it and drawn under them, so the player's never cover the server's and nothing covers the
+    /// Ahziael line.
     /// </summary>
     internal static Control Build(OverlayDesign design, Words words, OverlayElement? highlight = null, bool showMine = true,
         IReadOnlyList<OverlayElement>? server = null, long window = 0) {
@@ -69,9 +68,8 @@ internal static class OverlayRenderer {
         panel.Children.Add(credit);
         if (window != 0) {
             AddMapButtons(panel, window, e => e.IsMinimap, window, "");
-            // Ultimus's own minimap gets the same full screen and zoom buttons (Niduus, 2026-11-14: "Allow for fullscreen and
-            // Zoom to Ultimus Minimap"), unless another map is full screen over it. The Quest Team Spectator's map is its own,
-            // with its own buttons (Niduus, 2026-11-15: separate add-ons).
+            // Ultimus's own minimap gets the same full screen and zoom buttons, unless another map is full screen over it. The
+            // Quest Team Spectator's map is its own, with its own buttons.
             AddMapButtons(panel, window, e => e.IsUltimusMap && !e.WatchesTeam && !e.WatchesAnyone, OverlayUltimusData.KEY, MapButton.ULTIMUS);
             AddMapButtons(panel, window, e => e.IsUltimusMap && e.WatchesAnyone, OverlayUltimusData.ANYONE_KEY, MapButton.ANYONE);
             AddMapButtons(panel, window, e => e.IsUltimusMap && e.WatchesTeam, OverlayUltimusData.TEAM_KEY, MapButton.TEAM);
@@ -81,9 +79,9 @@ internal static class OverlayRenderer {
     }
 
     /// <summary>
-    /// Over a game: a small full screen button on the minimap's corner (Niduus, 2026-11-12: "Allow a full screen button"),
-    /// and while it is full screen, the big map with X (back to the corner), + (closer) and - (farther). They go under the
-    /// Ahziael line, over everything else, and never push anything aside.
+    /// Over a game: a small full screen button on the minimap's corner, and while it is full screen, the big map with X
+    /// (back to the corner), + (closer) and - (farther). They go under the Ahziael line, over everything else, and never
+    /// push anything aside.
     /// </summary>
     // key: where that map's data and full screen zoom are kept (the game window, or OverlayUltimusData.KEY for Ultimus's map);
     // which: what the buttons' clicks act on ("" the player's minimap, MapButton.ULTIMUS Ultimus's).
@@ -105,7 +103,7 @@ internal static class OverlayRenderer {
                 panel.Children.Insert(at++, new MapButton(corner, slot++, OverlayAction.MAP_FULL, minimap, which));
             }
 
-            // + and - on the corner minimap too (Niduus, 2026-11-12: "custom zoom options").
+            // + and - on the corner minimap too.
             if (minimap.Map?.ZoomButtons != false) {
                 panel.Children.Insert(at++, new MapButton(corner, slot++, OverlayAction.MAP_IN, minimap, which));
                 panel.Children.Insert(at, new MapButton(corner, slot, OverlayAction.MAP_OUT, minimap, which));
@@ -240,10 +238,8 @@ internal static class OverlayRenderer {
 
     /// <summary>
     /// Places each text and box from its corner or side, then moves any that laps over one placed before it off that
-    /// one, leaving its Spacing between them (Niduus, 2026-11-11: "Introduce layers and spacing as well so if a UI is
-    /// lapping over another, the spacing allows it to move the overlaying UI over some = to the spacing value"). The
-    /// Ahziael line is placed first and never moves, then the server's, then the player's; a later part always keeps
-    /// clear of an earlier one.
+    /// one, leaving its Spacing between them. The Ahziael line is placed first and never moves, then the server's,
+    /// then the player's; a later part always keeps clear of an earlier one.
     /// </summary>
     internal sealed class OverlayPanel : Panel {
 
@@ -348,8 +344,8 @@ internal static class OverlayRenderer {
         /// <summary>Where each drawn piece ended up, after placing and moving: for the designers.</summary>
         internal static Rect AreaOf(Control child) => child.Bounds;
 
-        // Always inside the game window (Niduus, 2026-11-11: "only be able to be placed within the regions of the client UI
-        // size"): one that would stick out is moved in; one bigger than the window starts at its top left.
+        // Always inside the game window: one that would stick out is moved in; one bigger than the window starts at its top
+        // left.
         private static Rect Inside(Rect rect, Rect bounds) => new(
             Math.Max(bounds.Left, Math.Min(rect.X, bounds.Right - rect.Width)),
             Math.Max(bounds.Top, Math.Min(rect.Y, bounds.Bottom - rect.Height)), rect.Width, rect.Height);
@@ -424,7 +420,7 @@ internal static class OverlayRenderer {
 
     /// <summary>
     /// A piece's own box (background, edge, corners, padding, see-through and shadow) around <paramref name="child"/>, as the
-    /// overlay draws it: for Ahziael's pages that show a piece exactly as it looks over the game (Niduus, 2026-11-15).
+    /// overlay draws it: for Ahziael's pages that show a piece exactly as it looks over the game.
     /// </summary>
     internal static Border Framed(OverlayElement e, Control child) {
         var border = new Border {
@@ -496,8 +492,7 @@ internal static class OverlayRenderer {
 
         if (e.IsUltimusMap) {
             // Ultimus's own minimap: the Minimap's drawing, centred on Ultimus, with his quest's way (never the player's).
-            // It needs the Minimap add-on downloaded (Niduus, 2026-11-14: required "for install, for Spectate to work"),
-            // not the player's Minimap on the overlay.
+            // It needs the Minimap add-on downloaded, not the player's Minimap on the overlay.
             var key = window == 0 ? 0 : OverlayUltimusData.KeyOf(e);
             border.Background = null;
             border.BorderThickness = default;
@@ -609,8 +604,8 @@ internal static class OverlayRenderer {
                 text.LineHeight = e.LineHeight;
             }
 
-            // Words that don't fit a button, or a text given both a width and a height, shrink until they all show
-            // (Niduus, 2026-11-11: "text should shrink to size so it always shows what it's intention is"). Never bigger.
+            // Words that don't fit a button, or a text given both a width and a height, shrink until they all show. Never
+            // bigger.
             var shrink = (e.IsButton && (e.Width > 0 || e.Height > 0)) || (e.Width > 0 && e.Height > 0);
             if (shrink) {
                 text.TextWrapping = e.IsButton ? TextWrapping.NoWrap : TextWrapping.Wrap;

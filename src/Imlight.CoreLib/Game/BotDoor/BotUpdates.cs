@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game;
 
 /// <summary>
-/// Bot updates (Niduus, 2026-11-19): the bots take a new version only when Niduus publishes one (a "bots-v12" release of the
-/// repository, made by the Publish bot update workflow), never just because a fix was merged. The server looks for one
-/// every 10 minutes ([Bots] LiveUpdates, on by default), downloads it, builds it here and swaps the bots without a
-/// restart. When the server itself is updated and its own bots are as new as the bot update or newer, its own run.
+/// Bot updates: the bots take a new version only when Niduus publishes one (a "bots-v12" release of the repository, made by
+/// the Publish bot update workflow), never just because a fix was merged. The server looks for one every 10 minutes ([Bots]
+/// LiveUpdates, on by default), downloads it, builds it here and swaps the bots without a restart. When the server itself is
+/// updated and its own bots are as new as the bot update or newer, its own run.
 /// </summary>
 internal static class BotUpdates {
 
@@ -61,9 +61,8 @@ internal static class BotUpdates {
     internal static string Repository => ConfigurationManager.GetValue("Bots.UpdateRepository", "Niduus/Imlight");
 
     /// <summary>
-    /// Where bot updates come from ([Bots] CodeRepository). Niduus, 2026-11-22: "all updates going forward about the bots
-    /// are to [the bots app] and the bots repo ONLY", so the bots' code and its bots-v releases live in the private bots
-    /// repo. It is private, so reading it takes the read-only GitHub key Niduus pastes into the bots app once
+    /// Where bot updates come from ([Bots] CodeRepository). So the bots' code and its bots-v releases live in the private
+    /// bots repo. It is private, so reading it takes the read-only GitHub key Niduus pastes into the bots app once
     /// (%LOCALAPPDATA%\Hellhound\github-key.txt), or a key in the server's bots folder (bots\github-key.txt). The key is
     /// sent only to api.github.com and never written to a log.
     /// </summary>
@@ -161,11 +160,9 @@ internal static class BotUpdates {
         });
     }
 
-    // Like the server's own restart for an update (Ahziael, 2 minutes with warnings at 1 minute and 30 seconds; Niduus,
-    // 2026-11-19: "have an announcement for when bots go down like when the server goes down (2 minutes)"). Nothing holds
-    // the bots back after it: no battle or player waits it out, they go down and come back right after. Its length and
-    // whether it is on are Ahziael settings, read live ([Bots] UpdateWarning, UpdateWarningMinutes; Niduus: "make the bot
-    // timer able to be edit and able to be toggled").
+    // Like the server's own restart for an update (Ahziael, 2 minutes with warnings at 1 minute and 30 seconds). Nothing
+    // holds the bots back after it: no battle or player waits it out, they go down and come back right after. Its length
+    // and whether it is on are Ahziael settings, read live ([Bots] UpdateWarning, UpdateWarningMinutes).
 
     /// <summary>Whether players are warned before the bots go down for an update ([Bots] UpdateWarning). Read live.</summary>
     internal static bool WarningOn => ConfigurationManager.GetValue("Bots.UpdateWarning", true);
@@ -397,8 +394,7 @@ internal static class BotUpdates {
             }
 
             // A bot fix made together with a change to the server's own code (one pull request touching both) waits for
-            // the full update that brings that server change; until then the bots that run stay (Niduus, 2026-11-19:
-            // every bot fix goes out on its own, so the ones that cannot run on this server yet must not break it).
+            // the full update that brings that server change; until then the bots that run stay.
             var needs = Info(newest)?["needsServer"]?.GetValue<string>() ?? "";
             if (needs.Length > 0 && await CompareAsync(serverCommit, needs) == "ahead") {
                 s_lastCheckResult = $"{newest} needs the next full update first (it goes with a server change)";

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.c1 Fire Cat` and `.c2 Fire Cat` (were .daybreaker/.db and .nightbringer/.nb; Niduus renamed them 2026-10-20): in
+/// `.c1 Fire Cat` and `.c2 Fire Cat` (were.daybreaker/.db and.nightbringer/.nb; Niduus renamed them 2026-10-20): in
 /// battle, casts a spell for free this round, before (c1) or after (c2) your own card. `.cf` casts it before anyone's
-/// turn and `.cl` after everyone's (Niduus, 2026-10-22: they were the f and l options of .c1/.c2; `.cl se all pwn`).
-/// Type it several times to chain spells.
+/// turn and `.cl` after everyone's. Type it several times to chain spells.
 /// </summary>
 internal class CommandDelayCastProtocol : CommandProtocol {
 
@@ -49,8 +48,8 @@ internal class CommandDelayCastProtocol : CommandProtocol {
     [AuthRequired(AuthLevel.QualityAssurance)]
     private void NightbringerCommand([Remainder] string spell) => QueueAll(spell, atStart: false, 'n', skip: false);
 
-    // .cf / .cl (Niduus, 2026-10-22): the round's first queue (before anyone's turn) and last one (after everyone's).
-    // Each has one queue per caster, kept as the c1 side of the f or l queue.
+    // Cf /.cl: the round's first queue (before anyone's turn) and last one (after everyone's). Each has one queue per
+    // caster, kept as the c1 side of the f or l queue.
     [Command("cf")]
     [AuthRequired(AuthLevel.QualityAssurance)]
     private void RoundFirstCommand([Remainder] string spell) => QueueAll(spell, atStart: true, 'f', skip: false);
@@ -69,12 +68,10 @@ internal class CommandDelayCastProtocol : CommandProtocol {
 
     /// <summary>
     /// Several spells in one line, split by commas; each part can start with c1, c2, cf or cl (or c1s, c2s, cfs, cls)
-    /// to pick its queue, else it goes in the typed command's queue (Niduus, 2026-10-20:
-    /// `.c1 Tower Shields, c2 Pyrodynamics`).
+    /// to pick its queue, else it goes in the typed command's queue.
     /// </summary>
     private void QueueAll(string spells, bool atStart, char when, bool skip) {
-        // A ca part (Niduus, 2026-10-20: `.c1 Fire Cat, ca 1, Fire Cat`) goes in the queue of the part before it,
-        // and shows just before the spell after it.
+        // A ca part goes in the queue of the part before it, and shows just before the spell after it.
         var lastAtStart = atStart;
         var lastWhen = when;
         foreach (var part in (spells ?? "").Split(',', StringSplitOptions.TrimEntries)) {
@@ -138,12 +135,11 @@ internal class CommandDelayCastProtocol : CommandProtocol {
     }
 
     /// <summary>
-    /// `.cX [s/e] [target] spell` (Niduus, 2026-10-20): s skips the casting animation, e adds the best enchantment
-    /// that fits (Epic, Sharpened Blade...); they mix, like se. First and last in the round are their own commands,
-    /// .cf and .cl (Niduus, 2026-10-22). The target (Niduus, 2026-10-22) is p1-p4 for the circles of your own side in
-    /// the game's order, e1-e4 for the enemy side's, me (or self) for yourself, or all (a single-target spell then
-    /// casts once on each enemy, or each teammate). s is only ever the silent option, never a target. A number after
-    /// the spell repeats it.
+    /// `.cX [s/e] [target] spell`: s skips the casting animation, e adds the best enchantment that fits (Epic,
+    /// Sharpened Blade...); they mix, like se. First and last in the round are their own commands,.cf and.cl. The
+    /// target is p1-p4 for the circles of your own side in the game's order, e1-e4 for the enemy side's, me (or self)
+    /// for yourself, or all (a single-target spell then casts once on each enemy, or each teammate). S is only ever
+    /// the silent option, never a target. A number after the spell repeats it.
     /// </summary>
     private void Queue(string spell, bool atStart, char when, bool skip) {
         var words = (spell ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
@@ -184,8 +180,7 @@ internal class CommandDelayCastProtocol : CommandProtocol {
             return;
         }
 
-        // A number at the end repeats the spell (Niduus, 2026-10-20: `.c1 Fire Cat 3`), unless it is part of the
-        // spell's name ("Detonate All 200").
+        // A number at the end repeats the spell, unless it is part of the spell's name ("Detonate All 200").
         var repeat = 1;
         if (!CommandDrawProtocol.TryFindSpell(name, out var templateId, out var spellName)) {
             if (words.Count > 1 && int.TryParse(words[^1], out var times) && times > 0

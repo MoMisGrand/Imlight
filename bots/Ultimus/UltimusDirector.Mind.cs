@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus thinking out loud (Niduus, 2026-11-13: "Have his thoughts be in the logs but also make a new section on his page
-/// for Ultimus Thoughts ... so he can think out loud in that section and we can understand his mindset"): why it picks what
-/// it picks, what it remembers of a creature or a spot, and what it will do differently. Each thought is a THOUGHT line of
-/// its log (brown in Ahziael). Its mistakes, with its reasoning, go in the bots' shared book (BotMistakes).
+/// Ultimus thinking out loud: why it picks what it picks, what it remembers of a creature or a spot, and what it will do
+/// differently. Each thought is a THOUGHT line of its log (brown in Ahziael). Its mistakes, with its reasoning, go in the
+/// bots' shared book (BotMistakes).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -177,7 +176,7 @@ internal sealed partial class UltimusDirectorActor {
         var lostShare = Math.Max(0, fight.Health - (won ? HealthShare(me) : 0));
         var seconds = (DateTime.UtcNow - fight.Since).TotalSeconds;
         // What really stood there, read from the battle: a fight he did not pick gets its real foe (it was not written at
-        // all), and a picked one its real name (Niduus, 2026-11-15: only accurate data).
+        // all), and a picked one its real name.
         var battle = UltimusFights.Take(me.GlobalId);
         var style = UltimusFightStyles.End(me.GlobalId, won, battle?.Round ?? 0, lostShare);
         var picked = fight.Template != 0;
@@ -205,8 +204,8 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         CheckFight(me, won, lostShare, fight.Name);
-        // His card mix learns from it: more hits in his main deck when he ran out of them, more support treasure cards when a
-        // big hit or a close call says so (UltimusDeckMix; Niduus, 2026-11-21: "Have him learn, that is the whole point of him").
+        // His card mix learns from it: more hits in his main deck when he ran out of them, more support treasure cards when a big
+        // hit or a close call says so (UltimusDeckMix).
         if (UltimusDeckMix.Learn(fight.Name.Length > 0 ? fight.Name : "a creature", won, battle?.Round ?? 0, lostShare, seconds,
                 BotKnowledge.Of(fight.Template)?.BiggestHitShare ?? 0, BotCards.SituationOf(fight.Template).Boss) is { } mixMoved) {
             Think($"What that fight taught me about my cards: {mixMoved}", "mix|" + fight.Template + "|" + mixMoved);
@@ -392,12 +391,11 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// A creature he does not need is on the walk just ahead (the way finder found no way round it): true while he waits
-    /// for it to walk on, at most a few seconds per step, then he goes (Niduus, 2026-11-15: "be more aware of his
-    /// surroundings ... short cutting streets by walking through mob paths").
+    /// for it to walk on, at most a few seconds per step, then he goes.
     /// </summary>
     private bool WaitForGap(UltimusMember.Status member, UltimusPlanner.Target target, List<(float X, float Y)> points,
         List<(float X, float Y)> creatures) {
-        // On the way to a fight too (Niduus, 2026-11-19): the creatures in the list are the ones his quests don't need.
+        // On the way to a fight too: the creatures in the list are the ones his quests don't need.
         if (creatures is not { Count: > 0 } || points is not { Count: > 0 }) {
             _gapWait = null;
             return false;

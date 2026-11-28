@@ -57,8 +57,7 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
     public bool m_showItemLock;
     public bool m_questFinderEnabled;
     // The player turned the spellbook's Quest Finder off in the game's options. It is on otherwise, as on live; the game
-    // only asks for it (MSG_ADDQUESTFINDER) when the stats say it is on, and they always said off (Niduus, 2026-11-04:
-    // "no quest finder in book").
+    // only asks for it (MSG_ADDQUESTFINDER) when the stats say it is on, and they always said off.
     public bool m_questFinderOff;
     public int m_buddyListLimit;
     public bool m_dontAllowFriendFinderCodes;
@@ -210,8 +209,7 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
 
     /// <summary>
     /// Clears what gear, pets and jewels add, so the stats can be added up again. Without it every rebuild added the
-    /// gear on top of the last one: logging in rebuilt twice, so 67% resist was 134% in battle (immune; Niduus,
-    /// 2026-10-20).
+    /// gear on top of the last one: logging in rebuilt twice, so 67% resist was 134% in battle (immune).
     /// </summary>
     internal void ClearEquipmentStats() {
         AstralPerksAdded = default;
@@ -289,8 +287,8 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
             m_powerPipBase = m_powerPipBase,
             m_powerPipBonusPercentAll = m_powerPipBonusPercentAll,
             m_xpPercentIncrease = m_xpPercentIncrease,
-            // The wizard's school; the battle health bar shows its icon from this (Niduus, 2026-10-28: no school icon
-            // by the health in battle). Always the real school, astral or not.
+            // The wizard's school; the battle health bar shows its icon from this. Always the real school, astral or
+            // not.
             m_schoolID = m_schoolID != 0 ? m_schoolID : (uint) MagicSchool,
             // The client's cinematic re-simulates the crit from the rating and percent we send here.
             m_criticalHitPercentBySchool = ToChanceList(m_criticalHitRatingBySchool, Level),
@@ -302,8 +300,7 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
             m_criticalHitPercentAll = CombatCriticals.RatingToChance(m_criticalHitRatingAll, Level),
             m_blockPercentAll = CombatCriticals.RatingToChance(m_blockRatingAll, Level),
             // School Mastery from amulets and other gear: the game only lets a power pip pay 2 for a mastered school's
-            // cards when the battle stats say so. Left out, mastery cards it could afford stayed greyed out (Niduus,
-            // 2026-10-27).
+            // cards when the battle stats say so. Left out, mastery cards it could afford stayed greyed out.
             m_balanceMastery = m_balanceMastery,
             m_deathMastery = m_deathMastery,
             m_fireMastery = m_fireMastery,
@@ -336,7 +333,7 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
         var baseStats = MagicLevelsConfig.GetPlayerLevelInfo(MagicSchool, Level);
 
         return new WizGameStats() {
-            // The character sheet shows it (Niduus, 2026-10-23: a friend in The One Ring showed none).
+            // The character sheet shows it.
             m_stunResistancePercent = m_stunResistancePercent,
             // We want *only* base level/magic school stats here.
             // We can't send the character game stats because the EquipmentService will broadcast the equipment effects,
@@ -370,14 +367,14 @@ public class ServerWizGameStats : IClientTypeProvider<WizGameStats> {
             m_gardeningXP = m_gardeningXP,
             m_invisibleToFriends = m_invisibleToFriends,
             m_showItemLock = m_showItemLock,
-            // Castle space; never sent before, while equipping a castle did nothing (Niduus, 2026-10-22).
+            // Castle space; never sent before, while equipping a castle did nothing.
             m_maximumNumberOfIslands = Imlight.CoreLib.Game.Housing.HousingSettings.CastleSpace,
             m_questFinderEnabled = !m_questFinderOff,
             m_buddyListLimit = m_buddyListLimit,
             m_dontAllowFriendFinderCodes = m_dontAllowFriendFinderCodes,
             // The client shows the Spell Deck's Shadow tab from this, so it is on whenever shadow pips are on
             // ([Battle] ShadowPips), as the shadow trainers are; the Shadow tab went missing when it waited for
-            // "Shadow Dancer" (Niduus, 2026-10-27). Battles send their own stats, so shadow pips still wait for it.
+            // "Shadow Dancer". Battles send their own stats, so shadow pips still wait for it.
             m_shadowMagicUnlocked = m_shadowMagicUnlocked || CombatDuelSubCircle.ShadowPipsOn,
             // With [Battle] ShadowMagicNeedsQuest, the shadow pip slots wait for "Shadow Dancer" (gear rating shows in battle).
             m_shadowPipMax = m_shadowPipSlots > 0 ? m_shadowPipSlots

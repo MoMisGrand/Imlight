@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Puzzles for the wizards the server plays (Ultimus and the Quest Team), solved the way a player solves them (Niduus,
-/// 2026-11-15: "Is Ultimus able to do puzzles or fed the answers?", then "All" to: work click orders out from the quest's
-/// hints and remember them once they work, pick the right answer, play mini-game steps, flag puzzle steps when reading ahead).
-/// Only what a player sees is used: the lines the quest's people say and the names of the things in the room. Nothing is
-/// fed from the server's side: a wrong order is found by trying it, as a player finds it, and the next order is tried.
-/// What worked is written down (bot-puzzles.json next to the ID lookup) and used again by every wizard after.
+/// Puzzles for the wizards the server plays (Ultimus and the Quest Team), solved the way a player solves them. Only what a
+/// player sees is used: the lines the quest's people say and the names of the things in the room. Nothing is fed from the
+/// server's side: a wrong order is found by trying it, as a player finds it, and the next order is tried. What worked is
+/// written down (bot-puzzles.json next to the ID lookup) and used again by every wizard after.
 /// </summary>
 internal static class BotPuzzle {
 

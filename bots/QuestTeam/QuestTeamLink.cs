@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -263,15 +263,15 @@ public static class QuestTeamLink {
     }
 
     /// <summary>Tells the brain what a wizard of the team did, for its log, without waiting.</summary>
-    // How a Team Logs line is coloured in Ahziael (Niduus, 2026-11-12): no tag is white (normal), MINOR yellow (does not
-    // hold the quest back), NOTABLE orange (could stop a quest finishing), CRITICAL red (stops or stopped the story, fix now),
-    // COMMAND cyan (something Ahziael did for them, with the reason).
+    // How a Team Logs line is coloured in Ahziael: no tag is white (normal), MINOR yellow (does not hold the quest back),
+    // NOTABLE orange (could stop a quest finishing), CRITICAL red (stops or stopped the story, fix now), COMMAND cyan
+    // (something Ahziael did for them, with the reason).
     internal const string MINOR = "MINOR";
     internal const string NOTABLE = "NOTABLE";
     internal const string CRITICAL = "CRITICAL";
     internal const string COMMAND = "COMMAND";
-    // PINK (Niduus, 2026-11-12): something abnormal the team noticed (odd drops, a fight that lasts far too long), not
-    // necessarily a broken quest.
+    // PINK: something abnormal the team noticed (odd drops, a fight that lasts far too long), not necessarily a broken
+    // quest.
     internal const string ABNORMAL = "ABNORMAL";
 
     internal static void Note(string who, string text, string level = null) {

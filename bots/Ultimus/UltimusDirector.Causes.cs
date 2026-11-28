@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,12 +27,12 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The nightly cause report (Niduus, 2026-11-15, "all" of the robustness pitches). Every second he plays is put under one
-/// cause: questing, fighting, talking, a break or side trip, or time lost (getting unstuck, a flip-flop, a step he can't
-/// work out, waiting to heal, standing still, moving with no real progress). Minutes add up per cause per day
-/// (cause-days.json, the last 14 days), with the 5 longest moments of each cause (time, area, step) as examples, so a
-/// morning look at cause-report.txt says what cost him the most last night and where to look first, instead of a
-/// search through the whole log. Written every 30 minutes and when the day changes.
+/// The nightly cause report. Every second he plays is put under one cause: questing, fighting, talking, a break or side
+/// trip, or time lost (getting unstuck, a flip-flop, a step he can't work out, waiting to heal, standing still, moving
+/// with no real progress). Minutes add up per cause per day (cause-days.json, the last 14 days), with the 5 longest
+/// moments of each cause (time, area, step) as examples, so a morning look at cause-report.txt says what cost him the
+/// most last night and where to look first, instead of a search through the whole log. Written every 30 minutes and when
+/// the day changes.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

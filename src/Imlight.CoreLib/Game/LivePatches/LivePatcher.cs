@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -42,8 +42,7 @@ using Microsoft.CodeAnalysis.Text;
 namespace Imlight.CoreLib.Game.LivePatches;
 
 /// <summary>
-/// Puts fixed code into the running server without a restart (Niduus, 2026-11-20: "have Imlight hotload changes/fixes from
-/// the repo instead of rebuilding each time ... so we can put out patches more quietly instead of SERVER RESTART").
+/// Puts fixed code into the running server without a restart.
 /// <para>
 /// It is .NET's own hot reload, the one Visual Studio and dotnet watch use: Roslyn compares the code this server part was
 /// built from (live-patches\baseline, kept by a "Live patches" build) with the newer code, works out only what changed, and
@@ -487,10 +486,8 @@ public static class LivePatcher {
 
     /// <summary>
     /// Works out the change from <paramref name="from"/> (what runs now) to <paramref name="to"/> and puts it into the
-    /// running server. Roslyn's own change finder can fail on some sets of edits made together (2026-11-21, the 0.10.936
-    /// update: two methods in one file whose bodies moved into new methods threw "An item with the same key has already been
-    /// added. Key: DeletedPEMethodDefinition"); such a change goes in as smaller steps, each a working server, ending at the
-    /// same code.
+    /// running server. Roslyn's own change finder can fail on some sets of edits made together; such a change goes in as
+    /// smaller steps, each a working server, ending at the same code.
     /// </summary>
     private static async Task<Steps> GoInAsync(Solution from, Solution to, string label, int depth, CancellationToken cancel) {
         List<Update> updates;

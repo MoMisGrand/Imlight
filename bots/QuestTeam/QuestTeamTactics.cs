@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,13 +30,13 @@ using CombatResolver = Imlight.CoreLib.Game.Combat.CombatResolver;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// How each Quest Team wizard plays its turn, by its job (Niduus, 2026-11-12):
-/// Ice tanks and supports: shields whoever is hurt, traps (Feint) the enemy the hitters are on, blades the hitters, and
-/// only hits when there is nothing better to do or it can finish an enemy.
-/// Life heals and supports: heals whoever is hurt (the whole team when several are), shields, blades the hitters.
-/// Death is the backup hitter and supports: finishes enemies, traps and blades for Storm, hits the team's target.
-/// Storm only hits and buffs itself: its strongest hit on the team's target, a blade on itself when it can't hit yet.
-/// Each plays from its own hand and pips, like a player; it sees what the teammates before it picked this round.
+/// How each Quest Team wizard plays its turn, by its job: Ice tanks and supports: shields whoever is hurt, traps
+/// (Feint) the enemy the hitters are on, blades the hitters, and only hits when there is nothing better to do or it can
+/// finish an enemy. Life heals and supports: heals whoever is hurt (the whole team when several are), shields, blades
+/// the hitters. Death is the backup hitter and supports: finishes enemies, traps and blades for Storm, hits the team's
+/// target. Storm only hits and buffs itself: its strongest hit on the team's target, a blade on itself when it can't
+/// hit yet. Each plays from its own hand and pips, like a player; it sees what the teammates before it picked this
+/// round.
 /// </summary>
 internal static class QuestTeamTactics {
 
@@ -44,8 +44,8 @@ internal static class QuestTeamTactics {
 
     internal sealed record Choice(Move Move, int Card, int Target, string Why);
 
-    // Ultimus Core (Niduus, 2026-11-14): the team thinks with Ultimus's battle brain (BotShared.BotCore) and has its own
-    // mood (BotShared.BotMood), but keeps its own jobs: heal, shield, trap and blade for each other as a set team.
+    // Ultimus Core: the team thinks with Ultimus's battle brain (BotShared.BotCore) and has its own mood
+    // (BotShared.BotMood), but keeps its own jobs: heal, shield, trap and blade for each other as a set team.
     internal const string MOOD = "Quest Team";
 
     // Careful (a lost fight in the last hour) the team heals sooner; bold a little later.
@@ -274,8 +274,8 @@ internal static class QuestTeamTactics {
         return trap is null ? null : new(Move.Cast, trap.Index, trap.Card.TrapAll ? -1 : on.SlotIndex, $"traps {Name(on)} with {trap.Card.Shown}");
     }
 
-    // A blade on the team's designated hitters only: Storm first, then Death (Niduus, 2026-11-12: "I see them all blading
-    // the first player instead of the designated hitters"). Ice and Life are never bladed by a teammate.
+    // A blade on the team's designated hitters only: Storm first, then Death. Ice and Life are never bladed by a
+    // teammate.
     private static Choice BladeFor(CombatDuelSubCircle me, List<InHand> hand, List<CombatDuelSubCircle> allies,
                                    List<(CombatDuelSubCircle Who, Card Card, CombatDuelSubCircle On)> hits) {
         foreach (var role in new[] { "Storm", "Death" }) {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,11 +32,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Quests tab (Niduus, 2026-10-24: "Include quest checks into manager, allowing me to see which ones I need to do
-/// and button to execute commands to start the quest. Another to tp to the exact zone it's given"): every quest in the
-/// order it is played, marked Done, In progress, Next up (all the quests it needs are done) or Later for the picked
-/// wizard, with Start (.quest forcegrant) and Teleport (.tp to the zone of the NPC who gives it). The server writes the
-/// list (quest-guide.txt in the ID lookup folder) and each wizard's quests (quest-progress/&lt;id&gt;.txt).
+/// The Quests tab: every quest in the order it is played, marked Done, In progress, Next up (all the quests it needs
+/// are done) or Later for the picked wizard, with Start (.quest forcegrant) and Teleport (.tp to the zone of the NPC
+/// who gives it). The server writes the list (quest-guide.txt in the ID lookup folder) and each wizard's quests
+/// (quest-progress/&lt;id&gt;.txt).
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -79,7 +78,7 @@ internal sealed partial class ManagerWindow {
     private readonly ComboBox _questWorld = new() { Width = 150 };
     private readonly CheckBox _questMainOnly = new() { Content = "Main story only", IsChecked = true };
     private readonly TextBox _questSearch = new() { Watermark = "Search a quest's name, code, giver, zone, steps or rewards" };
-    // Niduus, 2026-10-25: every detail of a quest to filter by, like the Gear tab's filters.
+    // every detail of a quest to filter by, like the Gear tab's filters.
     private static readonly string[] s_questStarts = [ANY_FILTER, "Given by an NPC", "Starts by itself", "Not known"];
     private static readonly string[] s_questSorts = ["Story order", "Level (low first)", "Level (high first)", "Name", "Giver", "Zone"];
     private readonly NumericUpDown _questLevelMin = FilterNumber(5);
@@ -91,7 +90,7 @@ internal sealed partial class ManagerWindow {
     private readonly NumericUpDown _questNeedsMin = FilterNumber(1);
     private readonly NumericUpDown _questNeedsMax = FilterNumber(1);
     private readonly CheckBox _questTeleport = new() { Content = "Only ones I can teleport to" };
-    // Niduus, 2026-10-25: "add to manager quests ... searches": what its steps ask, what it rewards, its marks.
+    // What its steps ask, what it rewards, its marks.
     private static readonly string[] s_questMarks = [ANY_FILTER, "Repeatable", "Hidden", "Outdated", "Pet", "Crafting", "None of these"];
     private readonly ComboBox _questStepKind = FilterCombo([ANY_FILTER], 170);
     private readonly NumericUpDown _questStepsMin = FilterNumber(1);
@@ -428,8 +427,7 @@ internal sealed partial class ManagerWindow {
                 case QuestState.NextUp: next++; break;
             }
 
-            // A quest started from here stays in its place in Next up, marked In progress (Niduus, 2026-10-24: Start
-            // took it out of the list at once).
+            // A quest started from here stays in its place in Next up, marked In progress.
             var shown = show switch {
                 "Next up" => state is QuestState.NextUp or QuestState.InProgress,
                 "In progress" => state == QuestState.InProgress,
@@ -493,7 +491,6 @@ internal sealed partial class ManagerWindow {
         var quest = row.Quest;
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, VerticalAlignment = VerticalAlignment.Center };
         if (row.State == QuestState.InProgress) {
-            // Niduus, 2026-10-29: "could you add a completegoal option to quest section in Ahziael?"
             var goal = Plain("Complete Goal");
             ToolTip.SetTip(goal, "Finishes only the step you are on (.quest completegoalfor), so the quest moves on to its next step.");
             buttons.Children.Add(Action(goal, () => RunQuestCommand($".quest completegoalfor {quest.Code}",
@@ -564,7 +561,7 @@ internal sealed partial class ManagerWindow {
         if (extra.Length > 0) {
             details.Children.Add(Sub(extra));
         }
-        // The quests to do now get a button per step that lands you right where the step happens (Niduus, 2026-10-28).
+        // The quests to do now get a button per step that lands you right where the step happens.
         if (row.State is QuestState.InProgress or QuestState.NextUp && _qeByCode.TryGetValue(quest.Code, out var full) && full.Goals.Count > 0) {
             var steps = new WrapPanel();
             for (var i = 0; i < full.Goals.Count; i++) {
@@ -602,8 +599,7 @@ internal sealed partial class ManagerWindow {
 
     private static string ShownZone(string zone) => zone.Length > 0 ? zone : "a place the server can't teleport to";
 
-    // Only the wizard picked at the top runs the buttons' commands, not every wizard playing on this PC (Niduus,
-    // 2026-10-24: Start gave the quest to both of his wizards).
+    // Only the wizard picked at the top runs the buttons' commands, not every wizard playing on this PC.
     private Task RunQuestCommand(string command, string said) {
         var wizard = _questWizard.SelectedItem as QuestWizard;
         _manager.SendCommand(command, wizard is null ? null : Path.GetFileNameWithoutExtension(wizard.File));

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,7 @@ namespace Imlight.Setup;
 
 /// <summary>
 /// The BROKEN and PARTLY marks, the "Hide broken cards" box and Imlight's own descriptions, shared by the Spells tab
-/// and the Lookup tab's spell view (Niduus, 2026-10-22: "mark cards that don't work as BROKEN and to exclude them from
-/// searched (via toggle, on by default)").
+/// and the Lookup tab's spell view.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -125,7 +124,7 @@ internal sealed partial class ManagerWindow {
         var text = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap };
         if (card.Corrected.Length > 0) {
             // The braces in a bright colour of their own, at full strength: in the text colour they read as part of the
-            // game's words, and faded they were hard to read (Niduus, 2026-10-23).
+            // game's words, and faded they were hard to read.
             text.Inlines = new InlineCollection {
                 new Run(card.Short.Length > 0 ? card.Short + " " : ""),
                 new Run($"{{{card.Corrected.TrimEnd('.')}}}") { Foreground = CODE_TEXT },

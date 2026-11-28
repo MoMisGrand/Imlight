@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Which quests the Quest Team and Ultimus work on (Niduus, 2026-11-13: "Some quests are marked as main quests and they
-/// do not always allow you to reject picking them up. Unless they are a Story Main quest, they are to be picked up but
-/// IGNORED unless required to complete to advance in the Story Main Quest Line"). Story quests and dungeon quests are
-/// played; any other quest (main or side) is played only when a story quest needs it done first. A main quest is
-/// always taken when offered (the game may not let it be left), then ignored unless needed.
+/// Which quests the Quest Team and Ultimus work on. Story quests and dungeon quests are played; any other quest (main
+/// or side) is played only when a story quest needs it done first. A main quest is always taken when offered (the game
+/// may not let it be left), then ignored unless needed.
 /// </summary>
 internal static class BotStory {
 
@@ -64,9 +62,8 @@ internal static class BotStory {
     internal static bool Takes(QuestTemplate quest) => quest is not null && (Plays(quest) || QuestStory.IsMain(quest) || KeepsSide(quest));
 
     /// <summary>
-    /// Side quests offered as an optional pickup are declined (Niduus, 2026-11-15: "for side quests, it is an option to pick
-    /// them up, if so, auto decline. We will be changing this later for Spell quests"). The one place to let a kind of side
-    /// quest through: none for now. A side quest the story needs first is played (Plays) and is not declined.
+    /// Side quests offered as an optional pickup are declined. The one place to let a kind of side quest through: none for
+    /// now. A side quest the story needs first is played (Plays) and is not declined.
     /// </summary>
     internal static bool KeepsSide(QuestTemplate quest) => false;
 

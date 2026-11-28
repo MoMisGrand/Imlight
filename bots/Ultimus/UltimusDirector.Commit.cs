@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,12 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// One goal at a time (Niduus, 2026-11-15, "all" of the robustness pitches). His next move comes from a ladder of rules
-/// (party, leave off-story, back out, wisps, training, shopping, selling, the Bazaar, treasure cards, quest-word hints,
-/// the dungeon's own quest, a gate quest, levelling, while-here, top-up, the story step) asked again every second. Two of
-/// those rules can give opposite answers in two places: in his log of 2026-11-15 he went The Ironworks -> Nail's Hideout ->
-/// The Ironworks 221 times in one hour, because "the dungeon's quest first" won in one room and "the story step" in the
-/// other. A fix for one pair of rooms leaves the next pair broken, so this is the general rule:
+/// One goal at a time. His next move comes from a ladder of rules (party, leave off-story, back out, wisps, training,
+/// shopping, selling, the Bazaar, treasure cards, quest-word hints, the dungeon's own quest, a gate quest, levelling,
+/// while-here, top-up, the story step) asked again every second. Two of those rules can give opposite answers in two
+/// places: in his log of 2026-11-15 he went The Ironworks -> Nail's Hideout -> The Ironworks 221 times in one hour, because
+/// "the dungeon's quest first" won in one room and "the story step" in the other. A fix for one pair of rooms leaves the
+/// next pair broken, so this is the general rule:
 /// <list type="bullet">
 /// <item>Every pick is written down with the rule that made it (its "source").</item>
 /// <item>The same two goals taking turns (A, B, A, B) with no real progress in between is a flip-flop. He holds to one of

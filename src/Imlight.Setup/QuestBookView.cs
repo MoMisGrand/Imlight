@@ -11,11 +11,11 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// A server-played wizard's quests laid out like the game's "All Current Quests" book (Niduus, 2026-11-13: "a quest page
-/// ... that lays them out as they are in game"): two columns of parchment cards, four to a page with red arrows to turn
-/// it. Each card has the quest's red title banner (with gold stars for a main quest), the step's verb over a round
-/// portrait, the "x of y" count, the name, the world and area on a scroll, and the rewards along a red footer. The quest
-/// played now is lit yellow, as the game lights the tracked one. Fed by the "questBook" key of BotSheet.Fill.
+/// A server-played wizard's quests laid out like the game's "All Current Quests" book: two columns of parchment cards,
+/// four to a page with red arrows to turn it. Each card has the quest's red title banner (with gold stars for a main
+/// quest), the step's verb over a round portrait, the "x of y" count, the name, the world and area on a scroll, and the
+/// rewards along a red footer. The quest played now is lit yellow, as the game lights the tracked one. Fed by the
+/// "questBook" key of BotSheet.Fill.
 /// </summary>
 internal sealed class QuestBookView : StackPanel {
 

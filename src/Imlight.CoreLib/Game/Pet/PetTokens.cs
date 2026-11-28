@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,14 +30,13 @@ using Imlight.CoreLib.WizardData.Models.World;
 namespace Imlight.CoreLib.Game.Pet;
 
 /// <summary>
-/// Pet Talent Tokens (Niduus, 2026-10-30: "add vendor for Pet Talent Tokens and add them in as drops when a pet is
-/// Ancient and higher"). The tokens are the game's PetPower_Reagent* reagents, the ingredients of Lowe Springfield's pet
+/// Pet Talent Tokens. The tokens are the game's PetPower_Reagent* reagents, the ingredients of Lowe Springfield's pet
 /// jewel recipes: Talent Token, the Elemental, Spirit and Harmonious Tokens, one token per school and the combat tokens
 /// (Hydra, Frostbite...). The game's pet level loot tables are named after them (PetLevel_Ancient_Common_01,
-/// PetLevel_Epic_Elemental_01, PetLevel_Mega_Fire_01...), so a pet reaching an age gives that age's tokens:
-/// Ancient a Talent Token, Epic the token of its school's group, Mega its school's token, Ultra its school's token and a
-/// combat token. A won battle can also drop one while the pet worn is Ancient or older, and Tennant Wastelander in the
-/// Pet Pavilion's pet shop sells them all. Every number is in Imlight.ini [PetTokens], read live.
+/// PetLevel_Epic_Elemental_01, PetLevel_Mega_Fire_01...), so a pet reaching an age gives that age's tokens: Ancient a
+/// Talent Token, Epic the token of its school's group, Mega its school's token, Ultra its school's token and a combat
+/// token. A won battle can also drop one while the pet worn is Ancient or older, and Tennant Wastelander in the Pet
+/// Pavilion's pet shop sells them all. Every number is in Imlight.ini [PetTokens], read live.
 /// </summary>
 internal static class PetTokens {
 

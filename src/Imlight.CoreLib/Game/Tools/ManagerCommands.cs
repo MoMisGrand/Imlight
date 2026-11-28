@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -37,7 +37,7 @@ namespace Imlight.CoreLib.Game.Tools;
 internal static class ManagerCommands {
 
     private const string COMMANDS_FILE = "manager-commands.txt";
-    // Lines the app sends every player before it restarts, updates or stops the server (Niduus, 2026-10-23).
+    // Lines the app sends every player before it restarts, updates or stops the server.
     private const string ANNOUNCEMENTS_FILE = "server-announcements.txt";
 
     private static Timer s_timer;
@@ -94,8 +94,8 @@ internal static class ManagerCommands {
     }
 
     /// <summary>
-    /// A line the app starts with "@&lt;wizard id&gt; " runs only for that wizard (the Quests tab's buttons, for the wizard
-    /// picked there: Niduus, 2026-10-24, playing two wizards on one PC); any other line runs for every wizard on this PC.
+    /// A line the app starts with "@&lt;wizard id&gt; " runs only for that wizard (the Quests tab's buttons); any other
+    /// line runs for every wizard on this PC.
     /// </summary>
     private static (ulong? Wizard, string Command) ForWizard(string line) {
         line = line.Trim();

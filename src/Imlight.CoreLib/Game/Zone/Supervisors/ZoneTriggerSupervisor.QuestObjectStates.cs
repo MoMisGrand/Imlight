@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,11 +32,11 @@ namespace Imlight.CoreLib.Game.Zone.Supervisors;
 /*
  * Quest steps that change an object of a dungeon room (ResModifyTriggerObject): the Emperor's Retreat's step "Talk to
  * Shalek" (KT-SPH5-C01-001 Goal 1c) turns the KT_Lever3 lever from On (locked) to Off (ready to pull), and pulling it
- * opens the Door O Frost. A step's change lands in the copy of the room that exists when the step starts. When that
- * copy is gone by the time the wizard comes back (they logged out, the server restarted, or everyone left for a moment),
- * the new copy starts from the zone file and the lever stays locked: nothing can open the door again (Niduus,
- * 2026-11-13). So when a wizard comes into a dungeon room, the object changes of the quests they are on now come back,
- * for every object this copy has not changed itself. Only dungeon copies: the open world is shared with everyone.
+ * opens the Door O Frost. A step's change lands in the copy of the room that exists when the step starts. When that copy
+ * is gone by the time the wizard comes back (they logged out, the server restarted, or everyone left for a moment), the
+ * new copy starts from the zone file and the lever stays locked: nothing can open the door again. So when a wizard comes
+ * into a dungeon room, the object changes of the quests they are on now come back, for every object this copy has not
+ * changed itself. Only dungeon copies: the open world is shared with everyone.
  * [Instance] RestoreQuestObjects turns it off.
  */
 internal sealed partial class ZoneTriggerSupervisor {

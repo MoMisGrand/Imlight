@@ -14,11 +14,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Events card on the Game Rules page (Niduus, 2026-10-24: "Have events be controlled by the manager with able to queue
-/// new ones up as old ones expire"): a queue of game events, each lasting so many days and hours. The first one starts
-/// when Start is pressed and each next one starts as the one before it ends; with Repeat the queue goes round again.
-/// The app writes events.json next to the server, which works out from it which event is on and tells everyone online
-/// when one starts or ends (the server's GameEvents.cs). An event that is over leaves the queue.
+/// The Events card on the Game Rules page: a queue of game events, each lasting so many days and hours. The first one
+/// starts when Start is pressed and each next one starts as the one before it ends; with Repeat the queue goes round again.
+/// The app writes events.json next to the server, which works out from it which event is on and tells everyone online when
+/// one starts or ends (the server's GameEvents.cs). An event that is over leaves the queue.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -124,9 +123,8 @@ internal sealed partial class ManagerWindow {
     private DateTime? LaneStart(string kind)
         => _eventLaneStarts.TryGetValue(kind, out var start) ? start : _eventsStartedAt;
 
-    // When each event of the queue starts and ends, in queue order (Niduus, 2026-10-25: "events can run side by side but
-    // 2 events of the same type can not"): each kind is a line of its own, the lines run side by side, and with Repeat
-    // each line goes round again.
+    // When each event of the queue starts and ends, in queue order: each kind is a line of its own, the lines run side
+    // by side, and with Repeat each line goes round again.
     private List<(QueuedEvent Event, DateTime Start, DateTime End)> EventTimes(DateTime now) {
         var times = new (QueuedEvent, DateTime, DateTime)?[_eventQueue.Count];
         if (_eventsStartedAt is null || _eventQueue.Count == 0) {

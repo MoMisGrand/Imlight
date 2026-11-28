@@ -25,10 +25,9 @@ internal sealed class BecomeQuestPet : IServerMessage {
 }
 
 /// <summary>
-/// Secret Strife of Pets (WC-OLDE-MAIN-001, Niduus 2026-10-31: "a talk to pets trigger that is not active"): Olde Town's
-/// triggers put the school's pet on (ResEquipItem) and turn the wizard into it (ResForcePlayerAsPet), so the wizard can
-/// talk to the pets there. The triggers name the quest's "_Gen1" pets; the wizard's own pet of the same name counts, and
-/// one is given when the wizard has none.
+/// Secret Strife of Pets (WC-OLDE-MAIN-001): Olde Town's triggers put the school's pet on (ResEquipItem) and turn the
+/// wizard into it (ResForcePlayerAsPet), so the wizard can talk to the pets there. The triggers name the quest's "_Gen1"
+/// pets; the wizard's own pet of the same name counts, and one is given when the wizard has none.
 /// </summary>
 internal partial class EquipmentService {
 

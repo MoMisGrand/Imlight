@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,8 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Round 4 (Niduus, 2026-11-14, "All"): patience with cutscenes, dungeon sense, hints from the quest's own text, his rival
-/// creatures, and goals for each session with a report at its end. (The friends page is in Ahziael.)
+/// Round 4: patience with cutscenes, dungeon sense, hints from the quest's own text, his rival creatures, and goals for
+/// each session with a report at its end. (The friends page is in Ahziael.)
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

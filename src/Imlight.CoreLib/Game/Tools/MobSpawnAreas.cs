@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,12 +30,11 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Where each street's creatures spawn and how far they walk and pull (Niduus, 2026-11-13: "show highlights of where mob
-/// spawns are on the street and where they end so bots, players, QT and Ultimus know where to avoid being pulled or
-/// where to go for certain mobs they need"). Read from the zone's own spawn data when its creature paths load: each path
-/// is the walk its creatures take (the game's path nodes) and which creatures spawn on it. The area a creature can pull
-/// a wizard from is its walk widened by its reach ([Battle] EngageReach, or the game files' own). Kept while the zone
-/// runs, so an area still shows while its creatures are dead and waiting to come back. Nothing here changes the game.
+/// Where each street's creatures spawn and how far they walk and pull. Read from the zone's own spawn data when its
+/// creature paths load: each path is the walk its creatures take (the game's path nodes) and which creatures spawn on
+/// it. The area a creature can pull a wizard from is its walk widened by its reach ([Battle] EngageReach, or the game
+/// files' own). Kept while the zone runs, so an area still shows while its creatures are dead and waiting to come back.
+/// Nothing here changes the game.
 /// </summary>
 internal static class MobSpawnAreas {
 
@@ -124,9 +123,8 @@ internal static class MobSpawnAreas {
     private static readonly ConcurrentDictionary<IActorRef, ConcurrentDictionary<ulong, Area>> s_zones = new();
 
     /// <summary>
-    /// A group of spawn areas whose pull reaches touch (Niduus, 2026-11-13, a red line drawn round all of a street's
-    /// mob circles: "this is what I expect btw for mob areas in street locations"): one outline round all their walks
-    /// widened by their reach, for the Minimap's highlight and for keeping a wizard out.
+    /// A group of spawn areas whose pull reaches touch: one outline round all their walks widened by their reach, for
+    /// the Minimap's highlight and for keeping a wizard out.
     /// </summary>
     internal sealed record Group(IReadOnlyList<Area> Areas, IReadOnlyList<float[]> Outline) {
 

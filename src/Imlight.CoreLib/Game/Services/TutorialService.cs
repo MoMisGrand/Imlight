@@ -631,8 +631,8 @@ internal sealed class TutorialService(SessionActor sessionActor) : MessageServic
             .ToArray();
         var adeptIds = AdeptStarterGear.TemplateIdsFor(wizard.MagicSchoolBehavior.MagicSchool);
         if (adeptIds.Length > 0) {
-            // The game puts the kit's wand on by itself when the tutorial ends, which took the Adept wand off
-            // (Niduus, 2026-10-28: "new wizards should have ALL their gear equipped"), so the kit's wands stay out.
+            // The game puts the kit's wand on by itself when the tutorial ends, which took the Adept wand off, so
+            // the kit's wands stay out.
             templateIds = templateIds.Where(id => !IsWeapon(id)).ToArray();
         }
 

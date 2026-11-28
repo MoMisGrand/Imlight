@@ -62,8 +62,8 @@ internal class CommandPunishmentProtocol : CommandProtocol {
     [AuthRequired(AuthLevel.HallMonitor)]
     public void UnmuteCommand([Remainder] string who = "") {
         // `.unmute me` (or your own wizard or account name) always lifts your own mute. A plain `.unmute` lifts your
-        // own mute when you are muted yourself, and otherwise the selected player's, as before (Niduus, 2026-11-19).
-        // Only staff allowed to use .unmute can do this: a muted player without that level still cannot chat it away.
+        // own mute when you are muted yourself, and otherwise the selected player's, as before. Only staff allowed to
+        // use.unmute can do this: a muted player without that level still cannot chat it away.
         var self = Context.Account;
         var named = who?.Trim() ?? "";
         var ownWizard = Context.Character?.PlayerNameBehavior?.GetWizardName() ?? "";

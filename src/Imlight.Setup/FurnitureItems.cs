@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -83,9 +83,8 @@ internal sealed class FurnitureItem {
 }
 
 /// <summary>
-/// Every house item in the game (Niduus, 2026-10-28: "a furniture browser with a .furniture command for it"), read from
-/// ObjectData/Housing in Root.wad: each template with the game's Housing mark, which is what the game lets a player place
-/// in a house, and the wallpapers and floors (WallpaperCarpet).
+/// Every house item in the game, read from ObjectData/Housing in Root.wad: each template with the game's Housing mark,
+/// which is what the game lets a player place in a house, and the wallpapers and floors (WallpaperCarpet).
 /// </summary>
 internal sealed class FurnitureBook {
 

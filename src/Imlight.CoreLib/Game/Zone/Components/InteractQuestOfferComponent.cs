@@ -149,14 +149,13 @@ internal sealed class InteractQuestOfferComponent(ZoneEntity entity)
             yield break;
         }
 
-        // Always fresh: the quest a goal just finished unlocks must be offered at once (Firecat Alley, Niduus 2026-10-25:
-        // the game asked for the next quest right after the talk and found no offer).
+        // Always fresh: the quest a goal just finished unlocks must be offered at once (Firecat Alley).
         var state = GetOrUpdatePlayerState(wizard, forceUpdate: true);
 
         // The memento wizbang tick reads this property; refresh it from live state.
         WizBang = state.HasAvailableQuest ? WizBangs.StartQuest : WizBangs.None;
 
-        // One option per quest the wizard can take, so an NPC with several lets the player pick (Niduus 2026-10-27).
+        // One option per quest the wizard can take, so an NPC with several lets the player pick.
         foreach (var quest in state.AvailableQuests) {
             yield return new PrepEntry {
                 m_displayKey = quest.m_questTitle,

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,9 @@
  * DUNGEON RECALL
  * ========================================================================
  *
- * PURPOSE:
- * The live game's Dungeon Recall: a wizard who leaves a dungeon any way but its own exits (fleeing, losing a battle,
- * the Commons or Home button, a world gate, logging out) gets the HUD button that takes them back into the same copy
- * of the dungeon, with what was beaten still beaten. Niduus, 2026-10-28: "Fleeing from a instance does not give me
- * dungeon recall. Also if a player is in there with me and they remain, the recall does NOT count down".
+ * PURPOSE: The live game's Dungeon Recall: a wizard who leaves a dungeon any way but its own exits (fleeing, losing
+ * a battle, the Commons or Home button, a world gate, logging out) gets the HUD button that takes them back into the
+ * same copy of the dungeon, with what was beaten still beaten.
  *
  * NOTE:
  * - The game's HUD (MSG_SETRESUMEINSTANCE) shows the button with a countdown to ExpireTime, a Unix time in seconds; at
@@ -83,8 +81,8 @@ internal static class DungeonRecall {
     // (shop and house interiors of the open world: a hard limit of 12 or less), and those give no recall.
     private static readonly ConcurrentDictionary<ulong, byte> s_inDungeon = new();
 
-    // The rooms of a copy whose boss was beaten. Like live, a finished dungeon gives no way back (Niduus, 2026-10-28:
-    // "is there no instance check for when it's completed to not give a dungeon recall?"). Forgotten when the room closes.
+    // The rooms of a copy whose boss was beaten. Like live, a finished dungeon gives no way back. Forgotten when the room
+    // closes.
     private static readonly ConcurrentDictionary<(ulong Owner, string Zone), byte> s_completed = new(new OwnerZoneComparer());
 
     private static readonly Lock s_timerLock = new();

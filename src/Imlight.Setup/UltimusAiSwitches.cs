@@ -6,9 +6,9 @@ using System.Linq;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Ultimus's AI switches that the overlay and Ahziael share (Niduus, 2026-11-15, "all"): pause the AI for an hour (or
-/// resume it), and turn every AI off at once. They write the server's Imlight.ini on this PC, which the server reads
-/// again by itself, so they count right away.
+/// Ultimus's AI switches that the overlay and Ahziael share: pause the AI for an hour (or resume it), and turn every
+/// AI off at once. They write the server's Imlight.ini on this PC, which the server reads again by itself, so they
+/// count right away.
 /// </summary>
 internal static class UltimusAiSwitches {
 

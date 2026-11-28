@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,20 +31,20 @@
  * var item = HouseCreatures.TakeBack(wizard, placed.TemplateId, placed.ItemGid, out var kept);
  *
  * NOTE:
- * - A custom entry of a pet or mount template becomes a HousingPetObject (210072) or a HousingMountObject (337078, or 6
+ * A custom entry of a pet or mount template becomes a HousingPetObject (210072) or a HousingMountObject (337078, or 6
  *   when it floats) in the client, which shows the creature's look and carries HousingPetBehavior: the client walks it
  *   around and shows its nameplate (ClientHousingManager, 0x140f319e0). A plain entry stays a still object without a
  *   nameplate. The add patch's "Item" subtype makes a plain entry, but the placing client keeps the object it dropped
  *   until an add patch takes it, so a pet or mount gets the add patch, then a delete patch, then the blob, which builds
- *   it from its custom entry (HousingService.ReplaceWithCreature; Niduus, 2026-10-23: "made 2 but picked up as 1").
+ *   it from its custom entry (HousingService.ReplaceWithCreature).
  * - The client builds a placed pet with a ClientPetItemBehavior and a ClientPetNameBehavior and loads the entry's
  *   m_customData into the pet behavior with SerializerBinary(versionable, no flags) and property mask 0x80: the level,
  *   XP, names, ratings, happiness, the m_housingPet* colors, the original GID and the jewel. It copies the colors onto
  *   the object and packs the names into the name behavior's m_nameKeys; m_wsNameOverride is never set, so a custom
  *   name cannot show on a placed pet. A mount's data is a MountItemBehavior loaded with mask 0x10000: the original GID and the three colors
  *   (ClientHousingManager builds the object, 0x140f32420).
- * - A pet or mount keeps its identity (Niduus, 2026-10-23): its stored document is not deleted when it is placed or
- *   put in the attic, and it is the item that comes back. Only an item whose document is gone is made anew.
+ * A pet or mount keeps its identity: its stored document is not deleted when it is placed or put in the attic, and
+ *   it is the item that comes back. Only an item whose document is gone is made anew.
  *
  * TODO:
  * - Pet paths (bread crumbs, MSG_CHANGEBREADCRUMBREQUEST) are not supported; pets wander freely.

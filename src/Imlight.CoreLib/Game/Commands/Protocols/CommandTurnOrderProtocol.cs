@@ -22,8 +22,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.wegofirst` and `.theygofirst` (Niduus, 2026-10-22): in battle, the sender's side (or the other side) acts first,
-/// from this round's spells on. The Turn order cheat block does the same (CombatResolver.SetFirstSide).
+/// `.wegofirst` and `.theygofirst`: in battle, the sender's side (or the other side) acts first, from this round's
+/// spells on. The Turn order cheat block does the same (CombatResolver.SetFirstSide).
 /// </summary>
 internal class CommandTurnOrderProtocol : CommandProtocol {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -18,14 +18,13 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' escape lessons by situation, not by spot (Niduus, 2026-11-15: "make sure all situations like this are also
-/// future-proof for later worlds/quests/scenarios. This goes for all his success in this regard"). Each time Ultimus or the
-/// Quest Team gets free, the move that did it is written down twice: for that spot (UltimusFixes, UltimusSolutions, as
-/// before) and for the kind of situation it was (in a dungeon or on a street, what the step was, how the place was shaped,
-/// and whether it stood still or walked without getting closer). A wizard stuck somewhere it has never been tries first the
-/// move that worked most in situations like it, in any world. A move that failed in a situation counts against it there.
-/// Kept in logs/bots/stuck-patterns.json; the patterns from his first worlds ship with Imlight
-/// (spiraldb-extra/Routes/proven-patterns.json), so a new Ultimus, the Quest Team and later worlds start with them.
+/// The bots' escape lessons by situation, not by spot. Each time Ultimus or the Quest Team gets free, the move that did it
+/// is written down twice: for that spot (UltimusFixes, UltimusSolutions, as before) and for the kind of situation it was
+/// (in a dungeon or on a street, what the step was, how the place was shaped, and whether it stood still or walked without
+/// getting closer). A wizard stuck somewhere it has never been tries first the move that worked most in situations like it,
+/// in any world. A move that failed in a situation counts against it there. Kept in logs/bots/stuck-patterns.json; the
+/// patterns from his first worlds ship with Imlight (spiraldb-extra/Routes/proven-patterns.json), so a new Ultimus, the
+/// Quest Team and later worlds start with them.
 /// </summary>
 internal static class BotLessons {
 

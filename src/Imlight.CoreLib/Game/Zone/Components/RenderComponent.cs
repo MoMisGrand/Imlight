@@ -98,32 +98,30 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
     private readonly Dictionary<IActorRef, System.DateTime> _questCheckedAt = [];
     private static readonly System.TimeSpan QUEST_CHECK_INTERVAL = System.TimeSpan.FromSeconds(2);
 
-    // The enemy show check (Niduus, 2026-11-12: "tighten enemy appearances. Sometimes they do project as invisible. Have
-    // the server do a constant check"). Every player whose game this object was sent to, and has not been taken from
-    // since, and where each player in the zone was last seen. An enemy looks at them every few seconds and sends itself
-    // to anyone near it who should see it and was never sent it.
+    // The enemy show check. Every player whose game this object was sent to, and has not been taken from since, and
+    // where each player in the zone was last seen. An enemy looks at them every few seconds and sends itself to anyone
+    // near it who should see it and was never sent it.
     private const string SHOW_CHECK_TIMER = "EnemyShowCheck";
     private readonly HashSet<IActorRef> _sentTo = [];
     private readonly Dictionary<IActorRef, (CoreObject Object, Wizard Wizard)> _lastSeen = [];
     private readonly Dictionary<IActorRef, System.DateTime> _spotCheckedAt = [];
     // A trigger or animation took the object away from everyone (ZoneEntity.DespawnObject); the check leaves it away.
     private bool _removedByScript;
-    // The zone turned the object Off for everyone (a trigger, a quest or a puzzle, such as a wall or gate that opens).
-    // An Off object can keep its collision in the game, so a player could walk into a wall nobody could see, and anyone who
+    // The zone turned the object Off for everyone (a trigger, a quest or a puzzle, such as a wall or gate that opens). An
+    // Off object can keep its collision in the game, so a player could walk into a wall nobody could see, and anyone who
     // came into the zone afterwards was sent the object whole, in its first state, solid and in the way. Now it is taken
-    // from every game and sent to nobody until the zone turns it on again (Niduus 2026-11-23: "Server is not properly
-    // destroying collision boxes when called to destroy them").
+    // from every game and sent to nobody until the zone turns it on again.
     private bool _offForZone;
     private static double ShowCheckSeconds
         => System.Math.Clamp(ConfigurationManager.GetValue("World.EnemyShowCheckSeconds", 3.0), 0, 60);
     private static readonly System.TimeSpan DUEL_RESEND_DELAY = System.TimeSpan.FromSeconds(3);
 
-    // Models missing after teleports (Niduus, 2026-11-13). The game takes a little while to let go of an object it was
-    // told to remove (it fades out first). An object sent again inside that time is dropped ("MSG_NewObject() received
-    // object ... that already present" in WizardClient.log), and once the old copy is gone the object is missing until
-    // the player walks away and back. This happens when a wizard teleports away and straight back (a teleporter pad and
-    // its way back, a recall, a teleport to a friend nearby), or steps over the edge of an object's draw distance and back.
-    // An object sent to a player within this time of being taken from them waits out the rest of it first.
+    // Models missing after teleports. The game takes a little while to let go of an object it was told to remove (it fades
+    // out first). An object sent again inside that time is dropped ("MSG_NewObject received object... That already present"
+    // in WizardClient.log), and once the old copy is gone the object is missing until the player walks away and back. This
+    // happens when a wizard teleports away and straight back (a teleporter pad and its way back, a recall, a teleport to a
+    // friend nearby), or steps over the edge of an object's draw distance and back. An object sent to a player within this
+    // time of being taken from them waits out the rest of it first.
     private static readonly System.TimeSpan SHOW_AFTER_REMOVE_DELAY = System.TimeSpan.FromMilliseconds(750);
     private const string SHOW_AFTER_REMOVE_TIMER = "ShowAfterRemove_";
     // When the object was last taken from each player's game, and from everyone's (OnDisabled).
@@ -136,11 +134,11 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         => template is GameObjectTemplate gameObjectTemplate
         && gameObjectTemplate.m_behaviors.Any(x => x is RenderBehaviorTemplate)
         || template is CombatSigilTemplate // bug fix: combat sigil templtaes don't have any behaviors
-        // A pet game's object (PetGameMorph in the pet morph zone) has no model, but the game runs the pet game's
-        // messages through its ClientPetGameBehavior, so the client must be sent it (Niduus, 2026-10-20: no hatch window).
+        // A pet game's object (PetGameMorph in the pet morph zone) has no model, but the game runs the pet game's messages
+        // through its ClientPetGameBehavior, so the client must be sent it.
         || template is GameObjectTemplate { m_behaviors: var behaviors } && behaviors.Any(x => x is PetGameBehaviorTemplate)
         // The solo hatchery sigil (Teleport Pet Morphing 1P) has no model either, but the game only shows its press-X
-        // prompt for an object it was sent (Niduus, 2026-10-20: the solo sigil had no prompt, the duo one did).
+        // prompt for an object it was sent.
         || template is GameObjectTemplate { m_templateID: SOLO_HATCH_SIGIL_TEMPLATE_ID }
         // Any press-X object with no model (a ladder or zip-line such as KR-TyrianGorge-LadderD): the game shows its press-X
         // only for an object it was sent (2026-11-25).
@@ -398,7 +396,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         }
         // A creature in a battle stays with everyone who has it, however far they go (the battle's wizards must keep it).
         // It is still sent to a player who comes near: before, a player who walked or teleported up to a battle that
-        // started while they were away saw an empty enemy circle until the creature died (Niduus, 2026-11-12, the Kraken).
+        // started while they were away saw an empty enemy circle until the creature died.
         else if (!_heldByDuel && !IsInRadius(playerObj, _renderDistance) && _playersInRange.Contains(playerActor)) {
             // If the player is out of range, despawn the object for them.
             DespawnObjectForPlayer(playerActor);
@@ -729,18 +727,17 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
     }
 
     /// <summary>
-    /// An object the game placed as undetectable (m_bUndetectable, such as the Commons' Primal Magic Book): the live
-    /// server shows it only to players whose quest calls for it, through a dynamod that shows it, a zone script, or as
-    /// the NPC of the player's quest step or of a quest it offers them. An object with spawn requirements is decided by
-    /// those instead. Only characters (NPC behavior) are held back: teleporters and doors placed the same way are opened
-    /// on live by quest data we do not have, and hiding them would cut players off. A character with a service of its
-    /// own (a shop, a trainer, the stitcher Eloise Merryweather) is placed the same way yet always stands there, so it is
-    /// never held back. Niduus 2026-10-25: quest objects stood in the world for everyone; then "Where did the stitcher go?".
+    /// An object the game placed as undetectable (m_bUndetectable, such as the Commons' Primal Magic Book): the live server
+    /// shows it only to players whose quest calls for it, through a dynamod that shows it, a zone script, or as the NPC of
+    /// the player's quest step or of a quest it offers them. An object with spawn requirements is decided by those instead.
+    /// Only characters (NPC behavior) are held back: teleporters and doors placed the same way are opened on live by quest
+    /// data we do not have, and hiding them would cut players off. A character with a service of its own (a shop, a trainer,
+    /// the stitcher Eloise Merryweather) is placed the same way yet always stands there, so it is never held back. Quest
+    /// objects stood in the world for everyone; then "Where did the stitcher go?".
     /// </summary>
     /// <summary>
     /// Whether this wizard's game is shown the object now: not held back for a quest, not hidden by a dynamod, its spawn
-    /// requirements met, and the object turned on. For the overlay's minimap, read from another thread, so a best guess
-    /// (Niduus, 2026-11-12: the map "is showing NPC's that are hidden").
+    /// requirements met, and the object turned on. For the overlay's minimap, read from another thread, so a best guess.
     /// </summary>
     internal bool ShownTo(Wizard wizard) {
         if (wizard is null) {
@@ -778,8 +775,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
     /// <summary>
     /// A hidden-placed thing that is no character (a crate, book, sparkle, rope, blocker or puzzle piece of a side
     /// quest) waits for its quest too, when something can bring it out: a quest step that uses it, a quest's dynamod or
-    /// a dynamod of the zone's own triggers. They stood in the world for everyone (Niduus 2026-10-28: "begin to hide
-    /// side quest triggers unless they are called. Some still lurk around visually"). One nothing brings out (a
+    /// a dynamod of the zone's own triggers. They stood in the world for everyone. One nothing brings out (a
     /// teleporter, Azteca's floating mountain teleport) stays, as before.
     /// </summary>
     private bool IsQuestObject()
@@ -808,7 +804,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
            or InteractQuestSelectComponent;
 
     // A dungeon's NPC who only takes part in quest steps (a talk step, no quest of its own to give) shows only to the
-    // wizards whose quest needs it, as in the game's dungeons and some towers (MoMisGrand, #1747; Niduus 2026-11-28).
+    // wizards whose quest needs it, as in the game's dungeons and some towers (MoMisGrand, #1747).
     private bool IsDungeonStepNpc() {
         var step = Entity.Zone?.IsInstance == true
            && Entity.GetComponentOfType<InteractPersonaGoalComponent>() is not null
@@ -829,7 +825,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
 
     private bool? _isQuestOnly;
 
-    // Niduus 2026-10-25, "Loyalty NPC is not here": the log says whether Majid reached the player's game.
+    // The log says whether Majid reached the player's game.
     private void LogMajid(string what, IActorRef player) {
         if (Loyalty.LoyaltyStore.IsMajid(Entity.Template)) {
             Logger.Information("Loyalty Store | Majid {0} {1} (at {2}).", Logger.Args(what, player?.Path.Name, Entity.ActiveGameObject?.m_location));
@@ -856,8 +852,8 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         }
 
         // A character the zone's own triggers bring out with a dynamod (the old Gretta Darkkettle, WC-ST05-NPC02, shown in
-        // her house only while a player holds one of her old quests) is shown by that dynamod alone: the quests she
-        // offers are retired ones, and offering them put a second Gretta next to the new one (Niduus 2026-10-27).
+        // her house only while a player holds one of her old quests) is shown by that dynamod alone: the quests she offers
+        // are retired ones, and offering them put a second Gretta next to the new one.
         if (ZoneTriggersShowIt()) {
             return InteractPersonaGoalComponent.HasPendingGoalFor(Entity, wizard);
         }
@@ -1222,7 +1218,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         var look = Entity.Info is MinigameSigilInfo ? Core.ZoneObjects.LitStateOf(Entity.Info) : null;
         var state = look ?? Entity.Zone.ScriptState.GetObjectState(Entity.Info?.m_zoneTag);
         // A duel circle (a PvP battle circle, such as a house's) is built Off, so the game shows nothing on the floor;
-        // with no state of its own it is sent lit, the same blue glow as a sigil pad (Niduus, 2026-10-23).
+        // with no state of its own it is sent lit, the same blue glow as a sigil pad.
         if (string.IsNullOrEmpty(state) && IsDuelCircle()) {
             state = Core.ZoneObjects.SIGIL_LIT_STATE;
         }

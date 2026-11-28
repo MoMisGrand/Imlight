@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,8 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The designers' grid and snapping (Niduus, 2026-11-11: "allow for grid and grid snapping with customizations and so
-/// on"). Only for designing: the grid is never drawn on the game. Kept in overlay-grid.json beside overlay.json, so the
-/// designer in Ahziael and the one on the game use the same.
+/// The designers' grid and snapping. Only for designing: the grid is never drawn on the game. Kept in overlay-grid.json
+/// beside overlay.json, so the designer in Ahziael and the one on the game use the same.
 /// </summary>
 internal sealed class OverlayGrid {
 

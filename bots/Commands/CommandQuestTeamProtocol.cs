@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,9 +31,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// .questteam tp Ice (or a name): goes right next to a Quest Team wizard, wherever it is, a dungeon's own copy included, to
-/// watch it play (Niduus, 2026-11-12: "be able to TP to the bots, regardless of the area they are in to see them and their
-/// progress"). Ahziael's Quest Team page has a button for each wizard.
+/// Questteam tp Ice (or a name): goes right next to a Quest Team wizard, wherever it is, a dungeon's own copy included, to
+/// watch it play. Ahziael's Quest Team page has a button for each wizard.
 /// </summary>
 internal class CommandQuestTeam : CommandProtocol {
 
@@ -94,8 +93,8 @@ internal class CommandQuestTeam : CommandProtocol {
         });
     }
 
-    // More commands for the bots (Niduus, 2026-11-19): what the team is doing, and pausing it from the game (the same
-    // paused.txt as Ahziael's Pause button).
+    // More commands for the bots: what the team is doing, and pausing it from the game (the same paused.txt as
+    // Ahziael's Pause button).
     [Command("why")]
     [Alias("doing", "status")]
     [AuthRequired(AuthLevel.QualityAssurance)]

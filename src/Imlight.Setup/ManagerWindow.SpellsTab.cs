@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,11 +35,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Spells tab (Niduus, 2026-10-22: "Make a Spell TAB for all the spell cards to be at"): every spell card in the
-/// game as the game draws it, in a grid that can be searched by name or ID, filtered by school, pip cost, type,
-/// treasure card or not and hidden or cheat spells, and sorted. Clicking a card shows its full stats, effects and
-/// template ID on the right. Only the rows on screen are made, and only the cards on screen are painted, so the
-/// thousands of cards stay quick.
+/// The Spells tab: every spell card in the game as the game draws it, in a grid that can be searched by name or ID,
+/// filtered by school, pip cost, type, treasure card or not and hidden or cheat spells, and sorted. Clicking a card
+/// shows its full stats, effects and template ID on the right. Only the rows on screen are made, and only the cards
+/// on screen are painted, so the thousands of cards stay quick.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -73,7 +72,7 @@ internal sealed partial class ManagerWindow {
     private readonly ComboBox _spellsKind = new() { ItemsSource = s_spellKinds, SelectedIndex = 0, MinWidth = 190 };
     private readonly ComboBox _spellsSort = new() { ItemsSource = s_spellSorts, SelectedIndex = 0, MinWidth = 180 };
     private readonly CheckBox _spellsHidden = new() { Content = "Hidden and cheat spells" };
-    // Niduus, 2026-10-25 ("Cover every single detail possible to search for"): more of a card's details to filter by.
+    // ("Cover every single detail possible to search for"): more of a card's details to filter by.
     private readonly NumericUpDown _spellsAccuracyMin = FilterNumber(5);
     private readonly NumericUpDown _spellsAccuracyMax = FilterNumber(5);
     private readonly NumericUpDown _spellsLevelMin = FilterNumber(10);
@@ -308,8 +307,7 @@ internal sealed partial class ManagerWindow {
 
         var matched = book.Spells.Where(s =>
             (id is not null ? s.Id == id || words.All(s.Haystack.Contains) : words.All(s.Haystack.Contains))
-            // A spell asked for by its ID or found by a search shows even when it is hidden (Niduus, 2026-10-22: searching
-            // "Emulate" found nothing, as every Emulate card is a boss copy).
+            // A spell asked for by its ID or found by a search shows even when it is hidden.
             && (hidden || !s.Hidden || s.Id == id || words.Length > 0)
             && (school == ALL_SCHOOLS || s.School.Equals(school, StringComparison.OrdinalIgnoreCase))
             && (pips == ANY || (pips == "X" ? s.XPips : !s.XPips && s.Pips.ToString(CultureInfo.InvariantCulture) == pips))
@@ -434,7 +432,7 @@ internal sealed partial class ManagerWindow {
             },
         };
         // The ID sits under the card and the BROKEN, PARTLY or hidden mark on a line of its own under that, so every
-        // tile is the same size and the cards stay evenly spaced (Niduus, 2026-10-22: "I'm big on spacing").
+        // tile is the same size and the cards stay evenly spaced.
         var marks = new StackPanel {
             Orientation = Orientation.Horizontal, Spacing = 6, Height = 18, HorizontalAlignment = HorizontalAlignment.Center,
         };

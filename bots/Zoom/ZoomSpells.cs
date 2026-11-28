@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,13 +34,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Zoom's spellbook and deck (Niduus, 2026-11-22: "give Zoom all vanilla spells for storm and enchants. His main tactic should
-/// either be temp + Epic to clear or Glowbugs + Epic to clear"). His book holds every Storm spell and every enchantment a
-/// player can have at the top level (no dev, monster or boss spells); fighting spells of the other schools he picked up
-/// training come out. His deck is his tactic: Epic, Tempest and Glowbug Squall as many copies as the deck allows, then his
-/// biggest Storm hits. The game's spell list is read in the background after a bots update (up to several minutes), so this
-/// is checked again every half minute until it is done, instead of giving up when he logs in (his log, 2026-11-22 00:49:
-/// "his spells were not read in time", so he kept the 31 spells he had trained and Ultimus's deck).
+/// Zoom's spellbook and deck. His book holds every Storm spell and every enchantment a player can have at the top level (no
+/// dev, monster or boss spells); fighting spells of the other schools he picked up training come out. His deck is his tactic:
+/// Epic, Tempest and Glowbug Squall as many copies as the deck allows, then his biggest Storm hits. The game's spell list is
+/// read in the background after a bots update (up to several minutes), so this is checked again every half minute until it is
+/// done, instead of giving up when he logs in (his log, 2026-11-22 00:49: "his spells were not read in time", so he kept the
+/// 31 spells he had trained and Ultimus's deck).
 /// </summary>
 internal static class ZoomSpells {
 
@@ -49,8 +48,8 @@ internal static class ZoomSpells {
     private static readonly Dictionary<MagicSchool, string[]> s_clearers = [];
 
     /// <summary>
-    /// The scout's two clearing spells, best first. Zoom (Storm): Tempest and Glowbug Squall (Niduus, 2026-11-22). Any other
-    /// school's scout (Savitar, Fire): the two hardest-hitting all-enemy spells of his school a player can train.
+    /// The scout's two clearing spells, best first. Zoom (Storm): Tempest and Glowbug Squall. Any other school's scout
+    /// (Savitar, Fire): the two hardest-hitting all-enemy spells of his school a player can train.
     /// </summary>
     internal static IReadOnlyList<string> Clearers {
         get {
@@ -98,9 +97,8 @@ internal static class ZoomSpells {
             .GroupBy(e => e.Shown.Trim(), StringComparer.OrdinalIgnoreCase).Select(OnePerName)];
 
     // One card per spell name (Niduus's panel, 01:43: five Hurricanes, five Storm Lords, the game's other copies of the same
-    // spell): the one the spell list puts first for the top level, else the highest level, else the lowest id.
-    // Niduus, 2026-11-22: "Just make it only 1 copy of each that does the highest damage": the version that hits hardest
-    // (an enchantment: adds the most), then the one the spell list puts first, then the highest level.
+    // spell): the one the spell list puts first for the top level, else the highest level, else the lowest id. The version
+    // that hits hardest (an enchantment: adds the most), then the one the spell list puts first, then the highest level.
     private static TrueFormPool.Entry OnePerName(IEnumerable<TrueFormPool.Entry> same) {
         var heads = TrueFormPool.At(Top, dev: false).Select(e => e.Id).ToHashSet();
         return same.OrderByDescending(Damage).ThenByDescending(e => heads.Contains(e.Id)).ThenByDescending(e => e.Level).ThenBy(e => e.Id).First();
@@ -123,12 +121,11 @@ internal static class ZoomSpells {
         => e.Shown.Equals(EPIC, StringComparison.OrdinalIgnoreCase) ? int.MaxValue : BotEnchants.Of(e.Id) is { Kind: BotEnchants.DAMAGE } d ? d.Amount : 0;
 
     /// <summary>
-    /// Makes his spellbook exactly what Niduus asked (2026-11-22: "I only wanted ALL VANILLA enchants and ALL VANILLA STORM. NOT
-    /// EVERY VANILLA CARD"): trained spells are every Storm spell and enchantment and nothing else (every other spell he has,
-    /// other schools, fishing, potions, comes out); treasure cards are enchantments and Storm cards only, every other one
+    /// Makes his spellbook exactly: trained spells are every Storm spell and enchantment and nothing else (every other spell he
+    /// has, other schools, fishing, potions, comes out); treasure cards are enchantments and Storm cards only, every other one
     /// comes out (True Form's maker gave him every card in the game before, 01:12: 570 spells, 285 cards). Then his deck is
-    /// written: Epic, Tempest and Glowbug Squall at the most copies, his biggest Storm hits, and Epic (then the next best
-    /// damage enchantments) in the treasure card slots. False while the game's spells are still being read.
+    /// written: Epic, Tempest and Glowbug Squall at the most copies, his biggest Storm hits, and Epic (then the next best damage
+    /// enchantments) in the treasure card slots. False while the game's spells are still being read.
     /// </summary>
     internal static bool Ensure(Wizard wizard) {
         if (wizard?.SpellbookBehavior is not { } book || !TrueFormPool.Ready) {

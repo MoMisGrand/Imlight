@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,11 +35,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The way to the quest picked in the Quest Tracker, for the Minimap only (Niduus, 2026-11-12: "you can click the quest
-/// and it will visually draw lines of where you have to go ... ONLY able to be on the Mini Map UI"). The minimap's op
-/// "map" says which quest is picked; the map it gets back has "route": where the quest's steps are in this area (the
-/// game's own quest-arrow spots, the NPC to talk to, the creatures to defeat), or, when the steps are in another area,
-/// the door or teleporter here that leads that way. Only reads; nothing is changed.
+/// The way to the quest picked in the Quest Tracker, for the Minimap only. The minimap's op "map" says which quest is
+/// picked; the map it gets back has "route": where the quest's steps are in this area (the game's own quest-arrow
+/// spots, the NPC to talk to, the creatures to defeat), or, when the steps are in another area, the door or teleporter
+/// here that leads that way. Only reads; nothing is changed.
 /// </summary>
 internal static class OverlayQuestRoute {
 
@@ -137,8 +136,7 @@ internal static class OverlayQuestRoute {
                         found = true;
                     }
 
-                    // None up right now: the street area where they spawn (Niduus, 2026-11-13: head into the area when
-                    // the step needs those mobs).
+                    // None up right now: the street area where they spawn.
                     if (!found && RouteMobs.SeekFor(zone, here.X, here.Y, adjectives) is { } area) {
                         var (ax, ay) = RouteMobs.Nearest(area, here.X, here.Y);
                         targets.Add((ax, ay, step));
@@ -191,8 +189,8 @@ internal static class OverlayQuestRoute {
             }
         }
 
-        // The nearest first by the real walk, not as the crow flies (Niduus, 2026-11-14: "prioritize the closest target"): of
-        // the nearest few in a line, the one with the shortest walk on the floor.
+        // The nearest first by the real walk, not as the crow flies: of the nearest few in a line, the one with the shortest
+        // walk on the floor.
         var distinct = targets.DistinctBy(t => ((int) (t.X / 50), (int) (t.Y / 50))).OrderBy(t => Far(here.X, here.Y, t.X, t.Y)).Take(MAX_TARGETS).ToList();
         var byWalk = distinct.Take(TRAILS + 2).OrderBy(t => WalkLength(zonePath, here.X, here.Y, t.X, t.Y)).Concat(distinct.Skip(TRAILS + 2)).ToList();
         var points = new JsonArray();
@@ -215,8 +213,7 @@ internal static class OverlayQuestRoute {
 
             route["path"] = walk;
 
-            // The other steps' lines, drawn faded (Niduus, 2026-11-14: "draw faded trails for the other targets that are not
-            // the closest, with the closest not being faded at all").
+            // The other steps' lines, drawn faded.
             var trails = new JsonArray();
             for (var i = 1; i < points.Count && i <= TRAILS; i++) {
                 if (points[i] is not JsonObject other) {
@@ -273,13 +270,12 @@ internal static class OverlayQuestRoute {
         toArrival = toArrival is null ? null : Landing(toArrival);
         var homeDoors = DoorZones().Where(a => string.Equals(a.Split('/')[0], fromWorld, StringComparison.OrdinalIgnoreCase)).ToList();
         // A server-played wizard on the story (Ultimus, the Quest Team) goes only through the story's worlds: never through
-        // a side world (Aquila's Garden of Hesperides on the way to the Bazaar, Niduus's log 2026-11-13) or an event.
+        // a side world (Aquila's Garden of Hesperides on the way to the Bazaar) or an event.
         var mode = storyOnly ? STORY : 0;
 
         // First never through an instance (a dungeon, a tower, a gauntlet's rooms) on the way; only when there is no
         // other way (the step is deep in a dungeon, past its first rooms) through instances too. Never through an event
-        // or a gauntlet (Niduus, 2026-11-13: from the Commons the way went "Sinbad & the Iron Sultan Gauntlet > Spiral
-        // Door to Grizzleheim" through the Portal of Peril, not the Spiral Chamber).
+        // or a gauntlet.
         foreach (var instances in new[] { false, true }) {
             // The whole way; else to the step's world's arrival area, then the step; else to this world's Spiral Door,
             // then through it to the step's world, then the step.
@@ -368,8 +364,7 @@ internal static class OverlayQuestRoute {
             }
 
             // The Spiral Door goes to the other worlds only (its own world is not on its list), and sets a traveller down
-            // where that world's door really stands (Niduus's log, 2026-11-15: in The World Tree the way said "Spiral Door
-            // to The Commons" three times, a trip the door does not offer, and the Bazaar trip was dropped).
+            // where that world's door really stands.
             if (IsDoorZone(at) || (first && spiralDoorHere)) {
                 foreach (var next in arrivals.Where(a => !SameWorld(a, at)).Select(Landing).Distinct(StringComparer.OrdinalIgnoreCase)) {
                     Consider(next, true);
@@ -392,16 +387,14 @@ internal static class OverlayQuestRoute {
         return null;
     }
 
-    // ---- Where the Spiral Door stands: each world's arrival area unless seen otherwise, Wizard City's Spiral Chamber,
-    // and every area it has been seen in (Niduus, 2026-11-12: in the Commons the way said "Spiral Door to Grizzleheim"
-    // but no door stands there, so no line was drawn) ----
+    // --- Where the Spiral Door stands: each world's arrival area unless seen otherwise, Wizard City's Spiral Chamber,
+    // and every area it has been seen in ----
 
     private static readonly string[] s_knownDoorZones = ["WizardCity/WC_Ravenwood_Teleporter"];
 
-    // ---- Where the Spiral Door sets a traveller down in each world: the world list's arrival area unless seen otherwise
-    // (Wizard City's is The World Tree, Niduus's log 2026-11-15: "Spiral Door to The Commons" landed in The World Tree, he
-    // took it for a wrong door and backed out). Each trip through the door that lands somewhere else in the right world
-    // is noted, so the way is planned from where it really goes ----
+    // --- Where the Spiral Door sets a traveller down in each world: the world list's arrival area unless seen otherwise
+    // (Wizard City's is The World Tree). Each trip through the door that lands somewhere else in the right world is noted,
+    // so the way is planned from where it really goes ----
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> s_landings =
         new(StringComparer.OrdinalIgnoreCase) { ["WizardCity"] = "WizardCity/WC_Ravenwood_Teleporter" };
@@ -457,11 +450,9 @@ internal static class OverlayQuestRoute {
     }
 
     // Areas that are a place of their own, never a way through: events (the Portal of Peril's gauntlets, holidays),
-    // gauntlets, the Pet Derby, heroic dungeons, the Deckathalon.
-    // The game's world list (WorldHubZones.xml) names some of them as a world's arrival area (MonthlyEvents/ME_Sinbad's
-    // gauntlet, Raids, Heroic_Dungeons, Battlegrounds, the housing gauntlets): they are still never a way through and
-    // never a Spiral Door's area (Niduus, 2026-11-14: Ultimus went The Commons > Sinbad & the Iron Sultan Gauntlet >
-    // "Spiral Door" to Krokotopia).
+    // gauntlets, the Pet Derby, heroic dungeons, the Deckathalon. The game's world list (WorldHubZones.xml) names some
+    // of them as a world's arrival area (MonthlyEvents/ME_Sinbad's gauntlet, Raids, Heroic_Dungeons, Battlegrounds, the
+    // housing gauntlets): they are still never a way through and never a Spiral Door's area.
     private static readonly string[] s_sideTripStarts = ["MonthlyEvents/", "Holiday", "PetDerby", "Heroic_Dungeons", "Housing_Gauntlet", "Deckathalon",
         "Raids/", "Battlegrounds/"];
 
@@ -666,7 +657,7 @@ internal static class OverlayQuestRoute {
     /// <summary>The exits in this area and where they go: the doors standing here and the walk-through exits.</summary>
     /// <remarks>
     /// A door into a house (an Olde Town apartment, a house with its own world gate) counts only for the wizard who owns that
-    /// house (Niduus, 2026-11-13: "why is it taking me to this house for a world gate? I do not own the house"): with no
+    /// house: with no
     /// <paramref name="wizard"/> (the bots), never.
     /// </remarks>
     internal static List<Exit> ExitsHere(string zonePath, List<MinimapIndex.Mark> live, Wizard wizard = null) {
@@ -754,9 +745,8 @@ internal static class OverlayQuestRoute {
     }
 
     // A walk-through exit whose middle is not on a floor (under a deck, over a hall): moved to the floor spot inside it that is
-    // nearest its middle, on the floor it is really walked into on (Niduus, 2026-11-15: the Entrance Hall's way to the Grand
-    // Arena is on the ground under the deck; Ultimus stood on the deck right over its middle and was never taken on). Its
-    // reach is then how far the trigger still reaches round that spot, at that floor.
+    // nearest its middle, on the floor it is really walked into on. Its reach is then how far the trigger still reaches round
+    // that spot, at that floor.
     private static Exit OnItsFloor(string zonePath, Exit exit) {
         if (float.IsNaN(exit.Z) || OverlayQuestPath.EntrySpot(zonePath, exit.X, exit.Y, exit.Z, exit.Reach) is not { } spot) {
             var floor = OverlayQuestPath.FloorAt(zonePath, exit.X, exit.Y, exit.Z);

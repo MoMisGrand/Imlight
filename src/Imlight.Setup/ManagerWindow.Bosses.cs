@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Bosses tab (Niduus, 2026-10-21: "edit the bosses deck and stats"): pick a boss, change its health, stats and
-/// spells, and save. The server lays the saved file over the game's values from the boss's next battle.
+/// The Bosses tab: pick a boss, change its health, stats and spells, and save. The server lays the saved file over
+/// the game's values from the boss's next battle.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -43,10 +43,10 @@ internal sealed partial class ManagerWindow {
 
     private readonly TextBox _bossSearch = new() { Watermark = "Search a boss by name or ID, such as Rattlebones, or world:Darkmoor, uses:Supernova" };
     private readonly CheckBox _bossesOnly = new() { Content = "Bosses only", IsChecked = true, Margin = new Thickness(10, 0, 0, 0) };
-    // Niduus, 2026-10-25 ("search methods"): only creatures with cheats, and the words looked for in their cheats too.
+    // ("search methods"): only creatures with cheats, and the words looked for in their cheats too.
     private readonly CheckBox _bossHasCheats = new() { Content = "Has cheats", Margin = new Thickness(10, 0, 0, 0) };
     private readonly CheckBox _bossInCheats = new() { Content = "Search their cheats", Margin = new Thickness(10, 0, 0, 0) };
-    // Niduus, 2026-10-25: every detail of a creature to filter by, like the Gear tab's filters.
+    // every detail of a creature to filter by, like the Gear tab's filters.
     private static readonly string[] s_bossSorts = [
         "Best match", "Name", "Level (high first)", "Level (low first)", "Health (high first)", "Health (low first)", "Most cheats", "ID",
     ];
@@ -534,7 +534,7 @@ internal sealed partial class ManagerWindow {
             return;
         }
 
-        // An empty box lists spells too, narrowed by school, kind and pip cost (Niduus, 2026-10-25).
+        // An empty box lists spells too, narrowed by school, kind and pip cost.
         var spells = FindSpells(_bossSpellSearch.Text ?? "", _bossSpellSchool.SelectedItem is string school && _bossSpellSchool.SelectedIndex > 0 ? school : "",
             CheatSpecs.CATEGORIES[Math.Max(0, _bossSpellKind.SelectedIndex)].Value, s_pipChoices[Math.Max(0, _bossSpellPips.SelectedIndex)].Value, 8, out _)
             .Select(s => s.Spell).ToList();

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Share tab (Niduus, 2026-10-29: "have every single custom able to be imported and exported for easy sharing with
-/// safeguards to make sure those files do not touch anything else besides Ahziael"): tick any of your customs and save
-/// them as one .ahziael file, or open someone's file, see what it adds and what it would replace, and import the ticked
-/// ones. Every import is backed up first and can be undone. What it may write is fixed in CustomShare.
+/// The Share tab: tick any of your customs and save them as one.ahziael file, or open someone's file, see what it adds
+/// and what it would replace, and import the ticked ones. Every import is backed up first and can be undone. What it
+/// may write is fixed in CustomShare.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

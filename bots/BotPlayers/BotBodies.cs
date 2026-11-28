@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -91,7 +91,7 @@ internal static class BotBodies {
     internal const string SHEETS_FILE = "sheets.json";
 
     // The bots out, as the Quest Team and Ultimus pages show their wizards (BotSheet): stats, gear, deck and trained spells
-    // for Ahziael's Bot Players card (Niduus, 2026-11-13: the Trained Spells section "goes to QT and Bots as well").
+    // for Ahziael's Bot Players card.
     private static void WriteSheets() {
         try {
             var path = System.IO.Path.Combine(BotWire.Folder, SHEETS_FILE);
@@ -127,7 +127,7 @@ internal static class BotBodies {
     }
 
     // ---------------------------------------------------------------------
-    // Filling the areas real players are in (Niduus, 2026-11-12: "Begin to populate")
+    // Filling the areas real players are in
     // ---------------------------------------------------------------------
 
     private static int s_populating;
@@ -200,7 +200,7 @@ internal static class BotBodies {
     /// <summary>A player came into an area: every bot there shows itself to them.</summary>
     internal static void PlayerEntered(IActorRef zone, IActorRef player, string zonePath, bool isInstance) {
         s_zones[zone] = (zonePath ?? "", isInstance);
-        // How many bots this player brings to the area: 3 to 6 (Niduus, 2026-11-12).
+        // How many bots this player brings to the area: 3 to 6.
         s_players.GetOrAdd(zone, _ => new ConcurrentDictionary<IActorRef, byte>())[player] =
             (byte) Random.Shared.Next(BotPopulation.MinPerPlayer, BotPopulation.MaxPerPlayer + 1);
         if (s_out.IsEmpty) {
@@ -271,7 +271,7 @@ internal static class BotBodies {
     private static string SpawnNow(Wizard player, IActorRef zone, int wantedLevel, Imcodec.Math.Vector3 where) {
         s_lastSpawnOk = false;
 
-        // Its own gender and look, not a copy of the player's (Niduus, 2026-11-12: "random looks").
+        // Its own gender and look, not a copy of the player's.
         var gender = Random.Shared.Next(2) == 0 ? eGender.Male : eGender.Female;
         var (firsts, middles, lasts) = WizardNameBank.WizardNameListSizes(gender);
         var school = s_schools[Random.Shared.Next(s_schools.Length)];
@@ -297,8 +297,8 @@ internal static class BotBodies {
         try {
             bot = Wizard.NewBot(BotIds.CharIdOf(who.Id), botSchool, BotLooks.NewAvatar(player.WizardAvatar, gender, new Random(who.Id)), who.NameKeys,
                 (byte) Math.Clamp(who.Level, 1, 200));
-            // Its gear: the best a wizard of its school and level can get, one of the best few so bots differ (Niduus,
-            // 2026-11-12; Game/BotShared/BotGear). Put on before its deck, as a deck worn sets how many cards it holds.
+            // Its gear: the best a wizard of its school and level can get, one of the best few so bots differ. Put on
+            // before its deck, as a deck worn sets how many cards it holds.
             var worn = BotShared.BotGear.Dress(bot, BotShared.BotGear.StyleOf(botSchool.ToString()), new Random(who.Id * 31));
             gearWorn = worn.Count;
 
@@ -306,7 +306,7 @@ internal static class BotBodies {
             // in the mix its job wants; a battle makes it ready for its enemies before it sits down (BotShared/BotCards).
             bot.SpellbookBehavior.SpellList = BotShared.BotCards.BotDeck(bot, BotDeck.For(botSchool, Math.Clamp(who.Level, 1, 200), who.Id % 3 == 0));
 
-            // The title of a badge a wizard of its level has most likely earned (Niduus, 2026-11-12: "no badge on test wizard").
+            // The title of a badge a wizard of its level has most likely earned.
             if (BotLooks.Badge(who.Level, new Random(who.Id * 7919)) is var (badgeId, title)) {
                 bot.BadgeBehavior.SelectedBadgeId = badgeId;
                 bot.PlayerNameBehavior.BadgeTitle = title;

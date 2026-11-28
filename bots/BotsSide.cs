@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -172,14 +172,14 @@ internal sealed class BotsSide : BotSide {
     // ---------------------------------------------------------------- what the bots hear and see
 
     internal override void HeardTyped(IActorRef zone, float x, float y, Wizard speaker, string typed) {
-        // Ultimus hears typed chat near him too (Niduus, 2026-11-14: he is free to use text chat, and answers it).
-        // The TCO7 hear players the same way (their talk with each other is UltimusTco7's).
+        // Ultimus hears typed chat near him too. The TCO7 hear players the same way (their talk with each other is
+        // UltimusTco7's).
         if (UltimusDirector.AnyPlaying) {
             UltimusVoice.PlayerSaid(zone, x, y, speaker.CharId, speaker.PlayerNameBehavior?.GetWizardName(), typed, typed: true);
         }
 
-        // The Quest Team hears typed chat near it too (Niduus, 2026-11-15: "Allow for QT to have AI chats like Ultimus"). It
-        // still never takes a player's orders; Ultimus and the team never hear each other.
+        // The Quest Team hears typed chat near it too. It still never takes a player's orders; Ultimus and the team never
+        // hear each other.
         if (QuestTeamDirector.ActorOf("Ice") is not null && !UltimusRoster.IsMember(speaker.CharId) && !QuestTeamRoster.IsMember(speaker.CharId)) {
             QuestTeamVoice.PlayerSaid(zone, x, y, speaker.CharId, speaker.PlayerNameBehavior?.GetWizardName(), 0, typed, typed: true);
         }
@@ -212,10 +212,9 @@ internal sealed class BotsSide : BotSide {
         QuestTeamVoice.PlayerSaid(zone, x, y, speaker.CharId, speaker.PlayerNameBehavior?.GetWizardName(), phraseId, text, typed);
     }
 
-    // A player whispered to Ultimus: it may answer in Menu Chat, whispered back (Niduus, 2026-11-13: "Able to reply to
-    // Whispers via Menu Chat (in context)").
+    // A player whispered to Ultimus: it may answer in Menu Chat, whispered back.
     internal override void HeardWhisper(ulong targetCharId, Wizard sender, uint phraseId, string text, bool typed) {
-        // A whisper to a Quest Team wizard: that wizard may answer, whispered back (Niduus, 2026-11-15, the team's AI chat).
+        // A whisper to a Quest Team wizard: that wizard may answer, whispered back.
         if (sender is not null && QuestTeamRoster.IsMember(targetCharId) && !QuestTeamRoster.IsMember(sender.CharId)
             && !UltimusRoster.IsMember(sender.CharId)) {
             var heard = text ?? (phraseId == 0 ? null : MenuChatBook.ById(phraseId)?.Text);
@@ -237,7 +236,7 @@ internal sealed class BotsSide : BotSide {
         }
     }
 
-    // Ultimus hears his group's chat, in battle too (Niduus, 2026-11-15: "acknowledge group members in battle talking").
+    // Ultimus hears his group's chat, in battle too.
     internal override void HeardGroup(Wizard speaker, string text) {
         if (UltimusDirector.AnyPlaying) {
             UltimusVoice.GroupSaid(speaker.CharId, speaker.PlayerNameBehavior?.GetWizardName(), text);
@@ -247,7 +246,7 @@ internal sealed class BotsSide : BotSide {
     // Ultimus learns the wheel's animation names from real players (Ultimus/UltimusEmotes.cs).
     internal override void SawEmote(ulong charId, string animation) => UltimusEmotes.Seen(charId, animation);
 
-    // Server-played wizards never hatch (Niduus, 2026-11-13: "Have Ultimus also reject Hatching Requests").
+    // Server-played wizards never hatch.
     internal override bool RefusesHatching(Wizard wizard) {
         if (!UltimusRoster.IsMember(wizard.CharId) && !QuestTeamRoster.IsMember(wizard.CharId)) {
             return false;
@@ -300,7 +299,7 @@ internal sealed class BotsSide : BotSide {
 
     // Ultimus's own game: his quest's way, drawn like the player's Quest Tracker line (the shared route finder). A Quest
     // Team wizard (the Quest Team Spectator): the team's quest, drawn the same way. A quest picked on Ahziael's Ultimus or
-    // Quest Team page (Niduus, 2026-11-15): its way instead, when the wizard holds it.
+    // Quest Team page: its way instead, when the wizard holds it.
     internal override JsonObject SpectateRoute(Wizard wizard, IActorRef zone, string quest, string routeQuest, bool team, out bool picked) {
         var seat = UltimusSeat.OfCharacter(wizard.CharId);
         var chosen = string.IsNullOrEmpty(routeQuest) ? null : UltimusSpectate.RouteFor(wizard, zone, routeQuest);

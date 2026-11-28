@@ -12,13 +12,11 @@ using Imlight.CoreLib.Game.Ultimus;
 
 namespace Imlight.Setup;
 
-// Ultimus's optional local AI for chat (Niduus, 2026-11-14, "Both honestly"; "Give a in-detail tutorial on how to link the
-// LM to Ultimus in that section of the tab. Also giving recommendations"). [Ultimus] LocalAI, LocalAIUrl, LocalAIModel,
-// all live. The keyword chat stays and answers whenever the AI is off, slow or down.
-// Niduus, 2026-11-15: "allow for Ultimus to also have API keys for it's chat. Citing free and accurate ones for those who
-// don't want to pay": a picker of AI services ([Ultimus] AIProvider, AIModel; UltimusAiProviders, shared with the server)
-// with a plain cost note each, and a key box. The key is kept in Config\ultimus-ai-keys.json only, never shown again, never
-// in Imlight.ini, a log, a log zip or a backup. The local AI stays the default. No Microsoft services.
+// Ultimus's optional local AI for chat. [Ultimus] LocalAI, LocalAIUrl, LocalAIModel, all live. The keyword chat stays and
+// answers whenever the AI is off, slow or down. A picker of AI services ([Ultimus] AIProvider, AIModel; UltimusAiProviders,
+// shared with the server) with a plain cost note each, and a key box. The key is kept in Config\ultimus-ai-keys.json only,
+// never shown again, never in Imlight.ini, a log, a log zip or a backup. The local AI stays the default. No Microsoft
+// services.
 internal sealed partial class ManagerWindow {
 
     private readonly ToggleSwitch _ultAi = new() { OnContent = "On", OffContent = "Off" };
@@ -189,7 +187,7 @@ internal sealed partial class ManagerWindow {
         var ramGb = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 1024d / 1024 / 1024;
         var (gpu, vramGb) = GraphicsCard();
         var room = Math.Max(vramGb, 0);
-        // 2026 models (Niduus, 2026-11-15: "recommend 2026 models not models from 2024"): Qwen 3.5 and Gemma 4, by room.
+        // 2026 models: Qwen 3.5 and Gemma 4, by room.
         var (model, size, why) = room >= 20 ? ("gemma4:26b", "a big download, well over 10 GB", "your graphics card has plenty of memory")
             : room >= 8 ? ("qwen3.5:9b", "about 6.5 GB", "your graphics card has 8 GB or more")
             : room >= 4 || ramGb >= 15 ? ("qwen3.5:4b", "about 3.5 GB", room >= 4 ? "your graphics card has 4 GB or more" : "you have 16 GB of memory")

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,8 @@
  * TELEPORT ROOMS
  * ========================================================================
  *
- * PURPOSE:
- * Which rooms of dungeons, towers and other instances can be teleported into (Niduus, 2026-11-04: "allow for a
- * instance, dungeon and tower instances section of the UI so I and others can choose what rooms/areas are able to be
- * TP into"), from the app's Game Rules > Teleport Rooms page, read from spiraldb-extra/Customs/TeleportRooms.json:
+ * PURPOSE: Which rooms of dungeons, towers and other instances can be teleported into, from the app's Game Rules >
+ * Teleport Rooms page, read from spiraldb-extra/Customs/TeleportRooms.json:
  *   Default   the choice of every dungeon or instance room with none of its own: "Game", "Open" or "Closed".
  *   Rooms     zone path to its own choice, such as "Azteca/Interiors/AZ_Z01_BlackSunPyramid_Room05": "Closed". Any
  *             zone can have one, not only instance rooms.

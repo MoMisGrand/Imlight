@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,9 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The replay pack (approved 2026-11-14): every bug Niduus showed in a screenshot, as a check of the decision behind it,
-/// run by Ultimus's self-test after each update. A failing check is written up pink and listed in replay-pack.txt, so a
-/// fixed bug that comes back is seen at once. Add a line here for each new screenshot bug.
+/// The replay pack (approved 2026-11-14): every bug in a screenshot, as a check of the decision behind it, run by
+/// Ultimus's self-test after each update. A failing check is written up pink and listed in replay-pack.txt, so a fixed
+/// bug that comes back is seen at once. Add a line here for each new screenshot bug.
 /// </summary>
 internal static class UltimusReplay {
 
@@ -118,8 +118,8 @@ internal static class UltimusReplay {
                 return "a style is picked from too few fights or with no real difference";
             }
 
-            // Stacking (Niduus, 2026-11-21): "stack up" is weighed like the others once it has its fights, and a style with
-            // no rival that has enough fights is not called best.
+            // Stacking is weighed like the others once it has its fights, and a style with no rival that has enough fights
+            // is not called best.
             var stackWins = new Dictionary<string, UltimusFightStyles.Score> {
                 [UltimusFightStyles.BUILD_UP] = S(30, 1, 300, 28), [UltimusFightStyles.STACK_UP] = S(6, 3, 48, 4),
             };
@@ -233,10 +233,9 @@ internal static class UltimusReplay {
             var seaLord = new BotCards.Situation("Storm", true, 1) { Rival = true };
             var (hits, support) = BotCards.SoloMix(seaLord);
             var (longHits, _) = BotCards.SoloMix(seaLord with { LongFights = true });
-            // Heals and shields keep at least a sixth of the deck; since Niduus's stacking asks (2026-11-21) blades and traps
-            // take the larger part of the support.
-            // A rival that outlasts him gets more hits; a boss met alone gets the blades and traps instead (2026-11-22,
-            // Vladimir Darkflame: one blade under each Judgement), so its hits do not grow.
+            // Heals and shields keep at least a sixth of the deck; since (2026-11-21) blades and traps take the larger part
+            // of the support. A rival that outlasts him gets more hits; a boss met alone gets the blades and traps instead
+            // (2026-11-22, Vladimir Darkflame: one blade under each Judgement), so its hits do not grow.
             var outlaws = new BotCards.Situation("Myth", false, 2) { Rival = true };
             var (rivalHits, _) = BotCards.SoloMix(outlaws);
             var (rivalLongHits, _) = BotCards.SoloMix(outlaws with { LongFights = true });

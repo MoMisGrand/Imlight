@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,11 +31,10 @@ using Avalonia.Media;
 
 namespace Imlight.Setup;
 
-// The TCO7 section (Niduus, 2026-11-16): "This will be called the TCO7 (The Calling of 7) for now, I want one of each
-// school ... Each Member gets their own sub-page in the TCO7 section. Each page is a complete mirror of Ultimus' page."
-// The TCO7 page turns the team on and off, with its talk and team-up switches and each member's state. Each member's page
-// is Ultimus's own page (with its Issues and Logs) showing that member: its folder (logs\tco7\<name>) and its own settings
-// ([TCO7-<Name>], empty = the same as Ultimus's). There is one Ultimus page; it moves to the member page that is open.
+// The TCO7 section The TCO7 page turns the team on and off, with its talk and team-up switches and each member's state.
+// Each member's page is Ultimus's own page (with its Issues and Logs) showing that member: its folder (logs\tco7\<name>)
+// and its own settings ([TCO7-<Name>], empty = the same as Ultimus's). There is one Ultimus page; it moves to the member
+// page that is open.
 internal sealed partial class ManagerWindow {
 
     private const string TCO7_TAB = "TCO7";

@@ -39,8 +39,8 @@
  *   HouseTeleporters). A change is stored on the placed item and sent to everyone in the house as a patch.
  * - A music player that is picked up gives its musical scrolls back to the backpack.
  * - Castle Magic objects keep their spells the same way; the Castle Magic messages are in HousingService.CastleMagic.
- * - The moves of the house's vaults, sheds and posters are in HousingService.Vaults. A vault that is picked up keeps what
- *   it holds in Wizard.PackedVaults and shows it again when it is placed (Niduus, 2026-10-23).
+ * The moves of the house's vaults, sheds and posters are in HousingService.Vaults. A vault that is picked up keeps what
+ *   it holds in Wizard.PackedVaults and shows it again when it is placed.
  *
  * TODO:
  *
@@ -320,8 +320,8 @@ internal partial class HousingService(SessionActor sessionActor) : MessageServic
 
         // Every object gets the add patch, a pet or mount too: the placing client keeps the object it dropped as pending
         // (0x140f6d05d) until the add patch takes it, so without the patch that object stayed beside the creature the
-        // blob built and the house showed two pets (Niduus, 2026-10-23). The patch makes a plain object, which is
-        // swapped for the creature below.
+        // blob built and the house showed two pets. The patch makes a plain object, which is swapped for the creature
+        // below.
         ZoneBroadcast(new WIZARDHOUSING_50_PROTOCOL.MSG_PATCHADDHOUSINGOBJECT {
             ObjectID = placedTemplateId,
             LocX = change.Item.X,

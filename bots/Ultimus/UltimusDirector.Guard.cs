@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's mission and the limits only Niduus changes (Niduus, 2026-11-14, approved guardrails: "keep him completely on
-/// track with his goal").
+/// Ultimus's mission and the limits only Niduus changes.
 /// </summary>
 internal static class UltimusMission {
 
@@ -56,7 +55,7 @@ internal static class UltimusMission {
 }
 
 /// <summary>
-/// The guardrails (Niduus, 2026-11-14, all 9 approved, top priority):
+/// The guardrails:
 /// <list type="number">
 /// <item>Mission check: every new move is checked against the mission; one that does not serve it is turned down, with why.</item>
 /// <item>Off-track alarm: on a quest that is not the story's, or no story progress for Guard.NoStoryMinutes: stop, say

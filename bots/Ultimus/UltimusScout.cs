@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,9 @@ namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
 /// What Ultimus knows of the creatures it fights: their decks, read card by card, as a player knows them from the wikis
-/// and from fighting them before (Niduus, 2026-11-13: "I saw Ultimus just use Elemental Shields against a solo Myth Mob
-/// ... Any way we can make Ultimus able to view mob decks to better prepare/predict circumstances?"). From the decks it
-/// knows which schools the enemies can hit with (natural attacks too), and whether they trap, shield, blade or heal.
-/// Ultimus shields only against schools that can actually hit it, makes its deck ready with those shields, and leans its
-/// gear's resist toward the schools the area's creatures hit with.
+/// and from fighting them before. From the decks it knows which schools the enemies can hit with (natural attacks too),
+/// and whether they trap, shield, blade or heal. Ultimus shields only against schools that can actually hit it, makes
+/// its deck ready with those shields, and leans its gear's resist toward the schools the area's creatures hit with.
 /// </summary>
 internal static class UltimusScout {
 

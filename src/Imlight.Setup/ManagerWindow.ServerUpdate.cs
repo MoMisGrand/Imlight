@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Avalonia.Layout;
 namespace Imlight.Setup;
 
 /// <summary>
-/// An update that changed the server's program waits while the server runs (Niduus, 2026-10-28: "without disconnecting
-/// the server unless we absolutely have to"). Ahziael restarts the server for it when it is safe: after a countdown in
-/// the game once nobody is in a battle, when nobody is playing, right away, or the next time the server starts. Updates
-/// that only change Ahziael or the server's game data go in without a restart (Program.ApplyUpdateAsync).
+/// An update that changed the server's program waits while the server runs. Ahziael restarts the server for it when it
+/// is safe: after a countdown in the game once nobody is in a battle, when nobody is playing, right away, or the next
+/// time the server starts. Updates that only change Ahziael or the server's game data go in without a restart
+/// (Program.ApplyUpdateAsync).
 /// </summary>
 internal sealed partial class ManagerWindow {
 

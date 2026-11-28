@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,9 +34,9 @@ namespace Imlight.CoreLib.Game;
 /// <summary>
 /// The doorway between the server and the bots (Ultimus, the TCO7, the Quest Team, the Bot Players and their shared brain).
 /// The bots live in the repository's bots folder and are built apart from the server (bots/Imlight.Bots.csproj), so a bot
-/// update needs no new Ahziael (Niduus, 2026-11-19: "Make the bots more update-able ... have them soft reset only
-/// themselves"). The server never names a bot type: it only calls <see cref="Side"/>, which the bots fill in when they are
-/// loaded (Imlight.Director/BotLoader.cs) and which is empty while they are being swapped, so every call does nothing then.
+/// update needs no new Ahziael. The server never names a bot type: it only calls <see cref="Side"/>, which the bots fill in
+/// when they are loaded (Imlight.Director/BotLoader.cs) and which is empty while they are being swapped, so every call does
+/// nothing then.
 /// </summary>
 internal static class BotDoor {
 

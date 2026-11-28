@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,13 +28,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// The Kitharas Family from the game's chat (Niduus, 2026-11-20: twenty more bots that work the same as the TCO7). Until
-/// Ahziael has a page for them, this turns them on and off and sets how many play: ".kitharas" says how they are doing,
-/// ".kitharas on" turns them on (5 at first, so the PC is not loaded with twenty at once), ".kitharas on 20" or
-/// ".kitharas 10" sets how many, ".kitharas off" logs them all out, ".kitharas off Moon" / ".kitharas on Moon" switches one,
-/// and ".kitharas squad Moon, Hart, Rock, Hydra" makes a squad (".kitharas squad off" ends it). It writes [Kitharas] in
-/// Imlight.ini (adding it when the file has none yet), and the server reads the file again by itself, so a change works
-/// within seconds, without a restart. Administrators only.
+/// The Kitharas Family from the game's chat. Until Ahziael has a page for them, this turns them on and off and sets how many
+/// play: ".kitharas" says how they are doing, ".kitharas on" turns them on (5 at first, so the PC is not loaded with twenty
+/// at once), ".kitharas on 20" or ".kitharas 10" sets how many, ".kitharas off" logs them all out, ".kitharas off Moon" /
+/// ".kitharas on Moon" switches one, and ".kitharas squad Moon, Hart, Rock, Hydra" makes a squad (".kitharas squad off" ends
+/// it). It writes [Kitharas] in Imlight.ini (adding it when the file has none yet), and the server reads the file again by
+/// itself, so a change works within seconds, without a restart. Administrators only.
 /// </summary>
 internal class CommandKitharas : CommandProtocol {
 

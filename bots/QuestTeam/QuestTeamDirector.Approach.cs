@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,11 +32,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// What Ultimus learned about being stuck, for the Quest Team too (Niduus, 2026-11-15: "Are they caught up on everything
-/// Ultimus can do?"): a new approach after ten alarms at one spot on one step (the creatures around are fought first, else
-/// the team takes a short break), thinking a stuck spot through with the local AI ([Ultimus] StuckThinking, the same switch),
-/// and the overnight watchdog that pauses the team after two hours with nothing done. Only moves players make: nothing
-/// finishes or skips a step for them.
+/// What Ultimus learned about being stuck, for the Quest Team too: a new approach after ten alarms at one spot on one step
+/// (the creatures around are fought first, else the team takes a short break), thinking a stuck spot through with the local
+/// AI ([Ultimus] StuckThinking, the same switch), and the overnight watchdog that pauses the team after two hours with
+/// nothing done. Only moves players make: nothing finishes or skips a step for them.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
@@ -124,7 +123,7 @@ internal sealed partial class QuestTeamDirectorActor {
     }
 
     // A creature the team may beat to clear a stuck spot: any in a dungeon, on the streets only one its quests name, as
-    // Ultimus does (Niduus, 2026-11-19: "only fight mobs named after the targets of his quests").
+    // Ultimus does.
     private static bool MayClear(QuestTeamMember.Status leader, Tools.MinimapIndex.Mark mark)
         => leader.Wizard?.ZoneIsInstance == true || Ultimus.UltimusPlanner.QuestFoe(leader.Wizard, mark);
 
@@ -352,8 +351,8 @@ internal sealed partial class QuestTeamDirectorActor {
     // The same playbook rule as Ultimus's; 0 or less turns the pause off.
     private static double WatchdogPauseMinutes => UltimusPlaybook.Value("Watchdog.PauseMinutes");
 
-    // The watchdog's alarms before the stop, as Ultimus's (Niduus, 2026-11-19: expand the watchdog): each goes in the
-    // watchdog book all the bots read (BotWatchdogBook), and what got the team going again is written there too.
+    // The watchdog's alarms before the stop, as Ultimus's: each goes in the watchdog book all the bots read
+    // (BotWatchdogBook), and what got the team going again is written there too.
     private int _teamWatchdogStage;
 
     private void TeamWatchdog(string signature) {

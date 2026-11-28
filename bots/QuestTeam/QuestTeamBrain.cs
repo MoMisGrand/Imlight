@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,13 +34,13 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The Quest Team's mini server (Niduus, 2026-11-12: "Make them their own section and server, using the same bot
-/// features"). The game server starts it as a second copy of Imlight.Director with --questteam while [QuestTeam] Enabled is
-/// on, and kills it when it is turned off, like the Bot Players mini server. It keeps the team's books: the log of what
-/// each wizard does (logs/quest-team/quest-team.txt), the quest log (every quest started and finished, with how long it
-/// took), how long each quest is expected to take (learned from the last time it was played), and the issues Ahziael
-/// announces (a broken quest, the team itself stuck, a quest taking too long). The four wizards themselves play inside the
-/// game server (QuestTeamDirector), through a pretend game each, so the server's own quest code runs as for a player.
+/// The Quest Team's mini server. The game server starts it as a second copy of Imlight.Director with --questteam while
+/// [QuestTeam] Enabled is on, and kills it when it is turned off, like the Bot Players mini server. It keeps the team's
+/// books: the log of what each wizard does (logs/quest-team/quest-team.txt), the quest log (every quest started and
+/// finished, with how long it took), how long each quest is expected to take (learned from the last time it was played),
+/// and the issues Ahziael announces (a broken quest, the team itself stuck, a quest taking too long). The four wizards
+/// themselves play inside the game server (QuestTeamDirector), through a pretend game each, so the server's own quest code
+/// runs as for a player.
 /// </summary>
 public static class QuestTeamBrain {
 
@@ -66,8 +66,7 @@ public static class QuestTeamBrain {
         public string Title { get; set; } = "";
         public string World { get; set; } = "";
         public string Text { get; set; } = "";
-        // What a player would do and see at that step (Niduus, 2026-11-12: "with expected behavior noted ... so I can
-        // find the intended behavior in a human stance").
+        // What a player would do and see at that step.
         public string Expected { get; set; } = "";
         // Where each wizard was and what it held when it happened.
         public List<string> Seen { get; set; } = [];
@@ -371,9 +370,9 @@ public static class QuestTeamBrain {
         }
     }
 
-    // Issues a fixed bug raised, taken off the list once (Niduus, 2026-11-15: "clear the 3 old Unicorn Way issues"): the
-    // three left in their own copies of the Headmistress's house were reported as "offers nothing to click" and as "not on
-    // the same step", which was the team's own bug (now fixed), not the quests'.
+    // Issues a fixed bug raised, taken off the list once: the three left in their own copies of the Headmistress's house
+    // were reported as "offers nothing to click" and as "not on the same step", which was the team's own bug (now fixed),
+    // not the quests'.
     private static readonly DateTime s_ownCopyFixed = new(2026, 11, 15, 3, 0, 0, DateTimeKind.Utc);
 
     private static int DropFixedIssues() {

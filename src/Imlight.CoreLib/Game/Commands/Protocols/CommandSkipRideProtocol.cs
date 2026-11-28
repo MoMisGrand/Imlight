@@ -6,7 +6,7 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// `.skip`: on a ride (the Krokotopia flying ship, the Dragonspyre flight, Marleybone's airships), get off at the end of
-/// the trip now instead of waiting it out (Niduus, 2026-11-04: "the boat trip in krok doesn't have a skip"). See
+/// the trip now instead of waiting it out. See
 /// <see cref="RideZones"/>.
 /// </summary>
 internal class CommandSkipRideProtocol : CommandProtocol {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Ways that open only for a quest (Niduus, 2026-11-15: "make sure all situations like this are also future-proof for
-/// later worlds/quests/scenarios"). The Temple of Storms' teleporter stayed shut until its own quest's tests were done, and
+/// Ways that open only for a quest. The Temple of Storms' teleporter stayed shut until its own quest's tests were done, and
 /// the Tomb of Storms' way on until its three obelisks were lit; the general lesson is "a way that won't take me opens with
 /// a quest I hold: do that quest first". Two sources, by situation, not by spot:
 /// <list type="bullet">

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What Ultimus worked out when he was stuck, and whether it worked (Niduus, 2026-11-14: "give Ultimus a little of the
-/// autonomy" Claude has: guess the cause, try a fix, remember what worked). Kept by quest step and spot, with his guess at
-/// the cause and the move he made, in logs/ultimus/stuck-solutions.json, across restarts. Shared with the Quest Team (like
-/// his drop memory and player tips): it reads what worked for a quest when it gets stuck on that quest.
+/// What Ultimus worked out when he was stuck, and whether it worked. Kept by quest step and spot, with his guess at the
+/// cause and the move he made, in logs/ultimus/stuck-solutions.json, across restarts. Shared with the Quest Team (like his
+/// drop memory and player tips): it reads what worked for a quest when it gets stuck on that quest.
 /// </summary>
 internal static class UltimusSolutions {
 
@@ -159,8 +158,8 @@ internal static class UltimusSolutions {
                           && (string.IsNullOrEmpty(step) || string.Equals(s.Step, step, StringComparison.OrdinalIgnoreCase))
                           && string.Equals(s.Zone, zone ?? "", StringComparison.OrdinalIgnoreCase) && Far(s.X, s.Y, x, y) <= NEAR);
 
-    // Ahziael's "Forget" buttons (Niduus, 2026-11-15: see and clear what was learned): the ids to forget, one per line, or
-    // "all". Read by whichever bot uses the memory next (Ultimus or the Quest Team), so it works with either one running.
+    // Ahziael's "Forget" buttons: the ids to forget, one per line, or "all". Read by whichever bot uses the memory next
+    // (Ultimus or the Quest Team), so it works with either one running.
     internal const string FORGET_REQUEST = "stuck-solutions-forget.txt";
     private static DateTime s_forgetLook = DateTime.MinValue;
 

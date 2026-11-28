@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,12 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The Quest Team (Niduus, 2026-11-12): four wizards, Ice, Life, Death and Storm, who play the World and Story quests
-/// together from level 1 and report which ones work. Always in that order: Ice leads and the others follow one behind the
-/// other, they go into battles in that order, and they never split up unless an area takes one at a time. They walk
-/// everywhere, talk to NPCs, fight, and train at their school trainers like players. What they do goes to the Quest
-/// Team's log; a quest that can't be done, a team that is stuck, a fight lost again and again, or a quest taking much
-/// longer than expected is an issue Ahziael announces, with the log of what happened.
+/// The Quest Team: four wizards, Ice, Life, Death and Storm, who play the World and Story quests together from level 1
+/// and report which ones work. Always in that order: Ice leads and the others follow one behind the other, they go into
+/// battles in that order, and they never split up unless an area takes one at a time. They walk everywhere, talk to NPCs,
+/// fight, and train at their school trainers like players. What they do goes to the Quest Team's log; a quest that can't
+/// be done, a team that is stuck, a fight lost again and again, or a quest taking much longer than expected is an issue
+/// Ahziael announces, with the log of what happened.
 /// </summary>
 internal static class QuestTeamDirector {
 
@@ -125,7 +125,7 @@ internal static class QuestTeamDirector {
     /// <summary>The team's four wizards as they are now (for .questteam tp), empty while the team is not playing.</summary>
     internal static IReadOnlyList<QuestTeamMember.Status> Members => s_members;
 
-    /// <param name="Stuck">The team's stuck line, while it is stuck (Niduus, 2026-11-15: a "team stuck" line on the Spectator).</param>
+    /// <param name="Stuck">The team's stuck line, while it is stuck.</param>
     /// <param name="ReadAhead">What reading the quest ahead warned of (QuestTeamDirector.ReadAhead.cs).</param>
     internal sealed record Spectated(string Quest, string Step, string Doing, string Stuck = "", string ReadAhead = "");
 
@@ -175,7 +175,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
     private readonly Dictionary<string, (int Times, DateTime Last)> _clicks = [];
     private DateTime _nextClick = DateTime.MinValue;
 
-    // Where the leader left an area, for the ones behind (Niduus: "they will never break this formation").
+    // Where the leader left an area, for the ones behind.
     private readonly List<(string Zone, float X, float Y, QuestTeamPlanner.Target How, DateTime At)> _trail = [];
     private string _leaderZone = "";
     private float _leaderLastX, _leaderLastY;
@@ -206,7 +206,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         public bool LimitTold;
 
         /// <summary>Time the team spent on another quest while holding this one: not counted against it (the same false
-        /// "too slow" alarms Ultimus raised for a quest he had set aside, Niduus's log 2026-11-14).</summary>
+        /// "too slow" alarms Ultimus raised for a quest he had set aside).</summary>
         public double ParkedSeconds;
 
         internal double Seconds => Math.Max(0, (DateTime.UtcNow - Started).TotalSeconds - ParkedSeconds);
@@ -305,7 +305,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             return;
         }
 
-        // Everything the team writes in the shared brain is team data, never solo (Niduus, 2026-11-14).
+        // Everything the team writes in the shared brain is team data, never solo.
         BotKnowledge.SetParty("Quest Team", $"team of {_team.Count}");
 
         // Ahziael's Restart: everyone logs out, four new wizards, in again.
@@ -414,8 +414,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 _dialogSince = DateTime.UtcNow;
             }
 
-            // Dialogs read to the end (Niduus, 2026-11-12: "read dialogs to the end and flag dialogs that never finish"):
-            // a minute of dialog after dialog with no end is a dialog that never finishes.
+            // Dialogs read to the end: a minute of dialog after dialog with no end is a dialog that never finishes.
             if (DateTime.UtcNow - _dialogSince > TimeSpan.FromSeconds(60)) {
                 var stuck = _team.Where(m => m.Talking || DateTime.UtcNow - m.LastDialog < TimeSpan.FromSeconds(1)).Select(m => m.Role).ToList();
                 var quest = _currentQuest ?? _target?.Quest;
@@ -451,7 +450,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
             // The leader waits for them, unless the area takes one at a time (they stay apart a long while). Each in its own
             // copy of the same area (a new wizard's Headmistress's house, a solo instance): they can't come to the leader, they
-            // do the same there and follow, so the leader waits only a moment (Niduus, 2026-11-15, idea approved).
+            // do the same there and follow, so the leader waits only a moment.
             var ownCopies = leader.Wizard?.ZoneIsInstance == true
                             && behind.All(m => OverlayQuestTracker.SameZone(m.Zone ?? "", leader.Zone ?? ""));
             if (DateTime.UtcNow - _apartSince < TimeSpan.FromSeconds(ownCopies ? 20 : 90)) {
@@ -516,8 +515,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
     private readonly Dictionary<ulong, DateTime> _stonesUsed = [];
     private readonly List<DateTime> _zoneChanges = [];
 
-    // Never into a fight weak (Niduus, 2026-11-12): before walking onto a creature, anyone low drinks a potion, and without
-    // one they rest a while (up to a minute) as a player waits for health to come back.
+    // Never into a fight weak: before walking onto a creature, anyone low drinks a potion, and without one they rest a
+    // while (up to a minute) as a player waits for health to come back.
     private ulong _standOnFoe;
     private DateTime _standOnFoeSince = DateTime.MaxValue;
 
@@ -578,7 +577,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
         _doing = "resting before the fight";
         _lastProgress = DateTime.UtcNow;
-        // Never rest in the road among the creatures (Niduus, 2026-11-12): off to a path away from them first.
+        // Never rest in the road among the creatures: off to a path away from them first.
         if (SafeSpot(group[0]) is { } safe) {
             WalkTo(0, safe);
         } else {
@@ -653,7 +652,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             _target = target;
             if (!sameStep) {
                 _targetSince = DateTime.UtcNow;
-                // Where they are and where it is, height and all (Niduus, 2026-11-15: floors).
+                // Where they are and where it is, height and all.
                 var targetZ = TargetZ(leader, target);
                 var up = targetZ - leader.Z;
                 Note("Team", $"next: {Describe(target)}. Where: {leader.Name} at ({leader.X:0}, {leader.Y:0}, {leader.Z:0}), step at ({target.X:0}, {target.Y:0}, " +
@@ -682,14 +681,14 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             QuestTeamPlanner.FIGHT => 40f,
             // A thing to use: within 300 the step itself decides (it clicks what the game offers from there, walks closer
             // when nothing is offered, and fights what guards it). At 25 he never got there: the Frozen Forge stands in its
-            // wall and he stopped 135 from its middle for hours (Niduus's log, 2026-11-14, v0.10.860).
+            // wall and he stopped 135 from its middle for hours.
             QuestTeamPlanner.USE => 300f,
             _ => 25f,
         };
 
         var distance = QuestTeamPlanner.Far(leader.X, leader.Y, target.X, target.Y);
         // The game already offers it (he is in its range): he is there, wherever its middle is. An NPC behind a counter, a
-        // door or a thing set into a wall can't be walked onto (the Frozen Forge, Niduus's log, 2026-11-14).
+        // door or a thing set into a wall can't be walked onto (the Frozen Forge).
         if (distance > reach && distance <= 300 && target.GlobalId != 0 && leader.Options.ContainsKey(target.GlobalId)) {
             reach = distance;
         }
@@ -757,7 +756,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 // All four at the stone, then each presses it, so they arrive together.
                 if (group.Count < _team.Count || group.Any(m => QuestTeamPlanner.Far(m.X, m.Y, target.X, target.Y) > 260)) {
                     // The ones in the line walk up to the stone; behind the one ahead, the last stood too far and the
-                    // team waited for ever by the Teleporter Hub sign (Niduus, 2026-11-13: "He is stuck").
+                    // team waited for ever by the Teleporter Hub sign.
                     _doing = "waiting at the street teleporter for the team";
                     _gather = target;
                     _gatherUntil = DateTime.UtcNow.AddSeconds(3);
@@ -819,7 +818,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 }
 
                 // In a dungeon, the dungeon's own quest first: it opens the dungeon's doors and teleporters on the way to the
-                // story's step (Niduus, 2026-11-15: Ultimus stuck in the Temple of Storms before its tests were done).
+                // story's step.
                 if (DungeonQuestFirst(group, target) is { } dungeonStep) {
                     return dungeonStep;
                 }
@@ -878,8 +877,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         return null;
     }
 
-    // Niduus, 2026-11-12: "If under-leveled ... Have them execute a command to gain XP to get to the level required.
-    // Logging this as well of how much xp and the goal level". Every member below the goal gets just the XP to reach it.
+    // Every member below the goal gets just the XP to reach it.
     private void CatchUpXp(Imcodec.ObjectProperty.TypeCache.QuestTemplate quest, int level) {
         var need = Imlight.CoreLib.Shared.Character.MagicLevelsConfig.GetExperiencePointsAtLevel(level);
         var title = QuestTeamText.Title((string) quest.m_questName);
@@ -902,8 +900,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
     private string _storyWorld;
 
-    // A new world's story begun: the last one is done, bookmarked in the quest log with the date and time (Niduus,
-    // 2026-11-12: "Keep going, book marking where they got the world completed in logs with date and time").
+    // A new world's story begun: the last one is done, bookmarked in the quest log with the date and time.
     private void NoteWorld(string quest) {
         if (string.IsNullOrEmpty(quest) || QuestTemplateCollection.GetQuestByName(quest) is not { } template || !QuestStory.IsMain(template)) {
             return;
@@ -930,9 +927,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
     private List<string> _usernames = [];
 
-    // A copy of the team's accounts and wizards before each new world (Niduus, 2026-11-12: "a snapshot before each new
-    // world"), saved as Account Transfer files in the Quest Team folder's Snapshots, so a broken world can be undone by
-    // loading one in Ahziael's Account Transfer tab.
+    // A copy of the team's accounts and wizards before each new world, saved as Account Transfer files in the Quest
+    // Team folder's Snapshots, so a broken world can be undone by loading one in Ahziael's Account Transfer tab.
     private void Snapshot(string world) {
         var names = _usernames.ToList();
         var folder = Path.Combine(QuestTeamWire.Folder, "Snapshots");
@@ -956,10 +952,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
     private string _apartQuestKey = "";
     private DateTime _apartQuestSince = DateTime.MaxValue;
 
-    // All four are on the same quest and the same step at all times (Niduus, 2026-11-12: "QT members will never advance
-    // ahead of another. All of them are required on the same quest at all times. If a quest fails, it is a alert of which
-    // one failed at what quest and why"). A short gap is normal (one talks before the next); a long one is an issue
-    // naming the wizard that is off.
+    // All four are on the same quest and the same step at all times. A short gap is normal (one talks before the next); a
+    // long one is an issue naming the wizard that is off.
     private void CheckInStep(string quest) {
         if (string.IsNullOrEmpty(quest)) {
             _apartQuestKey = "";
@@ -975,8 +969,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 return (Member: m, Step: m.Wizard?.HasCompletedQuest(quest) == true ? "finished it (ahead)" : "does not have it");
             }
 
-            // The step in plain words ("Talk to Lady Oriel"), not the game's goal code (Niduus's log, 2026-11-15: "it is on
-            // 1_WizardQuestGoals_00000007").
+            // The step in plain words ("Talk to Lady Oriel"), not the game's goal code.
             var template = QuestTemplateCollection.GetQuestByName(quest);
             var goals = held.GoalProgress?.Where(g => g is not null && held.IsGoalActive(g.GoalName)).Select(g => (string) g.GoalName).OrderBy(g => g)
                 .Select(g => template?.m_goals?.FirstOrDefault(t => t is not null && (string) t.m_goalName == g) is { } gt
@@ -985,8 +978,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             return (Member: m, Step: goals.Count == 0 ? "no step open" : string.Join(", ", goals));
         }).ToList();
         // The leader's step is the one the others are brought level with, when it holds the quest: three left behind in their
-        // own copies are the ones off, not the leader who went on (Niduus's log, 2026-11-15: Freya was named off while "the
-        // others are on does not have it").
+        // own copies are the ones off, not the leader who went on.
         var leaderStep = where.FirstOrDefault(w => w.Member == _team[0]).Step;
         var common = leaderStep is not null && leaderStep != "does not have it" && leaderStep != "finished it (ahead)"
             ? leaderStep
@@ -1040,8 +1032,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         var leader = group[0];
 
         // Never out of a dungeon for it: the trip waits until they are out. A school house is a private copy too, but it is
-        // where the teachers stand, not a dungeon: inside one he trains (Niduus's log, 2026-11-21 12:26: Ultimus walked into
-        // the Life school for Imp, found "nothing to do" there because it is a copy, walked out, and came back, twice).
+        // where the teachers stand, not a dungeon: inside one he trains.
         if (group.Any(m => m.Wizard?.ZoneIsInstance == true && !TrainerRoom(m.Zone))) {
             return null;
         }
@@ -1212,7 +1203,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             Note(member.Role, $"{member.Name} talks to them ({option.Service}).");
             _actors[index].Tell(new QuestTeamMember.Interact(t.GlobalId, option.Service, option.Index, t.What));
             // Talking can take the leader somewhere (Merle Ambrose sends a new wizard on to Unicorn Way): the others, left
-            // behind, then talk to the same NPC to follow (Niduus, 2026-11-12: "they are stuck facing Merle").
+            // behind, then talk to the same NPC to follow.
             if (index == 0) {
                 _leaderLastTarget = target;
             }
@@ -1253,7 +1244,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         foreach (var member in group.Where(m => HoldsGoal(m, target.Quest, target.Goal))) {
             var index = _team.IndexOf(member);
             // Only what this wizard hasn't used for the step yet; a spot with nothing left is done for it, and the team
-            // goes on to the next (Niduus, 2026-11-13: "Not revisiting collected ones they have collected independently").
+            // goes on to the next.
             var everything = member.Options.Where(o => o.Value.Any(s => s.Service == "Interact")).Select(o => o.Key).ToList();
             var usable = everything.Where(id => !BotCollect.HasUsed(member.CharId, target.Quest, target.Goal, id)).ToList();
             var far = QuestTeamPlanner.Far(member.X, member.Y, target.X, target.Y);
@@ -1262,7 +1253,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             }
 
             // By it for 10 seconds and the game offers nothing to click: with creatures by it, they are fought first and it is
-            // tried again (Niduus, 2026-11-14: the Frozen Forge with Odji Sokkwi still standing).
+            // tried again.
             if (everything.Count == 0 && index == 0 && far <= 300 && DateTime.UtcNow - _useNear.Since > TimeSpan.FromSeconds(10)
                 && UseNeedsFight(member, target, "the game offers nothing to click there yet")) {
                 return;
@@ -1398,8 +1389,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         }
 
         var member = _team[index];
-        // By a door or street teleporter stone of the legal way: pressed, as a player presses X (Niduus, 2026-11-13: "bot
-        // can't use"; standing by it does nothing).
+        // By a door or street teleporter stone of the legal way: pressed, as a player presses X.
         if (target.Kind is not (QuestTeamPlanner.DOOR or QuestTeamPlanner.STONE or QuestTeamPlanner.SPIRAL)
             && Ultimus.UltimusPads.PressHere(member.Zone, member.X, member.Y, target.X, target.Y) is { } press
             && member.Options.ContainsKey(press.Click)) {
@@ -1414,9 +1404,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             return;
         }
 
-        // Collecting quest objects: round the creatures, not into a battle (Niduus, 2026-11-13: "avoid battles as much as
-        // possible when collecting interactable quest items that are in the way of mobs").
-        // And round every street creature area the step does not need, walked or not right now (MobSpawnAreas).
+        // Collecting quest objects: round the creatures, not into a battle. And round every street creature area the step
+        // does not need, walked or not right now (MobSpawnAreas).
         var avoid = RouteMobs.Avoid(member.ZoneActor, target.X, target.Y, target.Template == 0 ? null : [target.Template],
             target.Kind == QuestTeamPlanner.USE ? Creatures(member) : null);
         // On the way to an exit, round the area's other walk-in exits (never into the wrong one by mistake).
@@ -1424,8 +1413,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             avoid = RouteMobs.OtherExits(member.ZoneActor, member.Zone, target.To, member.X, member.Y, target.X, target.Y, avoid);
         }
 
-        // The legal way (Niduus, 2026-11-13): a step cut off by walls, water or a ledge is reached through the area's teleporter.
-        // From the floor they stand on to the step's own floor, by the stairs or ramps between (Niduus, 2026-11-15: floors).
+        // The legal way: a step cut off by walls, water or a ledge is reached through the area's teleporter. From the floor they
+        // stand on to the step's own floor, by the stairs or ramps between.
         var points = OverlayQuestPath.WalkLegal(member.CharId, member.Zone, member.X, member.Y, target.X, target.Y, avoid, member.Z, TargetZ(member, target));
         _sent[index] = (target, DateTime.UtcNow, member.X, member.Y);
         _actors[index].Tell(new QuestTeamMember.WalkTo(points, target.What));
@@ -1494,9 +1483,9 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         _actors[index].Tell(new QuestTeamMember.WalkTo(points, follow.What));
     }
 
-    // A walk-through exit only takes a wizard who walks in from outside it. Standing inside one (landed there, or a wide
-    // one like Entrance Hall's to the Grand Arena, which reaches 382 from its middle), the leader walks out past its edge on
-    // floor it can stand on and back in, from another side each time, as Ultimus does (Niduus, 2026-11-14).
+    // A walk-through exit only takes a wizard who walks in from outside it. Standing inside one (landed there, or a wide one
+    // like Entrance Hall's to the Grand Arena, which reaches 382 from its middle), the leader walks out past its edge on
+    // floor it can stand on and back in, from another side each time, as Ultimus does.
     private string _exitKey = "";
     private DateTime _exitSince = DateTime.MinValue;
     private int _exitTries;
@@ -1569,7 +1558,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         var reach = OverlayQuestRoute.ExitReach(leader.Zone, target.X, target.Y);
         var near = QuestTeamPlanner.Far(leader.X, leader.Y, target.X, target.Y);
         // Not there yet, or there only a moment: on into the exit, a step past its middle. Right over or under it on
-        // another floor is not there (Niduus, 2026-11-15: the Grand Arena's way in is on the ground under a deck).
+        // another floor is not there.
         var exitZ = TargetZ(leader, target);
         if (MathF.Abs(exitZ - leader.Z) > 150f) {
             WalkTo(0, target with { X = target.X + 5, Y = target.Y + 5, Z = exitZ });
@@ -1637,9 +1626,8 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
             Note("Team", $"{leader.Name} is now in {QuestTeamText.Zone(leader.Zone)}; the others follow.");
             _zoneArrivedAt = DateTime.UtcNow;
 
-            // Going in and out of areas again and again is a way that loops (Niduus's log, 2026-11-12: "to Savarstaad Pass"
-            // while already in Savarstaad Pass, every few seconds): an issue, and the step is skipped, as a player would
-            // be stuck there.
+            // Going in and out of areas again and again is a way that loops: an issue, and the step is skipped, as a player
+            // would be stuck there.
             _zoneChanges.Add(DateTime.UtcNow);
             _zoneChanges.RemoveAll(t => DateTime.UtcNow - t > TimeSpan.FromSeconds(90));
             if (_zoneChanges.Count >= 8) {
@@ -1696,8 +1684,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
         var step = _trail.LastOrDefault(t => string.Equals(t.Zone, member.Zone, StringComparison.OrdinalIgnoreCase));
         // Its own copy of the area (an instance: each new wizard has its own Headmistress's house): the NPC, door or Spiral
-        // Door the leader used there is another one here, with another id (Niduus, 2026-11-15: "QT seems stuck": the three
-        // stood in their copies of the Headmistress's house for ever, waiting for Ambrose's id from the leader's copy).
+        // Door the leader used there is another one here, with another id.
         if (step.Zone is not null && step.How is not null) {
             step.How = InOwnCopy(member, step.How);
         }
@@ -1911,7 +1898,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 BotMood.Of(QuestTeamTactics.MOOD).Saw(BotMood.WON);
                 Speak(_voiceRandom.Next(_team.Count), "won", 0.35);
                 Count("battles won");
-                // Fights won for each step, to see how many kills a drop or a count takes (Niduus: "flag abnormal drops").
+                // Fights won for each step, to see how many kills a drop or a count takes.
                 if (_target is { Kind: QuestTeamPlanner.FIGHT } fought) {
                     _fightsFor[fought.Key] = _fightsFor.GetValueOrDefault(fought.Key) + 1;
                 }
@@ -2117,12 +2104,11 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
         Count("issues raised");
         var template = string.IsNullOrEmpty(quest) ? null : QuestTemplateCollection.GetQuestByName(quest);
 
-        // A broken step is not a dead end (Niduus, 2026-11-12: "Never stuck forever ... skip it with Ahziael's help, and move
-        // on"): after the tries that raised this issue, Ahziael finishes the step for each of them and the run goes on.
+        // A broken step is not a dead end: after the tries that raised this issue, Ahziael finishes the step for each of them
+        // and the run goes on.
         level ??= kind switch { "slow" => QuestTeamLink.MINOR, "team" => QuestTeamLink.CRITICAL, _ => QuestTeamLink.NOTABLE };
         // An issue about one wizard that does not hold the quest (it never got it, or it is in another copy of the area):
-        // nothing to finish for it, and the others' steps are left alone (Niduus, 2026-11-15: three critical "Unicorn Way"
-        // issues while the three stood in their own copies of the Headmistress's house).
+        // nothing to finish for it, and the others' steps are left alone.
         var skipping = kind == "quest" && skipStep && !string.IsNullOrEmpty(quest) && (about is null || about.Wizard?.HasQuest(quest) == true);
         Note("Team", $"ISSUE{(string.IsNullOrEmpty(quest) ? "" : $" in {QuestTeamText.Title(quest)}")}: {text}", skipping ? QuestTeamLink.CRITICAL : level);
         // Diagnosed before any step is finished for them: after, the quest reads as done and the diagnosis blamed a stale
@@ -2153,7 +2139,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 diagnosis.Confidence == "High" ? QuestTeamLink.ABNORMAL : QuestTeamLink.NOTABLE);
         }
 
-        // What players told Ultimus about this quest while he was stuck on it (Niduus, 2026-11-14: tips shared with the team).
+        // What players told Ultimus about this quest while he was stuck on it.
         foreach (var tip in Ultimus.UltimusTips.For(quest)) {
             seen.Add("Player tip (told to Ultimus): " + tip);
         }
@@ -2262,7 +2248,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                         ? QuestTeamText.Title(_currentQuest) : "",
                     ["stepNow"] = _target?.What ?? "",
                     // Its training plan from its own fights, for its Training plan card in Ahziael.
-                    // For the card's points bar and its Pin button (Niduus, 2026-11-15).
+                    // For the card's points bar and its Pin button.
                     ["charId"] = member.CharId.ToString(),
                     ["trainingGoal"] = wizard is null ? "" : QuestTeamTraining.Plan(member)?.Goal ?? "",
                     ["trainingNeeds"] = wizard is null ? 0 : QuestTeamTraining.Plan(member)?.Points ?? 0,
@@ -2271,7 +2257,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 });
                 BotShared.BotSheet.Fill((JsonObject) members[^1], wizard, member.Role);
                 // Every quest it holds, as the overlay's Quest Tracker lists them, for the Quest Tracker box on Ahziael's
-                // Quest Team page (Niduus, 2026-11-15: "portray exactly how they do in game").
+                // Quest Team page.
                 ((JsonObject) members[^1])["questTracker"] = Ultimus.UltimusDirectorActor.BotQuestTrackerFor(wizard, _currentQuest);
             }
 
@@ -2294,7 +2280,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
                 // The team's stuck line and read-ahead warning, for the quest box on Ahziael's Quest Team page.
                 ["stuck"] = StuckLine() ?? "",
                 ["readAhead"] = ReadAheadLine() ?? "",
-                // Where the team is in its world's story, and a time to the next world at its pace (Niduus, 2026-11-15: "CURR/END").
+                // Where the team is in its world's story, and a time to the next world at its pace.
                 ["progress"] = _team.Count > 0 ? BotShared.BotProgress.Json(BotShared.BotProgress.TEAM, _team[0].Wizard, _currentQuest ?? _target?.Quest, note: true) : null,
             };
             QuestTeamLink.Send(new TeamRequest { Op = "status", Json = status.ToJsonString() });
@@ -2306,8 +2292,7 @@ internal sealed partial class QuestTeamDirectorActor : ReceiveActor, IWithTimers
 
     private static void Note(string who, string text, string level = null) => QuestTeamLink.Note(who, text, level);
 
-    // The day's tally, for Ahziael's Quest Team page and a summary at the end of each day (Niduus, 2026-11-12: "daily
-    // summary").
+    // The day's tally, for Ahziael's Quest Team page and a summary at the end of each day.
     private readonly Dictionary<string, long> _today = new(StringComparer.Ordinal);
     private DateTime _todayDate = DateTime.Now.Date;
 

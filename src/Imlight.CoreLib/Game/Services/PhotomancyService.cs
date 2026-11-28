@@ -11,7 +11,7 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// Photomancy in game (Niduus, 2026-10-24): the photos the game takes. Each photographed object with photo results
+/// Photomancy in game: the photos the game takes. Each photographed object with photo results
 /// (PhotographedObjectBehavior, such as the Darkmoor "Photomance" quest objects) runs them for the player, so the
 /// photo quests move on. The tome itself opens from the Photomancy Tome object or `.photo` (see Game/Photomancy).
 /// </summary>

@@ -121,7 +121,7 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
         }
 
         // [Crafting] RecipeShopGivesItem (or crafting turned off): the buyer gets what the recipe makes, the elixir,
-        // snack or furniture, as before crafting (Niduus, 2026-10-23).
+        // snack or furniture, as before crafting.
         if (CoreObjectFactory.GetCoreTemplate(itemTemplateID) is RecipeTemplate recipe) {
             var madeId = (uint) recipe.m_itemID;
             if (madeId == 0) {
@@ -200,7 +200,7 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
             }
 
             // The game gets its confirm with the first copy, so the Buy button is ready again right away while
-            // the rest go in (Niduus, 2026-10-28).
+            // the rest go in.
             if (bought == 0) {
                 SendToSocket(new WIZARD_12_PROTOCOL.MSG_SHOPBUYCONFIRM());
             }
@@ -266,7 +266,7 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
         }
 
         // Sell More on a backpack item sells that many copies of it, all removed and saved at once so the game
-        // gets its answer right away (Niduus, 2026-10-28). The held item goes first.
+        // gets its answer right away. The held item goes first.
         var ids = new List<ulong> { message.GlobalID };
         if (quantity > 1) {
             ids.AddRange((wizard.InventoryBehavior.Items ?? [])
@@ -378,9 +378,9 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
     /// The dye window shows a worn item in the colors of the game's public list of worn looks, matched to the worn
     /// items by their order (DyeShopWindow 0x140854260), and the dye confirmation only recolors backpack items
     /// (ClientWizInventoryBehavior::DyeItem 0x142124310). A new look sent for a worn item is added at the end of that
-    /// list, so the window kept the old colors and refused to dye the item back to them (Niduus, 2026-10-28). The
-    /// item now comes off in the game, takes the dye in the backpack and goes back on, like the player's own clicks;
-    /// the server keeps it worn throughout. Pets and mounts keep the old refresh, taking them off drops their model.
+    /// list, so the window kept the old colors and refused to dye the item back to them. The item now comes off in
+    /// the game, takes the dye in the backpack and goes back on, like the player's own clicks; the server keeps it
+    /// worn throughout. Pets and mounts keep the old refresh, taking them off drops their model.
     /// </summary>
     /// <returns>True when the item was taken off and <see cref="PutBackOnAfterDye"/> must follow.</returns>
     private bool TakeOffForDye(Wizard wizard, WizClientObjectItem item) {
@@ -759,7 +759,7 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
     }
 
     // The most copies one Buy More request buys: the game's Buy More goes up to 999, and reagent and snack stacks hold 999.
-    // It was 99, so picking more than 99 gave 99 (Niduus, 2026-10-28).
+    // It was 99, so picking more than 99 gave 99.
     private const uint MAX_COPIES = 999;
 
     /// <summary>
@@ -769,7 +769,7 @@ internal class ShopService(SessionActor sessionActor) : MessageService(sessionAc
         var templateId = (ulong) template.m_templateID;
         var copies = (int) Math.Clamp(quantity, 1u, MAX_COPIES);
 
-        // The whole stack goes in at once and is saved once, so a big Buy More answers right away (Niduus, 2026-10-28).
+        // The whole stack goes in at once and is saved once, so a big Buy More answers right away.
         var affordable = goldCost > 0 ? (int) Math.Min(copies, wizard.GameStats.m_currentGold / goldCost) : copies;
         if (affordable <= 0) {
             SendShopDenyMessage();

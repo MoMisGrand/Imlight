@@ -1,7 +1,7 @@
 /*
- * Shadow pacts, shadow selves, backlash and shadow creatures (Niduus, 2026-10-28: "we need shadow creatures and pacts").
- * Before this the server skipped every ShadowPactSpellEffect ("shadow pact is not done by the server"), so Shadow
- * Shrike, Seraph, Sentinel and Trickster gave nothing but their pip, and no pact ever did anything.
+ * Shadow pacts, shadow selves, backlash and shadow creatures. Before this the server skipped every ShadowPactSpellEffect
+ * ("shadow pact is not done by the server"), so Shadow Shrike, Seraph, Sentinel and Trickster gave nothing but their
+ * pip, and no pact ever did anything.
  *
  * What the game files say (Root.wad Spells/*.xml and Locale/en-US Spell.lang / CombatMessages.lang):
  *   Shadow self    A ShadowPactSpellEffect with m_effectType kShadowSelf and its buffs in m_effectList, for m_numRounds

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,14 +34,13 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Announcements tab (Niduus, 2026-10-25: "In the manager, if anything causes an announcement, I want it all under
-/// an Announcement tab so I can adjust what it says"). Every line the server announces (AnnouncementCatalog, shared with
-/// the server) with a box for its words, an On switch and a Reset button, plus the Announcement card for sending one of
-/// your own. Since 2026-10-26 ("make sure all system notifications from the server are able to be configed and able to
-/// be turned on or off individually or as a category") it also lists every other message the server sends a player
-/// (ServerMessageCatalog, and the ones on no list it has sent, from server-messages-seen.json), and each group has a
-/// switch of its own. Changes are saved to announcements.json next to the server a moment after the last key; the
-/// server reads that file again within a second (Game/Tools/Announcements.cs), so nothing needs a restart.
+/// The Announcements tab. Every line the server announces (AnnouncementCatalog, shared with the server) with a box for
+/// its words, an On switch and a Reset button, plus the Announcement card for sending one of your own. Since 2026-10-26
+/// ("make sure all system notifications from the server are able to be configed and able to be turned on or off
+/// individually or as a category") it also lists every other message the server sends a player (ServerMessageCatalog,
+/// and the ones on no list it has sent, from server-messages-seen.json), and each group has a switch of its own. Changes
+/// are saved to announcements.json next to the server a moment after the last key; the server reads that file again
+/// within a second (Game/Tools/Announcements.cs), so nothing needs a restart.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -55,7 +54,7 @@ internal sealed partial class ManagerWindow {
     private readonly List<AnnouncementRow> _announcementRows = [];
     private readonly TextBox _announcementSearch = new() { Watermark = "Search every announcement and message, such as event, backpack, raid or Majid" };
     private readonly DispatcherTimer _announcementSave = new() { Interval = TimeSpan.FromMilliseconds(700) };
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's.
+    // every search with filters like the Gear tab's.
     private readonly ComboBox _announcementGroup = FilterCombo(new[] { ANY_FILTER }.Concat(AnnouncementCatalog.All.Select(l => l.Group)
         .Concat(ServerMessageCatalog.All.Select(l => l.Group).Order()).Append(ServerMessageCatalog.OTHER_GROUP).Distinct()), 190);
     private readonly ComboBox _announcementKind = FilterCombo([ANY_FILTER, KIND_ANNOUNCEMENTS, KIND_MESSAGES], 190);

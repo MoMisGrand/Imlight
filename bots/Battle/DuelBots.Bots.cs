@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// Bot Players (Game/BotPlayers) in a battle. A bot stands on a players' circle as a wizard and counts as a player for
-/// everything (battle size included); its body answers the battle's questions like a player's session would. A bot picks
-/// its card right after the real players before it (lower circles) on its side have picked theirs, and picks again when
-/// any player on its side picks or changes their mind (BotTactics). A player can kick the bots out of their battle; after that no bot joins it again (Niduus, 2026-11-12).
+/// Bot Players (Game/BotPlayers) in a battle. A bot stands on a players' circle as a wizard and counts as a player for everything (battle size included); its body answers
+/// the battle's questions like a player's session would. A bot picks its card right after the real players before it (lower circles) on its side have picked theirs, and
+/// picks again when any player on its side picks or changes their mind (BotTactics). A player can kick the bots out of their battle; after that no bot joins it again.
 /// </summary>
 internal sealed partial class DuelBots {
 
@@ -76,8 +75,7 @@ internal sealed partial class DuelBots {
         }
 
         if (refusal is null) {
-            // Its deck made ready for these enemies before it sits down (Niduus, 2026-11-12: "adjust decks on the fly to
-            // prepare for the next fight").
+            // Its deck made ready for these enemies before it sits down.
             BotCards.PrepareBot(message.BotObject.m_globalID.Full,
                 BotCards.SituationOf(D.SubCircles.Where(c => c is { Occupied: true } && c.IsAiCreature)));
             D.AddParticipant(message.BotObject, message.BotActor);
@@ -194,8 +192,7 @@ internal sealed partial class DuelBots {
         var circles = D.ActiveSubCircles.ToList();
         foreach (var bot in BotCircles.OrderBy(c => c.SlotIndex).ToList()) {
             // It waits for the real players before it on its side (lower circles), until the last call; players after it
-            // it adapts to when they pick (Niduus, 2026-11-12: "if it's in slot 2, it will wait for player 1's pick, then
-            // adapt to 3 and 4's selection").
+            // it adapts to when they pick.
             var waiting = circles.Any(c => c.OccupiedTeam == bot.OccupiedTeam && c.SlotIndex < bot.SlotIndex && c.IsHumanPlayer
                                            && c.IsAlive && c.AddedToDuel && !IsBot(c) && D.CombatResolver.GetQueuedAction(c) is null);
             if (waiting && _botDeadlineRound != message.Round) {
@@ -232,9 +229,8 @@ internal sealed partial class DuelBots {
                 _botTargets[bot.SlotIndex] = choice.TargetSlotKept;
             }
 
-            // As a person clicks (Niduus, 2026-11-12: "ALL BOTS ... will mimic actual player activity"): once a round the
-            // cards it won't play are discarded first, one click each, then the pick, each after a person's moment
-            // (Game/BotShared/BotBattle).
+            // As a person clicks: once a round the cards it won't play are discarded first, one click each, then the
+            // pick, each after a person's moment (Game/BotShared/BotBattle).
             var moves = new List<BotBattle.Move>();
             if (_botDiscarded.Add((D.Duel.m_roundNum, bot.SlotIndex))) {
                 var style = BotGear.StyleOf(RewrittenAI.SchoolOf(bot) ?? "");

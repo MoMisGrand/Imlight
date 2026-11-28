@@ -12,13 +12,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Raids;
 
 /*
- * Guild raids (Niduus, 2026-10-25: "Build guild raids, starting with ONE raid end to end"). In the live game a guild
- * opens a raid at one of the three raid gates on the battle island of its guild grounds (RaidGate1-3, which its
- * RaidUnlockTrigger1-3 turn into): a wizard uses a raid key (RaidKeyBehavior), the gate opens a portal
- * (RaidTeleportBehavior: the raid's zone, 12 wizards, open for 3 hours), and walking into it goes into the raid. The
- * raid itself is the zone's own trigger script (triggers.xml): pads that need a number of wizards on them, a 30 minute
- * timer (ResBGAdjustTime), bosses, coin puzzles, teleport pads, and the end of the raid when the last boss falls or
- * the time runs out.
+ * Guild raids. In the live game a guild opens a raid at one of the three raid gates on the battle island of its guild
+ * grounds (RaidGate1-3, which its RaidUnlockTrigger1-3 turn into): a wizard uses a raid key (RaidKeyBehavior), the
+ * gate opens a portal (RaidTeleportBehavior: the raid's zone, 12 wizards, open for 3 hours), and walking into it goes
+ * into the raid. The raid itself is the zone's own trigger script (triggers.xml): pads that need a number of wizards
+ * on them, a 30 minute timer (ResBGAdjustTime), bosses, coin puzzles, teleport pads, and the end of the raid when the
+ * last boss falls or the time runs out.
  *
  * Here:
  * - the gates stand open on the battle island (spiraldb-extra/ZoneObjects/Housing_Guild-GuildStarter_Ext.json);

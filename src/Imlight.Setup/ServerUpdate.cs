@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,8 +24,7 @@ using System.Linq;
 namespace Imlight.Setup;
 
 /// <summary>
-/// What an update changes in the server, sorted by whether it needs a restart (Niduus, 2026-10-28: "hotload not just new
-/// builds, but updates as a whole ... without disconnecting the server unless we absolutely have to").
+/// What an update changes in the server, sorted by whether it needs a restart.
 /// </summary>
 /// <param name="Program">The server's program files that changed. Windows can't replace them while it runs.</param>
 /// <param name="LiveData">Game data the server reads again while it runs (quests, shops, drop tables...).</param>

@@ -52,8 +52,8 @@ internal static class PvPSettings {
     public static bool RankedEnabled
         => ConfigurationManager.GetValue("PvP.RankedEnabled", true);
 
-    // Duel circles (Niduus, 2026-10-23): a house's own PvP circle, and a PvP battle circle added in the Customs tab,
-    // start a duel between the wizards standing on its two sides.
+    // Duel circles: a house's own PvP circle, and a PvP battle circle added in the Customs tab, start a duel between
+    // the wizards standing on its two sides.
     public static bool DuelCircles
         => ConfigurationManager.GetValue("PvP.DuelCircles", true);
 
@@ -61,7 +61,7 @@ internal static class PvPSettings {
     public static bool HouseDuelTakesTurns
         => ConfigurationManager.GetValue("PvP.HouseDuelTakesTurns", true);
 
-    // Seconds a duel circle waits, from its first wizard, for more to step on before the duel begins (Niduus, 2026-10-23: 15).
+    // Seconds a duel circle waits, from its first wizard, for more to step on before the duel begins.
     public static int DuelCircleWait
         => Math.Clamp(ConfigurationManager.GetValue("PvP.DuelCircleWait", 15), 3, 120);
 

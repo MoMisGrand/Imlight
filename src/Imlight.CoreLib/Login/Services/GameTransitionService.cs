@@ -192,7 +192,7 @@ internal class GameTransitionService(SessionActor sessionActor) : MessageService
     }
 
     // Live never logs a wizard back into an instance (a dungeon, a tower, a house, an arena): the login starts at the
-    // last spot outside any instance, a few steps back from the sigil or door (Niduus, 2026-10-25).
+    // last spot outside any instance, a few steps back from the sigil or door.
     private static bool StartsAtSafeSpot(Wizard wizard)
         => wizard.ZoneIsInstance && !string.IsNullOrEmpty(wizard.SafeZone) && !IsUnreachableOnLogin(wizard.SafeZone)
            && !string.IsNullOrEmpty(wizard.SafeLocation);

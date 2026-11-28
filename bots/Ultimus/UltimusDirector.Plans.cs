@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How Ultimus plans (Niduus, 2026-11-14, "All" to the brain upgrades, and "I need more logic, reason and tactics
-/// documented"):
+/// How Ultimus plans:
 /// <list type="bullet">
 /// <item>Goals stack: the world's story he is finishing, the quest, its step and his next move, said in his thoughts with
 /// each new step, so it is always clear why he does what he does.</item>
@@ -226,8 +225,7 @@ internal sealed partial class UltimusDirectorActor {
 
         // Through the Spiral Door into the world he meant, set down somewhere else in it than the plan said (Wizard City's
         // door stands in The World Tree, not The Commons): the right trip, not a wrong door. Where the door really lands is
-        // noted for every way planned from now on, and he goes on from here (Niduus's log, 2026-11-15: he took The World
-        // Tree for a wrong door, backed out, and the Bazaar trip was dropped).
+        // noted for every way planned from now on, and he goes on from here.
         if (expected.Key.EndsWith("|spiral", StringComparison.Ordinal) && OverlayQuestRoute.SameWorld(expected.Zone, leader.Zone)
             && !OverlayQuestRoute.SameWorld(expected.AtZone, leader.Zone)) {
             OverlayQuestRoute.NoteSpiralLanding(expected.AtZone, leader.Zone, expected.Zone);
@@ -425,7 +423,7 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // The guardrails (Niduus, 2026-11-14): a hard limit is his alone to change, and a rule locked in Ahziael is left as it is.
+        // The guardrails: a hard limit is his alone to change, and a rule locked in Ahziael is left as it is.
         if (UltimusMission.HardLimit(name) || s_locked.Contains(name)) {
             lines.Add($"I would change {name} ({because}), but it is " + (UltimusMission.HardLimit(name) ? "a hard limit only Niduus changes." : "locked in Ahziael."));
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -44,11 +44,10 @@ public enum BazaarState : byte {
 /// <summary>
 /// The game server's side of the Bazaar bot: starts it, starts it again if it stops, and asks it everything the
 /// Bazaar window needs. The bot runs only while [Bazaar] Enabled is on and a player is in the Bazaar (or asked it
-/// something in the last [Bazaar] IdleMinutes), and sleeps otherwise (Niduus, 2026-11-14: "Bazaar bot only launches
-/// when a player is in that zone if the toggle is on"). When [Bazaar] OwnServer is off, or the bot keeps failing, the
-/// game server keeps a Bazaar of its own (the same <see cref="BazaarBook"/>) for the Unlimited Bazaar; the Actual
-/// Bazaar's stock lives in the bot, so it has no stand-in. While the bot is still reading the game files there is no
-/// Bazaar yet: <see cref="Opening"/> is true.
+/// something in the last [Bazaar] IdleMinutes), and sleeps otherwise. When [Bazaar] OwnServer is off, or the bot
+/// keeps failing, the game server keeps a Bazaar of its own (the same <see cref="BazaarBook"/>) for the Unlimited
+/// Bazaar; the Actual Bazaar's stock lives in the bot, so it has no stand-in. While the bot is still reading the game
+/// files there is no Bazaar yet: <see cref="Opening"/> is true.
 /// </summary>
 public static class BazaarLink {
 

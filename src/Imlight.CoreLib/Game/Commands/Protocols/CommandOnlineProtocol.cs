@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.online`: who is playing now and where, like the "Who's online" card on Ahziael's Home (Niduus, 2026-11-04, chat
-/// commands for Ahziael's features). Every player sees each wizard's name and world; hall monitors and up also see the
-/// account and the exact zone, as the card shows them. Also .who and .whosonline.
+/// `.online`: who is playing now and where, like the "Who's online" card on Ahziael's Home. Every player sees each
+/// wizard's name and world; hall monitors and up also see the account and the exact zone, as the card shows them.
+/// Also.who and.whosonline.
 /// </summary>
 internal class CommandOnlineProtocol : CommandProtocol {
 

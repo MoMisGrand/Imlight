@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -102,7 +102,7 @@ internal class CommandRecipeProtocol : CommandProtocol {
     }
 
     // The crafting window checks the game files' amounts before it asks the server; this crafts with the amounts the
-    // Manager's Recipes tab set (Niduus, 2026-10-25), anywhere.
+    // Manager's Recipes tab set, anywhere.
     [Command("make")]
     [AuthRequired(AuthLevel.QualityAssurance)]
     private void MakeCommand([Remainder] string recipe) {

@@ -9,9 +9,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.museum` for the Guild Museum (Niduus, 2026-10-24; Game/GuildMuseum): how far each gallery is, a gallery's exhibits,
-/// the way into a gallery and back, and for testing, filling the exhibits to a tier and switching the numbers the
-/// museum messages use. [GuildMuseum] Command turns it off.
+/// `.museum` for the Guild Museum: how far each gallery is, a gallery's exhibits, the way into a gallery and back, and
+/// for testing, filling the exhibits to a tier and switching the numbers the museum messages use. [GuildMuseum] Command
+/// turns it off.
 /// </summary>
 internal class CommandMuseumProtocol : CommandProtocol {
 

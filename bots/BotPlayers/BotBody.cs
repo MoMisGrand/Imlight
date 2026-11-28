@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -199,9 +199,8 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
         _loop.Clear();
         var grid = ZoneNav.Points(_info.ZonePath);
         if (grid.Length > 0) {
-            // Places of the street's own walk grid within its range, spread apart, clear of walls.
-            // Only places on its paths, away from water (Niduus, 2026-11-12: a bot stood in a pond), and among them the
-            // open ones more often: a square, a shop front, a wide street.
+            // Places of the street's own walk grid within its range, spread apart, clear of walls. Only places on its
+            // paths, away from water, and among them the open ones more often: a square, a shop front, a wide street.
             var near = grid.Where(p => NVector3.Distance(p, home) <= _radius && MathF.Abs(p.Z - home.Z) < 400).ToArray();
             for (var tries = 0; tries < count * 20 && _loop.Count < count && near.Length > 0; tries++) {
                 var p = near[Random.Shared.Next(near.Length)];
@@ -253,8 +252,7 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
     }
 
     // A real player's game sends where it is a few times a second, and the other games draw the walk between those.
-    // One move to a far point made the bot slide or jump there (Niduus, 2026-11-12: "has weird movement"), so it walks
-    // in short steps the same way.
+    // One move to a far point made the bot slide or jump there, so it walks in short steps the same way.
     private const float TICK_SECONDS = 0.3f;
 
     // The way to where it is going now: a few points along a gentle curve, as a person rarely walks a ruler-straight line.
@@ -271,14 +269,14 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
     private DateTime _avoidUntil;
     private const float AVOID_RADIUS = 420f;
 
-    // Also the spots where Ultimus or the Quest Team got stuck (RouteMemory, Niduus, 2026-11-15: what one bot learns, all use).
+    // Also the spots where Ultimus or the Quest Team got stuck (RouteMemory).
     private bool NearAvoided(NVector3 point)
         => (_avoid is { } spot && DateTime.UtcNow < _avoidUntil && NVector3.Distance(spot, point) < AVOID_RADIUS)
            || RouteMemory.NearStuck(_info.ZonePath, point.X, point.Y);
 
-    // Walks like a person (Niduus, 2026-11-12: "make the movements more human"): it wanders between the places of its
-    // area in no set order, along a slight curve, at a pace that changes a little from walk to walk; at the end of a walk it
-    // goes on at once, or stops a moment and looks around, or now and then stands a while.
+    // Walks like a person: it wanders between the places of its area in no set order, along a slight curve, at a pace that
+    // changes a little from walk to walk; at the end of a walk it goes on at once, or stops a moment and looks around, or
+    // now and then stands a while.
     private void WalkOn() {
         if (_gone || _inBattle || _loop.Count == 0) {
             return;
@@ -362,9 +360,8 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
             destination = choices[Random.Shared.Next(choices.Count)];
         }
 
-        // The same legal way the Minimap's quest line, Ultimus and the Quest Team walk (Niduus, 2026-11-13: "learn off this
-        // data as a solidified rule"): only floor that can be walked, never the Minimap's black, never through a wall or
-        // across water (Game/Tools/OverlayQuestPath).
+        // The same legal way the Minimap's quest line, Ultimus and the Quest Team walk: only floor that can be walked,
+        // never the Minimap's black, never through a wall or across water (Game/Tools/OverlayQuestPath).
         _route.Clear();
         // Round the street's creature areas on the way (MobSpawnAreas), as a player strolling by would.
         var way = OverlayQuestPath.Walk(_wizard.CharId, _info.ZonePath, from.X, from.Y, destination.X, destination.Y, body: true,
@@ -406,7 +403,7 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
     // One step: faces where it is heading, and is drawn at the new place by every game in the area.
     private void MoveTo(NVector3 from, NVector3 heading, NVector3 to) {
         // The game's yaw w faces (-sin w, -cos w) (as the minimap's arrow and the street teleporters found), so facing
-        // (dx, dy) is atan2(-dx, -dy) (Niduus, 2026-11-12: the bots "shuffle sideways").
+        // (dx, dy) is atan2(-dx, -dy).
         var yaw = NVector3.DistanceSquared(from, heading) < 1 ? _wizard.Orientation.Z : MathF.Atan2(from.X - heading.X, from.Y - heading.Y);
         if (yaw < 0) {
             yaw += MathF.Tau;
@@ -497,7 +494,7 @@ internal sealed class BotBody : ReceiveActor, IWithTimers {
             return;
         }
 
-        // Low after a fight, it drinks a potion, as a player would before the next one (Niduus, 2026-11-12).
+        // Low after a fight, it drinks a potion, as a player would before the next one.
         var stats = _wizard.GameStats;
         if (stats.m_currentHitpoints < stats.m_baseHitpoints / 2 || stats.m_currentMana < stats.m_baseMana / 4) {
             stats.m_currentHitpoints = Math.Max(stats.m_currentHitpoints, stats.m_baseHitpoints);

@@ -11,7 +11,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// The Photomancy Tome in the Golem Tower (Niduus, 2026-10-24): pressing X opens the camera tome
+/// The Photomancy Tome in the Golem Tower: pressing X opens the camera tome
 /// (MSG_PHOTOMANCYUSETOME). Same shape as the hatching sigils' plain Interact option.
 /// </summary>
 internal sealed class PhotomancyTomeComponent(ZoneEntity entity) : ZoneEntityComponent(entity), IServiceComponent, IComponentFactory {

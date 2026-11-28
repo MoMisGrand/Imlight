@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,14 +32,12 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Fast Forward tab on the Progress page (Niduus, 2026-10-29: "if I want to be level 10, it does all the main quests
-/// for me to get to level 10. If I want to complete wizard city, it will complete all wizard city quests for me (Choice
-/// of Side or main) with rewards ... I don't want to bunker up XP such as getting to Khrysalis and I'm magically 180").
-/// Pick a wizard and what to reach (a level, the end of a world or the start of one), main story only or with side
-/// quests. The tab lays the quests out in story order (the Quest Testing list, built in), shows how many quests that is
-/// and the level their XP adds up to (quest-xp.txt, written by the server), and on Fast forward writes the plan to
-/// fast-forward/&lt;wizard id&gt;.txt and sends '.quest fastforward'. The server finishes them with their real rewards
-/// (QuestService.FastForward) and writes what it did to fast-forward/&lt;wizard id&gt;-result.txt, shown here.
+/// The Fast Forward tab on the Progress page. Pick a wizard and what to reach (a level, the end of a world or the start
+/// of one), main story only or with side quests. The tab lays the quests out in story order (the Quest Testing list,
+/// built in), shows how many quests that is and the level their XP adds up to (quest-xp.txt, written by the server), and
+/// on Fast forward writes the plan to fast-forward/&lt;wizard id&gt;.txt and sends '.quest fastforward'. The server
+/// finishes them with their real rewards (QuestService.FastForward) and writes what it did to fast-forward/&lt;wizard
+/// id&gt;-result.txt, shown here.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -51,7 +49,7 @@ internal sealed partial class ManagerWindow {
     private const string FF_WORLD_START = "The start of a world";
     private static readonly string[] s_ffTargets = [FF_TO_LEVEL, FF_WORLD_END, FF_WORLD_START];
     // Arcanum is no world of its own in the story list: its quests sit where they are played, first in the middle of
-    // Polaris. As a pick it means that first visit (Niduus, 2026-10-29: "Arcanum is missing from world listing").
+    // Polaris. As a pick it means that first visit.
     private const string FF_ARCANUM = "Arcanum";
     private const string FF_ARCANUM_HOST = "Polaris";
     private const string FF_MAIN = "Main story only";

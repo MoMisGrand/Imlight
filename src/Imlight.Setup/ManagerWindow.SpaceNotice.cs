@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,7 @@ namespace Imlight.Setup;
 
 internal sealed partial class ManagerWindow {
 
-    // Niduus, 2026-11-14: "add notices to Bots, QT and Ultimus tabs that tell you that they may take up extra space on the
-    // computer and may take extra ram as well. In the case that someone complains about no notice later". Always shown, at
-    // the top of each of those pages.
+    // Always shown, at the top of each of those pages.
     private static Control SpaceNotice(string what, string? text = null) => new Border {
         Background = ManagerTheme.SURFACE_HIGH_BRUSH, BorderBrush = WARN, BorderThickness = new Thickness(1),
         CornerRadius = new CornerRadius(ManagerTheme.RADIUS_SMALL), Padding = new Thickness(12, 8),

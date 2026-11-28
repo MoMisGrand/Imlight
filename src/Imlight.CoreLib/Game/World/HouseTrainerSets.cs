@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,10 @@ using Imlight.CoreLib.WizardData.Models.World;
 namespace Imlight.CoreLib.Game.World;
 
 /// <summary>
-/// Set trainers (Niduus, 2026-10-19): every spell the game's own trainers teach, plus Merle's boss spells and the dev
-/// cards, split by kind (attacks, shields, traps, mantles...) into parts of at most <see cref="SpellsPerTrainer"/>, one
-/// part per trainer tome ("Shield Trainer 1", "Shield Trainer 2", ...). A part never takes spells of the next kind. The tomes of a house are handed the parts in order along their row, starting at
-/// the end where the first tome was placed; `.hall flip` starts from the other end. Which tome holds which part is
-/// saved in hall-trainers.txt by house and tome, so it stays put. Tomes past the last part keep teaching everything.
+/// Set trainers: every spell the game's own trainers teach, plus Merle's boss spells and the dev cards, split by kind (attacks, shields, traps, mantles...) into parts of at most <see
+/// cref="SpellsPerTrainer"/>, one part per trainer tome ("Shield Trainer 1", "Shield Trainer 2",...). A part never takes spells of the next kind. The tomes of a house are handed the parts in
+/// order along their row, starting at the end where the first tome was placed; `.hall flip` starts from the other end. Which tome holds which part is saved in hall-trainers.txt by house and tome,
+/// so it stays put. Tomes past the last part keep teaching everything.
 /// </summary>
 internal static class HouseTrainerSets {
 
@@ -187,8 +186,7 @@ internal static class HouseTrainerSets {
         return ordered;
     }
 
-    // The kinds of trainer, in the order they go down the row (Niduus, 2026-10-19: "Trainers with Shields, Mantle,
-    // Traps and so on. Boss cards are their own along with dev cards").
+    // The kinds of trainer, in the order they go down the row.
     private static readonly string[] s_kindOrder = [
         "Attack", "All-Enemy Attack", "Heal", "Blade", "Shield", "Trap", "Mantle & Weakness", "Aura", "Global",
         "Minion", "Polymorph", "Stun & Control", "Manipulation", "Enchantment", "Other", "Weaving", "Boss", "Dev",

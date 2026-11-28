@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,9 +25,8 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Discord button in the header (Niduus, 2026-11-28: "add the discord link as a button to the launcher, you click it,
-/// opens default window to join the server"): Discord's own blue, its logo and the word, between the search box and the
-/// server light, so it shows on every page. Clicking it opens the invite in the default browser.
+/// The Discord button in the header: Discord's own blue, its logo and the word, between the search box and the server
+/// light, so it shows on every page. Clicking it opens the invite in the default browser.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

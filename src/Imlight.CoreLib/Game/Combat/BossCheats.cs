@@ -1,5 +1,5 @@
 /*
- * Boss cheats (Niduus, 2026-10-21), read from spiraldb-extra/BossCheats/*.json, one file per boss template.
+ * Boss cheats, read from spiraldb-extra/BossCheats/*.json, one file per boss template.
  *
  * A cheat is a move a boss makes outside its own turn: a spell cast for free, a line shown over the boss, or both.
  * The game files hold the cheat spells (Spells/G14-CombatTrigger-Spells, AZ-CombatTrigger-Spells and others) and the
@@ -39,17 +39,16 @@
  *   "DispelImmune": false }, cast in order, or one of them at random with Random: true. A cheat's spell never fizzles
  *   and works through stun. A Dispel of the spell's school on the boss stops it as it stops a player's spell.
  *   DispelImmune (true if left out) is the old dispel-proof: on a cheat with no DispelThen it now means the spell is
- *   cast again until it gets through, as "DispelThen": "Retry", "RetryUntilCast": true (Niduus, 2026-10-23). The app
- *   writes false for its casts and uses the "if dispelled" block instead.
- * Passive: a cheat with When "Passive" has no trigger and never fires; it is always true (Niduus, 2026-10-24).
- *   Passive "Circle", Circle n (1-4): it takes circle n of its side whenever it comes into a battle (the battle's
- *   start, walking in, a late join or a summon); circle 1 is the first of its side as the game numbers them. If
- *   someone already stands there, it takes the free circle of its side nearest to circle n. Players too (PlayerCheats).
+ *   cast again until it gets through, as "DispelThen": "Retry", "RetryUntilCast": true. The app writes false for its
+ *   casts and uses the "if dispelled" block instead.
+ * Passive: a cheat with When "Passive" has no trigger and never fires; it is always true. Passive "Circle", Circle n
+ *   (1-4): it takes circle n of its side whenever it comes into a battle (the battle's start, walking in, a late join
+ *   or a summon); circle 1 is the first of its side as the game numbers them. If someone already stands there, it takes
+ *   the free circle of its side nearest to circle n. Players too (PlayerCheats).
  * The app's Bosses tab changes, turns off and adds cheats in BossOverrides/<template id>.json, laid over this file
  * (BossOverrides.CheatsOf); this file itself is never changed by it.
  *
- * Custom cheats (Niduus, 2026-10-22: "Custom Bosses so cheats can have their conditions and such able to be modified and
- * created"), made as When -> If -> Do blocks in the app, add to the fields above:
+ * Custom cheats, made as When -> If -> Do blocks in the app, add to the fields above:
  *   When         also BossHit (a spell from the other side lands on the boss and hurts it: School, Kind, Category and
  *                Spells narrow it), MinionDefeated (a creature on the boss's side is defeated), BossDefeated (the boss itself is defeated; spell Ifs look at the spell that did it) and Pips (at the start
  *                of a round, the boss, or with PipsOf "Enemy" any player, has at least Pips pips; a power pip is one).
@@ -82,7 +81,7 @@
  *   An action with "Off": true is skipped. Target also takes Attacker (as Caster), WeakestEnemy, Ally (a random one
  *   on the boss's side) and AllAllies.
  *
- * More (Niduus, 2026-10-22: "Get more expansive with cheats"; CombatResolver.CheatSteps.cs). Old files read as before:
+ * More. Old files read as before:
  *   Spells + AnyVersion   a plain name is every version of that spell ("Scald" is also "Scald (Treasure Card)",
  *                "Scald - Item Card", "Scald - Mob"...; SpellNameFamily.cs). Without AnyVersion, exact names as before.
  *                Cast, Polymorph and AddEffects take a plain name too: a Spell that is no spell's own name casts the
@@ -126,10 +125,9 @@
  *       each one taken off. "Clear DoT for +55% Storm blade": RemoveEffects Kind DoT Count 1 Target Receiver, then
  *       IfCleared, then AddCharm Blade 55 Storm Target Self.
  *     { "Do": "IfConverted", "Count" (1), "Amount" (1), "Each" }   as IfCleared, for the effects the ConvertEffects steps
- *       before it turned into something else (Niduus, 2026-11-03: "add 'If converted' so it can do actions after
- *       conversion"). "Turn their shield into a trap, then if one was turned, say a line".
- *     { "Do": "Otherwise", "Count" (1) }   the next Count steps go only when the IfCleared, IfConverted or IfVar step
- *       before it did NOT let its own steps go (Niduus, 2026-11-19: more blocks). "If rage at least 5, enrage; otherwise say a taunt".
+ *       before it turned into something else. "Turn their shield into a trap, then if one was turned, say a line".
+ *     { "Do": "Otherwise", "Count" (1) }   the next Count steps go only when the IfCleared, IfConverted or IfVar step before it did
+ *       NOT let its own steps go. "If rage at least 5, enrage; otherwise say a taunt".
  *     { "Do": "Stop" }   the steps after it (in the run it is part of) do nothing this time.
  *     { "Do": "Boost", "Kind": Damage/Resist/Heal/Accuracy, "Amount" (percent, below 0 lowers), "School", "Rounds"
  *       (0 = the rest of the battle), "Target" (Self) }   an aura-like effect that is never used up (enrage: Boost
@@ -146,10 +144,9 @@
  * Player cheats (PlayerCheats.cs) use these same cheats for the wizard played on the server's own PC, or for the
  * wizards their "who has it" Ifs pick (Wizard, WizardName, Account, ThisPc, Friend, Grouped, Rank, AnyWizard, Online).
  *
- * For players and creatures alike (Niduus, 2026-10-23: "IMPLEMENT RULE. ALL CHEATS are to be compatible for PLAYERS and
- * CREATURES"): every When, If and Do works in a boss's file and in the player cheats, through one set of code
- * (CombatResolver.BossCheats.cs). "It" or "the boss" is whoever the cheats are of; "a player" is someone on the other
- * side (for a boss a wizard, for a wizard any creature there).
+ * For players and creatures alike: every When, If and Do works in a boss's file and in the player cheats, through one
+ * set of code (CombatResolver.BossCheats.cs). "It" or "the boss" is whoever the cheats are of; "a player" is someone on
+ * the other side (for a boss a wizard, for a wizard any creature there).
  *   When         also ICast (its own spell, just before it lands), ICrit (its own critical hit), IPass (it passes),
  *                EnemyCasts (a spell from the other side, just before it lands), EnemyJoins (someone joins the other side
  *                and its first round is after Round of the battle; Minions: a summoned minion counts too; "the
@@ -168,13 +165,12 @@
  *     { "Do": "Wait", "Rounds" }            the steps after it go off at the start of the round Rounds rounds later, if
  *                                           it still stands (Rounds 4: a minion falls in round 3, they go in round 7).
  *   Target also: Summoner (who summoned this minion, while it stands; else no one), LastAttacker (the last one on the other side whose
- *   spell hurt it; no one when that one has fallen), WeakestAlly (the lowest share of health on its side), StrongestAlly
- *   (the most health on its side), and the player cheats' me, p1-p4 (its own side's circles), e1-e4 and all.
- *   Everyone (both sides, itself too) and EveryoneElse (both sides but itself), only those standing (Niduus, 2026-10-26).
- *   Say's Text in a player cheat goes to that wizard's own chat. SetHealth on a wizard sets only their health (their most
- *   health is their own).
+ *   spell hurt it; no one when that one has fallen), WeakestAlly (the lowest share of health on its side), StrongestAlly (the most
+ *   health on its side), and the player cheats' me, p1-p4 (its own side's circles), e1-e4 and all. Everyone (both sides, itself too)
+ *   and EveryoneElse (both sides but itself), only those standing. Say's Text in a player cheat goes to that wizard's own chat.
+ *   SetHealth on a wizard sets only their health (their most health is their own).
  *
- * The gauntlets (Niduus, 2026-10-24: Wizard404's cheats for every housing gauntlet; players and creatures alike):
+ * The gauntlets:
  *   Passive "Minions"   Brings (creature ids), BringsCount of BringsRandom: it comes into a battle with them on its
  *                side. A battle started against it gathers them as a ZoneObjects encounter does (the zone's own ones
  *                first, then summoned); anyone else who has it (a wizard, a boss that walks in) gets them summoned.
@@ -206,8 +202,7 @@
  *   A SetPhase back to a phase lets its HealthBelow cheats go off again. Line takes a locale key
  *   (CombatMessages_00000676) as well as words.
  *
- * Every creature's cheats (Niduus, 2026-10-24: "Take all the boss cheats and implement them"; Wizard404's notes for
- * each creature, made first from the blocks above, then from these few, for players and creatures alike):
+ * Every creature's cheats:
  *   HasCount     the If "has" needs at least this many such effects (0 or 1 = one): Coatl answers a fourth blade.
  *   HasWho       also AnyEnemy (someone on the other side has it; HasNot: no one there) and AnyAlly (someone on its own
  *                side, itself too); the one found is the target Matched.
@@ -221,24 +216,21 @@
  *                                           ones stay (Personal Daemon's "Stack Overflow").
  *   Target also Owner (whose cheat it is: for a CastBy, the one whose file it is, not the caster), Matched (whom the If
  *   "has" found with AnyEnemy / AnyAlly, else the player who set it off, such as the one with the pips), Unmarked (each
- *   player without the step's or cheat's mark: Mother Sunn's Ra for a wizard who cast no damage) and MostPips (the
- *   player with the most pips) and RandomUnmarked (one wizard on the other side without the step's or cheat's mark,
- *   picked at random; no one when every wizard has it).
- *   Target also (Niduus, 2026-11-04: "Sharpen targeted. All Players, All Enemies and so on"; enemies and allies as seen by
- *   whoever's cheat it is, only those standing): AllAlliesButSelf, EnemyPlayers / AllyPlayers (the wizards of a side),
- *   AllCreatures / EnemyCreatures / AllyCreatures (minions count as creatures), AllMinions / EnemyMinions / AllyMinions,
- *   StrongestEnemy, MostHurtEnemy (lowest share of health), LastEnemy (highest circle), FirstAlly, RandomEnemyPlayer,
- *   RandomEnemyCreature, RandomCreature, RandomAnyone, RandomOther (anyone but itself), AnyPlayer (a random wizard),
- *   CasterSide and CasterSideButCaster (the side of whoever set it off). A FreeCast casts once on each of the many.
- *   Actions also (Niduus, 2026-11-04: "are swaps, exchange, mirror/echo, and clears in the cheat blocks?"):
+ *   player without the step's or cheat's mark: Mother Sunn's Ra for a wizard who cast no damage) and MostPips (the player
+ *   with the most pips) and RandomUnmarked (one wizard on the other side without the step's or cheat's mark, picked at
+ *   random; no one when every wizard has it). Target also: AllAlliesButSelf, EnemyPlayers / AllyPlayers (the wizards of a
+ *   side), AllCreatures / EnemyCreatures / AllyCreatures (minions count as creatures), AllMinions / EnemyMinions /
+ *   AllyMinions, StrongestEnemy, MostHurtEnemy (lowest share of health), LastEnemy (highest circle), FirstAlly,
+ *   RandomEnemyPlayer, RandomEnemyCreature, RandomCreature, RandomAnyone, RandomOther (anyone but itself), AnyPlayer (a
+ *   random wizard), CasterSide and CasterSideButCaster (the side of whoever set it off). A FreeCast casts once on each of
+ *   the many. Actions also:
  *     { "Do": "SwapEffects", "Kind", "EffectSchool", "Count" (0 = all), "Target" (Caster), "Bypass", "Silent" }   its
  *       effects of the kind and the target's trade places.
  *     { "Do": "MirrorEffects", "Kind", "EffectSchool", "Count", "Target" (Caster), "Silent" }   copies of its own go on the target.
  *     { "Do": "SwapPips", "Target" (Caster) }   it and the target trade all their pips.
  *
- * Closer to the real bosses (Niduus, 2026-10-25: "Expand on existing cheats and search methods"; CombatResolver.MoreCheats.cs,
- * for players and creatures alike). Wizard404's words work too: a jinx is a trap and a curse is a weakness, wherever a
- * kind is asked for (Category, NotCategory, HasKind, RemovedKind, RemoveEffects' Kind).
+ * Closer to the real bosses. Wizard404's words work too: a jinx is a trap and a curse is a weakness, wherever a kind is asked
+ * for (Category, NotCategory, HasKind, RemovedKind, RemoveEffects' Kind).
  *   When         also EffectRemoved (someone else's spell takes one of its charms, wards, auras or over-times off:
  *                RemovedKind, RemovedSpell narrow it; RemovedFrom AnyAlly or AnyEnemy looks at a side instead of only
  *                itself, Anyone at everyone; "the attacker" is the one whose spell took it, "the one hit" the one it came
@@ -267,21 +259,18 @@
  *                                           Amount damage to the target (Crash's 4,000 after his first defeat). Amount 0
  *                                           takes its caps off.
  *
- * Anything goes (Niduus, 2026-10-26: "Do blocks accept spell ID's? ... You can legit do anything"): wherever a cheat
- * names a spell (Spells, Cast, Casts, an action's Spell, HasSpell, RemovedSpell, GlobalSpell, Enchant, a Conditions
- * entry's Spell) its template ID typed as a number ("857718733") is that very spell. Conditions (a list of Ifs with AND,
- * OR groups and NOT) and the Dos SetVar, IfVar, Repeat, MaxHealth, Clone, CopySpell, Redirect, StealEffects, RunCheat,
- * CheatOnOff, Silence, AddCard, Discard, ShuffleHand, LockCards, ExtraTurn, PipGain and ChangeSchool are listed at the top of
- * CombatResolver.CreativeCheats.cs; {name} in a message's Text is that
- * variable. Examples to copy, on no creature, are in spiraldb-extra/CheatExamples (the server never reads them).
+ * Anything goes: wherever a cheat names a spell (Spells, Cast, Casts, an action's Spell, HasSpell, RemovedSpell, GlobalSpell,
+ * Enchant, a Conditions entry's Spell) its template ID typed as a number ("857718733") is that very spell. Conditions (a list
+ * of Ifs with AND, OR groups and NOT) and the Dos SetVar, IfVar, Repeat, MaxHealth, Clone, CopySpell, Redirect, StealEffects,
+ * RunCheat, CheatOnOff, Silence, AddCard, Discard, ShuffleHand, LockCards, ExtraTurn, PipGain and ChangeSchool are listed at
+ * the top of CombatResolver.CreativeCheats.cs; {name} in a message's Text is that variable. Examples to copy, on no creature,
+ * are in spiraldb-extra/CheatExamples (the server never reads them).
  *
- * Tags on effects (Niduus, 2026-10-27; CombatResolver.EffectTags.cs): a Do step's Tag tags each effect it puts on
- * ("BABA"); HasTag and a Conditions "effects" entry's Tag count only those; RemoveEffects with a Tag takes off only
- * those; the When TagGone goes off the moment TagWho ("" itself, AnyAlly, AnyEnemy, Anyone) has none left (TagStart:
- * also at a round's start when there is none).
+ * Tags on effects: a Do step's Tag tags each effect it puts on ("BABA"); HasTag and a Conditions "effects" entry's
+ * Tag count only those; RemoveEffects with a Tag takes off only those; the When TagGone goes off the moment TagWho
+ * ("" itself, AnyAlly, AnyEnemy, Anyone) has none left (TagStart: also at a round's start when there is none).
  *
- * Reactions (Niduus, 2026-11-03: his own Malistaire's cheat list; CombatResolver.Reactions.cs, for players and creatures
- * alike):
+ * Reactions:
  *   SpellEffectSchool   only a spell whose charms, wards, auras or bubble are of this school; Universal: all-school ones
  *                (a universal blade is Balanceblade, a universal trap Hex, a universal shield Tower Shield).
  *   SpellDoes    also Beguile, Confuse and Spy.        HasKind / RemoveEffects' Kind also Mantle (an accuracy or healing
@@ -374,27 +363,26 @@ internal static class BossCheats {
         // Only while someone else on its side is still standing (the other way round from NoAllies).
         public bool HasAllies { get; set; }
         // For a player-cast When: "" or "Landed" only a spell that lands sets it off, "Fizzled" only one that fizzles,
-        // "Any" either (Niduus, 2026-10-22).
+        // "Any" either.
         public string Fizzle { get; set; } = "";
         // "If dispelled": with DispelThen "Retry", a Dispel on the boss can stop the cheat's spells, and each one that
-        // fizzles is cast again up to DispelRetries more times, or until it gets through with RetryUntilCast
-        // (Niduus, 2026-10-22).
+        // fizzles is cast again up to DispelRetries more times, or until it gets through with RetryUntilCast.
         public string DispelThen { get; set; } = "";
         public int DispelRetries { get; set; }
         public bool RetryUntilCast { get; set; }
         // An added cheat turned off in the app (BossOverrides.CheatsOf).
         public bool Off { get; set; }
-        // Only if the one the When is about is (or with NotCreature, is not) of this creature template (Niduus, 2026-10-23).
+        // Only if the one the When is about is (or with NotCreature, is not) of this creature template.
         public uint Creature { get; set; }
         public bool NotCreature { get; set; }
         // EnemyJoins: a summoned minion counts too.
         public bool Minions { get; set; }
         // When "Passive": always true, with no trigger. Passive "Circle": it always takes circle Circle (1-4) of its side
-        // when it comes into a battle (Niduus, 2026-10-24: "make Fairy Queens assign for 4th spot a passive block").
+        // when it comes into a battle.
         public string Passive { get; set; } = "";
         public int Circle { get; set; }
         // Passive "Minions": it comes into a battle with these creatures (template ids) on its side, and BringsCount of
-        // BringsRandom picked at random (Niduus, 2026-10-24: the gauntlets' bosses and their minions).
+        // BringsRandom picked at random.
         public List<string> Brings { get; set; } = [];
         public List<string> BringsRandom { get; set; } = [];
         public int BringsCount { get; set; }
@@ -407,7 +395,7 @@ internal static class BossCheats {
         public bool HasNot { get; set; }
         // HasCount: at least this many such effects (0 or 1 = one). HasWho also AnyEnemy (someone on the other side has
         // them; with HasNot, no one there) and AnyAlly (someone on its own side, itself too); the target "Matched" is the
-        // one found (Niduus, 2026-10-24: Wizard404's cheats for every creature).
+        // one found.
         public int HasCount { get; set; }
         // When "Pips": PipsKind "Shadow" counts only shadow pips (empty: all pips, a power pip as one).
         public string PipsKind { get; set; } = "";
@@ -431,8 +419,8 @@ internal static class BossCheats {
         public bool NotOnCaster { get; set; }
         // Only a spell that is none of these kinds ("Blade" or "Charm, Ward"): the Sphinx's wrong answer to a riddle.
         public string NotCategory { get; set; } = "";
-        // Closer to the real bosses (Niduus, 2026-10-25; CombatResolver.MoreCheats.cs). EffectRemoved: what came off (kinds
-        // as HasKind; the spell it came from) and from whom ("" itself, AnyAlly, AnyEnemy, Anyone).
+        // Closer to the real bosses. EffectRemoved: what came off (kinds as HasKind; the spell it came from) and from whom
+        // ("" itself, AnyAlly, AnyEnemy, Anyone).
         public string RemovedKind { get; set; } = "";
         public string RemovedSpell { get; set; } = "";
         public string RemovedFrom { get; set; } = "";
@@ -440,7 +428,7 @@ internal static class BossCheats {
         public string SpellDoes { get; set; } = "";
         public bool NotSpellDoes { get; set; }
         // Only a spell whose charms, wards, auras or bubble are of this school ("Universal": all-school ones, such as
-        // Balanceblade, Hex or Tower Shield; Niduus, 2026-11-03: "Whenever a Universal Blade is cast").
+        // Balanceblade, Hex or Tower Shield).
         public string SpellEffectSchool { get; set; } = "";
         // The card's enchantment (names with commas, Any or None); NotEnchant: not one of these.
         public string Enchant { get; set; } = "";
@@ -461,25 +449,22 @@ internal static class BossCheats {
         // CirclesWho stands in one of these circles of its side ("2, 3, 4").
         public string Circles { get; set; } = "";
         public string CirclesWho { get; set; } = "";
-        // Tags on effects (Niduus, 2026-10-27; CombatResolver.EffectTags.cs). When TagGone: TagWho ("" itself, AnyAlly,
-        // AnyEnemy, Anyone) has no effect tagged Tag left; TagStart: also at a round's start when there is none. HasTag:
-        // the "has" If counts only effects with this tag.
+        // Tags on effects. When TagGone: TagWho ("" itself, AnyAlly, AnyEnemy, Anyone) has no effect tagged Tag left;
+        // TagStart: also at a round's start when there is none. HasTag: the "has" If counts only effects with this tag.
         public string Tag { get; set; } = "";
         public string TagWho { get; set; } = "";
         public bool TagStart { get; set; }
         public string HasTag { get; set; } = "";
-        // Outside battle and battle end (Niduus, 2026-10-29: "expand more on blocks again"; OutsideCheats.cs). ZoneEnter:
-        // a wizard comes into a zone whose name has one of Zone's words (commas; "" any zone). BattleEnd: Result Won,
-        // Lost or "" (either), for its own side.
+        // Outside battle and battle end. ZoneEnter: a wizard comes into a zone whose name has one of Zone's words
+        // (commas; "" any zone). BattleEnd: Result Won, Lost or "" (either), for its own side.
         public string Zone { get; set; } = "";
         public string Result { get; set; } = "";
-        // Many more Ifs, each one entry, with AND / OR / NOT (Niduus, 2026-10-26: "You can legit do anything";
-        // CombatResolver.CreativeCheats.cs): every entry with Any 0 must hold, and of the entries of one Any group (1, 2...)
-        // at least one; Not turns an entry round.
+        // Many more Ifs, each one entry, with AND / OR / NOT: every entry with Any 0 must hold, and of the entries of one
+        // Any group (1, 2...) at least one; Not turns an entry round.
         public List<CheatCondition> Conditions { get; set; } = [];
 
-        // Player cheats (Niduus, 2026-10-28: players switch their own cheats): the name a player types in `.cheat on` /
-        // `.cheat off`, whether players may switch it for themselves, and whether it starts off until they switch it on.
+        // Player cheats: the name a player types in `.cheat on` / `.cheat off`, whether players may switch it for
+        // themselves, and whether it starts off until they switch it on.
         public string Name { get; set; } = "";
         public bool PlayersSwitch { get; set; }
         public bool PlayersStartOff { get; set; }
@@ -528,7 +513,7 @@ internal static class BossCheats {
             }
 
             // A step turned off stays in the list as one that does nothing, so the "next N steps" of a Repeat, an "only if"
-            // or an Otherwise still count the blocks the editor shows inside them (Niduus, 2026-11-19: holder blocks).
+            // or an Otherwise still count the blocks the editor shows inside them.
             steps.AddRange((Actions ?? []).Where(a => a is not null).Select(a => a.Off ? OFF_STEP : Silent && a.IsCast ? a with { Silent = true } : a));
             var casts = steps.Where(s => s.IsCast).ToList();
             if (Random && casts.Count > 1) {
@@ -594,7 +579,7 @@ internal static class BossCheats {
         public int CostMin { get; set; }
         public int CostMax { get; set; }
         // School: "" = of School, "Rival" = of School's rival (Ice -> Fire), "RivalOfIt" = of the rival of the cheat's
-        // own one's school (Niduus, 2026-10-26).
+        // own one's school.
         public string Match { get; set; } = "";
         // For "effects": only effects with this tag (a Do step's Tag put it on).
         public string Tag { get; set; } = "";
@@ -645,20 +630,19 @@ internal static class BossCheats {
         public bool Each { get; set; }
         public string Timing { get; set; } = "";
         public bool Enchant { get; set; }
-        // For FreeCast (Niduus, 2026-10-26): a spell that only goes on its caster (a self blade, Shadow Shrike) goes on
-        // the step's Target instead, once on each when the Target is many (AllAllies, AllEnemies).
+        // For FreeCast: a spell that only goes on its caster (a self blade, Shadow Shrike) goes on the step's Target
+        // instead, once on each when the Target is many (AllAllies, AllEnemies).
         public bool OnTarget { get; set; }
-        // For Boost (Niduus, 2026-10-29): a new aura does not push it off (CombatResolver.StaysWithNewAura).
+        // For Boost: a new aura does not push it off (CombatResolver.StaysWithNewAura).
         public bool Lasting { get; set; }
-        // For RemoveEffects (Niduus, 2026-10-26: "destroy THEIR blade ... Even through protections"): protected ones
-        // (Aegis, Indemnity, the game's unremovable charms) come off too.
+        // For RemoveEffects: protected ones (Aegis, Indemnity, the game's unremovable charms) come off too.
         public bool Bypass { get; set; }
         // For Announce: Box (default), Chat or Both; and who gets it ("" every wizard in the battle, Players).
         public string Style { get; set; } = "";
         public string Who { get; set; } = "";
         // For AddCharm: the cast animation of the spell cast for it ("" normal, Sun, Shadow, Moon, Star, or a school).
         public string Look { get; set; } = "";
-        // AddCharm Aura: its stats, "damage 50, resist 20, accuracy 10" (Niduus, 2026-10-26).
+        // AddCharm Aura: its stats, "damage 50, resist 20, accuracy 10".
         public string AuraStats { get; set; } = "";
         // For FirstTurn: Us (the cheat's own side acts first) or Them (the other side).
         public string Side { get; set; } = "";
@@ -669,20 +653,20 @@ internal static class BossCheats {
         public string Mark { get; set; } = "";
         public string By { get; set; } = "";
         public int Group { get; set; }
-        // Niduus, 2026-10-26 ("You can legit do anything"; CombatResolver.CreativeCheats.cs). For SetVar and IfVar: the
-        // variable's name, what to do with it (Set, Add, Subtract, Multiply, Random; for IfVar a compare: <, <=, >, >=, =,
-        // !=) and whose it is ("" the cheat's owner, Battle one for the whole battle). For RunCheat and CheatOnOff: which
-        // of the owner's cheats (1 is the first).
+        // ("You can legit do anything"; CombatResolver.CreativeCheats.cs). For SetVar and IfVar: the variable's name, what
+        // to do with it (Set, Add, Subtract, Multiply, Random; for IfVar a compare: <, <=, >, >=, =, !=) and whose it is
+        // ("" the cheat's owner, Battle one for the whole battle). For RunCheat and CheatOnOff: which of the owner's
+        // cheats (1 is the first).
         public string Var { get; set; } = "";
         public string Op { get; set; } = "";
         public string Scope { get; set; } = "";
-        // Niduus, 2026-10-28 ("for cheats is there a remember?"). For Remember: what number Var keeps (Spell, Newest,
-        // Biggest, Total, Count, Health, HealthPercent, Pips, Round; CreativeCheats). AmountVar: on any step, its Amount is
-        // that variable's number (Scope as above), so a blade can be as big as a remembered trap.
+        // ("for cheats is there a remember?"). For Remember: what number Var keeps (Spell, Newest, Biggest, Total, Count,
+        // Health, HealthPercent, Pips, Round; CreativeCheats). AmountVar: on any step, its Amount is that variable's number
+        // (Scope as above), so a blade can be as big as a remembered trap.
         public string From { get; set; } = "";
         public string AmountVar { get; set; } = "";
         // For RemoveEffects and Remember: only effects of this school ("" any; Universal: only all-school ones, such as a
-        // Hex, Curse or Feint; Niduus, 2026-10-28: "what if I wanted it to be just universal stuff?").
+        // Hex, Curse or Feint).
         public string EffectSchool { get; set; } = "";
         // For ConvertEffects: what the effects become (Blade, Weakness, Shield, Trap, Absorb). For ProtectEffects: Off takes the
         // protection away (CombatResolver.ExtraCheats.cs).
@@ -690,19 +674,18 @@ internal static class BossCheats {
         // ConvertEffects: the new ones are of this school ("" the same as the old one's; Universal: all schools).
         public string AsSchool { get; set; } = "";
         // For ConvertEffects: the new effects go on itself (you, in a player cheat) instead of back on the target: "take an
-        // enemy's Death shields, gain a Death blade of each one's size" (Niduus, 2026-10-28).
+        // enemy's Death shields, gain a Death blade of each one's size".
         public bool ToMe { get; set; }
-        // For ConvertEffects, CopyEffects, StealEffects, StealPips, Drain and StealCard: who gets what is moved (Niduus,
-        // 2026-11-10: "convert an ally effect for an effect on yourself/another ally/same ally"). "" each block's own way
-        // (ConvertEffects: the same one, or itself with ToMe; the others: itself); Same: the one it came from; Self;
+        // For ConvertEffects, CopyEffects, StealEffects, StealPips, Drain and StealCard: who gets what is moved. "" each block's
+        // own way (ConvertEffects: the same one, or itself with ToMe; the others: itself); Same: the one it came from; Self;
         // TheirAlly / TheirAllyNotSelf / TheirAllies / TheirSide / TheirWeakestAlly / TheirStrongestAlly / TheirEnemy /
         // TheirEnemies: seen from the one it came from; any Target code too. Many: each gets one (CombatResolver.ExtraCheats.cs).
         public string Onto { get; set; } = "";
-        // For ConvertEffects: the new ones are this percent of the old one's size (0 or 100: the same; 200: double;
-        // Niduus, 2026-11-03: "convert that shield into a trap for double it's value").
+        // For ConvertEffects: the new ones are this percent of the old one's size (0 or 100: the same; 200:
+        // double).
         public int Scale { get; set; }
-        // For Kick (Niduus, 2026-11-03: "kick that wizard out of the duel and lock his spot"): Lock keeps its circle locked
-        // for the rest of the battle; Ban keeps that one from coming back into this battle.
+        // For Kick: Lock keeps its circle locked for the rest of the battle; Ban keeps that one from coming back into this
+        // battle.
         public bool Lock { get; set; }
         public bool Ban { get; set; }
         // For Reward: gold, experience and training points, and items (template IDs or treasure card names, commas) given
@@ -734,27 +717,27 @@ internal static class BossCheats {
 
     internal static bool Enabled => ConfigurationManager.GetValue("BossCheats.Enabled", true);
 
-    // [BossCheats] CastsAsInterrupt (Niduus, 2026-10-26: "It visually shows a DoT/HoT tick during a cheat"): a cheat's
-    // casts go to the game as interrupts (CombatAction.m_interrupt), out of the turn order, as the game's own boss cheats;
-    // sent as plain casts, the game took each for the caster's turn and played its over-time ticks again.
+    // [BossCheats] CastsAsInterrupt: a cheat's casts go to the game as interrupts (CombatAction.m_interrupt), out of the
+    // turn order, as the game's own boss cheats; sent as plain casts, the game took each for the caster's turn and played
+    // its over-time ticks again.
     internal static bool CastsAsInterrupt => ConfigurationManager.GetValue("BossCheats.CastsAsInterrupt", true);
 
     // [BossCheats] GlobalsInTurn: a cheat's global (bubble) cast goes in the turn order, not as an interrupt; as one the
-    // game never put the bubble up (Niduus, 2026-10-26).
+    // game never put the bubble up.
     internal static bool GlobalsInTurn => ConfigurationManager.GetValue("BossCheats.GlobalsInTurn", true);
 
-    // [BossCheats] ShowOwnValue (Niduus, 2026-10-26: "get the game to render custom values like a 666 blade"): AddCharm's
-    // lookalike cast carries its own size in Spell.m_paramOverrides, so the game can show that number.
+    // [BossCheats] ShowOwnValue: AddCharm's lookalike cast carries its own size in Spell.m_paramOverrides, so the game
+    // can show that number.
     internal static bool ShowOwnValue => ConfigurationManager.GetValue("BossCheats.ShowOwnValue", true);
 
-    // [BossCheats] ShowOpenChanges (Niduus, 2026-11-04: "automated checks ... intended actions instead of open actions"):
-    // a cheat step that changes the battle with no spell the game is shown (effects taken off or put on, a heal) gets a
-    // real spell cast for it, so the game draws it (CombatResolver.OpenChanges.cs). Off leaves them server-only.
+    // [BossCheats] ShowOpenChanges: a cheat step that changes the battle with no spell the game is shown (effects taken
+    // off or put on, a heal) gets a real spell cast for it, so the game draws it (CombatResolver.OpenChanges.cs). Off
+    // leaves them server-only.
     internal static bool ShowOpenChanges => ConfigurationManager.GetValue("BossCheats.ShowOpenChanges", true);
 
     // [BossCheats] ShowOwnValueGlobals: the same for a global (bubble), on its own switch. Sent as an interrupt the game
     // never drew a cheat's bubble, with or without its own size; in the turn order (GlobalsInTurn) it does, so the own
-    // size is on again (Niduus, 2026-10-27: "globals should display like this"). Off: the real bubble closest to the size.
+    // size is on again. Off: the real bubble closest to the size.
     internal static bool ShowOwnValueGlobals => ConfigurationManager.GetValue("BossCheats.ShowOwnValueGlobals", true);
 
     private static readonly JsonSerializerOptions s_options = new() {

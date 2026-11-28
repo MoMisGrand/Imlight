@@ -2,9 +2,9 @@
  * Most quests captured from the live game keep what an NPC says on a "talk to" step under the dialog tag
  * "Hyperlink", with no "Completion" lines at all (Mortis's whole Darkmoor speech in "The Exalted Lord", Gretta in
  * "Gotta See Gretta"). The server only ever played "Completion", so talking to them finished the step in silence:
- * 661 steps of 443 side quests and 158 steps of main quests (Niduus 2026-10-28: "a lot of side quests are missing
- * dialog outright"). At boot each such step gets those lines as its "Completion" lines too, so everything that
- * plays or replays a step's lines (the talk itself, the quest book's Review Dialog) finds them.
+ * 661 steps of 443 side quests and 158 steps of main quests. At boot each such step gets those lines as its
+ * "Completion" lines too, so everything that plays or replays a step's lines (the talk itself, the quest book's
+ * Review Dialog) finds them.
  */
 
 using System.Linq;

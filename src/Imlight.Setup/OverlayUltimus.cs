@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,7 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Ultimus Spectator add-on's data (Niduus, 2026-11-13: "Spectate Ultimus, able to view his location and quests via
-/// Minimap (Required) and when in battle, able to see his spells in a new UI module. Ultimus Spectator requires Minimap, but
-/// doesn't Override PLAYER Minimap. It allows it's own Ultimus Minimap and will always show the Quest Tracking of Ultimus'
-/// Quests and NOT the players"). Ultimus is the same on every game window, so his map is kept once, under its own key
+/// The Ultimus Spectator add-on's data. Ultimus is the same on every game window, so his map is kept once, under its own key
 /// (<see cref="KEY"/>) beside the player's maps; the player's minimap and Quest Tracker are never touched.
 /// </summary>
 internal static class OverlayUltimusData {
@@ -42,14 +39,13 @@ internal static class OverlayUltimusData {
 
     internal sealed record Step(string Text, string Where, bool Here);
 
-    /// <summary>His quest tracker's details (Niduus, 2026-11-14: "in detail"): world, why, what now, the step after, parked steps.</summary>
+    /// <summary>His quest tracker's details: world, why, what now, the step after, parked steps.</summary>
     internal sealed record Tracker(string World, string Why, string Target, string Next, IReadOnlyList<string> Parked, string ReadAhead, string Stuck = "");
 
     internal sealed record HeldQuest(string Id, string Title, string Kind, int Level, string World, bool Here, IReadOnlyList<Step> Steps, IReadOnlyList<string> Way);
 
     // ---------------------------------------------------------------------
-    // Tracking an Instance or the Main quest (Niduus, 2026-11-15: "show Instance and able to track it via click (Auto unless
-    // changed) while also keeping Main Quest as an option (Auto if no instance or ended)")
+    // Tracking an Instance or the Main quest
     // ---------------------------------------------------------------------
 
     // Per feed: "" = Auto (a dungeon quest when one is held, else the quest played), "main" = the quest played, or the id of
@@ -74,8 +70,7 @@ internal static class OverlayUltimusData {
         }
     }
 
-    // Spectator boxes folded down to their top line (Niduus, 2026-11-19: the overlay "taking up a bit more space than
-    // last"): "<feed>|quest" or "<feed>|spells", kept on this PC.
+    // Spectator boxes folded down to their top line: "<feed>|quest" or "<feed>|spells", kept on this PC.
     private static readonly HashSet<string> s_folded = LoadFolded();
 
     private static string FoldName(long key, string box) => (Norm(key) switch { TEAM_KEY => "team", ANYONE_KEY => "anyone", _ => "ultimus" }) + "|" + box;
@@ -175,9 +170,8 @@ internal static class OverlayUltimusData {
     }
 
     /// <summary>
-    /// Where the Quest Team Spectator's map and quest way are kept (Niduus, 2026-11-15: "They should be their own separate
-    /// plugins ... only to spectate their designation"): a feed of its own beside Ultimus's, so both add-ons can be on the
-    /// overlay at once without touching each other.
+    /// Where the Quest Team Spectator's map and quest way are kept: a feed of its own beside Ultimus's, so both add-ons
+    /// can be on the overlay at once without touching each other.
     /// </summary>
     internal const long TEAM_KEY = long.MinValue + 78;
 
@@ -194,8 +188,7 @@ internal static class OverlayUltimusData {
     private static long Norm(long key) => key is TEAM_KEY or ANYONE_KEY ? key : KEY;
 
     // ---------------------------------------------------------------------
-    // Spectate Anyone (Niduus, 2026-11-16: "While installed and you're the local host, you can spectate anyone on the server,
-    // including Bots like Ultimus, TCO7 and QT members")
+    // Spectate Anyone
     // ---------------------------------------------------------------------
 
     /// <summary>The Spectate Anyone add-on's feed: one wizard on the server at a time, anyone, picked from the server's list.</summary>
@@ -321,7 +314,7 @@ internal static class OverlayUltimusData {
     /// <summary>The Quest Team's roles, in the team's order (the Quest Team Spectator cycles through them only).</summary>
     internal static readonly string[] TeamRoles = ["Ice", "Life", "Death", "Storm"];
 
-    // The member watched, remembered across restarts of the overlay (Niduus, 2026-11-15).
+    // The member watched, remembered across restarts of the overlay.
     private static int s_teamIndex = LoadWatched();
 
     private static string WatchedFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -372,9 +365,8 @@ internal static class OverlayUltimusData {
 
     internal static bool Wanted => WantedKeys.Length > 0;
 
-    // Ahziael's Ultimus and Quest Team pages ask for the feed while they show (Niduus, 2026-11-15: their quest's way on a
-    // small map there), with the quest picked in the page's Quest Tracker, if any. Each ask lasts 15 seconds; the pages ask
-    // again on every refresh.
+    // Ahziael's Ultimus and Quest Team pages ask for the feed while they show, with the quest picked in the page's Quest
+    // Tracker, if any. Each ask lasts 15 seconds; the pages ask again on every refresh.
     private static readonly Dictionary<long, (string Quest, DateTime At)> s_page = [];
 
     /// <summary>The page showing this feed now, with the quest picked there ("" for the one played).</summary>
@@ -445,8 +437,8 @@ internal static class OverlayUltimusData {
     }
 
     /// <summary>
-    /// The Quest Team Spectator's member buttons (Niduus, 2026-11-15: "spectate the desired"): watch the member named
-    /// straight away. Returns its role, or null when the name is not one of the four.
+    /// The Quest Team Spectator's member buttons: watch the member named straight away. Returns its role, or null
+    /// when the name is not one of the four.
     /// </summary>
     internal static string? WatchMember(string? meant) {
         if (RoleOf(meant) is not { } role) {
@@ -493,7 +485,7 @@ internal static class OverlayUltimusData {
     internal static Info? For(long window, long key = KEY) {
         if (window == 0) {
             // The designers show him as he is now in the game when the feed is coming, so the box looks exactly as it does
-            // over the game (Niduus, 2026-11-15); otherwise a made-up one.
+            // over the game; otherwise a made-up one.
             lock (s_lock) {
                 if (FeedOf(key).Info is { Stale: false, Note.Length: 0 } live) {
                     return live;
@@ -526,8 +518,7 @@ internal static class OverlayUltimusData {
             var watching = (string?) answer["watching"] ?? "";
             lock (s_lock) {
 #if HELLHOUND
-                // Hellhound keeps the bot picked even while it drops off the server's list for a moment (Niduus, 2026-11-22:
-                // the map "loses target focus and defaults to tulkar every so often").
+                // Hellhound keeps the bot picked even while it drops off the server's list for a moment.
                 if (s_anyoneId.Length == 0) {
 #else
                 if (s_anyoneId.Length == 0 || s_everyone.All(p => p.Id != s_anyoneId)) {
@@ -606,8 +597,8 @@ internal static class OverlayUltimusData {
 
     /// <summary>
     /// One wizard of a status.json (Ultimus's, or a Quest Team member's) as the spectator's quest box reads it, so Ahziael's
-    /// pages draw it exactly as the game does (Niduus, 2026-11-15). The same words the overlay gets, put together from what
-    /// the status already carries: the member's "questTracker" and "tracker", and the status's quest, doing and progress.
+    /// pages draw it exactly as the game does. The same words the overlay gets, put together from what the status already
+    /// carries: the member's "questTracker" and "tracker", and the status's quest, doing and progress.
     /// </summary>
     internal static Info FromStatus(JsonObject status, JsonObject member, bool team) {
         var code = (string?) status["questCode"] ?? "";
@@ -636,7 +627,7 @@ internal static class OverlayUltimusData {
             ["way"] = row?["way"]?.DeepClone(),
             ["kind"] = row?["k"]?.DeepClone(),
             ["questLevel"] = row?["l"]?.DeepClone(),
-            // The quest's world by its full name (Niduus, 2026-11-15: the Quest Team's boxes too).
+            // The quest's world by its full name.
             ["world"] = (string?) member["tracker"]?["questWorld"] is { Length: > 0 } named ? named : (string?) row?["wn"] ?? "",
             // The team's stuck line and read-ahead warning only when there is one, as the game's box gets them.
             ["detail"] = !team ? member["tracker"]?.DeepClone()
@@ -671,7 +662,7 @@ internal static class OverlayUltimusData {
 
             tracker = new Tracker(Short((string?) detail["questWorld"], 40) is { Length: > 0 } w ? w : Short((string?) detail["world"], 40),
                 Short((string?) detail["why"], 160),
-                // His X, Y and height and his step's, after what he is doing (Niduus, 2026-11-15: floors).
+                // His X, Y and height and his step's, after what he is doing.
                 Short((string?) detail["target"], 120) + (Short((string?) detail["position"], 140) is { Length: > 0 } position ? $" | {position}" : ""),
                 Short((string?) detail["next"], 120),
                 Texts(detail["parked"], 4, 320), Short((string?) detail["readAhead"], 160), Short((string?) detail["stuck"], 200));
@@ -702,7 +693,7 @@ internal static class OverlayUltimusData {
             (int) Number(sent["max"]), Short((string?) sent["place"], 80), Short((string?) sent["doing"], 120), Short((string?) sent["quest"], 120),
             Short((string?) sent["questTitle"], 120), Short((string?) sent["kind"], 10), Short((string?) sent["step"], 160), steps, way, others, battle, "",
             DateTime.UtcNow, (int) Number(sent["questLevel"]), Short((string?) sent["world"], 40), tracker,
-            // Quest CURR/END in the world's story and the time to the next world (Niduus, 2026-11-15).
+            // Quest CURR/END in the world's story and the time to the next world.
             sent["progress"] is JsonObject progress ? Short((string?) progress["line"], 80) : "",
             sent["progress"] is JsonObject paced ? Short((string?) paced["estimate"], 160) : "",
             // "World 3 of 19" (Niduus's main worlds) and the red line when this quest runs long.
@@ -748,7 +739,7 @@ internal static class OverlayUltimusData {
             ["Round 3: casts Scorpion on Lost Soul", "Round 2: casts Spirit Blade on himself", "Round 1: passes"],
             [new Fighter("Lost Soul", 120, 300, true), new Fighter("Lost Soul", 300, 300, true)], [], "Scarab x4, Scorpion x3, Sandstorm x2"),
         "", DateTime.MaxValue, 5, "Wizard City", null, "Quest 14/52 in Wizard City", "about 3 h 20 min to Krokotopia at his pace (about 5 min a quest)", "World 1 of 19") {
-        // A dungeon quest, so the designers show the Track line (Niduus, 2026-11-15).
+        // A dungeon quest, so the designers show the Track line.
         Held = [new HeldQuest("sample-instance", "Cleanse the Tower", "instance", 5, "Wizard City", false,
             [new Step("Defeat Rattlebones", "Wizard City / Rattlebones's Tower", false)], ["Ravenwood", "Rattlebones's Tower"])],
     };
@@ -770,8 +761,8 @@ internal static class OverlayUltimusData {
 internal static class UltimusViews {
 
     /// <summary>
-    /// The Ultimus Spectator needs the Minimap add-on downloaded (Niduus, 2026-11-14: required "for install, for Spectate
-    /// to work"); the player's own Minimap does not have to be on the overlay. Without the add-on, each piece says so.
+    /// The Ultimus Spectator needs the Minimap add-on downloaded; the player's own Minimap does not have to be on the
+    /// overlay. Without the add-on, each piece says so.
     /// </summary>
     // The Quest Team's four names under its quest box; a click on one watches it (OverlayHost.PlaceHits).
     private static void AddNames(Panel panel, long key, Looks look) {
@@ -843,8 +834,8 @@ internal static class UltimusViews {
 
     /// <summary>
     /// The quest box's insides for this one (Ultimus, or a Quest Team wizard), as the game shows it: also drawn on Ahziael's
-    /// Ultimus and Quest Team pages (Niduus, 2026-11-15: "portray exactly how they do in game"), where the names under it
-    /// are left out (<paramref name="names"/> false), since they are clicked on the game.
+    /// Ultimus and Quest Team pages, where the names under it are left out (<paramref name="names"/> false), since they are
+    /// clicked on the game.
     /// </summary>
     internal static Control QuestBody(OverlayElement e, OverlayUltimusData.Info? info, long key, bool names) {
         var panel = new StackPanel { Spacing = 2 };
@@ -859,8 +850,7 @@ internal static class UltimusViews {
             return panel;
         }
 
-        // On the game, a click on the top line folds the box down to two lines (Niduus, 2026-11-19: the overlay "taking up
-        // a bit more space than last").
+        // On the game, a click on the top line folds the box down to two lines.
         var folded = names && OverlayUltimusData.Folded(key, BoxFold.QUEST);
         var top = Line((names ? folded ? "▸ " : "▾ " : "") + $"{info!.Name}" + (info.Level > 0 ? $"  ·  level {info.Level}" : ""), look.Size + 2, look.Gold, bold: true);
         if (names) {
@@ -893,7 +883,7 @@ internal static class UltimusViews {
             panel.Children.Add(Line(Capital(info.Doing), look.Size - 2, look.Faint, wrap: true));
         }
 
-        // Quest CURR/END in the world's story, and the time to the next world at their pace (Niduus, 2026-11-15).
+        // Quest CURR/END in the world's story, and the time to the next world at their pace.
         if (info.Progress.Length > 0) {
             var numbered = info.WorldLine.Length > 0 ? $"{info.WorldLine}  ·  {info.Progress}" : info.Progress;
             panel.Children.Add(Line(numbered, look.Size - 1, look.Gold, bold: true, wrap: true));
@@ -901,19 +891,19 @@ internal static class UltimusViews {
                 panel.Children.Add(Line(Capital(info.Estimate), look.Size - 3, look.Faint, wrap: true));
             }
 
-            // Red when the quest now takes much longer than their usual pace (Niduus, 2026-11-15).
+            // Red when the quest now takes much longer than their usual pace.
             if (info.SlowLine.Length > 0) {
                 panel.Children.Add(Line(Capital(info.SlowLine), look.Size - 3, s_slow, bold: true, wrap: true));
             }
         }
 
-        // The Quest Team Spectator: click a name to watch that member (Niduus, 2026-11-15).
+        // The Quest Team Spectator: click a name to watch that member.
         if (names) {
             AddNames(panel, key, look);
         }
 
         panel.Children.Add(new Border { Height = 4 });
-        // A dungeon quest held: a Track line to pick it or the quest played; Auto tracks the dungeon (Niduus, 2026-11-15).
+        // A dungeon quest held: a Track line to pick it or the quest played; Auto tracks the dungeon.
         var tracked = OverlayUltimusData.Tracked(key, info);
         if (info.Instances.Any()) {
             AddTrackLine(panel, key, info, tracked, look);
@@ -929,7 +919,7 @@ internal static class UltimusViews {
             else {
                 var color = OverlayRenderer.Parse(new OverlayQuestList().ColorOf(info.Kind)) is { } kind ? new SolidColorBrush(kind) : look.Gold;
                 panel.Children.Add(Line(info.QuestTitle.Length > 0 ? info.QuestTitle : info.Quest, look.Size + 1, color, bold: true, wrap: true));
-                // In detail (Niduus, 2026-11-14): what kind of quest, its level and world, then every open step with its count.
+                // In detail: what kind of quest, its level and world, then every open step with its count.
                 var about = string.Join("  ·  ", new[] {
                     KindWord(info.Kind), info.QuestLevel > 0 ? $"level {info.QuestLevel}" : "", info.World,
                 }.Where(t => t.Length > 0));
@@ -953,7 +943,7 @@ internal static class UltimusViews {
                 }
 
                 if (info.Detail is { } d) {
-                    // The Quest Team's stuck line (Niduus, 2026-11-15).
+                    // The Quest Team's stuck line.
                     if (d.Stuck.Length > 0) {
                         panel.Children.Add(Line("Team stuck: " + d.Stuck, look.Size - 2, look.Gold, bold: true, wrap: true));
                     }

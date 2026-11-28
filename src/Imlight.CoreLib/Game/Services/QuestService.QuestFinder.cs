@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -37,7 +37,7 @@ namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
 /// The spellbook's Quest Finder: the "Quest Finder - Find an available quest nearby" entry at the end of the quest book
-/// that points the quest arrow at the nearest NPC with a quest to give (Niduus, 2026-11-04: "no quest finder in book").
+/// that points the quest arrow at the nearest NPC with a quest to give.
 /// <list type="bullet">
 /// <item>The game asks for it with an empty MSG_ADDQUESTFINDER, but only while the stats say it is on
 /// (WizGameStats.m_questFinderEnabled, the Options window's Quest Finder box). The server always sent it off and never

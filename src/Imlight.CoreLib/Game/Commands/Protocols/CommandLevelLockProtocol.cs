@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,9 +22,8 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// <c>.levellock on</c>, <c>.levellock off</c> or <c>.levellock</c>: the game's own Level Lock, for anyone
-/// (Niduus, 2026-11-19). While locked the level and XP stay as they were and XP earned is saved up; unlocking gives it
-/// all (WizardService).
+/// <c>.levellock on</c>, <c>.levellock off</c> or <c>.levellock</c>: the game's own Level Lock, for anyone. While
+/// locked the level and XP stay as they were and XP earned is saved up; unlocking gives it all (WizardService).
 /// </summary>
 internal class CommandLevelLockProtocol : CommandProtocol {
 

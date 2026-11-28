@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,9 @@ using Avalonia.Media;
 
 namespace Imlight.Setup;
 
-// The Kitharas Family section (Niduus, 2026-11-20: twenty more bots that "function the same with the same purpose as TCO7",
-// then "I want them to have a Sub Menu in Ahziael for them to do what I already do with Ahziael, True Form and TCO7").
-// The family's page turns them on and off, sets how many play at once, their talk, team-up and squad, each member's switch,
-// and shows what each is doing, their council and their pace. Each member's page is Ultimus's own page (with its Issues and
-// Logs) showing that member, exactly as a TCO7 member's page (ManagerWindow.Tco7.cs).
+// The Kitharas Family section. The family's page turns them on and off, sets how many play at once, their talk, team-up and
+// squad, each member's switch, and shows what each is doing, their council and their pace. Each member's page is Ultimus's
+// own page (with its Issues and Logs) showing that member, exactly as a TCO7 member's page (ManagerWindow.Tco7.cs).
 internal sealed partial class ManagerWindow {
 
     private const string KITHARAS_TAB = "Kitharas Family";
@@ -64,8 +62,8 @@ internal sealed partial class ManagerWindow {
     private bool _showingKin;
 
     /// <summary>
-    /// The family's pages where they show: none in Ahziael (Niduus, 2026-11-23: "[Ahziael] remove QT and Family"), the
-    /// family's page and each member's page in the bots' own app.
+    /// The family's pages where they show: none in Ahziael, the family's page and each member's page in the bots' own
+    /// app.
     /// </summary>
     private IEnumerable<TabItem> FamilyTabs() {
 #if HELLHOUND

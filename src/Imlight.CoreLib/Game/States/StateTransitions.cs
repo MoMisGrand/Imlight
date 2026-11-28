@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,12 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.States;
 
 /// <summary>
-/// The animation an object plays on its way from one state to another (Niduus 2026-11-13: "some world animations don't
-/// work when you complete the quest for it"). A quest or a zone script names the state an object ends in: the Dark Cave
-/// bubbles go to Bubble_Off_END, a gate to Idle_Open. The object's state set says how it gets there: the state it is in
-/// lists a transition (target Bubble_Off_END, through Bubble_Xplod_PASS), and that in-between state plays the animation
-/// and moves on by itself after its transition time. The server sent only the end state, so the object jumped there and
-/// the bubble vanished without popping. Now the in-between state is sent first and the end state after it.
+/// The animation an object plays on its way from one state to another. A quest or a zone script names the state an
+/// object ends in: the Dark Cave bubbles go to Bubble_Off_END, a gate to Idle_Open. The object's state set says how it
+/// gets there: the state it is in lists a transition (target Bubble_Off_END, through Bubble_Xplod_PASS), and that
+/// in-between state plays the animation and moves on by itself after its transition time. The server sent only the end
+/// state, so the object jumped there and the bubble vanished without popping. Now the in-between state is sent first
+/// and the end state after it.
 /// </summary>
 internal static class StateTransitions {
 

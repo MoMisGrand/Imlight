@@ -10,9 +10,8 @@ using Imlight.CoreLib.Shared.Character;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Training points from leveling, on the Spell trainers card (Niduus, 2026-10-27: "add natural training point gain to
-/// config and able to have a modify such as 'Gain X training point after Z level'"). [Trainers] NaturalTrainingPoints
-/// is the game's own gain; TrainingPointRules is a list of rules that add points on top of it, written in the words
+/// Training points from leveling, on the Spell trainers card. [Trainers] NaturalTrainingPoints is the game's own
+/// gain; TrainingPointRules is a list of rules that add points on top of it, written in the words
 /// TrainingPointRules.cs reads (the server's own file). Both apply live, from the next level a wizard reaches.
 /// </summary>
 internal sealed partial class ManagerWindow {

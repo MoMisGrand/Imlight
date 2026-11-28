@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,9 +31,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's changes to the game's own vendors and trainers (Niduus, 2026-10-25: "add custom options for
-/// existing vendors and trainers (In detail)"): pick one, then add to or replace what it sells and teaches, take things
-/// out, set prices and its shop window, or hide its shop, treasure cards or spell list. Saved in
+/// The Customs tab's changes to the game's own vendors and trainers: pick one, then add to or replace what it sells and
+/// teaches, take things out, set prices and its shop window, or hide its shop, treasure cards or spell list. Saved in
 /// spiraldb-extra/Customs/NpcChanges.json; the server uses them the next time a player talks to the NPC.
 /// </summary>
 internal sealed partial class ManagerWindow {

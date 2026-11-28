@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,7 +30,7 @@ namespace Imlight.CoreLib.Game.Sigils;
 /// the zone it sends to (property 0x5A66B8B0) and the spot to land on (0x8BAF14A0, a list of names), but Imcodec does
 /// not decode those two fields, so the server only knew pads that a captured teleport or the tower naming explained.
 /// The Grand Arena's "Trophy Room" pad (Oka's Chest, KT-SPH3-C04-002) and "HourGlass Chamber" pad matched neither and
-/// gave no prompt at all (Niduus, 2026-11-04). This reads the two fields straight from the file's bytes, once a zone.
+/// gave no prompt at all. This reads the two fields straight from the file's bytes, once a zone.
 /// </summary>
 internal static class SigilFileDestinations {
 

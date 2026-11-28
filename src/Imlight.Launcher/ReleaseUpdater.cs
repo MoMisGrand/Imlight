@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -84,7 +84,7 @@ internal sealed class ReleaseUpdater : IDisposable {
     /// </summary>
     internal async Task<GitHubRelease?> GetLatestReleaseAsync() {
         try {
-            var url = $"https://api.github.com/repos/{_settings.Repository}/releases?per_page=100"; // bot updates (bots-v...) are releases too, many of them (Niduus, 2026-11-19)
+            var url = $"https://api.github.com/repos/{_settings.Repository}/releases?per_page=100"; // Bot updates (bots-v...) are releases too, many of them
             using var response = await _http.GetAsync(url);
             if (!response.IsSuccessStatusCode) {
                 Console.WriteLine($"Could not check for updates: GitHub answered {(int) response.StatusCode} {response.ReasonPhrase}.");

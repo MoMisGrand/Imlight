@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,8 @@ using Imlight.CoreLib.Game.Ultimus;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The safety harness around every AI model a bot talks through (Niduus, 2026-11-15: "Build a harness for Ultimus so no AI
-/// model can share the details we have blocked"). It does not trust the model to keep a secret, whichever model it is:
+/// The safety harness around every AI model a bot talks through. It does not trust the model to keep a secret, whichever
+/// model it is:
 ///   Before:  everything sent to a model goes through <see cref="Outgoing"/>, which blanks out the blocked details (server
 ///            addresses and ports, file paths, emails, keys and passwords, account names, the computer's and its user's
 ///            names, which hold the owner's real name, and every private value in Imlight.ini and the AI keys file). A model
@@ -237,7 +237,7 @@ internal static class BotAiGuard {
         return new string(chars);
     }
 
-    // ---- The safety check log (Niduus, 2026-11-15: "all" to "a Safety check log list ... with the private part hidden") ----
+    // --- The safety check log ----
 
     /// <summary>Every time the check stepped in, one line in logs\ultimus (shown on Ahziael's Ultimus AI Chat page).</summary>
     internal const string SAFETY_LOG = "ai-safety-log.jsonl";

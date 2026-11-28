@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,10 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Looks facts up in the game's own data the server holds (Niduus, 2026-11-16: "Allow him access to the databases of the
-/// game"): a creature's level, starting health, schools and whether it is a boss, from its template; a card's school, pips
-/// and kind, from the spell template. Read only, and knowledge only: it never changes the game, a quest or a battle, and
-/// gives no way to skip or finish anything (the human rule). Ultimus and the Quest Team read it when they plan a fight and
-/// when they think a stuck spot through.
+/// Looks facts up in the game's own data the server holds: a creature's level, starting health, schools and whether it is
+/// a boss, from its template; a card's school, pips and kind, from the spell template. Read only, and knowledge only: it
+/// never changes the game, a quest or a battle, and gives no way to skip or finish anything (the human rule). Ultimus and
+/// the Quest Team read it when they plan a fight and when they think a stuck spot through.
 /// </summary>
 internal static class UltimusGameData {
 
@@ -44,10 +43,10 @@ internal static class UltimusGameData {
 
             var name = MinimapIndex.NameOf(t);
             var parts = new List<string>();
-            // The game's m_nLevel is the creature's rank (as Monstrology reads it, and as the game shows "Rank 6 Boss"), not
-            // a wizard level (his log, 2026-11-16: "Meowiarty: level 6" for the rank 6 boss of Big Ben). Read by the exact
+            // The game's m_nLevel is the creature's rank (as Monstrology reads it, and as the game shows "Rank 6 Boss"), not a
+            // wizard level (his log, 2026-11-16: "Meowiarty: level 6" for the rank 6 boss of Big Ben). Read by the exact
             // template of the creature in front of him, never by its name: many creatures share a name and health but not
-            // their template (Niduus, 2026-11-16: "There are multiple mobs in the game with the same health, different ID's").
+            // their template.
             if (npc.m_nLevel > 0) {
                 parts.Add($"rank {npc.m_nLevel}");
             }

@@ -1,9 +1,8 @@
 /*
- * Free casts of a cheat (Niduus, 2026-10-22): the FreeCast Do of the player cheats (spiraldb-extra/PlayerCheats.json, see
- * PlayerCheats.cs), which a boss's cheats can use too (Niduus, 2026-10-23: "ALL CHEATS are to be compatible for PLAYERS
- * and CREATURES"). The player cheats themselves go through the boss cheats' Whens, Ifs and Dos (BossesWithCheats).
- * Their spells are the .c1 / .c2 free casts (AddFreeDelayedCast), put in the queue the cheat's Timing names; "Now" casts
- * at once through its own queue ('x').
+ * Free casts of a cheat: the FreeCast Do of the player cheats (spiraldb-extra/PlayerCheats.json, see PlayerCheats.cs),
+ * which a boss's cheats can use too. The player cheats themselves go through the boss cheats' Whens, Ifs and Dos
+ * (BossesWithCheats). Their spells are the.c1 /.c2 free casts (AddFreeDelayedCast), put in the queue the cheat's Timing
+ * names; "Now" casts at once through its own queue ('x').
  */
 
 using System;
@@ -37,7 +36,7 @@ public partial class CombatResolver {
         return StepTargets(me, target, template, trigger, receiver).FirstOrDefault() is { } circle ? CodeOf(me, circle) : null;
     }
 
-    // Targets that name many: a FreeCast casts once on each one standing (the sharpened ones too, Niduus, 2026-11-04).
+    // Targets that name many: a FreeCast casts once on each one standing (the sharpened ones too).
     private static bool IsEveryone(string target) => (target ?? "").Trim().ToLowerInvariant() is "everyone" or "everyoneelse" or "allplayers" or "allplayersbutself"
             or "allalliesbutself" or "enemyplayers" or "allyplayers" or "allcreatures" or "enemycreatures" or "allycreatures" or "allminions"
             or "enemyminions" or "allyminions" or "casterside" or "castersidebutcaster"
@@ -79,12 +78,11 @@ public partial class CombatResolver {
             _ => (true, NOW_QUEUE),
         };
         var count = Math.Clamp(step.Times, 1, 10);
-        // OnTarget (Niduus, 2026-10-26): a spell that only goes on its caster goes on the Target, once on each one it
-        // names (every ally, every enemy...), as a .c1 on that circle. Everyone and EveryoneElse (both sides) cast once on
-        // each one standing too, with or without OnTarget.
+        // OnTarget: a spell that only goes on its caster goes on the Target, once on each one it names (every ally, every
+        // enemy...), as a.c1 on that circle. Everyone and EveryoneElse (both sides) cast once on each one standing too,
+        // with or without OnTarget.
         var onTarget = step.OnTarget && (step.Target ?? "").Trim().Length > 0;
-        // A spell that only goes on its caster, without OnTarget, goes on the caster once (Niduus's log, 2026-10-25: Brace on
-        // EveryoneElse cast once for each of them, all four on him, and said nothing about it).
+        // A spell that only goes on its caster, without OnTarget, goes on the caster once.
         var selfOnly = !onTarget && (template.m_effects ?? []).Count > 0 && template.m_effects.All(e => e?.m_effectTarget == kEffectTarget.kSelf);
         if (selfOnly && (step.Target ?? "").Trim().Length > 0 && FreeCastTarget(me, step.Target, template, trigger, receiver) != "me") {
             Logger.Information("Duel {0} | Slot {1} | Cheat free cast {2}: it only goes on its caster, so it goes on slot {1}, not on {3} "

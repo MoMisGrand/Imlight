@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,10 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// One folder for every crash and error (Niduus, 2026-11-09: "Make a logs directory for everything related to Imlight,
-/// Aurorium, Imcodec, spiraldb and Ahziael"): <c>&lt;install folder&gt;\Logs</c>. Ahziael writes its own errors and crashes
-/// to <c>Logs\Ahziael</c>, a server that stops by itself leaves a crash report in <c>Logs\Server</c> (Imcodec and SpiralDB
-/// run inside the server, so their errors are in the server's log), and "Make a zip to send" puts all of it together with
-/// the newest server logs, the setup log and Aurorium's logs in one zip.
+/// One folder for every crash and error: <c>&lt;install folder&gt;\Logs</c>. Ahziael writes its own errors and crashes to
+/// <c>Logs\Ahziael</c>, a server that stops by itself leaves a crash report in <c>Logs\Server</c> (Imcodec and SpiralDB run
+/// inside the server, so their errors are in the server's log), and "Make a zip to send" puts all of it together with the
+/// newest server logs, the setup log and Aurorium's logs in one zip.
 /// </summary>
 /// <remarks>
 /// Nothing leaves the computer by itself. Before anything is written, the Windows user name in folder paths and
@@ -101,8 +100,7 @@ internal static partial class AppLogs {
         }
     }
 
-    // What kind of thing went wrong, as Server > Logs > "Ahziael's crashes and refusals" shows it (Niduus, 2026-11-12:
-    // "provide Ahziael logs section that log when the program crashes or refuses").
+    // What kind of thing went wrong, as Server > Logs > "Ahziael's crashes and refusals" shows it.
     /// <summary>Ahziael (or a part of it, such as its window or a tab) stopped.</summary>
     internal const string CRASH = "Crash";
     /// <summary>Something failed but Ahziael kept running.</summary>

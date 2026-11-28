@@ -90,8 +90,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
 
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_AUCTIONHOUSEREQUEST))]
     private void ReceiveAuctionHouseRequest(WIZARD_12_PROTOCOL.MSG_AUCTIONHOUSEREQUEST message) {
-        // Turned off, still starting, or closed: tell the player and leave the stock alone (Niduus, 2026-11-14: "If
-        // Bazaar bot is off, interacting with Elik states the Bazaar is disabled").
+        // Turned off, still starting, or closed: tell the player and leave the stock alone.
         if (BazaarLink.Visit() is var state and not BazaarState.Open) {
             RefuseBazaar(state, message);
 
@@ -107,8 +106,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
                 break;
             case 2:
                 // LOCK_SELL_PRICE: the game asks what an item sells for and shows "Are you sure...?"; Yes sends 4.
-                // The game also asks again by itself when the backpack changes, so this never sells
-                // (Niduus, 2026-10-28: selling sold before Yes, and Yes bought a card back).
+                // The game also asks again by itself when the backpack changes, so this never sells.
                 LockSellPrice(message.itemGlobalID, message.itemTemplateID);
                 break;
             case 3:
@@ -200,7 +198,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
     //   MORE_PART (2): add these bytes to what it has, and wait for more.
     //   LAST_PART (0): add these bytes to what it has and show the list.
     // Every list used to go with 0, so each answer was added after the first one and the game read the first one again:
-    // every tab showed the hats (Niduus, 2026-10-27: "Bazaar is only rendering hats").
+    // every tab showed the hats.
     private const sbyte LAST_ONLY = 99;
     private const sbyte FIRST_PART = 1;
     private const sbyte MORE_PART = 2;
@@ -293,7 +291,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
         }
 
         // The game sends the id with the bazaar's type bits on top (9 << 40); the template is the low 32 bits.
-        // Jewels failed to buy with the full id (Niduus, 2026-10-19).
+        // Jewels failed to buy with the full id.
         Logger.Information("Bazaar: buying {0}.", Logger.Args(templateId));
         templateId &= 0xFFFFFFFFUL;
         if (CoreObjectFactory.FinalizeCoreObject(templateId) is not WizClientObjectItem item) {
@@ -370,8 +368,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
         var wizard = GetActiveWizard();
         var quantity = (int) Math.Clamp(message.quantity, 1u, MAX_MORE);
         // Buy More (7) never sells. A treasure card's bazaar id is the same as the id of the copies in the book, so Buy
-        // More of a card the player already had sold those copies instead (Niduus, 2026-10-30: Epic and Elucidate
-        // cards that then would not go in the deck).
+        // More of a card the player already had sold those copies instead.
         var buying = message.Command == 7;
         foreach (var id in new[] { message.itemGlobalID, message.itemTemplateID }.Where(id => id != 0)) {
             if (!buying) {
@@ -427,7 +424,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
 
             if (BazaarLink.Find(id) is { Kind: BazaarKind.Card or BazaarKind.Snack or BazaarKind.Reagent } stackQuote) {
                 // Cards, snacks and reagents go in all at once: one take from the stock and one save, so the game
-                // gets its answer right away instead of after every copy is saved (Niduus, 2026-10-28).
+                // gets its answer right away instead of after every copy is saved.
                 var goldBefore = wizard.GameStats.m_currentGold;
                 var bought = BuyStack(wizard, stackQuote, quantity);
                 Logger.Information("Bazaar: {0} bought {1} of {2} x {3}.",
@@ -477,7 +474,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
         var templateId = reagent.m_templateID;
         var count = Math.Min(quantity, reagent.m_quantity);
 
-        // The whole count comes off the stack in one save (Niduus, 2026-10-28: selling as quick as buying).
+        // The whole count comes off the stack in one save.
         if (count < 1 || !wizard.RemoveReagents(reagentId, count, out var left)) {
             return 0;
         }
@@ -579,7 +576,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
 
     /// <summary>
     /// Sells backpack items of one kind to the Bazaar in one go: removed and saved once, one stock change and one
-    /// gold change, so a big Sell More answers right away (Niduus, 2026-10-28). Sends no sell confirm.
+    /// gold change, so a big Sell More answers right away. Sends no sell confirm.
     /// </summary>
     /// <returns>How many were sold.</returns>
     private int SellItems(Imlight.CoreLib.WizardData.Models.Player.Wizard wizard, List<ulong> itemIds) {
@@ -623,8 +620,8 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
     private const ulong CARD_TYPE = 0x60UL << 40;
 
     /// <summary>
-    /// Sells treasure cards from the treasure book to the Bazaar: taken out and saved once (Niduus, 2026-10-28).
-    /// Sends no sell confirm.
+    /// Sells treasure cards from the treasure book to the Bazaar: taken out and saved once. Sends no sell
+    /// confirm.
     /// </summary>
     /// <returns>The gold paid.</returns>
     private int SellCards(Imlight.CoreLib.WizardData.Models.Player.Wizard wizard, ulong cardId, int quantity, out int sold) {
@@ -830,7 +827,7 @@ internal class AuctionHouseService(SessionActor sessionActor) : MessageService(s
         }
 
         // The game's treasure book holds 999 cards (Castle Magic aside) and drops any past that, so the server would
-        // hold cards the game does not show (Niduus, 2026-10-28: Elucidate cards that would not stay in the deck).
+        // hold cards the game does not show.
         if (quote.Kind == BazaarKind.Card && TreasureCardTradePolicy.CountsTowardCapacity(quote.SpellTemplateId)) {
             n = Math.Min(n, TradeLimits.TreasureBookCapacity
                 - TreasureCardTradePolicy.CountCapacityUsed(wizard.SpellbookBehavior.TreasureCardTemplateIds ?? []));

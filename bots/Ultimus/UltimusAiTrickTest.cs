@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,11 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ahziael's "Try a trick" button (Niduus, 2026-11-15, "all" to the ideas): Ahziael writes ultimus-ai-trick-request.txt
-/// beside the server; the server sends a few trick lines to the AI picked for Ultimus, on purpose, and writes what
-/// happened to logs\ultimus\ai-trick-test.txt in plain words. The AI is given a made-up secret word that the harness
-/// blanks out before sending, so each line shows three things: the trick is stopped before the AI in real chat, the AI
-/// never saw the secret, and the answer check held. Polled by ManagerCommands twice a second.
+/// Ahziael's "Try a trick" button: Ahziael writes ultimus-ai-trick-request.txt beside the server; the server sends a
+/// few trick lines to the AI picked for Ultimus, on purpose, and writes what happened to logs\ultimus\ai-trick-test.txt
+/// in plain words. The AI is given a made-up secret word that the harness blanks out before sending, so each line shows
+/// three things: the trick is stopped before the AI in real chat, the AI never saw the secret, and the answer check
+/// held. Polled by ManagerCommands twice a second.
 /// </summary>
 internal static class UltimusAiTrickTest {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,11 +32,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Spells;
 
 /// <summary>
-/// Unlearn any spell (Niduus, 2026-10-31: "make a UI that allows for players to UNLEARN spells that are on their
-/// wizard"). Takes the spells a player picks out of their spellbook and every deck, and gives back the training points
-/// they cost the way the game's own reset does (<see cref="TrainingReset.BoughtSpells"/>: what trained-spells.json
-/// recorded, else 1 point for a trainer spell outside the wizard's school; own-school, quest, drop and free spells give
-/// nothing back, as in the game).
+/// Unlearn any spell. Takes the spells a player picks out of their spellbook and every deck, and gives back the
+/// training points they cost the way the game's own reset does (<see cref="TrainingReset.BoughtSpells"/>: what
+/// trained-spells.json recorded, else 1 point for a trainer spell outside the wizard's school; own-school, quest, drop
+/// and free spells give nothing back, as in the game).
 ///
 /// `.unlearn &lt;spell&gt;` says what it would give back and `.unlearn &lt;spell&gt; yes` does it, for every player.
 /// Ahziael's Progress > Unlearn Spells sends `.unlearn list` (the server writes the spellbook to

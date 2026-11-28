@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -38,11 +38,10 @@ namespace Imlight.CoreLib.Game.Ultimus;
 internal sealed record UltimusAiProvider(string Id, string Name, string Url, string Model, bool Local, bool Free, string Cost, string KeyPage);
 
 /// <summary>
-/// The AI services Ultimus's chat and stuck thinking can use (Niduus, 2026-11-15: "allow for Ultimus to also have API keys
-/// for it's chat. Citing free and accurate ones for those who don't want to pay"). The local AI stays the default. Online
-/// ones need a key, which is kept only in Config\ultimus-ai-keys.json beside Imlight.ini: never in Imlight.ini, the logs,
-/// the log zips or the backups. No Microsoft services (Niduus's rule): no Azure, no Copilot, no Microsoft accounts.
-/// Shared with Ahziael (linked into Imlight.Setup), so the page and the server always agree on the list.
+/// The AI services Ultimus's chat and stuck thinking can use. The local AI stays the default. Online ones need a key,
+/// which is kept only in Config\ultimus-ai-keys.json beside Imlight.ini: never in Imlight.ini, the logs, the log zips or
+/// the backups. No Microsoft services (Niduus's rule): no Azure, no Copilot, no Microsoft accounts. Shared with Ahziael
+/// (linked into Imlight.Setup), so the page and the server always agree on the list.
 /// </summary>
 internal static class UltimusAiProviders {
 

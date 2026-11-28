@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,12 +21,11 @@ using Avalonia.Media;
 namespace Imlight.Setup.Blocks;
 
 /// <summary>
-/// The kinds of block (Niduus, 2026-10-22: "'block'-like programming for custom stuff"): a When block starts a script
-/// (a hat), If blocks narrow it and Do blocks are what happens. One colour for each kind, as Scratch does.
+/// The kinds of block: a When block starts a script (a hat), If blocks narrow it and Do blocks are what happens. One
+/// colour for each kind, as Scratch does.
 /// </summary>
-// Passive (Niduus, 2026-10-24: "a passive block, this will be a new block type"): a block that starts a cheat as a When
-// does, but is always true of the combatant rather than set off by something. It comes before If so a stack's groups
-// keep their order (the hat, its Ifs, its Dos).
+// Passive: a block that starts a cheat as a When does, but is always true of the combatant rather than set off by
+// something. It comes before If so a stack's groups keep their order (the hat, its Ifs, its Dos).
 internal enum BlockKind { When, Passive, If, Do }
 
 /// <summary>The colours of the blocks and their pieces, kept in one place for every editor that uses blocks.</summary>

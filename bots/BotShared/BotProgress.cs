@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,13 +32,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// How far Ultimus or the Quest Team is in the story of the world they are in (Niduus, 2026-11-15: "for Quests with
-/// QT/Ultimus, have them show (CURR/END) of the quests. This way, I can see what quest there are on out of whatever to go
-/// to the next world. Maybe a time estimation too"). END is the story quests of the world that lead to the next world's
-/// first story quest, and the world's own story to its last quest (an "any one of these" choice, such as Wizard City's
-/// school quests, counts once); CURR is the one
-/// they are on (done + 1). The time is their own pace: the gaps between their last quests done, kept in pace.json in
-/// their logs folder (Ultimus's journal fills it the first time). Read only: nothing here changes what the bots do.
+/// How far Ultimus or the Quest Team is in the story of the world they are in. END is the story quests of the world that
+/// lead to the next world's first story quest, and the world's own story to its last quest (an "any one of these" choice,
+/// such as Wizard City's school quests, counts once); CURR is the one they are on (done + 1). The time is their own pace:
+/// the gaps between their last quests done, kept in pace.json in their logs folder (Ultimus's journal fills it the first
+/// time). Read only: nothing here changes what the bots do.
 /// </summary>
 internal static class BotProgress {
 
@@ -124,11 +122,11 @@ internal static class BotProgress {
             var at = ladder.ToList().FindIndex(w => string.Equals(w, world, StringComparison.OrdinalIgnoreCase));
             var next = ladder.Skip(at + 1).FirstOrDefault(Has) ?? "";
 
-            // The story goes on past the quests the game's data marks as the world's story: Marleybone's Big Ben
-            // ("Metal Madness", "Stolen Away" after Katz's lab) is not marked as the main story, so it showed "Marleybone
-            // story: 32/32 done, on to MooShu" while Ultimus was still in Big Ben (Niduus, 2026-11-15: "inaccurate").
-            // A quest of this world that the bot plays and the count lacks belongs to the world's story: it is learned
-            // (kept in story-extras.json) and counted from then on, done or not.
+            // The story goes on past the quests the game's data marks as the world's story: Marleybone's Big Ben ("Metal
+            // Madness", "Stolen Away" after Katz's lab) is not marked as the main story, so it showed "Marleybone story:
+            // 32/32 done, on to MooShu" while Ultimus was still in Big Ben. A quest of this world that the bot plays and
+            // the count lacks belongs to the world's story: it is learned (kept in story-extras.json) and counted from
+            // then on, done or not.
             Learn(world, quest, wizard, plans[world]);
             var extras = ExtrasOf(world);
             var done = DoneIn(world) + extras.Count(wizard.HasCompletedQuest);
@@ -234,7 +232,7 @@ internal static class BotProgress {
         }
 
         var line = left == 0 ? $"{name} story: {count.Done}/{count.Total} done" : $"Quest {count.Now}/{count.Total} in {name}";
-        // Its place in the main worlds (Niduus, 2026-11-15: "World X of 19").
+        // Its place in the main worlds.
         var number = MainWorlds.Number(count.World);
         var worlds = number > 0 ? $"World {number} of {MainWorlds.All.Length}" : "";
         // The quest now taking much longer than their usual pace (twice a quest's time, 20 min at least): shown in red.
@@ -337,8 +335,7 @@ internal static class BotProgress {
 
         // And the world's own story to its end: the deepest story quest of the world (counting only the world's own quests,
         // as the quest tracker's story does) and every quest of the world it needs first. The next world can open before
-        // the world's story is over (Niduus, 2026-11-15: Ultimus showed "Quest 32/32 in Marleybone" in Katz's lab, "the
-        // game mistakenly marked that as the finale. The end quest is the Big Ben one").
+        // the world's story is over.
         if (next.Length > 0) {
             inWorld.UnionWith(WorldEndChain(world, storyWorld, Is).Chain);
         }

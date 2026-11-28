@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,11 @@ using static Imlight.Setup.AreaStyle;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's Custom areas (Niduus, 2026-10-22: "more specific, descriptive and modular for people to change
-/// anything and everything ... organized sections of what and each, using their icons too"). Every area file
-/// (spiraldb-extra/ZoneObjects) opens into sections, one for each part of the file: general, objects (with sigil pads
-/// and battle circles), creatures, spawn swaps, encounters and the room's boss, distinct spawners, left-out objects,
-/// the exit and the file's text. Each field says what it does; each section says when its changes count. Save writes
-/// the same file the server reads, keeping every field written by hand.
+/// The Customs tab's Custom areas. Every area file (spiraldb-extra/ZoneObjects) opens into sections, one for each
+/// part of the file: general, objects (with sigil pads and battle circles), creatures, spawn swaps, encounters and
+/// the room's boss, distinct spawners, left-out objects, the exit and the file's text. Each field says what it does;
+/// each section says when its changes count. Save writes the same file the server reads, keeping every field written
+/// by hand.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -459,7 +458,7 @@ internal sealed partial class ManagerWindow {
             body, OBJECTS, false), edit.Area.File + "/objects");
     }
 
-    // Niduus (2026-10-23): a duel circle in one press, with the right template and type, where the wizard stands.
+    // A duel circle in one press, with the right template and type, where the wizard stands.
     private Task AddDuelCircle(AreaEdit edit, JsonArray objects) {
         var circle = new JsonObject {
             ["Name"] = UniqueName(edit, "Duel circle"), ["TemplateID"] = AreaCatalog.DUEL_CIRCLE_TEMPLATE,
@@ -485,9 +484,9 @@ internal sealed partial class ManagerWindow {
         return Task.CompletedTask;
     }
 
-    // Fixes battle circles set up wrong (Niduus: simpler for anyone, correcting their work): a duel circle (PvP type), or
-    // a circle whose template is a creature, an NPC, an item or nothing, gets the game's Duel circle template; a type
-    // typed with spaces or no type is set right. Says what it changed.
+    // Fixes battle circles set up wrong: a duel circle (PvP type), or a circle whose template is a creature, an NPC, an
+    // item or nothing, gets the game's Duel circle template; a type typed with spaces or no type is set right. Says what
+    // it changed.
     private List<string> FixCircles(JsonObject work) {
         var fixes = new List<string>();
         foreach (var o in Entries(work, "Objects")) {

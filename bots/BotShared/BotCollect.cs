@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,9 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// What a server-played wizard (the Quest Team, Ultimus) already used for a quest step it collects for, one by one (Niduus,
-/// 2026-11-13: "it will redeem one and then seek out other's to interact with. Not revisiting collected ones they have
-/// collected independently for quests"): each wizard remembers the objects it used and the spots it finished for each
-/// step, so it goes on to the next one and never back.
+/// What a server-played wizard (the Quest Team, Ultimus) already used for a quest step it collects for, one by one: each
+/// wizard remembers the objects it used and the spots it finished for each step, so it goes on to the next one and never
+/// back.
 /// </summary>
 internal static class BotCollect {
 
@@ -103,7 +102,7 @@ internal static class BotCollect {
     /// <summary>
     /// The quest arrow's spots for a step, best first: ones some wizard in <paramref name="holders"/> still has to do,
     /// nearest first, with spots that have creatures close by after the free ones (no battle in the way when it can be
-    /// helped, Niduus, 2026-11-13). When every spot is done by all, the nearest again (the step still wants more).
+    /// helped). When every spot is done by all, the nearest again (the step still wants more).
     /// </summary>
     internal static List<(float X, float Y)> Order(IReadOnlyList<(float X, float Y)> spots, IReadOnlyList<ulong> holders, string quest, string goal,
         float fromX, float fromY, IReadOnlyList<(float X, float Y)> creatures) {

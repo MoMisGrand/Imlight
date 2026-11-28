@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,19 +26,16 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Every block a boss cheat (or a player cheat) can be built from (Niduus, 2026-10-22: "cheats can have their
-/// conditions and such able to be modified and created"; "Get more expansive with cheats"; "add PLAYER cheats"), with
-/// the words it shows and what it means. The server reads them as the cheat fields of spiraldb-extra/BossCheats (see the
-/// top of the server's BossCheats.cs and PlayerCheats.cs): When blocks set When and its numbers, If blocks set a
-/// condition field each, and Do blocks are the cheat's Actions. Every block works in a boss's cheats and in the player
-/// cheats alike (Niduus, 2026-10-23: "ALL CHEATS are to be compatible for PLAYERS and CREATURES"): "it" is whoever the
-/// cheat is of, and "a player" someone on the other side. The few blocks first made for one side only and the same as
-/// another block are kept, as "alias", to read old files.
+/// Every block a boss cheat (or a player cheat) can be built from, with the words it shows and what it means. The server
+/// reads them as the cheat fields of spiraldb-extra/BossCheats (see the top of the server's BossCheats.cs and
+/// PlayerCheats.cs): When blocks set When and its numbers, If blocks set a condition field each, and Do blocks are the
+/// cheat's Actions. Every block works in a boss's cheats and in the player cheats alike: "it" is whoever the cheat is
+/// of, and "a player" someone on the other side. The few blocks first made for one side only and the same as another
+/// block are kept, as "alias", to read old files.
 /// </summary>
 internal static class CheatSpecs {
 
-    // The coloured group each block shows in (Niduus, 2026-11-19, "Split into ~12 colored kinds"). A block not named here
-    // goes in its kind's plain group (If… or Cast…).
+    // The coloured group each block shows in. A block not named here goes in its kind's plain group (If… or Cast…).
     private static readonly Dictionary<string, BlockGroup> s_groups = Groups(
         (BlockGroup.WHO, "C.Wizard C.WizardName C.Account C.ThisPc C.Friend C.Grouped C.Rank C.AnyWizard C.Online"),
         (BlockGroup.LIMIT, "I.Chance I.Once I.MaxTimes I.Cooldown I.Rounds I.Phase C.Round C.Time C.Roll"),
@@ -67,11 +64,10 @@ internal static class CheatSpecs {
     internal static BlockGroup GroupOf(CheatSpec spec)
         => s_groups.TryGetValue(spec.Id, out var group) && group.Kind == spec.Kind ? group : BlockGroup.Of(spec.Kind);
 
-    // Whom a block works on. Niduus, 2026-11-04: "Sharpen targeted. All Players, All Enemies and so on": every choice
-    // says plainly whom it means, in groups (whole sides, wizards only, creatures only, minions only, one picked, random,
-    // from the battle so far, circles). "Enemies" and "allies" are as seen by whoever's cheat it is: a boss's enemies are
-    // the wizards, a wizard's enemies are the creatures. Only those standing count. The values are the server's, so old
-    // files read the same; only the words changed.
+    // Whom a block works on. Every choice says plainly whom it means, in groups (whole sides, wizards only, creatures
+    // only, minions only, one picked, random, from the battle so far, circles). "Enemies" and "allies" are as seen by
+    // whoever's cheat it is: a boss's enemies are the wizards, a wizard's enemies are the creatures. Only those standing
+    // count. The values are the server's, so old files read the same; only the words changed.
     internal static readonly (string Value, string Label)[] TARGETS = [
         ("", "where the spell aims"),
         // Whole sides.
@@ -80,7 +76,7 @@ internal static class CheatSpecs {
         ("AllAlliesButSelf", "ALL ALLIES (Excluding self)"),
         ("Everyone", "WHOLE FIELD (both sides, itself too)"),
         ("EveryoneElse", "WHOLE FIELD (Excluding self)"),
-        // Wizards only. Niduus, 2026-10-27: "blocks to state "ALL PLAYERS" with "ALL PLAYERS (Excluding self)" as an option".
+        // Wizards only. ALL PLAYERS" with "ALL PLAYERS (Excluding self)" as an option".
         ("AllPlayers", "ALL PLAYERS (every wizard, both sides)"),
         ("AllPlayersButSelf", "ALL PLAYERS (Excluding self)"),
         ("EnemyPlayers", "ALL ENEMY PLAYERS (wizards on the other side)"),
@@ -93,7 +89,7 @@ internal static class CheatSpecs {
         ("AllMinions", "ALL MINIONS (both sides)"),
         ("EnemyMinions", "ENEMY MINIONS (minions on the other side)"),
         ("AllyMinions", "ALLY MINIONS (minions on its side, anyone's)"),
-        // Niduus, 2026-10-29: the minions it summoned that stand.
+        // The minions it summoned that stand.
         ("MyMinions", "ITS OWN MINIONS (the ones it summoned)"),
         ("Summoner", "ITS SUMMONER (whoever summoned it)"),
         // Itself and the ones in the move that set the cheat off.
@@ -123,22 +119,22 @@ internal static class CheatSpecs {
         ("RandomCreature", "RANDOM CREATURE (both sides)"),
         ("RandomAnyone", "RANDOM ANYONE (both sides, itself too)"),
         ("RandomOther", "RANDOM ANYONE (Excluding self)"),
-        // Niduus, 2026-10-24 (the gauntlets, Wizard404's cheats for every creature): from the blocks before.
+        // (the gauntlets, Wizard404's cheats for every creature): from the blocks before.
         ("Last", "SAME AS THE BLOCK BEFORE"),
         ("Hit", "THE ONE HIT (for an ally is hit)"),
         ("Matched", "THE ONE THE IF FOUND"),
         ("Marked", "EVERYONE WITH THE MARK"),
         ("Unmarked", "EVERY ENEMY WITHOUT THE MARK"),
         ("RandomUnmarked", "RANDOM ENEMY PLAYER WITHOUT THE MARK"),
-        // The .c1 commands' circles, for players and bosses alike (Niduus, 2026-10-23).
+        // The.c1 commands' circles, for players and bosses alike.
         ("p1", "ALLY CIRCLE 1 (its side)"), ("p2", "ALLY CIRCLE 2 (its side)"), ("p3", "ALLY CIRCLE 3 (its side)"), ("p4", "ALLY CIRCLE 4 (its side)"),
         ("e1", "ENEMY CIRCLE 1 (the other side)"), ("e2", "ENEMY CIRCLE 2 (the other side)"), ("e3", "ENEMY CIRCLE 3 (the other side)"),
         ("e4", "ENEMY CIRCLE 4 (the other side)"),
     ];
 
-    // Who gets what a block moves (convert, copy, steal effects, steal pips, drain, steal a card). Niduus, 2026-11-10:
-    // "convert an ally effect for an effect on yourself/another ally/same ally". The "THAT ONE'S" choices are seen from
-    // the one it came from (its teammates, its enemies); every choice of the target list works too. Many: each gets one.
+    // Who gets what a block moves (convert, copy, steal effects, steal pips, drain, steal a card). The "THAT ONE'S"
+    // choices are seen from the one it came from (its teammates, its enemies); every choice of the target list works
+    // too. Many: each gets one.
     internal static readonly (string Value, string Label)[] ONTO = [
         ("", "the block's own way"),
         ("Same", "THE SAME ONE (the one it came from)"),
@@ -165,7 +161,7 @@ internal static class CheatSpecs {
         ("Death", "Death"), ("Balance", "Balance"), ("Star", "Star"), ("Sun", "Sun"), ("Moon", "Moon"), ("Shadow", "Shadow"),
     ];
 
-    // Whom a Cast or FreeCast of a "select your targets" spell picks (Niduus, 2026-10-26), for its Pick.
+    // Whom a Cast or FreeCast of a "select your targets" spell picks, for its Pick.
     private static readonly (string Value, string Label)[] s_picks = [
         ("", "no pick: every enemy"), ("WeakestEnemy", "the weakest players"), ("StrongestEnemy", "the strongest players"),
         ("Enemy", "players at random"), ("MostPips", "the players with the most pips"), ("Marked", "whoever has the mark"),
@@ -173,7 +169,7 @@ internal static class CheatSpecs {
         ("Matched", "the one the If found"), ("Last", "the same as the block before"), ("WeakestAlly", "its weakest allies"),
         ("StrongestAlly", "its strongest allies"), ("Ally", "allies at random"), ("AllAllies", "its whole side"),
         ("Everyone", "everyone (both sides)"), ("EveryoneElse", "everyone but itself"),
-        // Niduus, 2026-11-04: the sharpened targets.
+        // The sharpened targets.
         ("EnemyPlayers", "the enemy players (wizards)"), ("EnemyCreatures", "the enemy creatures"), ("EnemyMinions", "the enemy minions"),
         ("MostHurtEnemy", "the most hurt enemies"), ("AllyPlayers", "the ally players (wizards)"), ("AllyCreatures", "the ally creatures"),
         ("AllyMinions", "the ally minions"), ("AllPlayers", "every player (both sides)"), ("AllCreatures", "every creature (both sides)"),
@@ -198,7 +194,7 @@ internal static class CheatSpecs {
 
     private static readonly (string, string)[] s_charmKinds = [("All", "of any"), ("Good", "good"), ("Bad", "bad")];
     private static readonly (string, string)[] s_pipKinds = [("Normal", "normal"), ("Power", "power"), ("Shadow", "shadow"),
-        // A school's own pips (Niduus, 2026-10-25: Crash the Bandit Coot spends his two matching pips).
+        // A school's own pips.
         ("Fire", "Fire school"), ("Ice", "Ice school"), ("Storm", "Storm school"), ("Myth", "Myth school"), ("Life", "Life school"),
         ("Death", "Death school"), ("Balance", "Balance school")];
     private static readonly (string, string)[] s_pipsOf = [("", "it"), ("Enemy", "a player")];
@@ -245,24 +241,22 @@ internal static class CheatSpecs {
     private static readonly (string, string)[] s_sides = [("Us", "we go first"), ("Them", "they go first"), ("Swap", "swap who goes first")];
     private static readonly (string, string)[] s_hasWho = [("Caster", "the attacker"), ("Receiver", "whoever that spell was aimed at"), ("Self", "it"),
         ("AnyEnemy", "someone on the other side"), ("AnyAlly", "someone on its side"),
-        // Niduus, 2026-10-25: someone without it, and a whole side counted together.
+        // Someone without it, and a whole side counted together.
         ("EnemyWithout", "someone on the other side without"), ("AllyWithout", "someone on its side without"), ("AnyoneWithout", "anyone without"),
         ("EnemySide", "the other side together"), ("AllySide", "its side together")];
     private static readonly (string, string)[] s_hasKinds = [
         ("", "charm, ward or aura"), ("Shield", "shield"), ("Trap", "trap (jinx)"), ("Blade", "blade"), ("Weakness", "weakness (curse)"), ("Charm", "charm (any)"),
         ("Ward", "ward (any)"), ("Aura", "aura"), ("DoT", "damage over time"), ("HoT", "heal over time"),
         ("Dispel", "dispel"), ("Infection", "healing trap (infection)"), ("HealBoost", "healing blade"),
-        // Niduus, 2026-11-03 ("remove all mantles"): an accuracy charm (Black Mantle) or a healing one, good or bad.
+        // ("remove all mantles"): an accuracy charm (Black Mantle) or a healing one, good or bad.
         ("Mantle", "mantle (accuracy or healing charm)"),
     ];
-    // Niduus, 2026-10-26: a school, or its rival (opposite).
+    // A school, or its rival (opposite).
     private static readonly (string, string)[] s_schoolMatch = [("", "the school"), ("Rival", "the rival of"), ("RivalOfIt", "the rival of its own school (box not used):")];
     private static readonly (string, string)[] s_markWho = [("Caster", "the attacker"), ("Receiver", "whoever that spell was aimed at"), ("Self", "it"), ("AnyEnemy", "someone on the other side"),
         ("AllEnemies", "every enemy")];
     private static readonly (string, string)[] s_castBy = [("Creature", "this creature:"), ("Ally", "a random ally"), ("WeakestAlly", "its weakest ally"), ("StrongestAlly", "its strongest ally"), ("Summoner", "whoever summoned it")];
-    // Chromatic (Niduus, 2026-10-27: "Chromatic SELF (Meaning gain a blade of that targets school) Chromatic ENEMY (Give a
-    // weakness on that enemy specifically for their school) ... COVER ALL CORNERS"): a school the server picks when the
-    // block runs, from the fighters (CombatResolver.Chromatic.cs).
+    // Chromatic: a school the server picks when the block runs, from the fighters (CombatResolver.Chromatic.cs).
     internal static readonly (string Value, string Label)[] CHROMATIC = [
         ("Chromatic", "Chromatic: each target's own school"),
         ("ChromaticRival", "Chromatic: the rival of each target's school"),
@@ -275,17 +269,16 @@ internal static class CheatSpecs {
         ("ChromaticOwnRival", "Chromatic: the rival of its own school"),
     ];
     private static readonly (string, string)[] s_anySchool = [("", "universal (every school)"), .. SCHOOLS[1..], .. CHROMATIC];
-    // Niduus, 2026-10-27 ("add a lock zones block so I can like lock the moon slot or gem in battle"): the circles of a
-    // battle by the symbol the game draws on them.
+    // ("add a lock zones block so I can like lock the moon slot or gem in battle"): the circles of a battle by the
+    // symbol the game draws on them.
     private static readonly (string, string)[] s_circles = [
         ("Sun", "Sun (wizards' circle 1)"), ("Eye", "Eye (wizards' circle 2)"), ("Star", "Star (wizards' circle 3)"), ("Moon", "Moon (wizards' circle 4)"),
         ("Dagger", "Dagger (creatures' circle 1)"), ("Key", "Key (creatures' circle 2)"), ("Gem", "Gem (creatures' circle 3)"), ("Spiral", "Spiral (creatures' circle 4)"),
         ("OwnSide", "every circle on its own side"), ("OtherSide", "every circle on the other side"), ("All", "every circle")];
     private static string CircleName(string kind) => s_circles.FirstOrDefault(c => c.Item1.Equals(kind, StringComparison.OrdinalIgnoreCase)).Item2 ?? kind;
     private static readonly (string, string)[] s_changeSchools = [.. SCHOOLS[1..], .. CHROMATIC];
-    // Niduus, 2026-10-25 ("Expand on existing cheats"): the blocks of CombatResolver.MoreCheats.cs.
-    // The Do blocks that put effects on, and so take a tag (declared before All, which reads it; Niduus, 2026-10-27: "my cheat for casting 7% x3 Chromatic
-    // blades on my self, I want to add a tag on it like BABA"); "remove effects" takes only effects with the tag.
+    // ("Expand on existing cheats"): the blocks of CombatResolver.MoreCheats.cs. The Do blocks that put effects on, and so take a tag (declared before
+    // All, which reads it); "remove effects" takes only effects with the tag.
     private static readonly HashSet<string> s_tagged = ["D.Cast", "D.FreeCast", "D.CastBy", "D.AddEffects", "D.AddCharm", "D.Aura", "D.Boost", "D.Immune"];
 
     private static readonly (string, string)[] s_removedFrom = [("", "it"), ("AnyAlly", "someone on its side"), ("AnyEnemy", "someone on the other side"), ("Anyone", "anyone")];
@@ -296,11 +289,11 @@ internal static class CheatSpecs {
         ("RemoveAura", "removes an aura"), ("Steal", "steals an effect"), ("Push", "pushes an effect"), ("Swap", "swaps effects"),
         ("Detonate", "detonates over-times"), ("Dispel", "dispels"), ("Stun", "stuns"), ("Polymorph", "polymorphs"),
         ("Pips", "gives or takes pips"), ("Damage", "does damage"), ("Heal", "heals"),
-        // Crowd control (Niduus, 2026-11-03: "Stun, Beguile, Spy, Confused").
+        // Crowd control.
         ("Beguile", "beguiles"), ("Confuse", "confuses"), ("Spy", "spies (Arcane Deduction)"),
     ];
     private static readonly (string, string)[] s_global = [("Up", "a"), ("None", "no")];
-    // A Dispel block's school (Niduus, 2026-11-03: "a dispel of their school and weaved school").
+    // A Dispel block's school.
     private static readonly (string, string)[] s_dispelSchools = [("Their", "their own school"), ("Their, TheirWeave", "their own school and their weaved school"),
         ("TheirWeave", "their weaved school"), .. SCHOOLS[1..8]];
     private static readonly (string, string)[] s_pipsWho = [("", "it"), ("Caster", "the attacker"), ("Receiver", "whoever that spell was aimed at"),
@@ -309,8 +302,8 @@ internal static class CheatSpecs {
         ("Myth", "Myth"), ("Life", "Life"), ("Death", "Death"), ("Balance", "Balance")];
     private static readonly (string, string)[] s_circlesWho = [("", "the attacker"), ("Receiver", "whoever that spell was aimed at"), ("Self", "it")];
 
-    // Niduus, 2026-10-26 ("You can legit do anything"): the conditions (each one entry of the cheat's Conditions, with NOT
-    // and OR groups) and the creative Do blocks (the server's CombatResolver.CreativeCheats.cs).
+    // ("You can legit do anything"): the conditions (each one entry of the cheat's Conditions, with NOT and OR groups) and
+    // the creative Do blocks (the server's CombatResolver.CreativeCheats.cs).
     internal static readonly (string Value, string Label)[] COND_WHO = [
         ("", "it"), ("AllPlayers", "ALL PLAYERS"), ("AllPlayersButSelf", "ALL PLAYERS (Excluding self)"), ("AnyPlayer", "any player"),
         ("Caster", "the attacker"), ("Receiver", "whoever that spell was aimed at"), ("Matched", "the one the If found"),
@@ -337,8 +330,8 @@ internal static class CheatSpecs {
         ("Fire", "Fire pips"), ("Ice", "Ice pips"), ("Storm", "Storm pips"), ("Myth", "Myth pips"), ("Life", "Life pips"), ("Death", "Death pips"), ("Balance", "Balance pips")];
     private static readonly (string, string)[] s_scopes = [("", "its own"), ("Battle", "the battle's"),
         ("Saved", "its own, kept across battles"), ("SavedAll", "everyone's, kept across battles")];
-    // Niduus, 2026-10-28 ("what if I wanted it to be just universal stuff? like traps, Hex, Curse and Feint"): which
-    // effects by their school.
+    // ("what if I wanted it to be just universal stuff? like traps, Hex, Curse and Feint"): which effects by their
+    // school.
     private static readonly (string, string)[] s_effectSchools = [("", "of any school"), ("Universal", "universal (all-school) only"), .. SCHOOLS[1..]];
     private static readonly (string, string)[] s_rememberFrom = [
         ("Spell", "the size of the spell that set it off"), ("Newest", "the size of the newest"), ("Biggest", "the size of the biggest"),
@@ -519,7 +512,7 @@ internal static class CheatSpecs {
             "When {RemovedFrom} loses a {RemovedKind} from {RemovedSpell} to a spell",
             [F("RemovedFrom", CheatFieldType.Choice, "", s_removedFrom), F("RemovedKind", CheatFieldType.Choice, "", s_hasKinds), F("RemovedSpell", CheatFieldType.Words, "")],
             b => $"When {LabelOf(s_removedFrom, b.Text("RemovedFrom"))} loses {(b.Text("RemovedSpell").Length > 0 ? b.Text("RemovedSpell") + " " : "a ")}{LabelOf(s_hasKinds, b.Text("RemovedKind"))}"),
-        // Niduus, 2026-10-28 (the cheat ideas list): Whens after a move (CombatResolver.ExtraCheats.cs).
+        // (the cheat ideas list): Whens after a move (CombatResolver.ExtraCheats.cs).
         new("W.EffectAdded", BlockKind.When, "shield", "an effect is put on", "A charm, ward, aura or over-time is put on it (or on someone on a side), after the spell lands. \"The attacker\" is whoever cast it, \"the one hit\" whoever got it, and \"the size of the spell that set it off\" (remember) reads that spell. Example: when a trap is put on me, turn traps on me into blades.",
             "When {RemovedFrom} gets a {RemovedKind} from {RemovedSpell}",
             [F("RemovedFrom", CheatFieldType.Choice, "", s_removedFrom), F("RemovedKind", CheatFieldType.Choice, "", s_hasKinds), F("RemovedSpell", CheatFieldType.Words, "")],
@@ -545,7 +538,7 @@ internal static class CheatSpecs {
         new("W.Summoned", BlockKind.When, "users", "someone comes in", "A minion or creature comes into the battle on a side during a move (a summon spell, or a cheat's minion). \"The one hit\" is the newcomer. Example: when the other side summons a minion, stun it.",
             "When someone comes in on {RemovedFrom}", [F("RemovedFrom", CheatFieldType.Choice, "AnyEnemy", s_removedFrom)],
             b => $"When someone comes in on {LabelOf(s_removedFrom, b.Text("RemovedFrom"))}"),
-        // Niduus, 2026-10-29 ("expand more on blocks again"): the battle's end, and cheats outside battle (OutsideCheats.cs).
+        // ("expand more on blocks again"): the battle's end, and cheats outside battle (OutsideCheats.cs).
         new("W.BattleEnd", BlockKind.When, "flag", "the battle ends", "The battle is over, won or lost by its side, before anyone leaves. The Dos that make sense then go off: a reward, a chat line, an announcement, a sound, a saved variable (\"kept across battles\"). Anything that needs another round does nothing. Example: when the battle is won, add 1 to the saved variable wins, and say \"That is {wins} wins!\"",
             "When the battle ends, {Result}", [F("Result", CheatFieldType.Choice, "Won", s_battleResults)],
             b => $"When the battle ends, {LabelOf(s_battleResults, b.Text("Result"))}"),
@@ -554,15 +547,13 @@ internal static class CheatSpecs {
         new("W.ZoneEnter", BlockKind.When, "map", "a wizard enters a zone", "Outside battle: a wizard comes into a zone whose name has one of these words (commas between; empty: any zone), a few seconds after it loads. The words are the zone's file name, such as WC_Hub, Krokotopia or DarkmoorCastle. Works with the same blocks as \"a wizard logs in\". Example: when entering a zone with Darkmoor, play a sound and announce \"Malistaire is waiting\".",
             "When a wizard enters a zone with {Zone} in its name", [F("Zone", CheatFieldType.Words, "")],
             b => $"When a wizard enters {(b.Text("Zone").Length > 0 ? $"a zone with \"{b.Text("Zone")}\"" : "any zone")}"),
-        // Niduus, 2026-10-27: "I want it so IF tags = 0, THEN CAST tags. Not check WHEN tags".
         new("W.Always", BlockKind.When, "bolt", "always (when its Ifs are true)", "No event: it goes off whenever its If blocks are all true, looked at after every move and at the start and end of each round (once each look). Give it If blocks, or it goes off every time. \"The attacker\" and \"the one hit\" are itself. Example, blades that stay up: Always, only if it has none blade tagged BABA (has none), then put a 7% Chromatic blade on itself tagged BABA, three times.",
             "Always, whenever its Ifs are true", [], _ => "Always (whenever its Ifs are true)"),
-        // Niduus, 2026-10-27: "If I have 0 BABA tag blades, it will immediately cast the cheat again".
         new("W.TagGone", BlockKind.When, "layers", "runs out of tagged effects", "The moment it (or someone on a side) has no effect left with this tag, after having had one: used up by a hit, taken off, or run out. Tag the effects with the Tag box of the block that puts them on (cast, add an effect of your own size...). It goes off once each time they run out, right after the move that used the last one. \"Also at a round's start\" makes it go off at the start of any round when there are none, so it needs no other When for the first time. \"The attacker\" and \"the one hit\" are the one who ran out. Example: When it runs out of effects tagged BABA (also at a round's start), put a 7% Chromatic blade on itself, tagged BABA, three times.",
             "When {TagWho} has no effects tagged {Tag} left {TagStart}",
             [F("TagWho", CheatFieldType.Choice, "", s_removedFrom), F("Tag", CheatFieldType.Words, "BABA"), new("TagStart", CheatFieldType.Toggle, false, Label: "also at a round's start")],
             b => $"When {LabelOf(s_removedFrom, b.Text("TagWho"))} runs out of effects tagged \"{b.Text("Tag")}\"{(b.Flag("TagStart") ? " (also at a round's start)" : "")}"),
-        // Niduus, 2026-11-11: players "activate their cheats" from their Ahziael and its overlay.
+        // Players "activate their cheats" from their Ahziael and its overlay.
         new("W.Pressed", BlockKind.When, "bolt", "it is pressed (a button)", "Goes off when a wizard uses it like a button: a cheat button on their overlay, or by typing .cheat use and its name. In a battle it goes off at the start of the round, or right after the next move. In a player cheat only the wizard who has it can press it; give the cheat a Name so it shows nicely. On a creature, give the cheat a Name: it goes off when a wizard in its battle presses a cheat of that name, and \"the attacker\" is that wizard. Add If blocks to limit it, and a Cooldown or Max times so it can't be pressed over and over.",
             "When pressed (a button in Ahziael, or .cheat use)", [], _ => "When it is pressed (a button in Ahziael, or .cheat use)"),
 
@@ -588,7 +579,7 @@ internal static class CheatSpecs {
         new("W.Other", BlockKind.When, "bolt", "something else", "A When this app does not know, kept as the file has it.",
             "When {When}", [F("When", CheatFieldType.Words)], b => $"When {b.Text("When")}"),
 
-        // Passive... (Niduus, 2026-10-24: always true of whoever the cheat is of, with no When)
+        // Passive...
         new("P.Circle", BlockKind.Passive, "target", "its circle", "It always takes this circle of its side when it comes into a battle (at the start, walking in, or summoned). If someone already stands there, it takes the free circle nearest to it. Circle 1 is the first of its side, as the game numbers them.",
             "Always stand on circle {Circle}", [new("Circle", CheatFieldType.Number, 4, Max: 4, Min: 1)],
             b => $"Always on circle {Math.Clamp(b.Number("Circle"), 1, 4)}"),
@@ -656,7 +647,7 @@ internal static class CheatSpecs {
         new("I.Creature", BlockKind.If, "users", "this creature", "Only when the one the When is about is this creature: the one that fell, whose health dropped or that joined, else the one whose spell or pass set it off. With \"anyone but it\", only when it is someone else. For a When about a spell, \"whoever the spell was aimed at\" looks at the one it went on (a jinx on a Sea Lion) instead of its caster.",
             "Only if {CreatureWho} is {Creature} {NotCreature}", [F("CreatureWho", CheatFieldType.Choice, "", s_creatureWho), F("Creature", CheatFieldType.Creature), new("NotCreature", CheatFieldType.Toggle, false, Label: "anyone but it")],
             b => $"only if {(b.Text("CreatureWho").Length > 0 ? LabelOf(s_creatureWho, b.Text("CreatureWho")) : "it")} is {(b.Flag("NotCreature") ? "not " : "")}{Creature(b)}"),
-        // If... (Niduus, 2026-10-24: the gauntlets' cheats)
+        // If...
         new("I.Has", BlockKind.If, "shield", "has a charm or ward", "Only if that one has a charm, ward, aura or over-time of this kind on them, or one from this spell (any version), at least this many (0 or 1: one; Coatl answers a fourth blade). Tagged (optional): only effects with this tag, as a Do block's Tag box put on (BABA). With \"has none\", only if they have fewer: Kurokage answers a wizard who attacks with no shield up. \"Someone on the other side\" or \"someone on its side\" looks at everyone there (\"has none\": no one there), and \"the one the If found\" is the target of its Do blocks.",
             "Only if {HasWho} has {HasCount} {HasKind} from {HasSpell} tagged {HasTag} {HasNot}",
             [F("HasWho", CheatFieldType.Choice, "Caster", s_hasWho), F("HasCount", CheatFieldType.Number, 0, max: 99), F("HasKind", CheatFieldType.Choice, "Shield", s_hasKinds), F("HasSpell", CheatFieldType.Words, ""),
@@ -699,7 +690,7 @@ internal static class CheatSpecs {
             "Only if {CirclesWho} stands in circle {Circles}", [F("CirclesWho", CheatFieldType.Choice, "", s_circlesWho), F("Circles", CheatFieldType.Words, "2, 3, 4")],
             b => $"only if {LabelOf(s_circlesWho, b.Text("CirclesWho"))} is in circle {(b.Text("Circles").Length > 0 ? b.Text("Circles") : "(none picked)")}"),
 
-        // If... conditions (Niduus, 2026-10-26: "expand more on conditions"), with NOT and OR groups.
+        // If... conditions, with NOT and OR groups.
         Cond("C.Health", "heart", "anyone's health", "Someone's health, in hit points or as a share of their most. \"Someone on the other side\" holds if any one of them does, \"everyone on…\" only if all do, and \"…added up\" looks at the side together (its average share). Example: the other side, added up, at most 30 % — the players are nearly done.",
             "If {Who} has a health of {Op} {Value} {Percent}", [WhoField(), OpField(), F("Value", CheatFieldType.Number, 50), new("Percent", CheatFieldType.Toggle, true, Label: "% of the most")],
             b => $"if {Who(b)} has {Op(b)} {N(b.Number("Value"))}{(b.Flag("Percent") ? "%" : "")} health"),
@@ -742,7 +733,7 @@ internal static class CheatSpecs {
         Cond("C.Pips", "pips", "pips of a kind", "Someone's pips of one kind: power, normal, shadow, or a school's. \"Both sides, added up\" with shadow pips counts the shadow pips in play.",
             "If {Who} has {Op} {Value} {Kind}", [WhoField(), OpField(), F("Value", CheatFieldType.Number, 3, max: 99), F("Kind", CheatFieldType.Choice, "", s_condPips)],
             b => $"if {Who(b)} has {Op(b)} {b.Number("Value")} {LabelOf(s_condPips, b.Text("Kind"))}"),
-        // Niduus, 2026-10-28 (the cheat ideas list; server: CombatResolver.ExtraCheats.cs).
+        // (the cheat ideas list; server: CombatResolver.ExtraCheats.cs).
         Cond("C.Cards", "cards", "cards in hand or deck", "How many cards someone has in their hand, left in their deck, or treasure cards left (or in the hand). Example: if the player has 2 or fewer cards left in the deck, give them 3 pips.",
             "If {Who} has {Op} {Value} {Kind}", [WhoField(), OpField(), F("Value", CheatFieldType.Number, 3, max: 999), F("Kind", CheatFieldType.Choice, "Hand", s_cardKinds)],
             b => $"if {Who(b)} has {Op(b)} {b.Number("Value")} {LabelOf(s_cardKinds, b.Text("Kind"))}"),
@@ -785,8 +776,7 @@ internal static class CheatSpecs {
             "If {Who} is a boss", [WhoField()], b => $"if {Who(b)} is a boss"),
         Cond("C.Player", "user", "is a wizard", "Someone is a wizard (not a creature).",
             "If {Who} is a wizard", [WhoField()], b => $"if {Who(b)} is a wizard"),
-        // Who has it (Niduus, 2026-10-28: "expand on cheats so I can put them on other people ... If wizard is ... If
-        // wizards name is ... Get creative"): about "it" in a player cheat they pick the wizards who get the cheat.
+        // Who has it: about "it" in a player cheat they pick the wizards who get the cheat.
         Cond("C.Wizard", "user", "wizard is", "That one is this wizard: pick the account, then the wizard on it (the list shows each wizard's school and level)." + WHO_HAS_IT,
             "If {Who} is the wizard {Wizard}", [WhoField(), F("Wizard", CheatFieldType.Wizard)],
             b => $"if {Who(b)} is {WizardWords(b)}"),
@@ -895,7 +885,7 @@ internal static class CheatSpecs {
             b => $"health{Target(b).Replace(" on ", " of ")} becomes {b.Number("Amount")}%"),
         new("D.SwapHealth", BlockKind.Do, "swap", "swap health", "It and the target swap their share of health: at 10% it takes a player's 90% and gives them its 10%.",
             "Swap health with {Target}", [F("Target", CheatFieldType.Target, "Caster")], b => $"swap health{Target(b).Replace(" on ", " with ")}"),
-        // Niduus, 2026-11-04: "Summon Minion": a real minion, henchman or mob, by name or id, on a side of the field.
+        // A real minion, henchman or mob, by name or id, on a side of the field.
         new("D.Minion", BlockKind.Do, "users", "summon a minion", "Summons a real creature into the battle: a minion, a henchman, any mob, or one of your customs. Search it by name or type its id. It comes in on a free circle of the side you pick, \"our side\" (it fights for whoever has the cheat) or \"the other side\" (it fights against them), and acts from the next round. Up to 4 at once; when that side has no free circle left, the rest don't come. Works the same in a wizard's cheat and a creature's. Example: at round 3, summon 2 Dark Fairies on the other side.",
             "Summon {Count} {Creature} on {Side}", [F("Count", CheatFieldType.Number, 1, max: 4), F("Creature", CheatFieldType.Creature), F("Side", CheatFieldType.Choice, "Us", s_minionSides)],
             b => $"summon {(b.Number("Count") > 1 ? $"{b.Number("Count")} x " : "")}{Creature(b)}{(b.Text("Side").Equals("Them", StringComparison.OrdinalIgnoreCase) ? " on the other side" : "")}"),
@@ -912,7 +902,6 @@ internal static class CheatSpecs {
             "Say {Line}", [F("Line", CheatFieldType.Line)], b => $"say \"{b.Text("Line")}\""),
         new("D.Chat", BlockKind.Do, "chat", "chat message", "Any words you like, sent to every player's chat window (in a player cheat, to your own). {boss}, {player}, {round} and a variable's name such as {rage} are filled in.",
             "Tell every player in chat: {Text}", [F("Text", CheatFieldType.Words, "")], b => $"tell everyone \"{b.Text("Text")}\""),
-        // Niduus, 2026-10-26: "custom boss words that appear over me and in combat".
         new("D.Bubble", BlockKind.Do, "quote", "speech bubble", "Any words you like, in a chat bubble over whoever you pick (itself, the attacker, a player...) while the round plays, and in every player's chat window with their name. Works for bosses and for you in a player cheat. {boss}, {player}, {round} and a variable's name such as {rage} are filled in. Unlike \"say a line\" (only the game's own lines, in the boss's speech box), these can be any words.",
             "Say {Text} in a bubble over {Target}", [F("Text", CheatFieldType.Words, ""), F("Target", CheatFieldType.Target, "Self")],
             b => $"say \"{b.Text("Text")}\" in a bubble{Target(b, " over itself").Replace(" on ", " over ")}"),
@@ -929,7 +918,7 @@ internal static class CheatSpecs {
             "Defeat itself", [], _ => "defeat itself"),
         new("D.RandomOne", BlockKind.Do, "dice", "one spell at random", "Of all its Cast blocks, only one is cast each time, picked at random.",
             "Cast only one of these spells, picked at random", [], _ => "(only one spell, at random)"),
-        // Do... (Niduus, 2026-10-24: the gauntlets' cheats)
+        // Do...
         new("D.CastBy", BlockKind.Do, "sparkle", "an ally casts", "Someone else on its side casts a free spell, as \"cast a spell\" does: one of this creature's kind (Yoshinobu's chain: Hisamoto casts Unicorn), or an ally. Nothing happens when no such one stands.",
             "Have {By} {Creature} cast {Spell} on {Target} {Silent}",
             [F("By", CheatFieldType.Choice, "Creature", s_castBy), F("Creature", CheatFieldType.Creature), F("Spell", CheatFieldType.Spell), F("Target", CheatFieldType.Target), new("Silent", CheatFieldType.Toggle, false, Label: "silent")],
@@ -973,7 +962,7 @@ internal static class CheatSpecs {
         new("D.PickOne", BlockKind.Do, "dice", "pick one at random", "Of the blocks under this one (how many: 0 is all of them), only one goes off, picked at random. Chances such as 2, 1, 1 make the first twice as likely as each other one.",
             "Do only one of the next {Count} choices, {Group} blocks each, with chances {Weights}", [F("Count", CheatFieldType.Number, 0, max: 20), new("Group", CheatFieldType.Number, 1, Max: 10, Min: 1), F("Weights", CheatFieldType.Words, "")],
             b => $"(one of the next {(b.Number("Count") > 0 ? N(b.Number("Count")) : "blocks")}, at random)"),
-        // Do... (Niduus, 2026-10-26: "You can legit do anything")
+        // Do...
         new("D.SetVar", BlockKind.Do, "list", "set a variable", "Keeps a number by a name, such as rage, for the If \"a variable\" and for messages: {rage} in a message's words shows it. Its own: each fighter has its own; the battle's: one for everyone.",
             "Set {Scope} variable {Var}: {Op} {Amount} (or variable {AmountVar})", [F("Scope", CheatFieldType.Choice, "", s_scopes), F("Var", CheatFieldType.Words, "rage"), F("Op", CheatFieldType.Choice, "Add", s_varOps), new("Amount", CheatFieldType.Number, 1, Max: 1_000_000, Min: -1_000_000), F("AmountVar", CheatFieldType.Words, "")],
             b => b.Text("AmountVar").Trim().Length > 0 ? $"{b.Text("Var")}: {LabelOf(s_varOps, b.Text("Op").Length > 0 ? b.Text("Op") : "Set")} {b.Text("AmountVar").Trim()}"
@@ -984,8 +973,7 @@ internal static class CheatSpecs {
         new("D.CopyEffects", BlockKind.Do, "copy", "copy effects", "Copies effects of a kind from the target onto itself (you, in a player cheat), the same size and school; the target keeps them. 0 means all of them. \"Give them to\" puts the copies on someone else instead: the same one (doubling them), another ally of that one, all of its allies, any target in the list; each gets one of each.",
             "Copy {Count} {EffectSchool} {Kind} from {Target} and give them to {Onto} {Silent}", [F("Count", CheatFieldType.Number, 0, max: 99), F("EffectSchool", CheatFieldType.Choice, "", s_effectSchools), F("Kind", CheatFieldType.Choice, "Blade", s_hasKinds), F("Target", CheatFieldType.Target, "Caster"), new("Onto", CheatFieldType.Choice, "", ONTO), new("Silent", CheatFieldType.Toggle, false, Label: "silent")],
             b => $"copy {(b.Number("Count") > 0 ? N(b.Number("Count")) : "all")}{Universal(b)} {LabelOf(s_hasKinds, b.Text("Kind"))}{Target(b).Replace(" on ", " from ")}{Onto(b, "")}"),
-        // Niduus, 2026-11-04: "are swaps, exchange, mirror/echo, and clears in the cheat blocks?": swap (exchange) effects,
-        // mirror effects and swap pips, for players and creatures alike.
+        // Swap (exchange) effects, mirror effects and swap pips, for players and creatures alike.
         new("D.SwapEffects", BlockKind.Do, "swap", "swap effects (exchange)", "Its own effects of a kind and the target's trade places, the same size and school: it gets their blades, they get its blades. 0 means all of them. Protected ones stay unless ticked.",
             "Swap {Count} {EffectSchool} {Kind} with {Target} {Bypass} {Silent}", [F("Count", CheatFieldType.Number, 0, max: 99), F("EffectSchool", CheatFieldType.Choice, "", s_effectSchools), F("Kind", CheatFieldType.Choice, "Blade", s_hasKinds), F("Target", CheatFieldType.Target, "Caster"),
              new("Bypass", CheatFieldType.Toggle, false, Label: "even protected ones"), new("Silent", CheatFieldType.Toggle, false, Label: "silent")],
@@ -1049,7 +1037,7 @@ internal static class CheatSpecs {
             "Only if {Scope} variable {Var} is {Op} {Amount}, do the next {Count} blocks",
             [F("Scope", CheatFieldType.Choice, "", s_scopes), F("Var", CheatFieldType.Words, "rage"), F("Op", CheatFieldType.Choice, ">=", s_ops), new("Amount", CheatFieldType.Number, 5, Max: 1_000_000, Min: -1_000_000), F("Count", CheatFieldType.Number, 1, max: 20)],
             b => $"(the next {Math.Max(1, b.Number("Count"))} only if {b.Text("Var")} is {Op(b)} {N(b.Number("Amount"))})"),
-        // Niduus, 2026-11-19 (more Flow blocks): what happens when an "only if" did not let its blocks go, and an end.
+        // (more Flow blocks): what happens when an "only if" did not let its blocks go, and an end.
         new("D.Otherwise", BlockKind.Do, "list", "otherwise", "Put it right after the blocks of an \"only if\" (only if a variable, only if something came off, only if something was converted): the blocks under it (how many) go off only when that \"only if\" did NOT let its blocks go. Example: only if rage is at least 5, enrage; otherwise say a taunt.",
             "Otherwise, do the next {Count} blocks", [F("Count", CheatFieldType.Number, 1, max: 20)],
             b => $"(otherwise the next {Math.Max(1, b.Number("Count"))})"),
@@ -1106,7 +1094,7 @@ internal static class CheatSpecs {
         new("D.ChangeSchool", BlockKind.Do, "school", "change school", "Someone counts as another school for this many rounds (0: the rest of the battle; from this one when the round is under way): for school Ifs, spell needs, school pips, mastery and archmastery. Ticked: its boosts and resists of its own school and the new one trade places. The game shows nothing; only the battle counts it.",
             "Make {Target} count as {School} for {Rounds} rounds {Stats}", [F("Target", CheatFieldType.Target, "Self"), F("School", CheatFieldType.Choice, "Fire", s_changeSchools), F("Rounds", CheatFieldType.Number, 3, max: 99), new("Stats", CheatFieldType.Toggle, false, Label: "boosts and resists too")],
             b => $"counts as {SchoolName(b.Text("School"))}{Target(b)}{(b.Number("Rounds") > 0 ? $" for {b.Number("Rounds")} rounds" : "")}{(b.Flag("Stats") ? " (stats too)" : "")}"),
-        // Niduus, 2026-11-03 (his Malistaire's list; the server's CombatResolver.Reactions.cs).
+        // (his Malistaire's list; the server's CombatResolver.Reactions.cs).
         new("D.Dispel", BlockKind.Do, "stop", "give a dispel", "Casts the game's own dispel of a school on the target, so it shows: their next spell of that school fizzles. Pick a school, \"their own school\", or \"their own school and their weaved school\" (a wizard's second school from Magic Weaving; a creature has none). Example: when it is hit, give the attacker a dispel of their own and weaved school.",
             "Give {Target} a dispel of {School} {Silent}", [F("Target", CheatFieldType.Target, "Caster"), F("School", CheatFieldType.Choice, "Their", s_dispelSchools), new("Silent", CheatFieldType.Toggle, false, Label: "silent")],
             b => $"give a dispel of {LabelOf(s_dispelSchools, b.Text("School"))}{Target(b, " on the attacker")}"),

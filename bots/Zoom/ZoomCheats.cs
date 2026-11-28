@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,15 +32,13 @@ using CombatResolver = Imlight.CoreLib.Game.Combat.CombatResolver;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Zoom studies the bosses' cheats (Niduus, 2026-11-22: "analyze cheats and their behaviors in later arcs. Citing which ones
-/// worked and which did not, allowing for us to look in deeper, having Zoom purposefully trigger cheats and marking down all
-/// that data"). In a battle with a creature that has cheats (BossCheats, the file the server runs them from), before he clears
-/// the room he plays to set each one off on purpose, one a round: the card kind it answers (a blade, a heal, a shield, a
-/// trap, a hit on it), a pass, waiting for its timed rounds, and small hits that walk its health down past each health line.
-/// Each round he reads how often each cheat has gone off (the server's own count for the battle) and writes down what came
-/// of his last move: it went off, or it should have and did not. All of it goes to his own hive (ZoomHive). He stops
-/// studying and clears when every cheat he can set off was tried, after [Zoom] CheatStudyRounds rounds (15), or when he is
-/// under half health. [Zoom] CheatStudy = false turns it off (live).
+/// Zoom studies the bosses' cheats. In a battle with a creature that has cheats (BossCheats, the file the server runs them
+/// from), before he clears the room he plays to set each one off on purpose, one a round: the card kind it answers (a blade, a
+/// heal, a shield, a trap, a hit on it), a pass, waiting for its timed rounds, and small hits that walk its health down past
+/// each health line. Each round he reads how often each cheat has gone off (the server's own count for the battle) and writes
+/// down what came of his last move: it went off, or it should have and did not. All of it goes to his own hive (ZoomHive). He
+/// stops studying and clears when every cheat he can set off was tried, after [Zoom] CheatStudyRounds rounds (15), or when he
+/// is under half health. [Zoom] CheatStudy = false turns it off (live).
 /// </summary>
 internal static class ZoomCheats {
 

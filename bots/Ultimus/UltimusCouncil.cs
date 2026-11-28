@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,8 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The TCO7 council (Niduus, 2026-11-16): "TCO7 is to also get slight updates for the overall Ultimus model if the members of
-/// TCO7 all share the same issue. Analyzing them for efficiency in their tasks and noting them", and "it will document tasks
-/// that completely get them stuck or when 4/7 (majority) members share the same problems that the minority have surpassed".
+/// The TCO7 council, and "it will document tasks that completely get them stuck or when 4/7 (majority) members share the same
+/// problems that the minority have surpassed".
 ///
 /// Every 10 minutes it reads the seven members' issues, quest times and lessons and writes, in Ultimus's folder:
 /// tco7-council.txt (what got them completely stuck, and each problem a majority shares with what the ones who got past it
@@ -44,11 +43,11 @@ internal static class UltimusCouncil {
     internal const string DATA_FILE = "tco7-council.json";
     internal const string EFFICIENCY_FILE = "tco7-efficiency.txt";
 
-    /// <summary>A majority of the seven (Niduus: "4/7").</summary>
+    /// <summary>A majority of the seven.</summary>
     internal const int MAJORITY = 4;
 
-    // The teams that hold a council: the TCO7, and the Kitharas Family (Niduus, 2026-11-20: they work the same as the TCO7),
-    // each from its own members' records into its own files (kitharas-council.txt, kitharas-council.json, kitharas-efficiency.txt).
+    // The teams that hold a council: the TCO7, and the Kitharas Family, each from its own members' records into its own files
+    // (kitharas-council.txt, kitharas-council.json, kitharas-efficiency.txt).
     private static readonly string[] s_teams = [UltimusSeat.TCO7_TEAM, UltimusSeat.KITHARAS_TEAM];
 
     private static string FileOf(string team, string file)
@@ -57,7 +56,7 @@ internal static class UltimusCouncil {
     // What a team calls itself in its council's words.
     private static string TeamName(string team) => team == UltimusSeat.TCO7_TEAM ? "TCO7" : "Kitharas Family";
 
-    /// <summary>A majority of a team: 4 of the TCO7's 7 (Niduus: "4/7"), 11 of the Kitharas Family's 20.</summary>
+    /// <summary>A majority of a team: 4 of the TCO7's 7, 11 of the Kitharas Family's 20.</summary>
     private static int MajorityOf(string team) => team == UltimusSeat.TCO7_TEAM ? MAJORITY : UltimusSeat.TeamOf(team).Length / 2 + 1;
 
     private static readonly TimeSpan s_every = TimeSpan.FromMinutes(10);

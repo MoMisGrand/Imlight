@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's emotes (Niduus, 2026-11-14, approved; [Ultimus] Emotes): a wave for a player who greets him near him, a cheer
-/// after a tough fight won, and a sit when he has had nothing to do for a minute. Each from the emote wheel, as a player
-/// plays it (UltimusEmotes picks the animation), and never in a battle.
+/// Ultimus's emotes: a wave for a player who greets him near him, a cheer after a tough fight won, and a sit when he has
+/// had nothing to do for a minute. Each from the emote wheel, as a player plays it (UltimusEmotes picks the animation),
+/// and never in a battle.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

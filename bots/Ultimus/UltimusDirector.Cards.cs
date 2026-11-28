@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -37,15 +37,14 @@ using Imlight.CoreLib.WizardData.Models.World;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Treasure cards (Niduus, 2026-11-15: "Let him buy a few treasure cards and play them in tough fights. - Yes, let him").
-/// From a game's own treasure card vendor in the area he is in (the Bazaar trip is UltimusDirector.CardPlan.cs), he buys a few
-/// treasure cards of his school that he can cast (two hits and a heal, the best for his level), with gold past his
-/// reserve, and puts them in his deck as a player does in the deck window. In a tough fight he presses Draw for one (CombatDuelComponent.Ultimus.cs).
+/// Treasure cards. From a game's own treasure card vendor in the area he is in (the Bazaar trip is UltimusDirector.CardPlan.cs), he buys a few
+/// treasure cards of his school that he can cast (two hits and a heal, the best for his level), with gold past his reserve, and puts them in his deck
+/// as a player does in the deck window. In a tough fight he presses Draw for one (CombatDuelComponent.Ultimus.cs).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
     // How many treasure cards he keeps (stacked: up to COPIES of one card), as a player keeps a stack in the deck's treasure
-    // card slots (Niduus, 2026-11-17: "He is to adapt to his battles ahead. Able to purchase, stack and use Treasure Cards").
+    // card slots.
     private const int TREASURE_CARDS_KEPT = 8;
     private const int COPIES = 3;
     private DateTime _nextCardLook = DateTime.MinValue;
@@ -116,7 +115,7 @@ internal sealed partial class UltimusDirectorActor {
     /// </summary>
     private Dictionary<uint, int> DeckTreasureCards(Wizard wizard, int room) {
         var owned = OwnedCopies(wizard);
-        // Treasure cards he has held in many fights and never cast stay in his book (UltimusCardUse; Niduus, 2026-11-18).
+        // Treasure cards he has held in many fights and never cast stay in his book (UltimusCardUse).
         var folder = UltimusSeat.Current.Folder;
         var level = BotGear.LevelOf(wizard);
         var usable = CardsForDeck(wizard, owned.Keys.Where(id => !BrokenCards.Skip(id) && UltimusCardUse.Rarely(folder, id, level) is null)).ToList();
@@ -135,8 +134,8 @@ internal sealed partial class UltimusDirectorActor {
             }
         }
 
-        // Then the next best he owns: support up to its share of the slots first (Niduus, 2026-11-21: "support in TC's"),
-        // then whatever is best. His hits score highest, so the leftover slots always went to more hits.
+        // Then the next best he owns: support up to its share of the slots first, then whatever is best. His hits score
+        // highest, so the leftover slots always went to more hits.
         var school = BotGear.SchoolOf(wizard);
         var foes = FoeSchools();
         var supportRoom = UltimusDeckMix.SupportSlots(room, UltimusDeckMix.TcSupport);
@@ -222,7 +221,7 @@ internal sealed partial class UltimusDirectorActor {
             picks.Add((spell.m_templateID, hash, card.Shown, vendor.GetSpellPrice(hash), kind, score));
         }
 
-        // Support first (Niduus, 2026-11-21: "support in TC's"): a shield, a heal, a blade and a trap, then one hit.
+        // Support first: a shield, a heal, a blade and a trap, then one hit.
         var best = picks.Where(p => p.Kind == "shield").OrderByDescending(p => p.Score).Take(1)
             .Concat(picks.Where(p => p.Kind == "heal").OrderByDescending(p => p.Score).Take(1))
             .Concat(picks.Where(p => p.Kind == "blade").OrderByDescending(p => p.Score).Take(1))
@@ -289,8 +288,8 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// A few treasure cards from a game's own treasure card vendor in the area he is in, with gold past his reserve: the walk
-    /// to them, or the buy. Never a custom or event vendor, never the test shop. The Bazaar (allowed since Niduus, 2026-11-17:
-    /// "Also able to buy them from bazaar") is its own trip, for his card plan: UltimusDirector.CardPlan.cs.
+    /// to them, or the buy. Never a custom or event vendor, never the test shop. The Bazaar is its own trip, for his card
+    /// plan: UltimusDirector.CardPlan.cs.
     /// </summary>
     private UltimusPlanner.Target TreasureCardTarget(List<UltimusMember.Status> group) {
         if (DateTime.UtcNow < _nextCardLook) {

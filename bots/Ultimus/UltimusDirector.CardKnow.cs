@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,15 +32,14 @@ using Imcodec.ObjectProperty.TypeCache;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What Ultimus knows about treasure cards (Niduus, 2026-11-17: "advance Ultimus' thinking so he is better equipped with
-/// knowledge of Treasure cards and what to use, when and where to get them"). From the real game's data only:
+/// What Ultimus knows about treasure cards. From the real game's data only:
 /// <list type="bullet">
 /// <item>what each card is for and when it is worth playing (TcUse), so the best ones for the fights ahead go into his
 /// deck first and the ones that can't help stay out;</item>
-/// <item>where they are sold: the Bazaar, which stocks every card (UltimusDirector.CardPlan.cs, Niduus 2026-11-17: "Also
-/// able to buy them from bazaar"), and the game's own treasure card vendors of each world (VendorGuide, never a test shop
-/// or a custom vendor), so with a hard fight ahead and few cards left he goes to the nearest one in his world before it,
-/// marks his spot and recalls back (RestockTrip, when the Bazaar is off);</item>
+/// <item>where they are sold: the Bazaar, which stocks every card (UltimusDirector.CardPlan.cs), and the game's own
+/// treasure card vendors of each world (VendorGuide, never a test shop or a custom vendor), so with a hard fight ahead
+/// and few cards left he goes to the nearest one in his world before it, marks his spot and recalls back (RestockTrip,
+/// when the Bazaar is off);</item>
 /// <item>all of it written down for Niduus in treasure-cards.txt beside his other notes.</item>
 /// </list>
 /// </summary>
@@ -60,7 +59,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // An enchantment (Giant, Gargantuan, Sniper, Tough...): played on another card in battle (UltimusTactics.EnchantFor).
-        // Damage ones come first and the strongest wins (Niduus, 2026-11-17: "use/buy the strongest, being Vanilla Gargantuan").
+        // Damage ones come first and the strongest wins.
         if (BotEnchants.Of(template) is { } enchant) {
             return enchant.Kind == BotEnchants.OTHER ? null
                 : new TcUseOf(ENCHANT_KIND + enchant.Kind, enchant.Worth, $"an enchantment: {enchant.Plain}" + (enchant.Kind == BotEnchants.DAMAGE
@@ -71,8 +70,8 @@ internal sealed partial class UltimusDirectorActor {
             return null;
         }
 
-        // A global for his school (or every school): it boosts his hits and his team's for the whole fight (Niduus,
-        // 2026-11-21: "He should be able to cast Globals as well"); one that only boosts other schools is no use to him.
+        // A global for his school (or every school): it boosts his hits and his team's for the whole fight; one that
+        // only boosts other schools is no use to him.
         if (BotCore.GlobalOf(card) is { Percent: > 0 } bubble) {
             var mineToo = BotCore.Fits(bubble.School, school);
             return mineToo ? new TcUseOf("global", 50 + bubble.Percent, $"on the battlefield before my big hit (+{bubble.Percent}% to {(string.IsNullOrEmpty(bubble.School) ? "every school" : bubble.School)} for the whole fight, my team too)")

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,9 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Thinking smarter on the way (Niduus, 2026-11-14, approved round): wisps picked up after a fight, a top-up from a wisp
-/// right before a fight, steps of his other quests done while he is right by them (before he walks off or turns in), and
-/// creatures on the way fought instead of walked round when he is short of XP.
+/// Thinking smarter on the way: wisps picked up after a fight, a top-up from a wisp right before a fight, steps of his
+/// other quests done while he is right by them (before he walks off or turns in), and creatures on the way fought
+/// instead of walked round when he is short of XP.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -40,12 +40,11 @@ internal sealed partial class UltimusDirectorActor {
     private const float WISP_SWEEP_REACH = 900f;
     private const float WISP_AFTER_FIGHT_BERTH = 120f;
 
-    /// <summary>A battle he won ended here: the wisps it left are picked up (Niduus, 2026-11-14: "have him nab up the wisps").</summary>
+    /// <summary>A battle he won ended here: the wisps it left are picked up.</summary>
     private void NoteFightSpot(UltimusMember.Status leader) {
         _wispSweep = (leader.Zone ?? "", leader.X, leader.Y, DateTime.UtcNow.AddSeconds(75));
-        // The fight's wisps fall in the middle of its circle (Niduus, 2026-11-17: "measure the distance from him and the first
-        // enemy slot, after a battle, he charges to the half way point. When a battle ends, the center is given wisps"). His
-        // own slot is where he stands now, the first enemy's is where the creature he went for stood: halfway between.
+        // The fight's wisps fall in the middle of its circle. His own slot is where he stands now, the first enemy's is where
+        // the creature he went for stood: halfway between.
         _wispCenter = _target is { Kind: UltimusPlanner.FIGHT } fought && UltimusPlanner.Far(leader.X, leader.Y, fought.X, fought.Y) is > 60 and <= 900
             ? (leader.Zone ?? "", (leader.X + fought.X) / 2, (leader.Y + fought.Y) / 2, DateTime.UtcNow.AddSeconds(WISP_CENTER_SECONDS))
             : null;
@@ -88,8 +87,7 @@ internal sealed partial class UltimusDirectorActor {
         var health = stats.m_currentHitpoints < stats.m_baseHitpoints + stats.m_bonusHitpoints;
         var mana = stats.m_currentMana < stats.m_baseMana + stats.m_bonusMana;
         // The creatures just beaten still stand where the fight was for a moment, and more walk by: a fight's own wisps lie
-        // right among them, so only one standing right on a wisp keeps him off it (Niduus, 2026-11-14, v0.10.855: "He did
-        // not collect the after battle wisps"; the 500-unit berth for the area's wisps ruled every one of them out).
+        // right among them, so only one standing right on a wisp keeps him off it.
         if ((!health && !mana) || Wisp(leader, health, mana, WISP_AFTER_FIGHT_BERTH) is not { } wisp
             || UltimusPlanner.Far(sweep.X, sweep.Y, wisp.X, wisp.Y) > WISP_SWEEP_REACH) {
             return WispCenter(leader, health, mana);
@@ -101,7 +99,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     /// <summary>
-    /// A fight is next and he is not full: a wisp close by first (approved by Niduus, 2026-11-14: "heal right before fights").
+    /// A fight is next and he is not full: a wisp close by first.
     /// </summary>
     private UltimusPlanner.Target TopUpBeforeFight(UltimusMember.Status leader, UltimusPlanner.Target fight) {
         if (fight?.Kind != UltimusPlanner.FIGHT || leader.Wizard?.GameStats is not { } stats) {
@@ -111,8 +109,7 @@ internal sealed partial class UltimusDirectorActor {
         var health = stats.m_currentHitpoints < (stats.m_baseHitpoints + stats.m_bonusHitpoints) * 0.9;
         var mana = stats.m_currentMana < (stats.m_baseMana + stats.m_bonusMana) * 0.6;
         // The creatures just beaten still stand where the fight was for a moment, and more walk by: a fight's own wisps lie
-        // right among them, so only one standing right on a wisp keeps him off it (Niduus, 2026-11-14, v0.10.855: "He did
-        // not collect the after battle wisps"; the 500-unit berth for the area's wisps ruled every one of them out).
+        // right among them, so only one standing right on a wisp keeps him off it.
         if ((!health && !mana) || Wisp(leader, health, mana, WISP_AFTER_FIGHT_BERTH) is not { } wisp
             || UltimusPlanner.Far(leader.X, leader.Y, wisp.X, wisp.Y) > 900) {
             return null;
@@ -131,14 +128,12 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// Another quest he holds has a step right by him (a person to talk to, a creature, a thing to use) while his main step
-    /// is a walk away or out of the area (approved by Niduus, 2026-11-14: "grab nearby next-quest targets", "finish nearby
-    /// goals before turning in"): that one first, as a player does what is in front of them. Null when there is none.
+    /// is a walk away or out of the area: that one first, as a player does what is in front of them. Null when there is
+    /// none.
     /// </summary>
     /// <summary>
     /// In a dungeon, the dungeon's own quest first (the one the game grants on the way in): it is what opens the dungeon's
-    /// doors and teleporters on the way to the story's boss (Niduus, 2026-11-15: "I think our boy is stuck again"; in the
-    /// Temple of Storms he went straight for Krokopatra, and the teleporter there stays shut until "Test of Strength" and the
-    /// other tests are done). Null when there is none to do here.
+    /// doors and teleporters on the way to the story's boss. Null when there is none to do here.
     /// </summary>
     // The dungeon's own quest being done first, kept while in the dungeon (any of its rooms).
     private string _dungeonFirstQuest;
@@ -294,9 +289,8 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// Anywhere (not only in a dungeon): a way here that won't take him, or that leads where his step is, opens with a quest
-    /// he holds, so that quest's step comes first (Niduus, 2026-11-15: "make sure all situations like this are also
-    /// future-proof for later worlds/quests/scenarios"). The general lesson of the Temple of Storms' tests and the Tomb of
-    /// Storms' obelisks, read from the game's own door needs (BotGates), so it works in every world. Null when there is none.
+    /// he holds, so that quest's step comes first. The general lesson of the Temple of Storms' tests and the Tomb of Storms'
+    /// obelisks, read from the game's own door needs (BotGates), so it works in every world. Null when there is none.
     /// </summary>
     private UltimusPlanner.Target GateQuestFirst(List<UltimusMember.Status> group, UltimusPlanner.Target main) {
         var leader = group[0];
@@ -400,10 +394,10 @@ internal sealed partial class UltimusDirectorActor {
     // ---------------------------------------------------------------------
 
     /// <summary>
-    /// Whether he wants the fights on his way: never. Niduus, 2026-11-14: no farming creatures for XP, the main story comes
-    /// first; 2026-11-19: "avoid ones that he doesn't need for his quest. Making sure to only fight mobs named after the
-    /// targets of his quests". Creatures his step doesn't need are always walked round, whatever the playbook says; his XP
-    /// comes from quest fights and rewards (and a side quest of his level when he is short).
+    /// Whether he wants the fights on his way: never. No farming creatures for XP, the main story comes first; 2026-11-19:
+    /// "avoid ones that he doesn't need for his quest. Making sure to only fight mobs named after the targets of his
+    /// quests". Creatures his step doesn't need are always walked round, whatever the playbook says; his XP comes from
+    /// quest fights and rewards (and a side quest of his level when he is short).
     /// </summary>
     private static bool SeekFights(UltimusMember.Status member) => false;
 

@@ -26,7 +26,7 @@ internal class CommandCheatProtocol : CommandProtocol {
 
     internal override string Group { get; set; } = "cheat";
 
-    // Every player may switch their own cheats (Niduus, 2026-10-28; see PlayerCheatSwitches).
+    // Every player may switch their own cheats.
     [Command("list")]
     private void ListCommand() => InformSenderClient(PlayerCheatChat.List(Context.Character));
 

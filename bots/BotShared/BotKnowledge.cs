@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,8 +29,7 @@ using Imlight.CoreLib.Game.Combat;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' shared brain (Niduus, 2026-11-14, "All" to: "Ultimus, the Quest Team and Bot Players all write to one
-/// knowledge base, so a lesson learned by any bot helps all of them"). Two things are kept:
+/// The bots' shared brain. Two things are kept:
 /// <list type="bullet">
 /// <item>Each creature's habits, seen in every battle a server-run wizard (Ultimus, the Quest Team, a Bot Player) is in:
 /// what it casts on which round (hit, heal, shield, blade, trap), the schools it hits with and how much of a bot's health a
@@ -123,7 +122,7 @@ internal static class BotKnowledge {
 
     internal sealed class Lesson {
         public string Bot { get; set; } = "";
-        /// <summary>Who it was learned with: "solo", or "team of N" (Niduus, 2026-11-14: solo data first, team data later; the two must never mix).</summary>
+        /// <summary>Who it was learned with: "solo", or "team of N".</summary>
         public string Party { get; set; } = "";
         public string Topic { get; set; } = "";
         public string Text { get; set; } = "";
@@ -193,7 +192,7 @@ internal static class BotKnowledge {
         var gid = who.m_globalID.Full;
         var charId = circle._wizard?.CharId ?? 0;
         // Zoom (max level, one-shots) and True Form (any setup, any level) are no questing bot's measure: what a creature does
-        // to them stays out of the shared brain (Niduus: their data stays separate).
+        // to them stays out of the shared brain.
         if (KeptApart(Ultimus.UltimusSeat.OfGlobal(gid) ?? Ultimus.UltimusSeat.OfCharacter(charId))) {
             return false;
         }
@@ -318,7 +317,7 @@ internal static class BotKnowledge {
 
     /// <summary>
     /// Who a bot plays with right now: "solo" or "team of N". Every lesson and mistake it writes carries it, so solo data and
-    /// team data are never mixed (Niduus, 2026-11-14: Ultimus collects solo data, the Quest Team set-team data).
+    /// team data are never mixed.
     /// </summary>
     internal static void SetParty(string bot, string party) => s_parties[bot ?? ""] = party ?? "";
 

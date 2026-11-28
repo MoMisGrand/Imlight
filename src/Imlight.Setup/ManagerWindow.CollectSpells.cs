@@ -10,12 +10,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Progress > Collect Spells (Niduus, 2026-10-29: "is there a 'Collect Spells' under Progress for that wizard to get all
-/// their quest, main, side and progress spells?"). Writes which spells to collect to fast-forward/&lt;wizard id&gt;-spells.txt
-/// beside the server and sends '.quest collectspells'; the server teaches them (QuestService.CollectSpells) and writes
-/// what it taught to &lt;wizard id&gt;-spells-result.txt, shown here. With "Check my spellbook" it also lists the spells
-/// in the book that no part of the real game gives (tick and remove them) and the real game's spells still missing, with
-/// why (Niduus, 2026-10-30).
+/// Progress > Collect Spells. Writes which spells to collect to fast-forward/&lt;wizard id&gt;-spells.txt beside the server
+/// and sends '.quest collectspells'; the server teaches them (QuestService.CollectSpells) and writes what it taught to
+/// &lt;wizard id&gt;-spells-result.txt, shown here. With "Check my spellbook" it also lists the spells in the book that no
+/// part of the real game gives (tick and remove them) and the real game's spells still missing, with why.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

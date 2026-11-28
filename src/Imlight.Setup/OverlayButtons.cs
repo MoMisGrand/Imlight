@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// What happens when a button on the game overlay is clicked (Niduus, 2026-11-11: overlay buttons that run cheats and
-/// commands on the host's server). Server actions go through <see cref="OverlayCommands"/>, which for now can't reach the
-/// server (the password sign-in was taken out), so those buttons say so. A button can only do one of the
-/// fixed <see cref="OverlayAction"/> kinds, so a shared design can't make it do anything else.
+/// What happens when a button on the game overlay is clicked. Server actions go through <see cref="OverlayCommands"/>,
+/// which for now can't reach the server (the password sign-in was taken out), so those buttons say so. A button can only
+/// do one of the fixed <see cref="OverlayAction"/> kinds, so a shared design can't make it do anything else.
 /// </summary>
 internal static class OverlayButtons {
 
@@ -100,7 +99,7 @@ internal static class OverlayButtons {
 
                 return;
             case OverlayAction.TEAM_NEXT: {
-                // The Quest Team Spectator (Niduus, 2026-11-15): only the four team members, one after the other.
+                // The Quest Team Spectator: only the four team members, one after the other.
                 if (!OverlayUltimusData.IsWanted(OverlayUltimusData.TEAM_KEY)) {
                     Report("Add the Quest Team Spectator's map or quest box to the overlay to watch the Quest Team.", false, done);
 
@@ -112,7 +111,7 @@ internal static class OverlayButtons {
                 return;
             }
             case OverlayAction.TEAM_WATCH: {
-                // The Quest Team Spectator (Niduus, 2026-11-15: "spectate the desired"): straight to the member picked.
+                // The Quest Team Spectator: straight to the member picked.
                 if (!OverlayUltimusData.IsWanted(OverlayUltimusData.TEAM_KEY)) {
                     Report("Add the Quest Team Spectator's map or quest box to the overlay to watch the Quest Team.", false, done);
 
@@ -131,7 +130,7 @@ internal static class OverlayButtons {
             }
             case OverlayAction.ANYONE_NEXT:
             case OverlayAction.ANYONE_WATCH: {
-                // Spectate Anyone (Niduus, 2026-11-16): anyone in the game, one at a time; the host only, on the server's PC.
+                // Spectate Anyone: anyone in the game, one at a time; the host only, on the server's PC.
                 if (!OverlayUltimusData.IsWanted(OverlayUltimusData.ANYONE_KEY)) {
                     Report("Add the Spectate Anyone map or quest box to the overlay to watch someone.", false, done);
 
@@ -151,8 +150,8 @@ internal static class OverlayButtons {
                 return;
             }
             case OverlayAction.SPECTATE_GOTO: {
-                // Right next to the bot watched (Niduus, 2026-11-15), with the same command Ahziael's pages use. Spectate
-                // Anyone's (Command "anyone"): the bot's own command, or for a player the place they are in.
+                // Right next to the bot watched, with the same command Ahziael's pages use. Spectate Anyone's (Command
+                // "anyone"): the bot's own command, or for a player the place they are in.
                 var team = !string.Equals(button.Command.Trim(), "ultimus", StringComparison.OrdinalIgnoreCase);
                 var command = team ? $".questteam tp {OverlayUltimusData.Who(OverlayUltimusData.TEAM_KEY)}" : ".ultimus tp";
                 if (string.Equals(button.Command.Trim(), "anyone", StringComparison.OrdinalIgnoreCase)) {
@@ -186,7 +185,7 @@ internal static class OverlayButtons {
                 return;
             }
             case OverlayAction.PAUSE_AI: {
-                // Ultimus's AI paused for an hour, or back on (Niduus, 2026-11-15): the host's own server settings only.
+                // Ultimus's AI paused for an hour, or back on: the host's own server settings only.
                 var (ok, said) = UltimusAiSwitches.TogglePause(InstalledCommands.ConfigFile(OverlayHost.InstallFolder));
                 Report(said, ok, done);
 
@@ -227,7 +226,7 @@ internal static class OverlayButtons {
 
                 return;
             case OverlayAction.SPECTATE_TRACK: {
-                // A spectator's Track line: its dungeon quest or the quest it plays, on its box and map (Niduus, 2026-11-15).
+                // A spectator's Track line: its dungeon quest or the quest it plays, on its box and map.
                 var parts = button.Command.Split('|', 2);
                 OverlayUltimusData.Track(parts[0] switch { "team" => OverlayUltimusData.TEAM_KEY, "anyone" => OverlayUltimusData.ANYONE_KEY, _ => OverlayUltimusData.KEY },
                     parts.Length > 1 ? parts[1] : "");

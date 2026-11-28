@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Game Rules > What NPCs Give (Niduus, 2026-11-04: "a npc section too for quests and stuff to be able to be toggled of
-/// what they can and can't give"): pick any NPC of the game that gives something, and switch each quest it offers, each
-/// item and recipe it sells, each treasure card and each spell it teaches on or off, or a whole part at once. The switches
-/// are kept with the NPC's other changes in spiraldb-extra/Customs/NpcChanges.json (HideQuests, QuestsOff, RemoveItems,
+/// Game Rules > What NPCs Give: pick any NPC of the game that gives something, and switch each quest it offers, each item
+/// and recipe it sells, each treasure card and each spell it teaches on or off, or a whole part at once. The switches are
+/// kept with the NPC's other changes in spiraldb-extra/Customs/NpcChanges.json (HideQuests, QuestsOff, RemoveItems,
 /// RemoveRecipes, RemoveTreasureCardNames, RemoveSpells, HideShop, HideTreasureCards, HideTraining), which the server reads
 /// again within a second, so a switch counts the next time a player talks to the NPC. The lists come from what the server
 /// wrote: vendors.json (shops, cards, spells) and quest-details.json (who gives each quest), with the Quest Editor's givers.

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,11 @@ using Imlight.CoreLib.Game.Zone.Core;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's line of sight circle (Niduus, 2026-11-13: "project a Line of Sight circle around him so if his objective is
-/// nearby but his pathing doesn't allow him to move freely, this would override and allow him to continue anyways"). A goal
-/// inside the circle with nothing in the way (no wall in the area's collision, no climb up a ledge) is walked to in a straight
-/// line, whatever the route map says. Blocked, a short way round inside the circle is looked for. As a last resort, when it
-/// is stuck by its goal, a small hop to a clear spot right by the goal (the safe landing check, and only a spot it can see
-/// the goal from, so never through a wall into another room). [Ultimus] SightRadius sets the circle's size, live.
+/// Ultimus's line of sight circle. A goal inside the circle with nothing in the way (no wall in the area's collision, no climb
+/// up a ledge) is walked to in a straight line, whatever the route map says. Blocked, a short way round inside the circle is
+/// looked for. As a last resort, when it is stuck by its goal, a small hop to a clear spot right by the goal (the safe landing
+/// check, and only a spot it can see the goal from, so never through a wall into another room). [Ultimus] SightRadius sets the
+/// circle's size, live.
 /// </summary>
 internal static class UltimusSight {
 

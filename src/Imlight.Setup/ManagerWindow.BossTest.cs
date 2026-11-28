@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,14 +39,13 @@ using Avalonia.Platform;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Boss Test tab on the Create page (Niduus, 2026-10-28: "What bosses do I have to test for cheats?" then "Make BOSS
-/// TEST in the exe"). Every creature with cheats, by world: what each cheat should do, where the creature is fought,
-/// buttons to go there or bring it into the battle you are in (.joinme), and a tick once its cheats worked. Like the Quest
-/// Testing tab, but read from the cheat files themselves each time the tab opens, so the cheats made in the app (the
-/// Bosses tab's changes and the customs) are in it too and stay on this PC. Where each creature is fought is built into
-/// the app (Assets/boss-places.json.gz, made by tools/boss-test/build_boss_places.py). The ticks are kept on this PC
-/// (install folder, boss-test-done.json) with what the cheats were when ticked, so a boss whose cheats changed since
-/// shows up again.
+/// The Boss Test tab on the Create page. Every creature with cheats, by world: what each cheat should do, where the
+/// creature is fought, buttons to go there or bring it into the battle you are in (.joinme), and a tick once its cheats
+/// worked. Like the Quest Testing tab, but read from the cheat files themselves each time the tab opens, so the cheats
+/// made in the app (the Bosses tab's changes and the customs) are in it too and stay on this PC. Where each creature is
+/// fought is built into the app (Assets/boss-places.json.gz, made by tools/boss-test/build_boss_places.py). The ticks are
+/// kept on this PC (install folder, boss-test-done.json) with what the cheats were when ticked, so a boss whose cheats
+/// changed since shows up again.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

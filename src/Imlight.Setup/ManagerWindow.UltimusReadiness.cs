@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,8 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Spiral readiness (Niduus, 2026-11-16: "he scans every main-world quest ahead for missing data or likely stuck spots
-/// before he reaches them"): the server's readiness.txt in his folder, shown as it is, with "Check now" to have it run
-/// again. Ahziael only reads the file (and writes the request file).
+/// Spiral readiness: the server's readiness.txt in his folder, shown as it is, with "Check now" to have it run again.
+/// Ahziael only reads the file (and writes the request file).
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,7 +34,7 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 /// `.monstercard summon Lost Soul 3` (or `expel`, a monster's name or template id, how many) gives Monstrology treasure
 /// cards: the game's own Summon Monster and Expel Monster cards (Spells/MonsterMagicTC). `.monstercard 1735428589 2`
 /// gives a card by its template id, which Ahziael's Monstrology tab sends. Only cards the game has, only for monsters
-/// with a Monstrology page, and never past the treasure card book's limit (Niduus, 2026-11-12).
+/// with a Monstrology page, and never past the treasure card book's limit.
 /// </summary>
 internal class CommandMonsterCardProtocol : CommandProtocol {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,9 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 namespace Imlight.CoreLib.Game.LivePatches;
 
 /// <summary>
-/// A field or auto-property that a live patch adds with a starting value (Niduus, 2026-11-21: updates without "UPDATE,
-/// BUILD AND RESTART"; 0.10.956 and 0.10.961 waited for a restart for this alone). Objects made before the patch would
-/// get it with no value (null, 0): 0.10.941 added two lists to the zones and every open zone threw on each arrival. So
-/// the running server gets it as a property that takes its starting value the first time it is read:
+/// A field or auto-property that a live patch adds with a starting value. Objects made before the patch would get it
+/// with no value (null, 0): 0.10.941 added two lists to the zones and every open zone threw on each arrival. So the
+/// running server gets it as a property that takes its starting value the first time it is read:
 /// <code>
 ///   private readonly List&lt;int&gt; _seen = new();
 /// </code>

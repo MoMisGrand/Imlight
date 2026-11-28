@@ -4,8 +4,8 @@ using Imlight.CoreLib.Game.Services;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.recyclebin`: opens the game's Recycling Bin window with the items you threw away (Niduus, 2026-11-04), the same
-/// window the game's own button opens. Anyone can use it.
+/// `.recyclebin`: opens the game's Recycling Bin window with the items you threw away, the same window the game's
+/// own button opens. Anyone can use it.
 /// </summary>
 internal class CommandRecyclingBinProtocol : CommandProtocol {
 

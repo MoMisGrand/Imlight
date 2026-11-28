@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.CoreLib.Game.Zone.Core;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Dungeon rooms, as a player plays them (Niduus, 2026-11-16: "In order to TP he has to complete the battles for that
-/// floor for the zone TP to unlock. This also has a puzzle in the dungeon"). In a dungeon or instance he steps on each
-/// room's battle circle and wins its fight, beats the creatures by a door that opens on a fight, steps on the spots that
-/// open doors, and sets a puzzle's plates right before pulling its lever (BotShared/BotFloors), before going on to his
-/// step's teleporter. He hopped the teleporters past every floor before, since the server knows where each one lands.
+/// Dungeon rooms, as a player plays them. In a dungeon or instance he steps on each room's battle circle and wins its
+/// fight, beats the creatures by a door that opens on a fight, steps on the spots that open doors, and sets a puzzle's
+/// plates right before pulling its lever (BotShared/BotFloors), before going on to his step's teleporter. He hopped the
+/// teleporters past every floor before, since the server knows where each one lands.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -91,8 +90,7 @@ internal sealed partial class UltimusDirectorActor {
         var points = OverlayQuestPath.Walk(leader.CharId, leader.Zone, leader.X, leader.Y, pad.X, pad.Y, body: true);
         // The teleporter is just past a door open now: the map still has the door shut, so the walk ends at the door. He
         // goes on straight through it onto the teleporter, as a player does. In a group he walked to the open Door21 behind
-        // Walter, stopped 300 short of "Level20 to Boss" and never went into Meowiarty's room (Niduus, 2026-11-17: "he
-        // didn't go in the final room").
+        // Walter, stopped 300 short of "Level20 to Boss" and never went into Meowiarty's room.
         if (BotFloors.OpenDoorBefore(book, live, pad.Name) is { } door
             && (points.Count == 0 || BotFloors.Far(points[^1].X, points[^1].Y, pad.X, pad.Y) > 150)) {
             points = points.Count == 0 ? [(leader.X, leader.Y)] : points;
@@ -132,7 +130,7 @@ internal sealed partial class UltimusDirectorActor {
         // neither (a teleporter he learned by walking into it, whose spot the files have a little apart) is not proof: the
         // floor is played as on the way up. Big Ben, 2026-11-17 04:04: the teleporter he learned at room 3's elevator was
         // not on the list of ways on, so the second Travis Pawman on floor 5 read as "behind", his floor fights were turned
-        // off, and he walked past rooms 1 to 3 without a fight (Niduus: "he's just ignoring the fights").
+        // off, and he walked past rooms 1 to 3 without a fight.
         var pad = UltimusPads.Toward(leader.Zone, leader.X, leader.Y, target.X, target.Y, PadsLeft());
         return pad is not null && book.Back.Any(b => BotFloors.Far(b.X, b.Y, pad.X, pad.Y) <= 300)
                && !book.Ahead.Any(a => BotFloors.Far(a.X, a.Y, pad.X, pad.Y) <= 300);
@@ -242,7 +240,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // A quest fight in this room goes first; one on another floor or further on waits until this floor is done: its
-        // creatures, its lever, then up (Niduus, 2026-11-16: he beat Counterweight East's boss a floor up first).
+        // creatures, its lever, then up.
         if (target?.Kind == UltimusPlanner.FIGHT && UltimusPlanner.Far(leader.X, leader.Y, target.X, target.Y) <= BotFloors.ROOM
             && BotFloors.OnFloor(leader.Z, TargetZ(leader, target))) {
             return null;
@@ -266,8 +264,7 @@ internal sealed partial class UltimusDirectorActor {
         // His step is on a floor before this one (a talk back at the dungeon's start): he goes straight back by the
         // teleporters down, not fighting and solving every floor on the way. After the update restart his Big Ben copy came
         // back fresh with "Stealthy Stuff" at its first step (Talk to Travis Pawman, room 1), and he fought rooms 15, 14, 13
-        // and 12 and stepped on their puzzle plates on his way down, an hour of going backwards (Niduus, 2026-11-17: "The
-        // zone transfers are messed up in BIG BEN").
+        // and 12 and stepped on their puzzle plates on his way down, an hour of going backwards.
         if (StepBehind(leader, target, book)) {
             if (_floorOn is not null || zoneKey != _floorBehindSaid) {
                 _floorBehindSaid = zoneKey;

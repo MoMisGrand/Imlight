@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,14 +26,14 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A new approach after ten stuck alarms at one spot on one step (Niduus, 2026-11-14, approved): the creatures around him
-/// are fought (a boss or a guard in the way is often what holds a step back), or, with none, the step is set aside for a
-/// while (other story work first) instead of the same four moves again.
+/// A new approach after ten stuck alarms at one spot on one step: the creatures around him are fought (a boss or a guard
+/// in the way is often what holds a step back), or, with none, the step is set aside for a while (other story work first)
+/// instead of the same four moves again.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
     // Ten was too many: in his logs (2026-11-13/14, 143 escapes) 9 in 10 got free within 4 tries, so a fifth alarm at the same
-    // spot already means the usual moves don't work there (Niduus, 2026-11-15: get unstuck faster).
+    // spot already means the usual moves don't work there.
     private const int ALARMS_TO_CHANGE = 5;
     private const float CLEAR_RANGE = 1500f;
 
@@ -73,8 +73,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // A creature he may beat to clear a stuck spot: any in a dungeon (a room's fights open its doors), on the streets only
-    // one his quests name (Niduus, 2026-11-19: "only fight mobs named after the targets of his quests"); the rest he
-    // walks round, and with none of his there the step is set aside instead.
+    // one his quests name; the rest he walks round, and with none of his there the step is set aside instead.
     private static bool MayClear(UltimusMember.Status member, MinimapIndex.Mark mark)
         => member.Wizard?.ZoneIsInstance == true || UltimusPlanner.QuestFoe(member.Wizard, mark);
 

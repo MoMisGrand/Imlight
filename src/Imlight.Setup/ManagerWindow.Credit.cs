@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,8 @@ using Avalonia.Platform;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The credit (Niduus, 2026-10-22: "Add my Github picture and credit 'Created by Niduus'"): his GitHub picture in a
-/// circle and the line beside it, next to the app's name in the header since 2026-10-25. It opens his GitHub page.
+/// The credit: his GitHub picture in a circle and the line beside it, next to the app's name in the header since
+/// 2026-10-25. It opens his GitHub page.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -81,19 +81,17 @@ internal sealed partial class ManagerWindow {
     private const string CREDITS = "Credits";
 
     /// <summary>
-    /// Niduus, 2026-11-09: "add credits to Ahziael", with these lines, word for word (and Atmoplex, added the same day). Help > Credits shows them, each with
-    /// a heart, and the side bar and the search window find it like every other tab.
+    /// With these lines, word for word (and Atmoplex, added the same day). Help > Credits shows them, each with a heart, and the side bar and the search
+    /// window find it like every other tab.
     /// </summary>
     private static readonly string[] s_credits = [
         "Credit to the Revive101 Team for Imlight (Myself included)",
         "Credit to Phill for Aurorium",
         "Credit to Revive101 Community for bug finding",
         "Credit to Revive101 Team and QA for bug hunting",
-        // Niduus, 2026-11-09: "Add credits to Atmoplex for Wizard404 for Wiki Data".
         "Credit to Atmoplex for Wizard404 for Wiki Data",
-        // Niduus, 2026-11-12 (after a tester's Ahziael on 0.10.793 would not open at all).
+        // (after a tester's Ahziael on 0.10.793 would not open at all).
         "Shout out to Mitsu for being the first confirmed case of breaking Ahziael so badly that it had to be uninstalled and reinstalled to fix it. Top-tier QA member!",
-        // Niduus, 2026-11-13.
         "Shout out to Discord user gese11 for sharing the bot concept",
         "Created by Niduus (of course)",
     ];

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,18 +33,17 @@ using CombatResolver = Imlight.CoreLib.Game.Combat.CombatResolver;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How Zoom, the quest scout, fights. Niduus, 2026-11-22: "give Zoom all vanilla spells for storm and enchants. His main
-/// tactic should either be temp + Epic to clear or Glowbugs + Epic to clear." His hand is dealt each round as True Form's is
-/// (TrueFormBattle), from the spells a player can have at the top level (no dev spells): Epic (the best damage enchantment
-/// there is when the game has no Epic), Tempest and Glowbug Squall first, then his biggest real hits. He casts Tempest when he
-/// can pay for it, else Glowbug Squall, and the director puts Epic on it first (UltimusTactics.EnchantFor), so each cast
-/// clears the room. Only when neither can be cast does he use the biggest hit he can pay for, else he waits for pips.
+/// How Zoom, the quest scout, fights. His hand is dealt each round as True Form's is (TrueFormBattle), from the spells a
+/// player can have at the top level (no dev spells): Epic (the best damage enchantment there is when the game has no Epic),
+/// Tempest and Glowbug Squall first, then his biggest real hits. He casts Tempest when he can pay for it, else Glowbug Squall,
+/// and the director puts Epic on it first (UltimusTactics.EnchantFor), so each cast clears the room. Only when neither can be
+/// cast does he use the biggest hit he can pay for, else he waits for pips.
 /// </summary>
 internal static class ZoomBattle {
 
     private const int HAND = TrueFormBattle.HAND;
 
-    /// <summary>His two clearing spells, best first (Niduus, 2026-11-22; per scout's school, ZoomSpells.Clearers).</summary>
+    /// <summary>His two clearing spells, best first.</summary>
     private static IReadOnlyList<string> s_clearers => ZoomSpells.Clearers;
 
     private const string EPIC = "Epic";
@@ -72,9 +71,8 @@ internal static class ZoomBattle {
             .OrderByDescending(e => BotEnchants.Of(e.Id).Amount).FirstOrDefault();
     }
 
-    // His real hits at the top level, of his own school only (Zoom: Storm, Savitar: Fire; Niduus, 2026-11-22: "ALL VANILLA
-    // STORM. NOT EVERY VANILLA CARD"; Zoom was dealt Fires of Mars, Helephant and Phoenix, Savitar Tempest): no
-    // damage-per-pip spells, which do nothing with few pips, no dev or treasure cards.
+    // His real hits at the top level, of his own school only (Zoom: Storm, Savitar: Fire): no damage-per-pip spells, which
+    // do nothing with few pips, no dev or treasure cards.
     private static List<TrueFormPool.Entry> RealHits()
         => [.. TrueFormPool.At(Top, dev: false).Where(e => !e.Dev && e.Card.Hit && e.Card.PerPip == 0 && !e.Treasure && !BotCards.NotVanilla(e.Card)
                                                           && e.School.Equals(UltimusSeat.Current.School.ToString(), StringComparison.OrdinalIgnoreCase))];

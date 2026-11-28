@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -174,7 +174,7 @@ internal class CommandUpgradeProtocol : CommandProtocol {
             message = "Every path of every upgradable spell you know is already unlocked.";
         }
         else {
-            // Niduus, 2026-11-04: no giant list of spell names on screen, just how many.
+            // No giant list of spell names on screen, just how many.
             message = $"Unlocked every path of {groups} spell(s), {tiers} new tier(s). No Spellements were taken.";
         }
 

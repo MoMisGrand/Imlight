@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -61,8 +61,7 @@ internal static class QuestTeamHost {
     /// <summary>
     /// A game server started: the Quest Team, Ultimus and the Bot Players play on the first realm of [Game Server]
     /// RealmNames (Centaur), the one players are on; until it is up, on the first server that starts. Each realm is a
-    /// world of its own, so on another realm they were invisible to everyone (Niduus, 2026-11-13: "Ultimus is here and
-    /// online but can't see him": after a restart Phoenix started first and Ultimus played in Phoenix's Triton Avenue).
+    /// world of its own, so on another realm they were invisible to everyone.
     /// </summary>
     internal static void GameServerReady(IActorRef server, ActorSystem system, string realm = null) {
         var preferred = PreferredRealm;

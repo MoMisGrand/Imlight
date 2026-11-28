@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,12 +24,12 @@ using Imcodec.ObjectProperty.TypeCache;
 namespace Imlight.CoreLib.Game.Spells;
 
 /// <summary>
-/// The spell the game is shown when a cheat's free cast puts a spell on someone its card cannot aim at (Niduus,
-/// 2026-10-26: "Can't cast self spells like Brace on others"): a self spell on another (FreeCast OnTarget), or a
-/// spell for one's own side on the other side. The game works a cast out from the card it is told was cast, so a
-/// self spell sent at an ally was drawn on the caster or not at all, while the server put it on the ally. This finds
-/// a spell of the game whose effects are the same kind, school and sign, aimed the way this cast goes (Khonsu - Brace
-/// for Brace on an ally), its own animation first; the server still puts on the real spell's effects.
+/// The spell the game is shown when a cheat's free cast puts a spell on someone its card cannot aim at: a self spell
+/// on another (FreeCast OnTarget), or a spell for one's own side on the other side. The game works a cast out from
+/// the card it is told was cast, so a self spell sent at an ally was drawn on the caster or not at all, while the
+/// server put it on the ally. This finds a spell of the game whose effects are the same kind, school and sign, aimed
+/// the way this cast goes (Khonsu - Brace for Brace on an ally), its own animation first; the server still puts on
+/// the real spell's effects.
 /// </summary>
 public static class SideLookalikes {
 

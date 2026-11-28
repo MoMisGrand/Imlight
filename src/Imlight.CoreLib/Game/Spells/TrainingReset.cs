@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,9 +35,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Spells;
 
 /// <summary>
-/// Resetting training points (the game's Respec, Niduus 2026-10-24): every spell a wizard bought with training points
-/// leaves their spellbook and decks, and they get those points back. Spells of their own school, free spells and spells
-/// from quests and drops stay.
+/// Resetting training points (the game's Respec): every spell a wizard bought with training points leaves their
+/// spellbook and decks, and they get those points back. Spells of their own school, free spells and spells from quests
+/// and drops stay.
 ///
 /// Which spells were bought: from now on each training is written down in trained-spells.json next to the server (by
 /// character, each spell with what it cost). A spell the file does not have, learned before it existed, counts as

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,9 +35,9 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Every pet talent and pet derby talent for the Manager's Database (Niduus, 2026-10-27: "add to database pet talents and
-/// derby"), written to pet-talents.json beside ids.csv: each talent's names, rarity, what it does in plain words (with the
-/// wizard stat it gives on a pet with the usual top stats), the card it casts or gives, and which pets can have it.
+/// Every pet talent and pet derby talent for the Manager's Database, written to pet-talents.json beside ids.csv: each
+/// talent's names, rarity, what it does in plain words (with the wizard stat it gives on a pet with the usual top stats),
+/// the card it casts or gives, and which pets can have it.
 /// </summary>
 internal static class PetTalentGuide {
 

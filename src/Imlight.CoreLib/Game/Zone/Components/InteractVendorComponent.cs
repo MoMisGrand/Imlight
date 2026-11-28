@@ -287,9 +287,8 @@ internal sealed class InteractVendorComponent(ZoneEntity entity) : ZoneEntityCom
             _inventory = ShopOrder.Alphabetical(KnownItems(inventory.Inventory));
         }
         else {
-            // A shop keeper with nothing known to sell shows no shop, rather than an empty one.
-            // Once per vendor until a restart: the Ravenwood school trees have no shop and said so on every visit
-            // (Niduus's log, 2026-11-14).
+            // A shop keeper with nothing known to sell shows no shop, rather than an empty one. Once per vendor
+            // until a restart: the Ravenwood school trees have no shop and said so on every visit.
             if (s_noShopTold.TryAdd(templateId, 0)) {
                 Logger.Warning("Vendor {0} ({1}) has no shop list in the game files or SpiralDB; no shop shown. (Told once per vendor.)",
                     Logger.Args(templateId, Entity.ActiveGameObject.m_debugName));
@@ -397,7 +396,7 @@ internal sealed class InteractVendorComponent(ZoneEntity entity) : ZoneEntityCom
 
         _inventory = ShopOrder.Alphabetical(custom.Items.Where(e => !notItems.Contains(e.ID)).Select(e => new GID((ulong) e.ID)));
         // The window and kind of the game's own shop keepers of that kind of goods; gold is the currency. The title is
-        // the vendor's own name (Niduus, 2026-10-23: "Vendor's are not using proper UI").
+        // the vendor's own name.
         var window = CustomNpcs.WindowFor(custom);
         _window = window;
         _furnitureShop = HouseVendors.KindOf(window);
@@ -413,8 +412,8 @@ internal sealed class InteractVendorComponent(ZoneEntity entity) : ZoneEntityCom
                 custom.TreasureCards.Count > 0 ? $", and {custom.TreasureCards.Count} treasure cards in the treasure card shop" : ""));
     }
 
-    // `.shoptest` (Niduus, 2026-10-19): every shop opens with this shop type and menu option, to find what makes the
-    // game open its reagent, snack and jewel windows instead of the robe shop window.
+    // `.shoptest`: every shop opens with this shop type and menu option, to find what makes the game open its
+    // reagent, snack and jewel windows instead of the robe shop window.
     internal static int? TestShopType;
     internal static string TestOption;
 

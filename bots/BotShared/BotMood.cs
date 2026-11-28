@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,9 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// A bot's mood, part of Ultimus Core (Niduus, 2026-11-14): careful after a lost fight, being stuck again and again or
-/// many surprises in the last hour; bold after many wins in a row. Careful heals sooner; bold heals a little later. Each
-/// bot has its own (Ultimus alone, the Quest Team as a team), with its own numbers (Ultimus's from his playbook).
+/// A bot's mood, part of Ultimus Core: careful after a lost fight, being stuck again and again or many surprises in the
+/// last hour; bold after many wins in a row. Careful heals sooner; bold heals a little later. Each bot has its own
+/// (Ultimus alone, the Quest Team as a team), with its own numbers (Ultimus's from his playbook).
 /// </summary>
 internal sealed class BotMood {
 

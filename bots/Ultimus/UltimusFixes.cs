@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,13 +26,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What Ultimus did each time it was flagged ABNORMAL for being stuck, and what got it free (Niduus, 2026-11-13: "Each time
-/// it gets flagged as abnormal, it then marks it down, making the bot forcefully pick new routes to achieve it's goal. It
-/// should never allow itself to make the same or adjacent abnormal flags more than once. I want Ultimus to strictly
-/// improve"). A flag is kept by its street and its spot (and the step it was last on); a flag at the same or a nearby spot
-/// is the same flag. The next time, the fix that worked there is tried first; when none has worked yet, a fix
-/// not tried there before; a fix is never tried twice at one flag until every other one was. Kept in
-/// logs/ultimus/abnormal-fixes.json, so it is not lost when the server restarts or updates.
+/// What Ultimus did each time it was flagged ABNORMAL for being stuck, and what got it free. A flag is kept by its street
+/// and its spot (and the step it was last on); a flag at the same or a nearby spot is the same flag. The next time, the fix
+/// that worked there is tried first; when none has worked yet, a fix not tried there before; a fix is never tried twice at
+/// one flag until every other one was. Kept in logs/ultimus/abnormal-fixes.json, so it is not lost when the server restarts
+/// or updates.
 /// </summary>
 internal static class UltimusFixes {
 
@@ -44,15 +42,13 @@ internal static class UltimusFixes {
     internal const string START = "press the Commons button and walk back from there";
     internal const string GO = "have Ahziael take it to the area of its step";
     // Every move fix was tried: he flags the spot for Niduus and starts the round again. He never has a step finished for
-    // him (Niduus, 2026-11-14: "HIS ENTIRE PURPOSE IS TO QUEST AS IF HE IS A HUMAN. His only exceptions ... to unstuck").
+    // him.
     internal const string FLAG = "flag it for Niduus and try every fix again";
 
-    // Niduus, 2026-11-14: "I don't want Ahziael to move Ultimus. I want Ultimus to search and find his way": no hop and no
-    // being sent to his step's area; START is the Commons button a player presses.
+    // No hop and no being sent to his step's area; START is the Commons button a player presses.
     internal static readonly string[] Order = [ASIDE, OTHER_WAY, AWAY, START, FLAG];
 
-    // A flag this near another one is the same flag, whatever step it was on (Niduus's log, 2026-11-13: at The Oasis's
-    // start the same spot was flagged again and again; what failed there fails there for the next step too).
+    // A flag this near another one is the same flag, whatever step it was on.
     private const float ADJACENT = 600f;
 
     private const string FILE = "abnormal-fixes.json";
@@ -123,15 +119,15 @@ internal static class UltimusFixes {
                 fix = prefer;
                 flag.Lesson = preferLine ?? "";
             }
-            // Nothing worked here for him, but another bot got free at this very spot: its fix first (Niduus, 2026-11-20: all
-            // bots learn from each other). Mythis got out of a Tower Archives dead end at (6883, -1015) by "another way" at
-            // 06:38 on 2026-11-22; Kitharas Shade, stuck at the same spot at 09:49, found nothing written there, pressed the
-            // Commons button, and walked back into it, over and over for 2.5 hours.
+            // Nothing worked here for him, but another bot got free at this very spot: its fix first. Mythis got out of a
+            // Tower Archives dead end at (6883, -1015) by "another way" at 06:38 on 2026-11-22; Kitharas Shade, stuck at the
+            // same spot at 09:49, found nothing written there, pressed the Commons button, and walked back into it, over and
+            // over for 2.5 hours.
             else if (flag.Worked.Length == 0 && OtherSeatFix(zone, x, y, allowed, flag.Tried) is { } theirs) {
                 fix = theirs.Fix;
                 flag.Lesson = $"{theirs.Who} got free at this spot with \"{theirs.Fix}\"";
             }
-            // Nothing known at this spot: what worked most in situations like it, anywhere (BotLessons, Niduus, 2026-11-15).
+            // Nothing known at this spot: what worked most in situations like it, anywhere (BotLessons).
             else if (flag.Worked.Length == 0 && BotShared.BotLessons.Best(situation, allowed.Where(f => f != FLAG).ToList(), flag.Tried, out var line) is { } learned) {
                 fix = learned;
                 flag.Lesson = line;
@@ -254,9 +250,8 @@ internal static class UltimusFixes {
             Logger.Debug("Ultimus: {0} could not be read: {1}", Logger.Args(FILE, ex.Message));
         }
 
-        // The fixes Ultimus proved, shipped with Imlight (spiraldb-extra/Routes/proven-fixes.json; Niduus, 2026-11-15: "I also
-        // want his correct route implemented for future Ultimus clones, Bots and QT"): a new Ultimus knows them from the
-        // start, as long as his own book has nothing at that spot.
+        // The fixes Ultimus proved, shipped with Imlight (spiraldb-extra/Routes/proven-fixes.json): a new Ultimus knows them
+        // from the start, as long as his own book has nothing at that spot.
         try {
             var shipped = Path.Combine(WizardData.SpiralDB.ExtraPath, "Routes", "proven-fixes.json");
             if (File.Exists(shipped) && JsonSerializer.Deserialize<List<Flag>>(File.ReadAllText(shipped)) is { } known) {

@@ -1,5 +1,5 @@
 /*
- * Pet Will Casts in a battle (Niduus, 2026-10-27), see Game/Pet/PetWillCasts.cs.
+ * Pet Will Casts in a battle, see Game/Pet/PetWillCasts.cs.
  *
  * At the start of each planning phase every wizard whose pet has a Will Cast is sent MSG_SHOWPETCARD for the game's Will
  * Cast button: the card, the rounds left before it can be used again (its ramp-up at the start of the battle, its
@@ -109,7 +109,7 @@ internal sealed partial class CombatDuelComponent {
         }
     }
 
-    // After a hand update in the planning phase (Niduus, 2026-10-27: "lost my will cast card from drawing").
+    // After a hand update in the planning phase.
     private void ResendPetCard(CombatDuelSubCircle circle) {
         if (!PetWillCasts.Enabled || !circle.IsHumanPlayer || !circle.IsAlive || circle._wizard is null || circle.ParticipantActor is null) {
             return;
