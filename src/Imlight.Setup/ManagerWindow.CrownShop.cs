@@ -1,3 +1,21 @@
+/*
+ * Imlight
+ * Copyright (C) 2026 Niduus
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,8 +31,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Crown Shop card on the Game Rules page: the items on the shop's Featured tab, sales of one's own (a sale price
-/// with the normal price crossed out, for some hours or days or for good) and a Crowns Rewards event (spend crowns in
+/// The Crown Shop card on the Game Rules page: one Shop items list (each item's own crowns and gold price, hidden or
+/// not, on the Featured tab or not, and a sale of one's own with the normal price crossed out, for some hours or days
+/// or for good) and a Crowns Rewards event (spend crowns in
 /// the shop, reach a tier, get its item). The app writes crown-shop.json next to the server; the server reads it within
 /// a second, and the shop shows the change the next time it is opened.
 /// </summary>
@@ -23,10 +42,15 @@ internal sealed partial class ManagerWindow {
     private const string CROWN_SHOP_FILE = "crown-shop.json";
     private const int CROWN_SEARCH_RESULTS = 8;
 
-    private sealed class ShopSale {
+    private sealed class ShopEntry {
         internal string Id = "";
         internal int Crowns;
         internal int Gold;
+        internal bool Hidden;
+        internal bool Featured;
+        internal bool OnSale;
+        internal int SaleCrowns;
+        internal int SaleGold;
         internal int Days;
         internal int Hours;
         internal DateTime? Until;
@@ -38,11 +62,9 @@ internal sealed partial class ManagerWindow {
         internal int Count = 1;
     }
 
-    private readonly List<string> _featured = [];
-    private readonly List<ShopSale> _sales = [];
+    private readonly List<ShopEntry> _shopItems = [];
     private readonly List<ShopTier> _rewardTiers = [];
-    private readonly StackPanel _featuredRows = new() { Spacing = 4 };
-    private readonly StackPanel _saleRows = new() { Spacing = 6 };
+    private readonly StackPanel _shopRows = new() { Spacing = 10 };
     private readonly StackPanel _tierRows = new() { Spacing = 6 };
     private readonly ToggleSwitch _rewardsOn = new() { OnContent = "On", OffContent = "Off" };
     private readonly TextBox _rewardsName = new() { Width = 300, Text = "Crowns Rewards" };
@@ -57,26 +79,22 @@ internal sealed partial class ManagerWindow {
     private Control CrownShopCard() {
         LoadCrownShop();
 
-        var featuredSearch = CrownItemSearch("Search an item to feature, by name or ID", id => {
-            if (!_featured.Contains(id)) {
-                _featured.Add(id);
+        var itemSearch = CrownItemSearch("Search an item to add, by name or ID", id => {
+            if (_shopItems.Any(e => e.Id == id)) {
+                Say("That item is already in the list.");
+                return Task.CompletedTask;
             }
-            RenderFeatured();
 
-            return SaveCrownShopAsync("Featured");
-        });
-        var saleSearch = CrownItemSearch("Search an item to put on sale, by name or ID", id => {
-            _sales.Add(new ShopSale { Id = id });
-            RenderSales();
-            Say("Set its sale price and how long it lasts, then press Save sales.");
+            _shopItems.Add(new ShopEntry { Id = id });
+            RenderShopItems();
+            Say("Set what you want for it, then press Save shop items.");
 
             return Task.CompletedTask;
         });
 
         _rewardsOn.IsCheckedChanged += (_, _) => RenderRewardsLeft();
 
-        RenderFeatured();
-        RenderSales();
+        RenderShopItems();
         RenderTiers();
         RenderRewardsLeft();
         var ticker = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -84,20 +102,17 @@ internal sealed partial class ManagerWindow {
         ticker.Start();
 
         return Shut(Fold("bag", "Server", "Crown Shop",
-            "The Featured tab, sales of your own and Crowns Rewards. Changes count at once, with no restart: the shop " +
-            "shows them the next time it is opened.",
-            Heading("Featured tab"),
-            Sub("These items show on the shop's Featured tab, in this order, and still in their own section too. " +
-                "Gear with level versions shows the one for each wizard's level."),
-            _featuredRows,
-            featuredSearch,
-            WithMargin(Heading("Sales"), new Thickness(0, 12, 0, 0)),
-            Sub("A sale sells an item for your price, with its normal price crossed out and a SALE sticker. Set 0 to keep " +
-                "the normal crowns or gold price. Days and hours: how long the sale lasts from when you press Save sales; " +
-                "0 and 0 keeps it on for good."),
-            _saleRows,
-            saleSearch,
-            Row(Action(Primary("Save sales"), () => SaveCrownShopAsync("Sales"))),
+            "Your own prices, hidden items, the Featured tab, sales and Crowns Rewards. Changes count at once, with no " +
+            "restart: the shop shows them the next time it is opened.",
+            Heading("Shop items"),
+            Sub("Add an item to set it up. Price: your own crowns and gold price for good, with no SALE sticker; 0 keeps " +
+                "the shop's price. Hidden: it leaves the shop and can't be bought. Featured: it also shows on the " +
+                "Featured tab, in this list's order. On sale: a sale price with the normal price crossed out and a SALE " +
+                "sticker, for some days and hours from when you save (0 and 0 keeps it on for good). An item the shop " +
+                "doesn't sell is added to it. Remove takes an item back to how the shop has it."),
+            _shopRows,
+            itemSearch,
+            Row(Action(Primary("Save shop items"), () => SaveCrownShopAsync("Items"))),
             WithMargin(Heading("Crowns Rewards"), new Thickness(0, 12, 0, 0)),
             Sub("While it is on, the crowns each account spends in the shop add up, and each tier it reaches gives that " +
                 "item once. Turning it on again with Start new starts everyone at 0. Wizards are told where they stand " +
@@ -164,84 +179,106 @@ internal sealed partial class ManagerWindow {
 
     private string CrownItemName(string id) => CatalogItem(id)?.Name is { Length: > 0 } name ? $"{name} ({id})" : $"Item {id}";
 
-    private void RenderFeatured() {
-        _featuredRows.Children.Clear();
-        if (_featured.Count == 0) {
-            _featuredRows.Children.Add(Sub("Nothing featured yet."));
+    private void RenderShopItems() {
+        _shopRows.Children.Clear();
+        if (_shopItems.Count == 0) {
+            _shopRows.Children.Add(Sub("No items yet: the shop sells everything at its own prices."));
         }
 
-        for (var i = 0; i < _featured.Count; i++) {
-            var index = i;
-            var id = _featured[i];
-            _featuredRows.Children.Add(Row(DropIcon(id, 26),
-                new TextBlock { Text = CrownItemName(id), VerticalAlignment = VerticalAlignment.Center, Width = 360 },
-                Action(Plain("Up"), () => MoveFeatured(index, -1)),
-                Action(Plain("Down"), () => MoveFeatured(index, 1)),
-                Danger(Action(Plain("Remove"), () => {
-                    _featured.RemoveAt(index);
-                    RenderFeatured();
-
-                    return SaveCrownShopAsync("Featured");
-                }))));
+        for (var i = 0; i < _shopItems.Count; i++) {
+            _shopRows.Children.Add(ShopItemRow(_shopItems[i], i));
         }
     }
 
-    private Task MoveFeatured(int index, int by) {
+    private Control ShopItemRow(ShopEntry entry, int index) {
+        static TextBlock Label(string text) => new() { Text = text, VerticalAlignment = VerticalAlignment.Center };
+        NumericUpDown Number(int value, int max, int step, int width, Action<int> changed) {
+            var box = new NumericUpDown { Minimum = 0, Maximum = max, Increment = step, FormatString = "0", Width = width, Value = value };
+            box.ValueChanged += (_, _) => changed((int) (box.Value ?? 0));
+
+            return box;
+        }
+        CheckBox Tick(string text, bool value, Action<bool> changed) {
+            var tick = new CheckBox { Content = text, IsChecked = value, Margin = new Thickness(0, 0, 16, 0) };
+            tick.IsCheckedChanged += (_, _) => {
+                changed(tick.IsChecked == true);
+                RenderShopItems();
+            };
+
+            return tick;
+        }
+
+        var name = Label(CrownItemName(entry.Id));
+        name.Width = 360;
+        if (entry.Hidden) {
+            name.Opacity = 0.5;
+        }
+
+        var rows = new StackPanel {
+            Spacing = 4,
+            Children = {
+                Row(DropIcon(entry.Id, 26), name,
+                    Action(Plain("Up"), () => MoveShopItem(index, -1)),
+                    Action(Plain("Down"), () => MoveShopItem(index, 1)),
+                    Danger(Action(Plain("Remove"), () => {
+                        _shopItems.Remove(entry);
+                        RenderShopItems();
+                        Say("Removed from the list. Press Save shop items to put it back the way the shop has it.");
+
+                        return Task.CompletedTask;
+                    }))),
+                Row(Tick("Hidden from the shop", entry.Hidden, on => entry.Hidden = on),
+                    Tick("Featured tab", entry.Featured, on => entry.Featured = on),
+                    Tick("On sale", entry.OnSale, on => {
+                        entry.OnSale = on;
+                        entry.Until = null;
+                    })),
+            },
+        };
+        if (entry.Hidden) {
+            rows.Children.Add(Sub("Hidden: players don't see it in the shop and can't buy it."));
+            return rows;
+        }
+
+        rows.Children.Add(Row(Label("Price"), Label("Crowns"), Number(entry.Crowns, 1_000_000, 50, 130, v => entry.Crowns = v),
+            Label("Gold"), Number(entry.Gold, 100_000_000, 100, 150, v => entry.Gold = v),
+            Label("(0 keeps the shop's price)")));
+        if (!entry.OnSale) {
+            return rows;
+        }
+
+        void LengthChanged() {
+            // A new length counts from the next Save shop items.
+            entry.Until = null;
+        }
+        rows.Children.Add(Row(Label("Sale"), Label("Crowns"), Number(entry.SaleCrowns, 1_000_000, 50, 130, v => entry.SaleCrowns = v),
+            Label("Gold"), Number(entry.SaleGold, 100_000_000, 100, 150, v => entry.SaleGold = v),
+            Label("Lasts"), Number(entry.Days, 365, 1, 110, v => {
+                entry.Days = v;
+                LengthChanged();
+            }),
+            Label("days"), Number(entry.Hours, 23, 1, 110, v => {
+                entry.Hours = v;
+                LengthChanged();
+            }),
+            Label("hours")));
+        rows.Children.Add(Sub(entry.Until is { } until
+            ? until > DateTime.UtcNow ? $"Sale ends {until.ToLocalTime():g}." : "Sale ended."
+            : entry.Days + entry.Hours > 0 ? "The sale starts when you press Save shop items." : "Sale on for good."));
+
+        return rows;
+    }
+
+    private Task MoveShopItem(int index, int by) {
         var to = index + by;
-        if (to < 0 || to >= _featured.Count) {
+        if (to < 0 || to >= _shopItems.Count) {
             return Task.CompletedTask;
         }
 
-        (_featured[index], _featured[to]) = (_featured[to], _featured[index]);
-        RenderFeatured();
+        (_shopItems[index], _shopItems[to]) = (_shopItems[to], _shopItems[index]);
+        RenderShopItems();
 
-        return SaveCrownShopAsync("Featured");
-    }
-
-    private void RenderSales() {
-        _saleRows.Children.Clear();
-        if (_sales.Count == 0) {
-            _saleRows.Children.Add(Sub("No sales yet."));
-        }
-
-        foreach (var sale in _sales) {
-            var crowns = new NumericUpDown { Minimum = 0, Maximum = 1_000_000, Increment = 50, FormatString = "0", Width = 130, Value = sale.Crowns };
-            var gold = new NumericUpDown { Minimum = 0, Maximum = 100_000_000, Increment = 100, FormatString = "0", Width = 150, Value = sale.Gold };
-            var days = new NumericUpDown { Minimum = 0, Maximum = 365, Increment = 1, FormatString = "0", Width = 110, Value = sale.Days };
-            var hours = new NumericUpDown { Minimum = 0, Maximum = 23, Increment = 1, FormatString = "0", Width = 110, Value = sale.Hours };
-            crowns.ValueChanged += (_, _) => sale.Crowns = (int) (crowns.Value ?? 0);
-            gold.ValueChanged += (_, _) => sale.Gold = (int) (gold.Value ?? 0);
-            void LengthChanged() {
-                sale.Days = (int) (days.Value ?? 0);
-                sale.Hours = (int) (hours.Value ?? 0);
-                // A new length counts from the next Save sales.
-                sale.Until = null;
-            }
-            days.ValueChanged += (_, _) => LengthChanged();
-            hours.ValueChanged += (_, _) => LengthChanged();
-
-            var state = sale.Until is { } until
-                ? until > DateTime.UtcNow ? $"Ends {until.ToLocalTime():g}." : "Ended."
-                : sale.Days + sale.Hours > 0 ? "Starts when you press Save sales." : "On for good.";
-            _saleRows.Children.Add(new StackPanel {
-                Spacing = 2,
-                Children = {
-                    Row(DropIcon(sale.Id, 26), new TextBlock { Text = CrownItemName(sale.Id), VerticalAlignment = VerticalAlignment.Center },
-                        Danger(Action(Plain("Remove"), () => {
-                            _sales.Remove(sale);
-                            RenderSales();
-
-                            return SaveCrownShopAsync("Sales");
-                        }))),
-                    Row(new TextBlock { Text = "Crowns", VerticalAlignment = VerticalAlignment.Center }, crowns,
-                        new TextBlock { Text = "Gold", VerticalAlignment = VerticalAlignment.Center }, gold,
-                        new TextBlock { Text = "Lasts", VerticalAlignment = VerticalAlignment.Center }, days,
-                        new TextBlock { Text = "days", VerticalAlignment = VerticalAlignment.Center }, hours,
-                        new TextBlock { Text = "hours", VerticalAlignment = VerticalAlignment.Center }),
-                    Sub(state),
-                },
-            });
-        }
+        return Task.CompletedTask;
     }
 
     private void RenderTiers() {
@@ -284,27 +321,42 @@ internal sealed partial class ManagerWindow {
     }
 
     private void LoadCrownShop() {
-        _featured.Clear();
-        _sales.Clear();
+        _shopItems.Clear();
         _rewardTiers.Clear();
         try {
             if (!File.Exists(CrownShopPath) || JsonNode.Parse(File.ReadAllText(CrownShopPath)) is not JsonObject root) {
                 return;
             }
 
+            ShopEntry EntryFor(string id) {
+                var entry = _shopItems.FirstOrDefault(e => e.Id == id);
+                if (entry is null) {
+                    entry = new ShopEntry { Id = id };
+                    _shopItems.Add(entry);
+                }
+
+                return entry;
+            }
+
+            foreach (var item in (root["Items"] as JsonArray ?? []).OfType<JsonObject>()) {
+                var entry = EntryFor(item["TemplateId"]?.ToString() ?? "");
+                entry.Crowns = item["Crowns"]?.GetValue<int>() ?? 0;
+                entry.Gold = item["Gold"]?.GetValue<int>() ?? 0;
+                entry.Hidden = item["Hidden"]?.GetValue<bool>() == true;
+            }
+
             foreach (var id in (root["Featured"] as JsonArray ?? []).OfType<JsonValue>()) {
-                _featured.Add(id.ToString());
+                EntryFor(id.ToString()).Featured = true;
             }
 
             foreach (var sale in (root["Sales"] as JsonArray ?? []).OfType<JsonObject>()) {
-                _sales.Add(new ShopSale {
-                    Id = sale["TemplateId"]?.ToString() ?? "",
-                    Crowns = sale["Crowns"]?.GetValue<int>() ?? 0,
-                    Gold = sale["Gold"]?.GetValue<int>() ?? 0,
-                    Days = sale["Days"]?.GetValue<int>() ?? 0,
-                    Hours = sale["Hours"]?.GetValue<int>() ?? 0,
-                    Until = Time(sale["Until"]),
-                });
+                var entry = EntryFor(sale["TemplateId"]?.ToString() ?? "");
+                entry.OnSale = true;
+                entry.SaleCrowns = sale["Crowns"]?.GetValue<int>() ?? 0;
+                entry.SaleGold = sale["Gold"]?.GetValue<int>() ?? 0;
+                entry.Days = sale["Days"]?.GetValue<int>() ?? 0;
+                entry.Hours = sale["Hours"]?.GetValue<int>() ?? 0;
+                entry.Until = Time(sale["Until"]);
             }
 
             if (root["Rewards"] is JsonObject rewards) {
@@ -334,8 +386,8 @@ internal sealed partial class ManagerWindow {
 
     private async Task SaveCrownShopAsync(string what, bool newEvent = false) {
         var now = DateTime.UtcNow;
-        if (what == "Sales") {
-            foreach (var sale in _sales.Where(s => s.Until is null && s.Days + s.Hours > 0)) {
+        if (what == "Items") {
+            foreach (var sale in _shopItems.Where(e => e.OnSale && e.Until is null && e.Days + e.Hours > 0)) {
                 sale.Until = now + TimeSpan.FromDays(sale.Days) + TimeSpan.FromHours(sale.Hours);
             }
         }
@@ -361,15 +413,22 @@ internal sealed partial class ManagerWindow {
             }
         }
 
+        var items = _shopItems.Where(e => ulong.TryParse(e.Id, out _)).ToList();
         var root = new JsonObject {
-            ["Featured"] = new JsonArray([.. _featured.Where(id => ulong.TryParse(id, out _)).Select(id => (JsonNode) ulong.Parse(id))]),
-            ["Sales"] = new JsonArray([.. _sales.Where(s => ulong.TryParse(s.Id, out _)).Select(s => (JsonNode) new JsonObject {
-                ["TemplateId"] = ulong.Parse(s.Id),
-                ["Crowns"] = s.Crowns,
-                ["Gold"] = s.Gold,
-                ["Days"] = s.Days,
-                ["Hours"] = s.Hours,
-                ["Until"] = s.Until?.ToString("o"),
+            ["Items"] = new JsonArray([.. items.Select(e => (JsonNode) new JsonObject {
+                ["TemplateId"] = ulong.Parse(e.Id),
+                ["Crowns"] = e.Crowns,
+                ["Gold"] = e.Gold,
+                ["Hidden"] = e.Hidden,
+            })]),
+            ["Featured"] = new JsonArray([.. items.Where(e => e.Featured && !e.Hidden).Select(e => (JsonNode) ulong.Parse(e.Id))]),
+            ["Sales"] = new JsonArray([.. items.Where(e => e.OnSale && !e.Hidden).Select(e => (JsonNode) new JsonObject {
+                ["TemplateId"] = ulong.Parse(e.Id),
+                ["Crowns"] = e.SaleCrowns,
+                ["Gold"] = e.SaleGold,
+                ["Days"] = e.Days,
+                ["Hours"] = e.Hours,
+                ["Until"] = e.Until?.ToString("o"),
             })]),
             ["Rewards"] = new JsonObject {
                 ["On"] = _rewardsOn.IsChecked == true,
@@ -387,13 +446,12 @@ internal sealed partial class ManagerWindow {
         var temp = $"{CrownShopPath}.{Guid.NewGuid():N}.tmp";
         await File.WriteAllTextAsync(temp, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
         File.Move(temp, CrownShopPath, overwrite: true);
-        if (what == "Sales") {
-            RenderSales();
+        if (what == "Items") {
+            RenderShopItems();
         }
         RenderRewardsLeft();
         Say(what switch {
-            "Featured" => "Saved the Featured tab. The shop shows it the next time it is opened.",
-            "Sales" => "Saved the sales. The shop shows them the next time it is opened.",
+            "Items" => "Saved the shop items. The shop shows them the next time it is opened.",
             _ => _rewardsOn.IsChecked == true ? "Saved Crowns Rewards. It is on." : "Saved Crowns Rewards. It is off.",
         });
     }

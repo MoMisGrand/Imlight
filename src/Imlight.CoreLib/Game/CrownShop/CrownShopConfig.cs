@@ -19,11 +19,15 @@
  * CROWN SHOP SETTINGS
  * ========================================================================
  *
- * PURPOSE: What the Manager's Crown Shop card sets: the items on the Featured tab, the owner's own sales and the
- * Crowns Rewards event. The app writes crown-shop.json next to the server; the server reads it again within a second
+ * PURPOSE: What the Manager's Crown Shop card sets: each item's own price, hidden items, the items on the Featured
+ * tab, the owner's own sales and the Crowns Rewards event. The app writes crown-shop.json next to the server; the server reads it again within a second
  * of a change, with no restart.
  *
  * NOTE:
+ * - An item's own price (Items) replaces the shop's normal crowns or gold price for good, with no SALE sticker; 0
+ *   keeps the shop's price. A hidden item is left out of the shop and can't be bought.
+ * - An item in Items, Featured or Sales that the shop doesn't sell is added to it, at its own price or its
+ *   template's price; one that would cost nothing is not.
  * - A sale sells an item for its own crowns and gold price, with the normal price crossed out and the SALE sticker.
  *   A sale with an end time (Until) stops then; one without stays on.
  * - Crowns Rewards: while the event is on, crowns spent in the shop add up per account, and each tier reached gives
@@ -54,6 +58,13 @@ public static class CrownShopConfig {
         public DateTime? Until { get; set; }
     }
 
+    public sealed class ItemSetting {
+        public ulong TemplateId { get; set; }
+        public int Crowns { get; set; }
+        public int Gold { get; set; }
+        public bool Hidden { get; set; }
+    }
+
     public sealed class RewardTier {
         public int Crowns { get; set; }
         public ulong TemplateId { get; set; }
@@ -69,6 +80,7 @@ public static class CrownShopConfig {
     }
 
     private sealed class FileData {
+        public List<ItemSetting> Items { get; set; } = [];
         public List<ulong> Featured { get; set; } = [];
         public List<Sale> Sales { get; set; } = [];
         public Rewards Rewards { get; set; } = new();
@@ -95,6 +107,30 @@ public static class CrownShopConfig {
             Refresh();
             return s_data.Featured;
         }
+    }
+
+    /// <summary>The owner's own price and hidden switch for an item, or null.</summary>
+    public static ItemSetting ItemOn(ulong templateId) {
+        Refresh();
+
+        return s_data.Items.LastOrDefault(i => i.TemplateId == templateId);
+    }
+
+    /// <summary>True when the owner hid this item from the shop.</summary>
+    public static bool IsHidden(ulong templateId) => ItemOn(templateId) is { Hidden: true };
+
+    /// <summary>Every item the owner listed (own price, featured or on sale) and did not hide, in the card's order.</summary>
+    public static List<ulong> Listed() {
+        Refresh();
+        var data = s_data;
+        var now = DateTime.UtcNow;
+        var hidden = data.Items.Where(i => i.Hidden).Select(i => i.TemplateId).ToHashSet();
+
+        return [.. data.Items.Select(i => i.TemplateId)
+            .Concat(data.Featured)
+            .Concat(data.Sales.Where(s => s.Until is null || s.Until > now).Select(s => s.TemplateId))
+            .Distinct()
+            .Where(id => !hidden.Contains(id))];
     }
 
     /// <summary>The sale on an item right now, or null.</summary>
@@ -211,6 +247,7 @@ public static class CrownShopConfig {
                 try {
                     var time = File.GetLastWriteTimeUtc(FILE);
                     s_data = JsonSerializer.Deserialize<FileData>(File.ReadAllText(FILE), s_json) ?? new FileData();
+                    s_data.Items ??= [];
                     s_data.Featured ??= [];
                     s_data.Sales ??= [];
                     s_data.Rewards ??= new Rewards();
@@ -218,8 +255,9 @@ public static class CrownShopConfig {
                     s_fileTime = time;
                     s_hasFile = true;
                     changed = true;
-                    Logger.Information("CrownShop: {0} featured items, {1} sales, Crowns Rewards {2}.",
-                        Logger.Args(s_data.Featured.Count, s_data.Sales.Count, s_data.Rewards.On ? "on" : "off"));
+                    Logger.Information("CrownShop: {0} items set, {1} hidden, {2} featured, {3} sales, Crowns Rewards {4}.",
+                        Logger.Args(s_data.Items.Count, s_data.Items.Count(i => i.Hidden), s_data.Featured.Count,
+                            s_data.Sales.Count, s_data.Rewards.On ? "on" : "off"));
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException) {
                     // The app is still writing it; it is read on the next round.

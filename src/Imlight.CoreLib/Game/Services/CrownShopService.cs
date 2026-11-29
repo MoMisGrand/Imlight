@@ -1,6 +1,7 @@
 /*
  * Imlight
  * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -291,6 +292,13 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
         var isGift = message.Recipient != 0;
         if (isGift && catalogItem.m_noGift) {
             SendPurchaseError(s_errorNoGiftThisItem);
+            return;
+        }
+
+        // An item priced only in one currency can't be bought with the other one for nothing.
+        var price = message.Type switch { 0 => catalogItem.m_goldCost, 1 => catalogItem.m_crownsCost, _ => -1 };
+        if (price == 0 && catalogItem.m_goldCost + catalogItem.m_crownsCost > 0) {
+            SendPurchaseError(s_errorNoPriceForType);
             return;
         }
 
