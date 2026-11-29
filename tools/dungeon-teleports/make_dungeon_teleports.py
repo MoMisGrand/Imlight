@@ -83,6 +83,11 @@ class Zone:
         entrances = [n for n, _ in self.locations if 'entrance' in n.lower()]
         return entrances[0] if len(entrances) == 1 else 'Start'
 
+    def turned_on_later(self):
+        """Triggers off at first: turned on by an event other than StartZone."""
+        return {t['m_triggerName'] for t in self.triggers
+                if (t.get('m_activateEvents') or []) and 'StartZone' not in (t.get('m_activateEvents') or [])}
+
     def blank_teleports(self):
         for trigger in self.triggers:
             for result in (trigger.get('m_results') or {}).get('m_results') or []:
@@ -247,6 +252,12 @@ def main(decoded, spiraldb, out_path, report_path):
                 target = hits.pop()
                 spot = next(n for n, _ in zones[target.lower()].locations if key(n) == k)
                 add(zone.name, name, target, spot, 'a spot of that zone has its name')
+                continue
+            # Only an exit that is open from the start is the way back. One the zone turns on partway through (after
+            # its boss) leads on: the Beastman Tunnels' "Trigger Exit" goes on to the Jungle's elevator, not back to the
+            # Stockade (2026-11-28). The server finds those from the wizard's quest (ResTeleportHandler.OnwardStep).
+            if name in zone.turned_on_later():
+                report.append(f'LATER     {zone.name} | {name} (opens partway through; the server follows the quest)')
                 continue
             back = entered_from.get(zone.name.lower())
             if back and re.search('exit', name, re.I):

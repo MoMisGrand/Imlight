@@ -1353,22 +1353,6 @@
   ]
  },
  {
-  "ZoneName": "Empyrea/Interiors/EM_Z01_MountainPath",
-  "Teleports": [
-   {
-    "TriggerName": "Trigger Exit",
-    "Teleport": {
-     "m_destinationLoc": "From BeastMountain",
-     "m_destinationZone": "Empyrea/Interiors/EM_Z01_BeastmanStockade",
-     "m_exitTeleporter": 0,
-     "m_teleporterTag": 0,
-     "m_teleportType": "TELEPORT_STATIC",
-     "m_transitionID": 0
-    }
-   }
-  ]
- },
- {
   "ZoneName": "Empyrea/Interiors/EM_Z01_MountainVillage",
   "Teleports": [
    {

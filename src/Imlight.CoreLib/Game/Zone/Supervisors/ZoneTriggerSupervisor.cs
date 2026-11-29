@@ -153,6 +153,8 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
             ScheduleWaitingSpawnCheck(message.PlayerActor, message.PlayerGameObject);
             // A door a quest's dialog opens for good (Bartleby's mouth), for a wizard who may go through but never heard it.
             OpenStoryDoors(message);
+            // A way on that opens after a fight the wizard's quest is already past (PassedFights).
+            OpenPassedFights(message);
             // In the Well of Spirits or one of its tombs: past the storm obelisks for good (StormObelisks).
             if (StormObelisks.IsInside(Zone.ZonePath)) {
                 StormObelisks.BeenInside(ZoneTrigger.QueryWizard(message.PlayerActor), Zone.ZonePath);

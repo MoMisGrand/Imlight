@@ -67,6 +67,70 @@ internal static class Program {
             return 0;
         }
 
+        // "zone <wad name part>": prints a zone's triggers (events, needs, teleports) and spots.
+        if (args.Length == 2 && args[0] == "zone") {
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad")
+                         .Where(w => Path.GetFileName(w).Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
+                Console.WriteLine($"==== {Path.GetFileName(wad)}");
+                var parts = WadEntries(wad, n => n is "triggers.xml" or "gamedata.bin").ToDictionary(e => e.Name, e => e.Data);
+                if (parts.TryGetValue("triggers.xml", out var tx)) {
+                    foreach (var t in Read<WizZoneTriggers>(tx)?.m_triggers?.Where(x => x is not null) ?? []) {
+                        Console.WriteLine($"trigger {t.GetType().Name} '{t.m_triggerName}' max={t.m_triggerMax} activate=[{string.Join(",", t.m_activateEvents ?? [])}] deactivate=[{string.Join(",", t.m_deactivateEvents ?? [])}] fire=[{string.Join(",", t.m_fireEvents ?? [])}]");
+                        Console.WriteLine($"   needs: {string.Join(" ", t.m_requirements?.m_requirements?.Select(r => r is ReqHasGoal g ? $"ReqHasGoal({g.m_questName}/{g.m_goalName} {g.m_requiredStatus} not={g.m_applyNOT})" : r is ReqHasQuest hq ? $"ReqHasQuest({hq.m_questName} not={hq.m_applyNOT})" : r?.GetType().Name) ?? [])} op={t.m_requirements?.m_operator}");
+                        foreach (var r in t.m_results?.m_results ?? []) {
+                            Console.WriteLine(r is ResTeleport tp ? $"   teleport zone='{tp.m_destinationZone}' loc='{tp.m_destinationLoc}'" : $"   result {r?.GetType().Name}");
+                        }
+                    }
+                }
+
+                if (parts.TryGetValue("gamedata.bin", out var gd)) {
+                    foreach (var l in Read<WizZoneData>(gd)?.m_locationList?.Where(l => l is not null) ?? []) {
+                        Console.WriteLine($"spot '{l.m_locName}' {l.m_location.X:0},{l.m_location.Y:0},{l.m_location.Z:0}");
+                    }
+
+                    foreach (var o in Read<WizZoneData>(gd)?.m_objectList?.Where(o => o is not null) ?? []) {
+                        Console.WriteLine($"object '{o.m_zoneTag}' template {o.m_templateID.Full} {o.m_location.X:0},{o.m_location.Y:0},{o.m_location.Z:0}");
+                    }
+                }
+            }
+
+            return 0;
+        }
+
+        // "later": stored dungeon teleports (DungeonTeleports/*.json) of triggers the zone turns on only partway through.
+        if (args.Length == 1 && args[0] == "later") {
+            var later = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad").Where(w => Path.GetFileNameWithoutExtension(w).Contains('-'))) {
+                try {
+                    var tx = WadEntries(wad, n => n == "triggers.xml").FirstOrDefault().Data;
+                    var names = Read<WizZoneTriggers>(tx)?.m_triggers?.Where(t => t is not null
+                            && t.m_activateEvents is { Count: > 0 } on && !on.Any(e => (string) e == "StartZone"))
+                        .Select(t => (string) t.m_triggerName).ToHashSet();
+                    if (names is { Count: > 0 }) {
+                        later[Path.GetFileNameWithoutExtension(wad).Replace('-', '/')] = names;
+                    }
+                }
+                catch {
+                }
+            }
+
+            foreach (var json in Directory.GetFiles(Path.Combine(DEFAULT_SERVER, "spiraldb-extra", "DungeonTeleports"), "*.json")) {
+                using var doc = JsonDocument.Parse(File.ReadAllText(json));
+                foreach (var z in doc.RootElement.EnumerateArray()) {
+                    var zn = z.GetProperty("ZoneName").GetString();
+                    foreach (var tp in z.GetProperty("Teleports").EnumerateArray()) {
+                        var tn = tp.GetProperty("TriggerName").GetString();
+                        if (later.TryGetValue(zn, out var set) && set.Contains(tn)) {
+                            var t = tp.GetProperty("Teleport");
+                            Console.WriteLine($"{Path.GetFileName(json)}\t{zn}\t{tn}\t{Str(t, "m_destinationZone")}\t{Str(t, "m_destinationLoc")}");
+                        }
+                    }
+                }
+            }
+
+            return 0;
+        }
+
         var game = Arg("--game", DEFAULT_GAME);
         var server = Arg("--server", DEFAULT_SERVER);
         var outDir = Arg("--out", Path.Combine(AppContext.BaseDirectory, "out"));

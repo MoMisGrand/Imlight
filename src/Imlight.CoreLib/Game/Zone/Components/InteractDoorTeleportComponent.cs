@@ -349,6 +349,63 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
             }
         }
 
+        // One of a numbered pair in this zone ("EM-BeastmanTeleporter01" and "...02" in Caliban's Fort), each standing by a
+        // named spot of the zone ("Downstairs", "Upstairs"): it goes to the spot by the other one. The fort's ladder up
+        // named no destination and took the wizard back out to Mountain Village (MoMi, 2026-11-29).
+        if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
+            foreach (var name in candidates) {
+                if (PairedSpot(zonePath, name) is { } spot) {
+                    // By coordinates: a move within the zone does not look up a spot's name, and "Upstairs" put the
+                    // wizard at the fort's start, downstairs (2026-11-29).
+                    teleport = new ResTeleport {
+                        m_destinationZone = zonePath,
+                        m_destinationLoc = string.Join(",", new[] { spot.At.X, spot.At.Y, spot.At.Z, 0f }
+                            .Select(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture))),
+                    };
+                    if (s_pairLogged.TryAdd((zonePath, name), 0)) {
+                        Logger.Information("Teleporter {0} in {1}: no destination in the data; goes to {2}, by its pair in this zone.",
+                            Logger.Args(name, zonePath, spot.Name));
+                    }
+                    break;
+                }
+            }
+        }
+
+        // A numbered teleporter of a row of rooms goes to the next room: "EM-TeleporterTowerSycorax01" to the zone's
+        // "Target location Room 2", "...02" to "...Room 3" (Tower of Sycorax). It went to Raider Tower (2026-11-29).
+        if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
+            foreach (var name in candidates) {
+                if (NextRoomSpot(zonePath, name) is { } room) {
+                    teleport = new ResTeleport {
+                        m_destinationZone = zonePath,
+                        m_destinationLoc = string.Join(",", new[] { room.At.X, room.At.Y, room.At.Z, 0f }
+                            .Select(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture))),
+                    };
+                    if (s_pairLogged.TryAdd((zonePath, name), 0)) {
+                        Logger.Information("Teleporter {0} in {1}: no destination in the data; goes on to {2}.",
+                            Logger.Args(name, zonePath, room.Name));
+                    }
+                    break;
+                }
+            }
+        }
+
+        // A lift or teleporter whose partner elsewhere in the world is named for this zone: Mountain Village's
+        // "EM-BeastmanElevator_Down" and the Jungle's "EM-BeastmanElevator_MountainVillage". It goes to that partner's zone,
+        // at the named spot beside it (the Jungle's "BeastmanElevator"). The way down did nothing (MoMi, 2026-11-29).
+        if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
+            foreach (var name in candidates) {
+                if (PartnerNamedForHere(zonePath, name) is { } there) {
+                    teleport = new ResTeleport { m_destinationZone = there.Zone, m_destinationLoc = there.Spot };
+                    if (s_pairLogged.TryAdd((zonePath, name), 0)) {
+                        Logger.Information("Teleporter {0} in {1}: no destination in the data; goes to {2} ({3}), where its partner is named for this zone.",
+                            Logger.Args(name, zonePath, there.Zone, there.Spot));
+                    }
+                    break;
+                }
+            }
+        }
+
         // A bare teleporter named for where it goes ("PL-TeleportToAuroracleUP" in the Sunless Shrine) with no destination
         // and no partner anywhere: the one zone of its world whose name holds that place (PL_Z03I05_AuroracleChamber).
         // The way up to the Auroracle never worked on the server (PL-FROZ-MAIN-010, 2026-11-28).
@@ -374,6 +431,107 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
         }
 
         return !string.IsNullOrEmpty(teleport?.m_destinationZone);
+    }
+
+    // Zone path -> its placed objects (tag, spot) and named spots, read once.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string,
+        (List<(string Tag, Imcodec.Math.Vector3 At)> Objects, List<(string Name, Imcodec.Math.Vector3 At)> Spots)> s_zonePlaces =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The named spot by this teleporter's partner: the one other placed object of the zone with the same name but for its
+    /// number. Both must stand by a named spot (within 800), and not the same one. Null otherwise.
+    /// </summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(string, string), byte> s_pairLogged = new();
+
+    private static (List<(string Tag, Imcodec.Math.Vector3 At)> Objects, List<(string Name, Imcodec.Math.Vector3 At)> Spots) Places(string zonePath)
+        => s_zonePlaces.GetOrAdd(zonePath, zone => {
+            var o = new List<(string, Imcodec.Math.Vector3)>();
+            var s = new List<(string, Imcodec.Math.Vector3)>();
+            try {
+                if (Imlight.CoreLib.Shared.Resources.ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("gamedata.bin")?.ToArray() is { } bytes
+                    && new Imcodec.ObjectProperty.BindSerializer().Deserialize<WizZoneData>(bytes, 1, out var data)) {
+                    o.AddRange(data?.m_objectList?.Where(x => x is not null && !string.IsNullOrEmpty(x.m_zoneTag))
+                        .Select(x => ((string) x.m_zoneTag, x.m_location)) ?? []);
+                    s.AddRange(data?.m_locationList?.Where(x => x is not null && !string.IsNullOrEmpty(x.m_locName))
+                        .Select(x => ((string) x.m_locName, x.m_location)) ?? []);
+                }
+            }
+            catch (Exception e) {
+                Logger.Debug("Teleporter pairs: could not read {0}: {1}", Logger.Args(zone, e.Message));
+            }
+
+            return (o, s);
+        });
+
+
+    /// <summary>
+    /// The zone and spot of this object's partner named for this zone: "&lt;family&gt;_&lt;this zone's place&gt;" placed in
+    /// another zone of the world, where the family is this object's name up to its first "_". The spot is that zone's named
+    /// spot within 800 of the partner, else the partner's own place. Null otherwise.
+    /// </summary>
+    private static (string Zone, string Spot)? PartnerNamedForHere(string zonePath, string name) {
+        var plain = StripInstance(name ?? "");
+        var cut = plain.IndexOf('_');
+        if (cut < 4) {
+            return null;
+        }
+
+        var place = System.Text.RegularExpressions.Regex.Replace(zonePath[(zonePath.LastIndexOf('/') + 1)..], @"^[A-Za-z]{2,3}_Z\d+[A-Za-z]?\d*_", "");
+        var partner = plain[..cut] + "_" + place;
+        if (place.Length < 4 || string.Equals(partner, plain, StringComparison.OrdinalIgnoreCase)
+            || Imlight.CoreLib.Game.Zone.Core.ZoneObjectTags.FindInWorld(zonePath.Split('/')[0], zonePath, partner) is not { } found
+            || string.Equals(found.Zone, zonePath, StringComparison.OrdinalIgnoreCase)) {
+            return null;
+        }
+
+        static float Far(Imcodec.Math.Vector3 a, Imcodec.Math.Vector3 b) => ((a.X - b.X) * (a.X - b.X)) + ((a.Y - b.Y) * (a.Y - b.Y));
+        var near = Places(found.Zone).Spots.Where(s => Far(s.At, found.Spot) <= 800f * 800f).OrderBy(s => Far(s.At, found.Spot)).ToList();
+        return (found.Zone, near.Count > 0
+            ? near[0].Name
+            : string.Join(",", new[] { found.Spot.X + 60, found.Spot.Y, found.Spot.Z + 10, 0f }
+                .Select(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture))));
+    }
+
+    // The zone's one spot named for the room after this teleporter's number ("...01" -> "Room 2"), or null.
+    private static (string Name, Imcodec.Math.Vector3 At)? NextRoomSpot(string zonePath, string name) {
+        var number = System.Text.RegularExpressions.Regex.Match(StripInstance(name ?? ""), @"(\d+)$");
+        if (!number.Success || !int.TryParse(number.Groups[1].Value, out var n)) {
+            return null;
+        }
+
+        var rooms = Places(zonePath).Spots
+            .Where(s => System.Text.RegularExpressions.Regex.IsMatch(s.Name, @"(?<![A-Za-z])Room\s*0*" + (n + 1) + "$", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            .ToList();
+        return rooms.Count == 1 ? rooms[0] : null;
+    }
+
+    private static (string Name, Imcodec.Math.Vector3 At)? PairedSpot(string zonePath, string name) {
+        static string Family(string tag) => System.Text.RegularExpressions.Regex.Replace(StripInstance(tag ?? ""), @"[\s_-]*\d+$", "");
+
+        var family = Family(name);
+        if (family.Length < 4 || family.Length == StripInstance(name).Length) {
+            return null;
+        }
+
+        var (objects, spots) = Places(zonePath);
+
+        var mine = objects.Where(o => string.Equals(StripInstance(o.Tag), StripInstance(name), StringComparison.OrdinalIgnoreCase)).ToList();
+        var others = objects.Where(o => !string.Equals(StripInstance(o.Tag), StripInstance(name), StringComparison.OrdinalIgnoreCase)
+            && string.Equals(Family(o.Tag), family, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (mine.Count != 1 || others.Count != 1 || spots.Count == 0) {
+            return null;
+        }
+
+        static float Far(Imcodec.Math.Vector3 a, Imcodec.Math.Vector3 b) => ((a.X - b.X) * (a.X - b.X)) + ((a.Y - b.Y) * (a.Y - b.Y));
+        var ownSpot = spots.OrderBy(s => Far(s.At, mine[0].At)).First();
+        var theirSpot = spots.OrderBy(s => Far(s.At, others[0].At)).First();
+        if (Far(ownSpot.At, mine[0].At) > 800f * 800f || Far(theirSpot.At, others[0].At) > 800f * 800f
+            || string.Equals(ownSpot.Name, theirSpot.Name, StringComparison.Ordinal)) {
+            return null;
+        }
+
+        return theirSpot;
     }
 
     /// <summary>

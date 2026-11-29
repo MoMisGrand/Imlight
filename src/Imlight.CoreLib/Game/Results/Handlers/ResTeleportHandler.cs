@@ -175,6 +175,25 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                     });
                     return true;
                 }
+                // An exit the zone opens only partway through (after its boss), on a quest whose last step was here and
+                // whose next is elsewhere, leads on to that next step, not back the way the wizard came. The Beastman
+                // Tunnels' "Trigger Exit" (EM_Z01_MountainPath) opens after the boss of EM-AERI-J-MAIN-006 step 12 and
+                // leads to the Jungle's elevator for step 13; the way back put the wizard in the Stockade (MoMi, 2026-11-28).
+                if (exitName is not null && (exitName.Contains("Exit", StringComparison.OrdinalIgnoreCase) || interiorWayOut)
+                    && TurnedOnLater(context.GetZonePath(), exitName)
+                    && OnwardStep(context, playerObj) is { } onward) {
+                    Logger.Information("Teleport: exit {0} of {1} opened partway through; {2} goes on in {3}, so it leads there ({4}).",
+                        Logger.Args(exitName, context.GetZonePath(), onward.Quest, onward.Zone, onward.Location));
+                    context.GetPlayerRef().Tell(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+                        DestinationZone = onward.Zone,
+                        DestinationLocation = onward.Location,
+                        SendToClient = true,
+                        ByZoneDoor = true,
+                        OwnerCharId = playerObj.m_characterId,
+                    });
+                    return true;
+                }
+
                 if (exitName is not null
                     && (exitName.Contains("Exit", StringComparison.OrdinalIgnoreCase) || interiorWayOut)) {
                     context.GetPlayerRef().Tell(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
@@ -279,6 +298,101 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
             return null;
         }
     }
+    /// <summary>
+    /// The next place of a quest that just went through this zone: a quest of the wizard's whose step under way is in
+    /// another zone while the step before it was here. Lands at that zone's named spot nearest the step (an arrival spot
+    /// such as the Jungle's "BeastmanElevator"), else beside the step's own spot. Null when no quest goes on like that.
+    /// </summary>
+    private static (string Quest, string Zone, string Location)? OnwardStep(IResultContext context, WizClientObject playerObj) {
+        try {
+            var zone = context.GetZonePath();
+            if (string.IsNullOrEmpty(zone) || context.GetPlayerRef() is not { } playerRef) {
+                return null;
+            }
+
+            var wizard = playerRef.Ask<CHARACTER_103_PROTOCOL.MSG_CHARACTER>(new CHARACTER_103_PROTOCOL.MSG_QUERYACTIVEWIZARD(),
+                TimeSpan.FromMilliseconds(750)).Result?.Wizard;
+            return OnwardStepOf(zone, wizard);
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: no onward step: {0}", Logger.Args(e.Message));
+        }
+
+        return null;
+    }
+
+    /// <summary>The same for a wizard already at hand (ZoneTriggerSupervisor.PassedFights).</summary>
+    internal static (string Quest, string Zone, string Location)? OnwardStepOf(string zone, Wizard wizard) {
+        if (string.IsNullOrEmpty(zone) || wizard is null) {
+            return null;
+        }
+
+        try {
+            foreach (var instance in wizard?.QuestBehavior?.CurrentQuestInstances?.ToList() ?? []) {
+                var quest = QuestTemplateCollection.GetQuestByName(instance.QuestName);
+                var goals = quest?.m_goals ?? [];
+                for (var index = 1; index < goals.Count; index++) {
+                    if (goals[index]?.m_goalName is not { } goalName || !instance.IsGoalActive(goalName)) {
+                        continue;
+                    }
+
+                    var before = Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(quest, index)?.Zone;
+                    if (!string.Equals(before, zone, StringComparison.OrdinalIgnoreCase)
+                        && !string.Equals((string) goals[index - 1]?.m_destinationZone, zone, StringComparison.OrdinalIgnoreCase)) {
+                        continue;
+                    }
+
+                    var next = Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(quest, index + 1);
+                    if (next is null || string.IsNullOrEmpty(next.Zone) || string.Equals(next.Zone, zone, StringComparison.OrdinalIgnoreCase)) {
+                        continue;
+                    }
+
+                    // Only on to a place right by the dungeon (its area, or a zone the live game connects it to): a quest
+                    // that goes back to its giver across the world still leaves by the way the wizard came.
+                    if (!SameArea(zone, next.Zone)
+                        && !Imlight.CoreLib.Game.World.ZoneLinks.Of(zone).Contains(next.Zone, StringComparer.OrdinalIgnoreCase)) {
+                        continue;
+                    }
+
+                    return (instance.QuestName, next.Zone, NamedSpotNear(next.Zone, next.Location) ?? next.Location);
+                }
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: no onward step: {0}", Logger.Args(e.Message));
+        }
+
+        return null;
+    }
+
+    // The zone's named spot within 800 of the given coordinates ("x,y,z,..."), or null.
+    private static string NamedSpotNear(string zone, string location) {
+        var parts = (location ?? "").Split(',');
+        if (parts.Length < 2 || !float.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var x)
+            || !float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var y)) {
+            return null;
+        }
+
+        try {
+            if (ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("gamedata.bin")?.ToArray() is { } bytes
+                && new BindSerializer().Deserialize<WizZoneData>(bytes, 1, out var data)) {
+                var best = data?.m_locationList?
+                    .Where(l => l is not null && !string.IsNullOrEmpty(l.m_locName))
+                    .OrderBy(l => ((l.m_location.X - x) * (l.m_location.X - x)) + ((l.m_location.Y - y) * (l.m_location.Y - y)))
+                    .FirstOrDefault();
+                if (best is not null
+                    && ((best.m_location.X - x) * (best.m_location.X - x)) + ((best.m_location.Y - y) * (best.m_location.Y - y)) <= 800f * 800f) {
+                    return best.m_locName;
+                }
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: could not read the spots of {0}: {1}", Logger.Args(zone, e.Message));
+        }
+
+        return null;
+    }
+
     // Zone path -> its triggers that are off until an event turns them on (not on from "StartZone").
     private static readonly ConcurrentDictionary<string, HashSet<string>> s_turnedOnLater = new(StringComparer.OrdinalIgnoreCase);
 
@@ -580,7 +694,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
 
         // The one place the most words of the name fit ("ToTimelessTower": Timeless Tower over Timeless Center).
         string Best(IEnumerable<string> codes) {
-            var scored = codes.Select(code => (Code: code, Score: NameWordsIn(triggerName, code))).Where(s => s.Score > 0).ToList();
+            var scored = codes.Select(code => (Code: code, Score: NameWordsIn(triggerName, code, zone))).Where(s => s.Score > 0).ToList();
             if (scored.Count == 0) {
                 return null;
             }
@@ -593,12 +707,16 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
 
     // How many of a way's name words (5 letters or more, not "teleport", "location", "trigger") are in a place's name, by
     // their first six letters.
-    private static int NameWordsIn(string triggerName, string zone) {
+    // Words also in <paramref name="own"/>'s name (the way's own zone) do not count: "EM-TeleporterTowerSycorax01" names
+    // the Tower of Sycorax it stands in, not Raider Tower (2026-11-29).
+    private static int NameWordsIn(string triggerName, string zone, string own = null) {
         var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
+        var ownPlace = own is null ? "" : new string([.. own[(own.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
         return System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
             .Select(m => m.Value.ToLowerInvariant())
             .Where(w => w.Length >= 5 && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume"))
             .Select(w => w.EndsWith('s') && w.Length > 5 ? w[..^1] : w)
+            .Where(w => ownPlace.Length == 0 || !ownPlace.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal))
             .Count(w => place.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal));
     }
 

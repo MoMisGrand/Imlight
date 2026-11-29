@@ -392,6 +392,19 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             // Check if the destination zone is the same as the current zone. If so, just teleport the player.
             var wizard = GetActiveWizard();
             if (!message.ForceReload && message.DestinationZone == wizard.Zone && message.HouseLotGid == wizard.AttachedLotGid) {
+                // A move within the zone goes by coordinates, so a named spot is looked up in the zone first. "TalkToAeriel"
+                // (EM-AERI-J-MAIN-011's incantation) and the fort's "Upstairs" read as 0,0,0 and put the wizard at the
+                // middle of the map or its start (MoMi, 2026-11-29).
+                if (!LooksLikeCoordinates(message.DestinationLocation)) {
+                    if (NamedSpotOf(message.DestinationZone, message.DestinationLocation) is not { } spotCoords) {
+                        Logger.Warning("Session {0}: a move within {1} names the spot {2}, which the zone does not have; the wizard stays.",
+                            Logger.Args(SessionActor.SessionID, message.DestinationZone, message.DestinationLocation));
+                        return zoneDetails;
+                    }
+
+                    message.DestinationLocation = spotCoords;
+                }
+
                 // The zone set a place (mobile id) aside for a wizard arriving; one moving within it keeps their own, so the
                 // spare is given back. Every touch of a street teleporter used to keep one for good.
                 if (zoneDetails.MobileId != 0 && zoneDetails.MobileId != GetActiveGameObject()?.m_nMobileID) {
@@ -1906,6 +1919,46 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
     /// <summary>How long a teleporter within an area waits before sending the wizard ([World] TeleporterDelaySeconds, live).</summary>
     private static double TeleporterDelaySeconds => Math.Clamp(ConfigurationManager.GetValue("World.TeleporterDelaySeconds", 1.5), 0, 10);
+
+    // "x,y,z[,yaw]" (an empty location is the zone's own default and counts too).
+    private static bool LooksLikeCoordinates(string location) {
+        if (string.IsNullOrWhiteSpace(location)) {
+            return true;
+        }
+
+        var parts = location.Split(',');
+        return parts.Length >= 3 && parts.Take(3).All(p => float.TryParse(p.Trim(), System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out _));
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Dictionary<string, Imcodec.Math.Vector3>> s_namedSpots =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    // The zone's named spot ("TalkToAeriel", "Start") as "x,y,z,0", or null when the zone has none by that name.
+    private static string NamedSpotOf(string zonePath, string name) {
+        var spots = s_namedSpots.GetOrAdd(zonePath ?? "", zone => {
+            var found = new Dictionary<string, Imcodec.Math.Vector3>(StringComparer.OrdinalIgnoreCase);
+            try {
+                if (ResourceManager.TryLoadArchive(zone, out var wad) && ResourceManager.OpenZoneData(wad)?.ToArray() is { } bytes
+                    && new BindSerializer().Deserialize<WizZoneData>(bytes, 1u, out var data)) {
+                    foreach (var spot in data?.m_locationList ?? []) {
+                        if ((string) spot?.m_locName is { Length: > 0 } spotName) {
+                            found.TryAdd(spotName, spot.m_location);
+                        }
+                    }
+                }
+            }
+            catch (Exception e) {
+                Logger.Debug("Could not read the spots of {0}: {1}", Logger.Args(zone, e.Message));
+            }
+
+            return found;
+        });
+
+        return spots.TryGetValue(name?.Trim() ?? "", out var at)
+            ? string.Join(",", new[] { at.X, at.Y, at.Z, 0f }.Select(v => v.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+            : null;
+    }
 
     private void DoTeleport(string location) {
         var coords = Util.GetVectorFromCompactString(location);
