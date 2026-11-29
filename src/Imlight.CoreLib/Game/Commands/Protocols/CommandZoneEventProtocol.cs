@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,7 +25,7 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 /// <summary>
 /// "zone event &lt;name&gt;": posts a zone event where the wizard stands, as the live game's server or a scene would. For
 /// testers when a scene's event never came (Zanadu's Dance Hall waits for "KhanDanceSuccess" from a dance the server
-/// cannot run, so Alyvia never came back; MoMi, 2026-11-29).
+/// cannot run, so Alyvia never came back).
 /// </summary>
 internal class CommandZoneEvent : CommandProtocol {
 

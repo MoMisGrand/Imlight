@@ -393,7 +393,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             if (!message.ForceReload && message.DestinationZone == wizard.Zone && message.HouseLotGid == wizard.AttachedLotGid) {
                 // A move within the zone goes by coordinates, so a named spot is looked up in the zone first. "TalkToAeriel"
                 // (EM-AERI-J-MAIN-011's incantation) and the fort's "Upstairs" read as 0,0,0 and put the wizard at the
-                // middle of the map or its start (MoMi, 2026-11-29).
+                // middle of the map or its start.
                 if (!LooksLikeCoordinates(message.DestinationLocation)) {
                     if (NamedSpotOf(message.DestinationZone, message.DestinationLocation) is not { } spotCoords) {
                         Logger.Warning("Session {0}: a move within {1} names the spot {2}, which the zone does not have; the wizard stays.",

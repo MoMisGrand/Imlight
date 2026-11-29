@@ -4,7 +4,7 @@
  * A dungeon's way on often opens only when its boss dies: the Beastman Tunnels' (EM_Z01_MountainPath) "Trigger Exit"
  * waits for "Enable_Trigger Exit", which the boss's death trigger posts. A wizard who beat the boss for the quest and
  * comes back in a fresh copy of the dungeon meets no boss (the step is done, so it does not spawn), and the way on never
- * opened: MoMi could not get to the Jungle's elevator for EM-AERI-J-MAIN-006 step 13 (2026-11-29).
+ * opened, so the wizard could not go on to Mountain Village's elevator for EM-AERI-J-MAIN-006 step 13.
  *
  * When a wizard enters a zone that one of their quests has already gone through (the step before the one under way was
  * here, the one under way is in a place right by it: ResTeleportHandler.OnwardStepOf), the events that turn on its

@@ -69,7 +69,7 @@ internal static class VanillaGoalNames {
         // Each step carries the game's own ID for it (the hash of the game's step name), which says exactly which step
         // the game means. The game does not number its steps in order: EM-AERI-S-MAIN-013's "Goal 6" is the landing,
         // "Goal 5" the talk with Khan after it. By place, "Goal 6" was the talk, so Zanadu's intro kept Khan hidden for
-        // the very step that needs him (MoMi, 2026-11-29).
+        // the very step that needs him.
         var id = Imcodec.Cryptography.StringHash.Compute(gameName);
         if (goals.Where(g => g is not null && g.m_goalNameID == id).Take(2).ToList() is [var byId]) {
             return byId.m_goalName;

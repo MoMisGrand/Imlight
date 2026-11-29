@@ -178,7 +178,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                 // An exit the zone opens only partway through (after its boss), on a quest whose last step was here and
                 // whose next is elsewhere, leads on to that next step, not back the way the wizard came. The Beastman
                 // Tunnels' "Trigger Exit" (EM_Z01_MountainPath) opens after the boss of EM-AERI-J-MAIN-006 step 12 and
-                // leads to the Jungle's elevator for step 13; the way back put the wizard in the Stockade (MoMi, 2026-11-28).
+                // leads on to Mountain Village's elevator for step 13; the way back put the wizard in the Stockade.
                 if (exitName is not null && (exitName.Contains("Exit", StringComparison.OrdinalIgnoreCase) || interiorWayOut)
                     && TurnedOnLater(context.GetZonePath(), exitName)
                     && OnwardStep(context, playerObj) is { } onward) {
@@ -301,7 +301,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
     /// <summary>
     /// The next place of a quest that just went through this zone: a quest of the wizard's whose step under way is in
     /// another zone while the step before it was here. Lands at that zone's named spot nearest the step (an arrival spot
-    /// such as the Jungle's "BeastmanElevator"), else beside the step's own spot. Null when no quest goes on like that.
+    /// such as Mountain Village's "BeastmanElevator"), else beside the step's own spot. Null when no quest goes on like that.
     /// </summary>
     private static (string Quest, string Zone, string Location)? OnwardStep(IResultContext context, WizClientObject playerObj) {
         try {
@@ -708,7 +708,7 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
     // How many of a way's name words (5 letters or more, not "teleport", "location", "trigger") are in a place's name, by
     // their first six letters.
     // Words also in <paramref name="own"/>'s name (the way's own zone) do not count: "EM-TeleporterTowerSycorax01" names
-    // the Tower of Sycorax it stands in, not Raider Tower (2026-11-29).
+    // the Tower of Sycorax it stands in, not Raider Tower.
     private static int NameWordsIn(string triggerName, string zone, string own = null) {
         var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
         var ownPlace = own is null ? "" : new string([.. own[(own.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);

@@ -351,12 +351,12 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
 
         // One of a numbered pair in this zone ("EM-BeastmanTeleporter01" and "...02" in Caliban's Fort), each standing by a
         // named spot of the zone ("Downstairs", "Upstairs"): it goes to the spot by the other one. The fort's ladder up
-        // named no destination and took the wizard back out to Mountain Village (MoMi, 2026-11-29).
+        // named no destination and took the wizard back out to Mountain Village.
         if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
             foreach (var name in candidates) {
                 if (PairedSpot(zonePath, name) is { } spot) {
                     // By coordinates: a move within the zone does not look up a spot's name, and "Upstairs" put the
-                    // wizard at the fort's start, downstairs (2026-11-29).
+                    // wizard at the fort's start, downstairs.
                     teleport = new ResTeleport {
                         m_destinationZone = zonePath,
                         m_destinationLoc = string.Join(",", new[] { spot.At.X, spot.At.Y, spot.At.Z, 0f }
@@ -372,7 +372,7 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
         }
 
         // A numbered teleporter of a row of rooms goes to the next room: "EM-TeleporterTowerSycorax01" to the zone's
-        // "Target location Room 2", "...02" to "...Room 3" (Tower of Sycorax). It went to Raider Tower (2026-11-29).
+        // "Target location Room 2", "...02" to "...Room 3" (Tower of Sycorax). It went to Raider Tower.
         if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
             foreach (var name in candidates) {
                 if (NextRoomSpot(zonePath, name) is { } room) {
@@ -392,7 +392,7 @@ internal sealed class InteractDoorTeleportComponent(ZoneEntity entity)
 
         // A lift or teleporter whose partner elsewhere in the world is named for this zone: Mountain Village's
         // "EM-BeastmanElevator_Down" and the Jungle's "EM-BeastmanElevator_MountainVillage". It goes to that partner's zone,
-        // at the named spot beside it (the Jungle's "BeastmanElevator"). The way down did nothing (MoMi, 2026-11-29).
+        // at the named spot beside it (the Jungle's "BeastmanElevator"). The way down did nothing.
         if (string.IsNullOrEmpty(teleport?.m_destinationZone)) {
             foreach (var name in candidates) {
                 if (PartnerNamedForHere(zonePath, name) is { } there) {
