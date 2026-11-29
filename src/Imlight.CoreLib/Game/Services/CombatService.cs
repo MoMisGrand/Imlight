@@ -44,6 +44,7 @@ using System;
 using System.Collections.Generic;
 using Akka.Actor;
 using Imcodec.CoreObject;
+using Imcodec.Cryptography;
 using Imcodec.IO;
 using Imcodec.MessageLayer.Generated;
 using Imcodec.ObjectProperty;
@@ -113,8 +114,11 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         UnEquipMount();
 
         // A battle is fought in the wizard's own look: Play as Pet ends, and the pet comes back beside them.
-        Commands.Protocols.CommandPetFormProtocol.End(GetActiveWizard(), SessionActor.ActorRef, SessionActor.GetZoneActor(),
-            text => InformGameClient(text));
+        var wasPet = Commands.Protocols.CommandPetFormProtocol.End(GetActiveWizard(), SessionActor.ActorRef,
+            SessionActor.GetZoneActor(), text => InformGameClient(text));
+        if (wasPet) {
+            HoldAtCircleAfterPetForm(message);
+        }
 
         // Set the persistent location and orientation of the wizard
         var wizard = GetActiveWizard();
@@ -126,6 +130,35 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         var orientationDegrees = (float) (orientationRadians * (180 / Math.PI));
         var orientation = (byte) (orientationDegrees / 360 * 256);
         wizard.SetPersistentOrientation(orientation);
+    }
+
+    // Turning back from the pet look resets the game's own walking state, which let a wizard who came into a battle as
+    // their pet walk off their circle. The game is told again to walk to the circle and stand there, after the switch.
+    private void HoldAtCircleAfterPetForm(COMBAT_106_PROTOCOL.MSG_ACTORADDEDTODUEL message) {
+        var wizard = GetActiveWizard();
+        var session = SessionActor.ActorRef;
+        if (wizard is null || message.Duel is not { } duel) {
+            return;
+        }
+
+        var gameObjectId = wizard.GameObjectID;
+        var sigilId = duel.SigilId;
+        var position = message.SlotPosition;
+        var yaw = message.SlotOrientation;
+        _ = System.Threading.Tasks.Task.Run(async () => {
+            await System.Threading.Tasks.Task.Delay(400);
+            session.Tell(new GAME_5_PROTOCOL.MSG_ENTERSTATE { GameObjectID = gameObjectId, State = StringHash.Compute("Sigil") });
+            session.Tell(new WIZARD_12_PROTOCOL.MSG_AGGRO {
+                GlobalID = gameObjectId,
+                LocX = position.X,
+                LocY = position.Y,
+                LocZ = position.Z,
+                Yaw = yaw,
+                SigilGID = sigilId,
+            });
+            await System.Threading.Tasks.Task.Delay(900);
+            session.Tell(new GAME_5_PROTOCOL.MSG_ENTERSTATE { GameObjectID = gameObjectId, State = StringHash.Compute("Stationary") });
+        });
     }
 
     [MessageHandler(typeof(COMBAT_106_PROTOCOL.MSG_COMBATDEFEAT))]

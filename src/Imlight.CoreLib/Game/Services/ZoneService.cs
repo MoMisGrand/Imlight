@@ -907,6 +907,18 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         Logger.Information("{0} pressed the Commons button in {1}.", Logger.Args(wizard.CharId, wizard.Zone));
         SendTeleportEffects();
 
+        // From a house preview, the button goes back to where the wizard was shopping.
+        if (IsHousePreviewZone(wizard.Zone)) {
+            Logger.Information("{0} leaves the house preview {1}.", Logger.Args(wizard.CharId, wizard.Zone));
+            Timers.StartSingleTimer("zonetransfer", new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+                LeaveInstance = true,
+                SendToClient = true,
+                OwnerCharId = wizard.CharId,
+            }, TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME));
+
+            return;
+        }
+
         // A visitor the owner sends away answers with this message too, so a house zone leaves the way its exit
         // trigger does. Anywhere else, the button goes to this world's hub, or the Commons when the world has none.
         if (!HouseExits.TryResolve(wizard.Zone, out var destinationZone, out var destinationLocation)) {
@@ -933,6 +945,40 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         var delay = TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME);
         Timers.StartSingleTimer("zonetransfer", tpmsg, delay);
     }
+
+    /// <summary>
+    /// A house's Preview button, in the housing shops and the Crown Shop: the wizard goes to a copy of the house's preview
+    /// zone of their own (the deed's preview zone). The Commons button there brings them back to where they were.
+    /// </summary>
+    [MessageHandler(typeof(GAME_5_PROTOCOL.MSG_PREVIEW_ISLAND))]
+    private void ReceivePreviewIsland(GAME_5_PROTOCOL.MSG_PREVIEW_ISLAND message) {
+        var wizard = GetActiveWizard();
+        if (wizard is null || _transferGate.IsQueued || Timers.IsTimerActive("zonetransfer")) {
+            return;
+        }
+
+        if (!HouseTemplates.TryGet(message.TemplateID, out var house) || string.IsNullOrEmpty(house.PreviewZone)) {
+            Logger.Information("{0} asked to preview house {1}, which has no preview zone.", Logger.Args(wizard.CharId, message.TemplateID));
+            InformGameClient("This house has no preview.");
+
+            return;
+        }
+
+        Logger.Information("{0} previews house {1} in {2}.", Logger.Args(wizard.CharId, message.TemplateID, house.PreviewZone));
+        SendTeleportEffects();
+        Timers.StartSingleTimer("zonetransfer", new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+            DestinationZone = house.PreviewZone,
+            DestinationLocation = "Start",
+            SendToClient = true,
+            IsPrivate = true,
+            OwnerCharId = wizard.CharId,
+        }, TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME));
+    }
+
+    // The shops' house preview zones (Housing_AvalonTier1/Exterior_Preview and the like).
+    internal static bool IsHousePreviewZone(string zone)
+        => !string.IsNullOrEmpty(zone) && zone.StartsWith("Housing", StringComparison.OrdinalIgnoreCase)
+            && zone.Contains("_Preview", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// The hub the Commons button leads to from <paramref name="zone"/>, from the game's WorldHubZones.xml. A part of a

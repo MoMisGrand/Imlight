@@ -590,7 +590,9 @@ internal static class QuestGuide {
         }
     }
 
-    // Each quest after the ones it needs; among quests that are free at the same time, by code, so a world's story keeps together.
+    // Each quest after the ones it needs. A quest that a finished one opens comes right after it, so a story line keeps
+    // together; picking every free quest by code put quests that need nothing written
+    // down (Take a Walk on the Nightside, Dog Gone Doug) ahead of the start of their world's story.
     private static List<QuestTemplate> PlayOrder(List<QuestTemplate> quests, Dictionary<string, List<string>> needs) {
         var waiting = needs.ToDictionary(p => p.Key, p => p.Value.Count, StringComparer.OrdinalIgnoreCase);
         var unlocks = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -605,18 +607,48 @@ internal static class QuestGuide {
         }
 
         var byName = quests.ToDictionary(q => (string) q.m_questName, StringComparer.OrdinalIgnoreCase);
-        var ready = new SortedSet<string>(waiting.Where(p => p.Value == 0).Select(p => p.Key), StringComparer.OrdinalIgnoreCase);
+        // Quests that need nothing start by world in story order, main story first, then by code: picking them by code
+        // alone started Wizard City's list with quests a later world's story leads into (MooShu, Bad Blood).
+        var ready = new SortedSet<string>(waiting.Where(p => p.Value == 0).Select(p => p.Key), Comparer<string>.Create((a, b) => {
+            var byWorld = StoryWorldRank(a).CompareTo(StoryWorldRank(b));
+            if (byWorld != 0) {
+                return byWorld;
+            }
+
+            var byMain = IsMain(b).CompareTo(IsMain(a));
+
+            return byMain != 0 ? byMain : StringComparer.OrdinalIgnoreCase.Compare(a, b);
+        }));
         var order = new List<QuestTemplate>(quests.Count);
         var placed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        while (ready.Count > 0) {
-            var next = ready.Min;
-            ready.Remove(next);
-            placed.Add(next);
+        // Quests just opened, followed first: the last one pushed is taken next.
+        var opened = new Stack<string>();
+        while (opened.Count > 0 || ready.Count > 0) {
+            string next;
+            if (opened.Count > 0) {
+                next = opened.Pop();
+            }
+            else {
+                next = ready.Min;
+                ready.Remove(next);
+            }
+
+            if (!placed.Add(next)) {
+                continue;
+            }
+
             order.Add(byName[next]);
+            var nowFree = new List<string>();
             foreach (var later in unlocks.GetValueOrDefault(next) ?? []) {
                 if (--waiting[later] == 0) {
-                    ready.Add(later);
+                    nowFree.Add(later);
                 }
+            }
+
+            // Side quests it opens come before the story goes on (they belong to the same place and level), then the
+            // story; pushed in reverse, so the lowest code of each comes out first.
+            foreach (var later in nowFree.OrderBy(n => IsMain(n)).ThenBy(n => n, StringComparer.OrdinalIgnoreCase).Reverse()) {
+                opened.Push(later);
             }
         }
 
@@ -624,6 +656,18 @@ internal static class QuestGuide {
         order.AddRange(quests.Where(q => !placed.Contains(q.m_questName)).OrderBy(q => (string) q.m_questName, StringComparer.OrdinalIgnoreCase));
 
         return order;
+    }
+
+    // The worlds in story order, by the start of their quest codes.
+    private static readonly string[] s_storyWorlds =
+        ["WC", "KT", "MB", "MS", "DS", "CL", "ZF", "AV", "AZ", "KR", "PL", "MR", "EM", "KM", "LM", "NV", "WR", "DM", "AH"];
+
+    private static int StoryWorldRank(string code) {
+        var dash = (code ?? "").IndexOf('-');
+        var prefix = dash > 0 ? code[..dash] : code ?? "";
+        var index = Array.FindIndex(s_storyWorlds, w => w.Equals(prefix, StringComparison.OrdinalIgnoreCase));
+
+        return index < 0 ? s_storyWorlds.Length : index;
     }
 
     private static string PersonaKey(string name) {

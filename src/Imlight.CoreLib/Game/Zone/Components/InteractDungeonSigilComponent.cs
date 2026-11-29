@@ -728,6 +728,19 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
             new ZoneRequirementContext(requirements, null, null, wizard, ZoneActor, SigilInfo.m_zoneTag2.ToString()) {
                 ScriptState = Zone?.ScriptState,
             });
+        // A quest step that sends the wizard into this pad's dungeon lets them in: the pad's own checks are written for
+        // the game's quest flags, which a step the server walks differently may not have set, and then the pad had no
+        // Press X at all while the quest pointed at it.
+        if (!met && QuestStepLeadsHere(wizard) is { } step) {
+            if (_letInByQuestLogged.Add(wizard.CharId)) {
+                Logger.Information("Dungeon sigil {0} in {1} lets {2} in for their quest step {3} (its own checks: {4}).",
+                    Logger.Args(SigilInfo.m_zoneTag2.ToString(), Entity.Zone?.ZonePath, wizard.CharId, step,
+                        SigilRequirements.Describe(requirements)));
+            }
+
+            return true;
+        }
+
         if (!met && _keptOutLogged.Add(wizard.CharId)) {
             Logger.Information("Dungeon sigil {0} in {1} keeps {2} out: needs {3}.",
                 Logger.Args(SigilInfo.m_zoneTag2.ToString(), Entity.Zone?.ZonePath, wizard.CharId,
@@ -739,6 +752,42 @@ internal sealed partial class InteractDungeonSigilComponent(ZoneEntity entity)
 
     // Players told once in the log that the pad keeps them out.
     private readonly HashSet<ulong> _keptOutLogged = [];
+    private readonly HashSet<ulong> _letInByQuestLogged = [];
+
+    // The quest and step of the wizard's that leads into this pad's dungeon, or null.
+    private string QuestStepLeadsHere(Wizard wizard) {
+        try {
+            if (!TryResolveDestination(out var sigil) || string.IsNullOrEmpty(sigil.DestinationZone)) {
+                return null;
+            }
+
+            foreach (var instance in wizard.QuestBehavior?.CurrentQuestInstances ?? []) {
+                if (instance is null || Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetQuestByName(instance.QuestName) is not { m_goals: { } goals }) {
+                    continue;
+                }
+
+                foreach (var progress in instance.GoalProgress ?? []) {
+                    if (!instance.IsGoalActive(progress.GoalName)) {
+                        continue;
+                    }
+
+                    var goal = goals.FirstOrDefault(g => g is not null && g.m_goalName == progress.GoalName);
+                    var zone = goal is WaypointGoalTemplate waypoint && !string.IsNullOrEmpty(waypoint.m_zoneTag)
+                        ? (string) waypoint.m_zoneTag
+                        : (string) (goal?.m_destinationZone ?? "");
+                    if (string.Equals(zone, sigil.DestinationZone, System.StringComparison.OrdinalIgnoreCase)
+                        || string.Equals((string) (goal?.m_destinationZone ?? ""), sigil.DestinationZone, System.StringComparison.OrdinalIgnoreCase)) {
+                        return $"{instance.QuestName}/{progress.GoalName}";
+                    }
+                }
+            }
+        }
+        catch (System.Exception ex) {
+            Logger.Debug("Dungeon sigil quest check failed: {0}", Logger.Args(ex.Message));
+        }
+
+        return null;
+    }
     private bool _unmeetableLogged;
 
     private void LogUnmeetableOnce() {

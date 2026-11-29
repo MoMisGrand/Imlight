@@ -677,6 +677,16 @@ internal partial class EquipmentService(SessionActor sessionActor) : MessageServ
 
         Logger.Information("Play as Pet: {0} pressed the button (GlobalID {1}, Status {2}, PetTemplate {3}).",
             Logger.Args(wizard.CharId, message.GlobalID, message.Status, message.PetTemplate));
+
+        // Status 0 asks to turn back. The game also sends it on its own when a battle pulls the wizard in; when the look
+        // is already off there is nothing to do, and answering again (the old toggle turned it back on, then refused
+        // it with "can't play as your pet during a battle") reset the game's walking state in the battle.
+        if (message.Status == 0 && !Commands.Protocols.CommandPetFormProtocol.IsInPetForm(wizard)) {
+            wizard.PetOwnerBehavior.PlayingAsPet = false;
+
+            return;
+        }
+
         Commands.Protocols.CommandPetFormProtocol.Toggle(wizard, SessionActor.ActorRef, SessionActor.GetZoneActor(),
             text => InformGameClient(text));
     }

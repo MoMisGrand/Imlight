@@ -44,6 +44,7 @@ using Imlight.CoreLib.Game.Badges;
 using Imlight.CoreLib.Game.DropTables;
 using Imlight.CoreLib.Game.Gardening;
 using Imlight.CoreLib.Game.Zone.Components;
+using Imlight.CoreLib.Game.Zone.Core;
 using Imlight.CoreLib.Shared.Resources;
 using Imlight.CoreLib.Game.Spells;
 using Imlight.CoreLib.Game.Randomization;
@@ -97,7 +98,7 @@ internal class TrainService(SessionActor sessionActor) : MessageService(sessionA
 
         // [Trainers] VanillaTrainers: the real game's rules, and no randomizer swaps or Imlight training settings.
         if (trainerComponent.IsVanilla) {
-            TrainVanilla(wizard, trainerComponent, message.TrainingIndex, (uint) spellEntry.TemplateID);
+            TrainVanilla(wizard, trainerComponent, message.TrainingIndex, (uint) spellEntry.TemplateID, response.ZoneObject);
 
             return;
         }
@@ -184,10 +185,17 @@ internal class TrainService(SessionActor sessionActor) : MessageService(sessionA
             Success = 1
         };
         SendToSocket(trainCompleteMsg);
+        OfferTrainerAgain(response.ZoneObject);
     }
 
+    // The game closes the training window once a spell is learned and drops the trainer's Press X. The trainer offers
+    // itself again, so more spells can be trained without walking away and back.
+    private void OfferTrainerAgain(ZoneEntity trainer)
+        => trainer?.GetComponentOfType<InteractServiceMementoComponent>()?.ActorRef.Tell(
+            new ZONE_102_PROTOCOL.MSG_REFRESHSERVICEOPTIONS { PlayerActor = SessionActor.ActorRef });
 
-    private void TrainVanilla(Wizard wizard, InteractTrainerComponent trainer, int index, uint spellId) {
+
+    private void TrainVanilla(Wizard wizard, InteractTrainerComponent trainer, int index, uint spellId, ZoneEntity trainerEntity) {
         var wizardName = wizard.PlayerNameBehavior.GetWizardName();
         if (CoreObjectFactory.GetCoreTemplate(spellId) is not SpellTemplate spellTemplate || wizard.SpellbookBehavior.HasSpell(spellId)) {
             Logger.Warning("Vanilla trainers: {0} tried to train spell {1}, which is not a spell or is known already.", Logger.Args(wizardName, spellId));
@@ -230,6 +238,7 @@ internal class TrainService(SessionActor sessionActor) : MessageService(sessionA
         wizard.UpdateTrainingPoints(newTrainingPoints);
         SendToSocket(new WIZARD_12_PROTOCOL.MSG_UPDATETRAINING { TrainingPoints = newTrainingPoints });
         SendToSocket(new WIZARD_12_PROTOCOL.MSG_SPELLTRAINCOMPLETE { SpellID = spellId, DisplayText = "WizTraining_00000040", Success = 1 });
+        OfferTrainerAgain(trainerEntity);
         Logger.Information("Vanilla trainers: {0} trained {1} for {2} training points and {3} gold.",
             Logger.Args(wizardName, (string) spellTemplate.m_name, verdict.Cost, verdict.Gold));
     }
