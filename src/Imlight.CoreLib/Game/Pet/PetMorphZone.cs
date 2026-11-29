@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * PET MORPH ZONE
  * ========================================================================
  *
- * PURPOSE:
- * The pet morphing "Phantom Zone" (ThePhantomZoneWorld/PetGameMorph) that the hatchery sigils send
- * players to, where the game's own hatch window lives (Niduus, 2026-10-20). Remembers, per character,
- * which sigil sent them, who they hatch with and where they go back to, because the player arrives in
- * a new session after the zone transfer.
+ * PURPOSE: The pet morphing "Phantom Zone" (ThePhantomZoneWorld/PetGameMorph) that the hatchery
+ * sigils send players to, where the game's own hatch window lives. Remembers, per character, which
+ * sigil sent them, who they hatch with and where they go back to, because the player arrives in a new
+ * session after the zone transfer.
  *
  * USAGE EXAMPLE:
  * PetMorphZone.Begin(new PetMorphVisit(charId, sigilGid, pad, zone, loc, ownerId, 0, null));
@@ -102,7 +101,7 @@ internal static class PetMorphZone {
     /// <param name="why">Why not, when this returns <c>false</c>.</param>
     internal static bool IsAvailable(out string why) {
         // Once found, the zone stays there. Two players pressing a duo pad together checked the archive at the same
-        // moment and one check failed (Niduus, 2026-10-20), so it is checked one at a time and only until it works.
+        // moment and one check failed, so it is checked one at a time and only until it works.
         if (s_available) {
             why = null;
 

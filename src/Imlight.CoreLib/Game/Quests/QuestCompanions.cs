@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -40,12 +40,11 @@ internal sealed class RefreshQuestCompanions : IServerMessage {
 
 /// <summary>
 /// Quest companions: the NPCs that walk beside the wizard during part of a story (Zarozinia and Dyvim in Khrysalis,
-/// Greta and Maulwurf in Karamelle, Pork, Lars and Kahn in Empyrea, Hargrove in Wizard City and so on; Niduus
-/// 2026-11-02 "I need it to be playable through the main game"). The game gives each one its own object template,
-/// "*-Accompany-*" in ObjectData (166 of them), which already carries a LeashBehavior (it follows its owner) and an
-/// AccompanyNPCBehavior: the quests it goes along for and the areas it may go into. A quest turns one on with
-/// ResToggleAccompanyNPC (the template id) or ResToggleQuestEffect (a GameEffectData/QuestEffectTemplates.xml effect
-/// whose m_accompanyID is the template).
+/// Greta and Maulwurf in Karamelle, Pork, Lars and Kahn in Empyrea, Hargrove in Wizard City and so on). The game
+/// gives each one its own object template, "*-Accompany-*" in ObjectData (166 of them), which already carries a
+/// LeashBehavior (it follows its owner) and an AccompanyNPCBehavior: the quests it goes along for and the areas it
+/// may go into. A quest turns one on with ResToggleAccompanyNPC (the template id) or ResToggleQuestEffect (a
+/// GameEffectData/QuestEffectTemplates.xml effect whose m_accompanyID is the template).
 ///
 /// What walks with the wizard is worked out from the quests they have now, so it needs no saving and is right again
 /// after a relog, a Fast Forward or a quest finished by hand: a companion goes along while a running quest started it

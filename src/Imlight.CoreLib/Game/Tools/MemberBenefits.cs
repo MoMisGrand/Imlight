@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,11 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The member benefits the Imlight app switches on and off (Niduus, 2026-10-23). The app writes member-benefits.json next
-/// to the server: each benefit, whether it is on, and when it turns itself off (or never). Every second the server
-/// checks it; when a benefit turns on or off, by the app or by its timer, everyone online gets the game's benefit flags
-/// again and a server message saying so. A wizard logging in is told which benefits are on and how long each has left.
-/// With no file, [Character] MemberBenefits decides: every benefit on, or none.
+/// The member benefits the Imlight app switches on and off. The app writes member-benefits.json next to the server: each
+/// benefit, whether it is on, and when it turns itself off (or never). Every second the server checks it; when a benefit
+/// turns on or off, by the app or by its timer, everyone online gets the game's benefit flags again and a server message
+/// saying so. A wizard logging in is told which benefits are on and how long each has left. With no file, [Character]
+/// MemberBenefits decides: every benefit on, or none.
 /// </summary>
 internal static class MemberBenefits {
 

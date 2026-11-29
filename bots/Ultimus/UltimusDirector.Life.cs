@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,7 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus lives like a player (Niduus, 2026-11-14, "go for it", with: "He is not allowed to pet train or craft. He can
-/// buy gear from the Bazaar though"):
+/// Ultimus lives like a player:
 /// <list type="bullet">
 /// <item>Pacing: a short pause after each step, dialogs read at a reading pace, and a small wobble in his walk.</item>
 /// <item>Backpack sense: with little room left (Backpack.Room) he sells the gear he will never wear at a shop, as a player
@@ -178,10 +177,10 @@ internal sealed partial class UltimusDirectorActor {
     private DateTime _bazaarSellTripUntil = DateTime.MinValue;
 
     /// <summary>
-    /// The backpack full (or nearly): what he will never wear goes, right where he is, with the backpack's Quick Sell
-    /// (Niduus, 2026-11-15: "when full have him Quick Sell or go to Bazaar to sell"). No hunt for a shop first, which pays
-    /// the same; the Bazaar, which pays far more, comes first when that trip makes sense (BazaarSellTarget). Quest items, what
-    /// he wears and the gear in his gear sets stay (BotGear.Junk). Never a target: the sale needs no walk.
+    /// The backpack full (or nearly): what he will never wear goes, right where he is, with the backpack's Quick Sell. No hunt
+    /// for a shop first, which pays the same; the Bazaar, which pays far more, comes first when that trip makes sense
+    /// (BazaarSellTarget). Quest items, what he wears and the gear in his gear sets stay (BotGear.Junk). Never a target: the
+    /// sale needs no walk.
     /// </summary>
     private UltimusPlanner.Target SellTarget(List<UltimusMember.Status> group) {
         if (DateTime.UtcNow < _nextSellLook) {
@@ -235,9 +234,8 @@ internal sealed partial class UltimusDirectorActor {
     private const int BAZAAR_FAR_FACTOR = 4;
 
     /// <summary>
-    /// What the Bazaar pays for his junk, past what a shop pays (Niduus, 2026-11-14: "Allow for Ultimus to not only quick
-    /// sell but to also use the Bazaar to sell (If disabled, he will not attempt to go to the Bazaar)"). The Bazaar pays half
-    /// an item's value, a shop a twentieth. Pieces the Bazaar won't take (No Auction) are left for the shop.
+    /// What the Bazaar pays for his junk, past what a shop pays. The Bazaar pays half an item's value, a shop a twentieth.
+    /// Pieces the Bazaar won't take (No Auction) are left for the shop.
     /// </summary>
     private static (List<ulong> Items, int Bazaar, int Shop) BazaarJunk(Imlight.CoreLib.WizardData.Models.Player.Wizard wizard, BotStyle style) {
         var items = new List<ulong>();
@@ -291,9 +289,9 @@ internal sealed partial class UltimusDirectorActor {
             return null;
         }
 
-        // Which makes more sense (Niduus, 2026-11-15: "Quick Sell or go to Bazaar to sell"): in Wizard City, where the Bazaar
-        // is, it is worth the walk when it pays clearly more than the Quick Sell; from another world only when it pays
-        // several times that much more, as the trip there and back is long. Otherwise he quick sells where he is (SellTarget).
+        // Which makes more sense: in Wizard City, where the Bazaar is, it is worth the walk when it pays clearly more than the
+        // Quick Sell; from another world only when it pays several times that much more, as the trip there and back is long.
+        // Otherwise he quick sells where he is (SellTarget).
         var inWizardCity = string.Equals((leader.Zone ?? "").Split('/')[0], BAZAAR_ZONE.Split('/')[0], StringComparison.OrdinalIgnoreCase);
         var (items, pays, shopPays) = BazaarJunk(wizard, StyleOf(leader));
         var worth = UltimusPlaybook.Value("Gold.BazaarSellGain") * (atBazaar || inWizardCity ? 1 : BAZAAR_FAR_FACTOR);
@@ -485,8 +483,8 @@ internal sealed partial class UltimusDirectorActor {
             return null;
         }
 
-        // The Bazaar can be turned off, sleeps while nobody is there, and in Actual mode has only what players sold
-        // (Niduus, 2026-11-14). Asking wakes it; he looks again once it is up, and skips it while it is off.
+        // The Bazaar can be turned off, sleeps while nobody is there, and in Actual mode has only what players
+        // sold. Asking wakes it; he looks again once it is up, and skips it while it is off.
         if (!_bazaarWakeAllowed && BazaarLink.StateNow == BazaarState.Opening) {
             return null;
         }
@@ -509,8 +507,7 @@ internal sealed partial class UltimusDirectorActor {
         // that picks what he wears, so a piece he buys is one he keeps on (BotGear.OutfitUpgrades). Pieces already in his
         // backpack are not bought again.
         var owned = (wizard.InventoryBehavior?.Items ?? []).Select(i => (uint) Math.Min((ulong) i.m_templateID, uint.MaxValue)).ToHashSet();
-        // Then jewels for his open sockets that none he carries fills (Niduus, 2026-11-21: "since he's level 15+, he can now
-        // use jewels as well"; BotJewelPlan).
+        // Then jewels for his open sockets that none he carries fills.
         var jewels = BotJewelPlan.FromShops(wizard, BotGear.SchoolOf(wizard), BotStyle.Solo, spend, _bazaarSkipped, needVendor: false)
             .Where(j => !owned.Contains(j.JewelId)).Select(j => (Piece: BotGear.Read(j.JewelId), Gain: j.Score)).Where(j => j.Piece is not null).ToList();
         foreach (var (piece, gain) in BotGear.OutfitUpgrades(wizard, GearGoals(wizard),
@@ -638,7 +635,7 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// What his fights say he should spend training points on (BotTrainingPlan): said in his thoughts and written in his
-    /// diary when it changes (Niduus, 2026-11-15: "based around his experiences to what to train up to first and why").
+    /// diary when it changes.
     /// </summary>
     private void SayTrainingPlan(UltimusMember.Status leader) {
         if (DateTime.UtcNow < _planLook || leader.Wizard is not { } wizard) {
@@ -728,9 +725,9 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // A new plan each time: careful deck and full health; then the spells his training plan calls for and treasure cards;
-        // then better gear. Never XP from other creatures (Niduus, 2026-11-14: no XP farming, XP only from quest fights): the
-        // old second plan said "fight other creatures for XP first" even at level 37 against a level 30 quest's Sea Lord, and
-        // it went into the shared brain for every bot (2026-11-21 14:54).
+        // then better gear. Never XP from other creatures: the old second plan said "fight other creatures for XP first" even
+        // at level 37 against a level 30 quest's Sea Lord, and it went into the shared brain for every bot (2026-11-21
+        // 14:54).
         var change = times switch {
             1 => "full health and mana first, a deck with more shields and heals for it, and its healers hit first",
             2 => "train the spells my fights call for (a heal or shield of my own) and bring treasure cards made for it",

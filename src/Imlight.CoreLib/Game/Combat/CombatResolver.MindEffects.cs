@@ -1,6 +1,6 @@
 /*
- * Beguile, Confuse and Spy (Niduus, 2026-10-28: "program Beguile, Confuse and Spy"). Before this the server did
- * nothing with kMindControl, kConfusion or kClue, so the cards only played their animation.
+ * Beguile, Confuse and Spy. Before this the server did nothing with kMindControl, kConfusion or kClue, so the
+ * cards only played their animation.
  *
  * The numbers come from the game files (Root.wad Spells/*.xml):
  *   Beguile       kMindControl, m_effectParam = rounds (Beguile 1, KH Beguile 2, Beguile - 3R Star 3, Mass Beguile on

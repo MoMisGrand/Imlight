@@ -164,8 +164,8 @@ public static class ConfigurationManager {
     }
 
     /// <summary>
-    /// Reads the file again whenever it is saved, so settings apply without a restart (Niduus, 2026-10-25: "I want
-    /// ALL configs to happen dynamically"). Settings read through properties or <see cref="LiveValue{T}"/> follow it.
+    /// Reads the file again whenever it is saved, so settings apply without a restart. Settings read through
+    /// properties or <see cref="LiveValue{T}"/> follow it.
     /// </summary>
     public static void WatchForChanges() {
         EnsureInitialized();

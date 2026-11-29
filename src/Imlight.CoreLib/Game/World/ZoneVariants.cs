@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,7 @@ namespace Imlight.CoreLib.Game.World;
 /// <summary>
 /// The ZoneObjects variant each character's zone was loaded with (an added sigil's Variant, such as RavenwoodMalistaire),
 /// kept in a file so logging in again, even after the server restarted, lands in the same kind of copy. Without it the
-/// game came back to the plain zone: the zone's own Malistaire, with his minions standing on the circle (Niduus,
-/// 2026-10-22, "reconnected into the dungeon").
+/// game came back to the plain zone: the zone's own Malistaire, with his minions standing on the circle.
 /// </summary>
 internal static class ZoneVariants {
 

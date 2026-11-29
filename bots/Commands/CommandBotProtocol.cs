@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,15 +27,15 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.bot` (Niduus, 2026-11-12: Bot Players, "add commands and UI overlay"): the test stage's commands. A bot comes out
-/// next to you (.bot test), joins your battle (.bot join), gets kicked out of it (.bot kick), or leaves (.bot remove).
-/// Bot Players must be on in Ahziael; its mini server decides who the bots are and how they walk (Game/BotPlayers).
+/// `.bot`: the test stage's commands. A bot comes out next to you (.bot test), joins your battle (.bot join), gets
+/// kicked out of it (.bot kick), or leaves (.bot remove). Bot Players must be on in Ahziael; its mini server decides
+/// who the bots are and how they walk (Game/BotPlayers).
 /// </summary>
 internal class CommandBotProtocol : CommandProtocol {
 
     internal override string Group { get; set; } = "bot";
 
-    // How long a bot waits before it joins a player's battle, so a real friend can take the circle first (Niduus: 5 s).
+    // How long a bot waits before it joins a player's battle, so a real friend can take the circle first.
     private static int JoinWaitSeconds => Math.Clamp(ConfigurationManager.GetValue("BotPlayers.JoinWaitSeconds", 5), 0, 60);
 
     [Command("test")]

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,15 +35,12 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Quest Testing tab on the Quests page (Niduus, 2026-10-27: "Update my quest testing section in Ahziael for ALL Main
-/// quest that may have issues to test with descriptions of why they were flagged, what's the expected outcome. Make it
-/// from Point A to B for the quest, that way I test it all from beginning to end"). Every main story quest in the order
-/// it is played, each with why it may not work on this server, what to do and what should happen, and a tick for the
-/// ones he has tested. The list is built into the app (Assets/quest-testing.json.gz, made by
-/// tools/quest-testing/build_quest_testing.py); the ticks are kept on this PC (install folder, quest-testing-done.json).
-/// Then (Niduus, 2026-10-27: "I really don't want to quest all those 2k quests") the server checks every quest against
-/// the game's zone files (QuestChecker, quest-check.json in the ID lookup folder): a quest that passes, and needs nothing
-/// a person must see, ticks itself, and of the quests sharing one kind of fix in a world only the first is left to play.
+/// The Quest Testing tab on the Quests page. Every main story quest in the order it is played, each with why it may not
+/// work on this server, what to do and what should happen, and a tick for the ones he has tested. The list is built into
+/// the app (Assets/quest-testing.json.gz, made by tools/quest-testing/build_quest_testing.py); the ticks are kept on this
+/// PC (install folder, quest-testing-done.json). Then the server checks every quest against the game's zone files
+/// (QuestChecker, quest-check.json in the ID lookup folder): a quest that passes, and needs nothing a person must see,
+/// ticks itself, and of the quests sharing one kind of fix in a world only the first is left to play.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -167,7 +164,7 @@ internal sealed partial class ManagerWindow {
 
     private List<QxWorld> _qxWorlds = [];
     private List<QxQuest> _qxQuests = [];
-    // Side quests, one list per world, from the computer check (Niduus, 2026-10-30: side quests as well).
+    // Side quests, one list per world, from the computer check.
     private List<QxWorld> _qxSideLists = [];
     private HashSet<string> _qxDone = new(StringComparer.OrdinalIgnoreCase);
     private string _qxSource = "";

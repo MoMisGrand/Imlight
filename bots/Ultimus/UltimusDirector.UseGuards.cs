@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,8 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A quest thing that won't work yet because its boss or creatures still stand (Niduus, 2026-11-14, the Frozen Forge in
-/// Odji's Chamber): he tries it first, as some bosses can be skipped; when it does not work, he fights what stands by it,
-/// then tries it again (BotUseGuards).
+/// A quest thing that won't work yet because its boss or creatures still stand: he tries it first, as some bosses can be
+/// skipped; when it does not work, he fights what stands by it, then tries it again (BotUseGuards).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

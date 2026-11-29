@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,12 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// His personality grows from what really happened to him (Niduus, 2026-11-14: "create him a personality that adapts based
-/// on his experience playing Wizard101"). Favorites and least favorites come from his own records, kept across restarts:
-/// creatures from every fight (foes.json: who beat him, who he always beats, who beat him first and then lost), worlds and
-/// areas from his world times and where time was lost (worlds.json, time-waste.json), schools from the schools of the
-/// creatures that beat him or that he beat, quests from how long they took against what was expected, and players from who
-/// talked and fought with him most. Each answer says why. Null when he has no experience of it yet (a stock answer then).
+/// His personality grows from what really happened to him. Favorites and least favorites come from his own records, kept
+/// across restarts: creatures from every fight (foes.json: who beat him, who he always beats, who beat him first and then
+/// lost), worlds and areas from his world times and where time was lost (worlds.json, time-waste.json), schools from the
+/// schools of the creatures that beat him or that he beat, quests from how long they took against what was expected, and
+/// players from who talked and fought with him most. Each answer says why. Null when he has no experience of it yet (a
+/// stock answer then).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -93,8 +93,8 @@ internal sealed partial class UltimusDirectorActor {
                 : $"{Cap(worst.School)}. Its creatures hit me the hardest, about {worst.Hurt:P0} of my health a fight.";
         }
 
-        // His favorite is his own school, every time (Niduus, 2026-11-14: it said Balance once and "To fight? Fire" the next).
-        // Which school is easiest to fight is a different question, answered from his fights after it.
+        // His favorite is his own school, every time. Which school is easiest to fight is a different question, answered from
+        // his fights after it.
         var own = UltimusSeat.Current.Role;
         var best = bySchool.Where(s => !s.School.Equals(own, StringComparison.OrdinalIgnoreCase)).OrderByDescending(s => s.Won - (s.Lost * 3)).FirstOrDefault();
         return $"{own}, my own school!" + (best.School is null ? ""
@@ -340,8 +340,7 @@ internal sealed partial class UltimusDirectorActor {
                 return worn.Count == 0 ? "Just my starting clothes for now!" : $"I'm wearing {string.Join(", ", worn)}. I buy better gear when it's a real upgrade.";
             }
             case "deck": {
-                // His battle deck's spells, never fishing or other cantrips from his spellbook (Niduus, 2026-11-20: "what's in
-                // your deck" was answered with fishing lures).
+                // His battle deck's spells, never fishing or other cantrips from his spellbook.
                 var deckList = wizard.EquipmentBehavior?.GetItemInSlot(Imlight.CoreLib.WizardData.Models.Player.EquipmentSlotType.Deck) is { } deckItem
                                && Imlight.CoreLib.Shared.Resources.CoreObjectFactory.FindBehaviorInstance<Imcodec.ObjectProperty.TypeCache.DeckBehavior>(deckItem, out var deckBehavior)
                     ? (deckBehavior.m_spellList ?? []).Where(sp => sp is not null).Select(sp => (ulong) sp.m_templateID).ToList() : [];

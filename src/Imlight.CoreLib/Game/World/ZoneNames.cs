@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -72,8 +72,7 @@ internal static class ZoneNames {
 
     /// <summary>
     /// The name players know a zone by, and for a room that only carries its outside area's name, the room as well ("The
-    /// Commons, Headmistress House"), so a status never says a wizard is outside when it stands in a room (Niduus,
-    /// 2026-11-15: the Quest Team's status said "The Commons" while three stood in the Headmistress's house).
+    /// Commons, Headmistress House"), so a status never says a wizard is outside when it stands in a room.
     /// </summary>
     internal static string ShownPlace(string code) {
         var name = Shown(code);

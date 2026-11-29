@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// His quest tracker in detail (Niduus, 2026-11-14: "Make sure his quest tracker is in detail"), for the Spectator's quest
-/// box and Ahziael's Ultimus page: the quest and its world and area, every open step in the game's own words with real
-/// names and counts, what he is doing for it right now and why, the step after, the steps he parked and why, a "needs help"
-/// flag, what the read-ahead found for this quest, and which creatures counted for the step so far.
+/// His quest tracker in detail, for the Spectator's quest box and Ahziael's Ultimus page: the quest and its world and area,
+/// every open step in the game's own words with real names and counts, what he is doing for it right now and why, the step
+/// after, the steps he parked and why, a "needs help" flag, what the read-ahead found for this quest, and which creatures
+/// counted for the step so far.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

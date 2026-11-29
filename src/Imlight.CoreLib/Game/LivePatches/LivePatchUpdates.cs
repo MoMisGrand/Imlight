@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.LivePatches;
 
 /// <summary>
-/// Live patches from GitHub (Niduus, 2026-11-20): a "live-v12" release of the repository (made by the Publish live patch
-/// workflow) holds the server's code at a fix. With Ahziael's "Live patches" switch on ([LivePatches] Enabled, off by
-/// default, read live) the game server looks for a newer one every 10 minutes and puts it in while everyone keeps playing.
-/// A live patch that can't go into a running server waits for the next full update; nothing else changes.
+/// Live patches from GitHub: a "live-v12" release of the repository (made by the Publish live patch workflow) holds the
+/// server's code at a fix. With Ahziael's "Live patches" switch on ([LivePatches] Enabled, off by default, read live) the
+/// game server looks for a newer one every 10 minutes and puts it in while everyone keeps playing. A live patch that can't
+/// go into a running server waits for the next full update; nothing else changes.
 /// </summary>
 public static class LivePatchUpdates {
 
@@ -41,8 +41,7 @@ public static class LivePatchUpdates {
     private const string ASSET = "live-patch.zip";
     private const string STATE_FILE = "state.json";
     private const string CHECK_NOW_FILE = "check-now.txt";
-    // Ahziael installed a full update while the server ran (Niduus, 2026-11-21: "What's the point of Live Updates if having
-    // it on still requires the Update and restart method"): it names an "ahziael-0.10.937" folder under updates\ that holds
+    // Ahziael installed a full update while the server ran: it names an "ahziael-0.10.937" folder under updates\ that holds
     // the update's server code; the server puts it in like a live patch and answers in that folder's result.json.
     private const string PUT_IN_FILE = "put-in.txt";
     private const string RESULT_FILE = "result.json";

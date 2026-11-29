@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,12 +26,11 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// A full update that goes into the running server (Niduus, 2026-11-21: "why do I keep having to update and restart while
-/// Live updates is on? What's the point of Live Updates if having it on still requires the Update and restart method").
-/// With the Live patches switch on and a server built for it, an update whose program change is only the server's own
-/// code (Imlight.CoreLib) and the bots is handed to the running server, which puts the new code in like a live patch
-/// (Game/LivePatches). Nobody is disconnected; the update's files are swapped in the next time the server starts on its
-/// own. When the server can't take it (a deleted field, a change to another server part), Ahziael restarts it as before.
+/// A full update that goes into the running server. With the Live patches switch on and a server built for it, an update
+/// whose program change is only the server's own code (Imlight.CoreLib) and the bots is handed to the running server,
+/// which puts the new code in like a live patch (Game/LivePatches). Nobody is disconnected; the update's files are
+/// swapped in the next time the server starts on its own. When the server can't take it (a deleted field, a change to
+/// another server part), Ahziael restarts it as before.
 /// </summary>
 internal static class LiveUpdate {
 
@@ -182,10 +181,9 @@ internal static class LiveUpdate {
     }
 
     // ---------------------------------------------------------------------------------------------------------------
-    // Before the build (Niduus, 2026-11-21: "what the fuck was the point in streamlining updates if my envision for them
-    // still required me to do the things I wanted to dodge. UPDATE, BUILD AND RESTART"): an update whose only program
-    // change is the server's own code goes into the running server as soon as its code is downloaded, before anything is
-    // built. The build still runs after, in the background, for the server's files at its next start; nobody waits for it.
+    // Before the build: an update whose only program change is the server's own code goes into the running server as soon
+    // as its code is downloaded, before anything is built. The build still runs after, in the background, for the server's
+    // files at its next start; nobody waits for it.
     // ---------------------------------------------------------------------------------------------------------------
 
     /// <summary>The source of the build that runs now, as SourceParts.Hash wrote it (the program parts other than the server's own code).</summary>

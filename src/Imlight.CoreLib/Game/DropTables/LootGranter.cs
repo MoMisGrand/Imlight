@@ -140,8 +140,8 @@ public static class LootGranter {
 
     internal static int GrantReagent(IActorRef playerActor, Wizard wizard, ulong templateId, int quantity) {
         // The whole amount in one step, saved once: one save per unit made a big grant (.spellements gives up to 999
-        // of each Spellement) take many minutes, and every command after it waited (Niduus, 2026-10-30). The count is
-        // what fit below the stack cap.
+        // of each Spellement) take many minutes, and every command after it waited. The count is what fit below the
+        // stack cap.
         if (quantity <= 0) {
             return 0;
         }

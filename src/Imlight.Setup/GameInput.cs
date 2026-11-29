@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,9 @@ namespace Imlight.Setup;
 
 /// <summary>
 /// Sends a command to the Wizard101 game running on this PC by typing it into the game's chat, the way a player would:
-/// Enter, the command, Enter (Niduus, 2026-10-31: members on someone else's server "easily execute their commands via
-/// hook to game client from the base application"). It works on any server, as the server sees an ordinary chat
-/// command and checks the account's rank itself. Nothing in the game's files or memory is changed: only key presses go
-/// to its window, which is brought to the front for a moment and then given back.
+/// Enter, the command, Enter. It works on any server, as the server sees an ordinary chat command and checks the
+/// account's rank itself. Nothing in the game's files or memory is changed: only key presses go to its window, which
+/// is brought to the front for a moment and then given back.
 /// </summary>
 internal static class GameInput {
 

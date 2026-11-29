@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,8 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// One creature's Rewritten AI in the Bosses tab (Niduus, 2026-11-11: "free customizations and exclusions"): whether it
-/// uses it, its part in the team, its own weights and what it never does. Saved in its BossOverrides file; the server
-/// reads it every round.
+/// One creature's Rewritten AI in the Bosses tab: whether it uses it, its part in the team, its own weights and what it
+/// never does. Saved in its BossOverrides file; the server reads it every round.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,8 +23,8 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Combat;
 
 /// <summary>
-/// A creature's Intellect, Selfishness and Aggression (Niduus, 2026-11-11: "make the mobs Intellect, Selfishness and
-/// Aggression customizable"), as the chance a round (0 to 1) that CombatCreatureAIComponent rolls each one.
+/// A creature's Intellect, Selfishness and Aggression, as the chance a round (0 to 1) that CombatCreatureAIComponent
+/// rolls each one.
 ///   Intellect    picks its biggest attack or heal instead of a random one (and aims a multi-target spell well).
 ///   Selfishness  casts a buff, or a heal when it is hurt, on itself instead of a teammate.
 ///   Aggression   attacks instead of preparing (blades, traps, heals, shields).

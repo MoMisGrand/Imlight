@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,13 +28,12 @@ using Imlight.CoreLib.Game.World;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// What Ultimus learns from his AI answers (Niduus, 2026-11-15: "I want him to learn from his AI answers so we can be more
-/// accurate in an offline setting. I want everything wiz related, even what other models have trained off of"). Each AI
-/// answer to a player's Wizard101 question (spells, schools, worlds, gear, creatures, people, where to get things) is kept in
-/// logs\ultimus\ai-learned.json, without what was only true for that moment (his quest, his place, his mood, the player's
-/// name), and only once the safety check passed it. His normal chat then answers the same question from it when the AI is
-/// off, paused, used up or can't be reached. Every answer is checked by the safety check again before it is said, so a
-/// private detail added later is never repeated. Ahziael's Ultimus AI Chat page lists them and removes any.
+/// What Ultimus learns from his AI answers. Each AI answer to a player's Wizard101 question (spells, schools, worlds, gear,
+/// creatures, people, where to get things) is kept in logs\ultimus\ai-learned.json, without what was only true for that
+/// moment (his quest, his place, his mood, the player's name), and only once the safety check passed it. His normal chat then
+/// answers the same question from it when the AI is off, paused, used up or can't be reached. Every answer is checked by the
+/// safety check again before it is said, so a private detail added later is never repeated. Ahziael's Ultimus AI Chat page
+/// lists them and removes any.
 /// [Ultimus] AILearn turns learning on or off, [Ultimus] AILearnedChat the use in normal chat; both apply at once.
 /// </summary>
 internal static class UltimusAiLearned {

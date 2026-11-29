@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,19 +32,18 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's map of the teleporters inside an area (Niduus, 2026-11-13: "add more advance thinking, pathing and reasoning
-/// to Ultimus ... emulate the abilities of a normal human being doing the main story"). A player knows that a pad on one
-/// side of Triton Avenue lands on the Kraken isle and the pad there lands back on the street; Ultimus knows it two ways:
-/// from the area's own files (each trigger that teleports to a spot in the same area, with the spot from the area's
-/// location list), and from what happened to it (stood somewhere and was moved far within the same area in a moment). What
-/// it learned is kept in logs/ultimus/pads.json, so it is not lost when the server restarts.
+/// Ultimus's map of the teleporters inside an area. A player knows that a pad on one side of Triton Avenue lands on the
+/// Kraken isle and the pad there lands back on the street; Ultimus knows it two ways: from the area's own files (each
+/// trigger that teleports to a spot in the same area, with the spot from the area's location list), and from what happened
+/// to it (stood somewhere and was moved far within the same area in a moment). What it learned is kept in
+/// logs/ultimus/pads.json, so it is not lost when the server restarts.
 /// </summary>
 internal static class UltimusPads {
 
     /// <param name="Click">
     /// The door or street teleporter stone to press there (its global id), 0 for a pad that is walked onto. A "To Teleporter
-    /// Hub" stone or a "To Triton Avenue" door does nothing to a wizard who only stands by it (Niduus, 2026-11-13: "bot
-    /// can't use"): it has to be pressed, as a player presses X.
+    /// Hub" stone or a "To Triton Avenue" door does nothing to a wizard who only stands by it: it has to be pressed, as a
+    /// player presses X.
     /// </param>
     /// <param name="Reach">
     /// How far from (X, Y) the pad's trigger reaches, from the area's files (0 when not known): a wizard has to be further
@@ -157,7 +156,7 @@ internal static class UltimusPads {
     /// </summary>
     // The longest chain of pads looked through. Four was too few: Big Ben's tower is twenty floors joined end to end by
     // teleporting floors, then one more into Meowiarty's room, and with the boss more than four pads away Ultimus found
-    // no way and stood still (Niduus's log, 2026-11-15 20:28, "The Last Meow").
+    // no way and stood still.
     internal const int MOST_PADS = 40;
 
     internal static Pad Toward(string zonePath, float x, float y, float toX, float toY, ICollection<Pad> skip = null, float z = float.NaN) {
@@ -336,10 +335,9 @@ internal static class UltimusPads {
     }
 
     /// <summary>
-    /// A faster way by teleporter (approved by Niduus, 2026-11-14: "check for faster teleport paths"): the step can be walked
-    /// to, but a pad on this ground lands so much nearer it that the walk to the pad plus the walk from its landing is well
-    /// under the walk there (under 60%, and the walk is long). Null when walking is as good. Learned pads count too, so a
-    /// shortcut one bot found is every bot's.
+    /// A faster way by teleporter: the step can be walked to, but a pad on this ground lands so much nearer it that the walk
+    /// to the pad plus the walk from its landing is well under the walk there (under 60%, and the walk is long). Null when
+    /// walking is as good. Learned pads count too, so a shortcut one bot found is every bot's.
     /// </summary>
     internal static Pad Faster(string zonePath, float x, float y, float toX, float toY, ICollection<Pad> skip = null) {
         try {
@@ -402,8 +400,7 @@ internal static class UltimusPads {
     private static bool Near(float ax, float ay, float bx, float by, float most) => UltimusPlanner.Far(ax, ay, bx, by) <= most;
 
     /// <summary>
-    /// The doors standing in a loaded area that lead to another spot of the same area (Niduus, 2026-11-13: the quest line
-    /// "doesn't see or respect teleporters such as in Triton Avenue"): kept as its teleporters.
+    /// The doors standing in a loaded area that lead to another spot of the same area: kept as its teleporters.
     /// </summary>
     internal static void NoteDoors(string zonePath, IEnumerable<MinimapIndex.Mark> live) {
         if (string.IsNullOrEmpty(zonePath) || live is null) {
@@ -481,12 +478,11 @@ internal static class UltimusPads {
 
     /// <summary>
     /// The nearest teleporter whose landing is not known yet, not one in <paramref name="skip"/>: on the ground (x, y) stands on,
-    /// else on a ground the known teleporters reach from there (fewest teleporters first).
-    /// The game's own copy of an area often leaves a teleporter's landing out (Big Ben's twenty teleporting floors: only
-    /// the first five were known, so at the sixth floor Ultimus found no way on to Meowiarty and stood still; Niduus,
-    /// 2026-11-15: "I think he's stuck in Big Ben"). A player walks into it to see where it goes, and so does he; once
-    /// it has moved him it is learned (<see cref="Learn"/>) and the way finder uses it. Ones named as a way out of the
-    /// area or back (Exit, Hub, Out) come last, so he tries the way on first.
+    /// else on a ground the known teleporters reach from there (fewest teleporters first). The game's own copy of an area often
+    /// leaves a teleporter's landing out (Big Ben's twenty teleporting floors: only the first five were known, so at the sixth
+    /// floor Ultimus found no way on to Meowiarty and stood still). A player walks into it to see where it goes, and so does he;
+    /// once it has moved him it is learned (<see cref="Learn"/>) and the way finder uses it. Ones named as a way out of the area
+    /// or back (Exit, Hub, Out) come last, so he tries the way on first.
     /// </summary>
     internal static Untried NextUntried(string zonePath, float x, float y, ICollection<string> skip) {
         try {
@@ -638,8 +634,7 @@ internal static class UltimusPads {
                     continue;
                 }
 
-                // The landing: a named spot of the area, or "x,y,z,yaw" (how SpiralDB records Triton Avenue's pads; Niduus,
-                // 2026-11-13: these were all missed, so no teleporter was ever known there).
+                // The landing: a named spot of the area, or "x,y,z,yaw" (how SpiralDB records Triton Avenue's pads).
                 (float X, float Y) landing;
                 if (spots.TryGetValue(loc.Trim(), out var named)) {
                     landing = (named.m_location.X, named.m_location.Y);

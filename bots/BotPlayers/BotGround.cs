@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,8 @@ using NVector3 = System.Numerics.Vector3;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// What ground a bot stands on (Niduus, 2026-11-12: "bot placements are very random and don't seem organic", a bot in
-/// the middle of a pond): the street's own ground from its collision file (paths, grass, water, walls). Bots come in and
-/// stop only on paths, away from water, and walk on paths and grass but never through water.
+/// What ground a bot stands on: the street's own ground from its collision file (paths, grass, water, walls). Bots come
+/// in and stop only on paths, away from water, and walk on paths and grass but never through water.
 /// </summary>
 internal static class BotGround {
 

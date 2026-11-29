@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,12 +27,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Quests;
 
 /// <summary>
-/// NPCs and objects a quest hides only while part of it runs (QuestSafety.BringBackHiddenObjects). "Weird Science"
-/// hides Watson on the Scotland Yard roof when it starts, since he waits for you in Katzenstein's Lab, and puts him back
-/// when its Clockwork step is done. A quest finished another way (Fast Forward, Complete Quest, a step done by hand) or
-/// taken off never ran that step, so Watson stayed hidden for good: nobody gave "Fetch Bones!" and he could not be
-/// clicked (Niduus 2026-11-01). At every area change, a hide whose quest is over, or is past the step that ends it, is
-/// taken off. A hide that some quest never takes back is left alone: that one is meant to last.
+/// NPCs and objects a quest hides only while part of it runs (QuestSafety.BringBackHiddenObjects). "Weird Science" hides
+/// Watson on the Scotland Yard roof when it starts, since he waits for you in Katzenstein's Lab, and puts him back when
+/// its Clockwork step is done. A quest finished another way (Fast Forward, Complete Quest, a step done by hand) or taken
+/// off never ran that step, so Watson stayed hidden for good: nobody gave "Fetch Bones!" and he could not be clicked. At
+/// every area change, a hide whose quest is over, or is past the step that ends it, is taken off. A hide that some quest
+/// never takes back is left alone: that one is meant to last.
 /// </summary>
 internal static class QuestHiddenObjects {
 

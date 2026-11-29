@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Which main quests are the story (Niduus, 2026-11-12: "main quests that allow you to advance to complete the world.
-/// While they are marked as main quests, not all main quests are essential to complete the world"). A world's story is
-/// its last main quest (the one at the end of the longest chain of main quests in that world) and every main quest of
-/// the same world it needs first, at any depth. Other main quests of the world are main, not story. Only reads the
-/// quests the server already has; worked out once and again when the Quest Editor changes quests.
+/// Which main quests are the story. A world's story is its last main quest (the one at the end of the longest chain of
+/// main quests in that world) and every main quest of the same world it needs first, at any depth. Other main quests
+/// of the world are main, not story. Only reads the quests the server already has; worked out once and again when the
+/// Quest Editor changes quests.
 /// </summary>
 internal static class QuestStory {
 

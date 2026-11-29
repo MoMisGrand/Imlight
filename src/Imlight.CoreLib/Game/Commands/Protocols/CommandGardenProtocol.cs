@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,12 +26,12 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 /// <summary>
 /// `.garden` shows the gardening rank and the garden of the house one is in. For testing: `.garden grow` grows every
 /// plant one stage, `.garden ready` makes them ready to harvest, `.garden rank 5` sets the rank, `.garden spells` teaches
-/// the garden spells of the rank and `.garden seeds` gives a few seeds (Game/Services/HousingService.Gardening).
-/// Plant growth (Niduus, 2026-10-25: "Implement testing commands for this"): `.garden speed 60` makes every plant grow
-/// 60 times faster, `.garden speed young 10` only the young stage, `.garden speed reset` the game's own times,
-/// `.garden pause` and `.garden resume` stop and start every garden, `.garden stage mature` puts every plant of one's
-/// garden in a stage, `.garden age 2h` lets two hours of plant time pass and `.garden times` lists each plant's times.
-/// The speeds are the Manager's Plant growth card's (Game/Gardening/GardenTiming).
+/// the garden spells of the rank and `.garden seeds` gives a few seeds (Game/Services/HousingService.Gardening). Plant
+/// growth: `.garden speed 60` makes every plant grow 60 times faster, `.garden speed young 10` only the young stage,
+/// `.garden speed reset` the game's own times, `.garden pause` and `.garden resume` stop and start every garden, `.garden
+/// stage mature` puts every plant of one's garden in a stage, `.garden age 2h` lets two hours of plant time pass and
+/// `.garden times` lists each plant's times. The speeds are the Manager's Plant growth card's
+/// (Game/Gardening/GardenTiming).
 /// </summary>
 internal class CommandGardenProtocol : CommandProtocol {
 

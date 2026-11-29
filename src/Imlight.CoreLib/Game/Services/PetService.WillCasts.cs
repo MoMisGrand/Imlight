@@ -1,5 +1,5 @@
 /*
- * The game's unlock of a locked pet Will Cast (MSG_UNLOCKPETTALENT; Niduus, 2026-10-27), see Game/Pet/PetWillCasts.cs.
+ * The game's unlock of a locked pet Will Cast (MSG_UNLOCKPETTALENT), see Game/Pet/PetWillCasts.cs.
  */
 
 using System;

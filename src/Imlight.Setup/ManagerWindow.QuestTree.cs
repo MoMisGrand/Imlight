@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,9 +35,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Quest Tree tab on the Database page (Niduus, 2026-10-26: "in database, add Quest Tree in detail to show the main
-/// quest tree's in their entirety"): every world's main story, quest by quest in the order it is played, with the side
-/// quests each one opens, and for each quest who gives it, its steps, its rewards, what comes before and after, and
+/// The Quest Tree tab on the Database page: every world's main story, quest by quest in the order it is played, with the
+/// side quests each one opens, and for each quest who gives it, its steps, its rewards, what comes before and after, and
 /// whether this server has it. The order and the real game's details are built into the app (Assets/quest-tree.json.gz,
 /// made by tools/quest-tree/build_quest_tree.py from Spiral Tracker and Wizard404); the server's own quests come from
 /// quest-details.json and quest-guide.txt in the ID lookup folder, the same files the Quests and Quest Editor tabs read.

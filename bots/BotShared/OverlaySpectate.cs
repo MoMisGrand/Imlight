@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -45,14 +45,13 @@ namespace Imlight.CoreLib.Game.Tools;
 internal static class OverlaySpectate {
 
     /// <summary>
-    /// Ultimus as the overlay's Ultimus Spectator shows him (Niduus, 2026-11-13: "Spectate Ultimus, able to view his
-    /// location and quests via Minimap ... and when in battle, able to see his spells"): his own map with his quest's way on
-    /// it, his quests, and his battle. The same for every game window, and for any overlay linked to this server; it only
-    /// reads, so no ".link" is needed. Never the player's own map or quests.
+    /// Ultimus as the overlay's Ultimus Spectator shows him: his own map with his quest's way on it, his quests, and his
+    /// battle. The same for every game window, and for any overlay linked to this server; it only reads, so no ".link" is
+    /// needed. Never the player's own map or quests.
     /// </summary>
     internal static async Task<JsonObject> SpectateAsync(long link, JsonObject header, string address = "") {
-        // Spectate Anyone (Niduus, 2026-11-16): "who" is "anyone:" and the wizard picked (its character id, or empty for the
-        // first one). Only the host, on the server's own PC.
+        // Spectate Anyone is "anyone:" and the wizard picked (its character id, or empty for the first one). Only the host,
+        // on the server's own PC.
         if (((string) header["who"] ?? "").StartsWith(ANYONE, StringComparison.OrdinalIgnoreCase)) {
             return await SpectateAnyoneAsync(link, header, address);
         }
@@ -72,7 +71,7 @@ internal static class OverlaySpectate {
 
         times.Enqueue(DateTime.UtcNow);
 
-        // The Quest Team Spectator (Niduus, 2026-11-15): "who" names the team member watched (Ice, Life, Death or Storm).
+        // The Quest Team Spectator names the team member watched (Ice, Life, Death or Storm).
         if (((string) header["who"] ?? "") is { Length: > 0 } who) {
             return await SpectateTeamAsync(who, header);
         }
@@ -149,16 +148,16 @@ internal static class OverlaySpectate {
             ["steps"] = row?["steps"]?.DeepClone(),
             ["way"] = row?["way"]?.DeepClone(),
             ["kind"] = (string) row?["k"] ?? "",
-            // Detail for his quest box (Niduus, 2026-11-14: "make sure his quest tracker is in detail"): its level and world.
+            // Detail for his quest box: its level and world.
             ["questLevel"] = row?["l"]?.DeepClone(),
             ["world"] = Ultimus.UltimusDirectorActor.WorldName((string) row?["w"] ?? ""),
             ["detail"] = Ultimus.UltimusSpectate.Detail,
-            // Quest CURR/END in his world's story and a time to the next world (Niduus, 2026-11-15).
+            // Quest CURR/END in his world's story and a time to the next world.
             ["progress"] = BotShared.BotProgress.Json(BotShared.BotProgress.ULTIMUS, wizard, quest, note: false),
             ["quests"] = new JsonArray([.. ((quests?["quests"] as JsonArray)?.OfType<JsonObject>() ?? [])
                 .Take(40).Select(q => (JsonNode) new JsonObject {
                     ["id"] = q["id"]?.DeepClone(), ["t"] = q["t"]?.DeepClone(), ["k"] = q["k"]?.DeepClone(),
-                    // A dungeon quest's steps and way, so the spectator can track it (Niduus, 2026-11-15: "also show Instance").
+                    // A dungeon quest's steps and way, so the spectator can track it.
                     ["l"] = q["l"]?.DeepClone(), ["w"] = Ultimus.UltimusDirectorActor.WorldName((string) q["w"] ?? ""),
                     ["steps"] = (string) q["k"] == "instance" ? q["steps"]?.DeepClone() : null,
                     ["way"] = (string) q["k"] == "instance" ? q["way"]?.DeepClone() : null,
@@ -181,8 +180,8 @@ internal static class OverlaySpectate {
 
 
     /// <summary>
-    /// One Quest Team wizard as the Quest Team Spectator shows it (Niduus, 2026-11-15: "Make a spectator plugin for them,
-    /// only able to cycle between each member"): its own map with the team's quest way, and the team's quest. Read only.
+    /// One Quest Team wizard as the Quest Team Spectator shows it: its own map with the team's quest way, and the team's
+    /// quest. Read only.
     /// </summary>
     private static async Task<JsonObject> SpectateTeamAsync(string who, JsonObject header) {
         if (!QuestTeam.QuestTeamWire.Enabled) {
@@ -249,14 +248,14 @@ internal static class OverlaySpectate {
             ["world"] = Ultimus.UltimusDirectorActor.WorldName((string) row?["w"] ?? ""),
             ["role"] = member.Role,
             ["team"] = new JsonArray([.. members.Select(m => (JsonNode) m.Role)]),
-            // Its school, for the Quest Team map's border colour (Niduus, 2026-11-15).
+            // Its school, for the Quest Team map's border colour.
             ["school"] = member.Role,
-            // Quest CURR/END in this wizard's world story and a time to the next world at the team's pace (Niduus, 2026-11-15).
+            // Quest CURR/END in this wizard's world story and a time to the next world at the team's pace.
             ["progress"] = BotShared.BotProgress.Json(BotShared.BotProgress.TEAM, wizard, now.Quest, note: false),
             ["quests"] = new JsonArray([.. ((quests?["quests"] as JsonArray)?.OfType<JsonObject>() ?? [])
                 .Take(40).Select(q => (JsonNode) new JsonObject {
                     ["id"] = q["id"]?.DeepClone(), ["t"] = q["t"]?.DeepClone(), ["k"] = q["k"]?.DeepClone(),
-                    // A dungeon quest's steps and way, so the spectator can track it (Niduus, 2026-11-15: "also show Instance").
+                    // A dungeon quest's steps and way, so the spectator can track it.
                     ["l"] = q["l"]?.DeepClone(), ["w"] = Ultimus.UltimusDirectorActor.WorldName((string) q["w"] ?? ""),
                     ["steps"] = (string) q["k"] == "instance" ? q["steps"]?.DeepClone() : null,
                     ["way"] = (string) q["k"] == "instance" ? q["way"]?.DeepClone() : null,
@@ -264,12 +263,12 @@ internal static class OverlaySpectate {
                 })]),
         };
 
-        // The team's stuck line and read-ahead warning, as Ultimus's tracker shows his (Niduus, 2026-11-15).
+        // The team's stuck line and read-ahead warning, as Ultimus's tracker shows his.
         if (now.Stuck.Length > 0 || now.ReadAhead.Length > 0) {
             info["detail"] = new JsonObject { ["stuck"] = now.Stuck, ["readAhead"] = now.ReadAhead };
         }
 
-        // Its battle, as Ultimus's (Niduus, 2026-11-15: a battle box for the Quest Team too).
+        // Its battle, as Ultimus's.
         if (member.Wizard is not null && Ultimus.UltimusSpectate.Battle(member.GlobalId, member.Role) is { } battle) {
             battle["deck"] = wizard?.SpellbookBehavior?.SpellList is { } deck
                 ? BotShared.BotCards.Describe(deck.Where(d => d is not null).Select(d => ((uint) d.m_templateID, (int) d.m_quantity)))
@@ -292,10 +291,9 @@ internal static class OverlaySpectate {
     internal static bool SpectateAnyoneOn => ConfigurationManager.GetValue("Overlay.SpectateAnyone", true);
 
     /// <summary>
-    /// Spectate Anyone (Niduus, 2026-11-16: "While installed and you're the local host, you can spectate anyone on the server,
-    /// including Bots like Ultimus, TCO7 and QT members"): everyone in the game, players and the server's own wizards, to pick
-    /// from, and the one picked as the spectators show a wizard (its map, quests, and for Ultimus, the TCO7 and the Quest
-    /// Team their battle and plans too). Only for an overlay on the server's own PC.
+    /// Spectate Anyone: everyone in the game, players and the server's own wizards, to pick from, and the one picked as the
+    /// spectators show a wizard (its map, quests, and for Ultimus, the TCO7 and the Quest Team their battle and plans too).
+    /// Only for an overlay on the server's own PC.
     /// </summary>
     private static async Task<JsonObject> SpectateAnyoneAsync(long link, JsonObject header, string address) {
         if (!string.Equals(address, "127.0.0.1", StringComparison.Ordinal)) {
@@ -348,7 +346,7 @@ internal static class OverlaySpectate {
         try {
             foreach (var p in OnlinePlayerCollection.GetCachedOnlinePlayers().Where(p => p.CharacterId != 0)) {
                 var seat = Ultimus.UltimusSeat.OfCharacter(p.CharacterId);
-                // True Form, Zoom and Savitar are bots of their own, not TCO7 (Niduus, 2026-11-22: "True Form is NOT part of TCO7").
+                // True Form, Zoom and Savitar are bots of their own, not TCO7.
                 var kind = seat is { IsUltimus: true } ? "Ultimus" : seat is { IsTrueForm: true } ? "True Form" : seat is { IsZoom: true } ? "Zoom"
                     : seat is { IsSavitar: true } ? "Savitar" : seat is { IsKitharas: true } ? "Kitharas Family" : seat is not null ? "TCO7"
                     : QuestTeam.QuestTeamRoster.IsMember(p.CharacterId) ? "Quest Team" : "Player";

@@ -543,8 +543,7 @@ internal static class CharacterEffectHelper {
         }
     }
 
-    // Damage, pierce and resist as they reach a wizard's stats, to compare with the game's own numbers (Niduus,
-    // 2026-10-23: the server's Tempest did a third of what the game showed, so Draconians looked dead).
+    // Damage, pierce and resist as they reach a wizard's stats, to compare with the game's own numbers.
     private static void LogBattleStat(string change, string effectName, WizStatisticEffect statistic) {
         if (statistic.m_damageBonusPercent != 0 || statistic.m_damageBonusFlat != 0 || statistic.m_armorPiercingBonusPercent != 0
             || statistic.m_damageReducePercent != 0) {

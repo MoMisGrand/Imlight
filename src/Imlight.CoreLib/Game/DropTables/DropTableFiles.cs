@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -17,10 +17,9 @@
  */
 
 /*
- * The drop tables of spiraldb-extra/DropTables as they are now (Niduus, 2026-10-22: "Include custom drop tables"). The app's
- * Drop tables editor saves there; SpiralDB reads the folder only when the server starts, so a table made or changed
- * since is read from its file here, at most every few seconds, and counts from the next roll without a restart.
- * A name not found here is SpiralDB's.
+ * The drop tables of spiraldb-extra/DropTables as they are now. The app's Drop tables editor saves there; SpiralDB reads the
+ * folder only when the server starts, so a table made or changed since is read from its file here, at most every few
+ * seconds, and counts from the next roll without a restart. A name not found here is SpiralDB's.
  */
 
 using System;

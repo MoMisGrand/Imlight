@@ -62,9 +62,9 @@ internal static class MessageHandlerTable {
     public static int Version => Volatile.Read(ref s_version);
 
     /// <summary>
-    /// A live patch went in (Niduus, 2026-11-21: updates without "UPDATE, BUILD AND RESTART"): a [MessageHandler] it added
-    /// or moved is found from now on, in this server and in the bots' mini servers that take the same change. Before
-    /// this, 0.10.960's Friendly Players quest answer was never called until a restart.
+    /// A live patch went in: a [MessageHandler] it added or moved is found from now on, in this server and in the bots'
+    /// mini servers that take the same change. Before this, 0.10.960's Friendly Players quest answer was never called
+    /// until a restart.
     /// </summary>
     public static void CodeChanged() {
         s_handlersByReceiver.Clear();

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,11 +32,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Set bonuses for True Form only (Niduus, 2026-11-19, picked "Only True Form": "Even making use of Set Bonus combos if he
-/// wants to truly go all in on something like the fossil pet and mount for the + damage for having 2 equipped"). The server
-/// gives nobody set bonuses, so his are put on here: every set he wears enough pieces of (the game's ItemSetBonus tiers)
-/// adds its effects to his stats, and again each time his stats are worked out anew (a zone change or log in clears them).
-/// Players are left as they are.
+/// Set bonuses for True Form only. The server gives nobody set bonuses, so his are put on here: every set he wears enough
+/// pieces of (the game's ItemSetBonus tiers) adds its effects to his stats, and again each time his stats are worked out
+/// anew (a zone change or log in clears them). Players are left as they are.
 /// </summary>
 internal static class TrueFormSetBonus {
 

@@ -11,9 +11,9 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// The Guild Museum in a session (Niduus, 2026-10-24): a won battle fills the artifacts of the creatures it defeated
-/// (and says so in chat), a gallery shows the wizard's exhibit tiers a few seconds after they arrive, and the museum
-/// messages the game sends are answered and written to the log with the numbering they fit. See Game/GuildMuseum.
+/// The Guild Museum in a session: a won battle fills the artifacts of the creatures it defeated (and says so in
+/// chat), a gallery shows the wizard's exhibit tiers a few seconds after they arrive, and the museum messages the
+/// game sends are answered and written to the log with the numbering they fit. See Game/GuildMuseum.
 /// </summary>
 internal class GuildMuseumService(SessionActor sessionActor) : MessageService(sessionActor) {
 

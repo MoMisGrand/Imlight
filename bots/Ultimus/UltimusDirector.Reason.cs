@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,13 +30,12 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Thinking a stuck spot through (Niduus, 2026-11-14: "are you able to give Ultimus a little of autonomy that you have in
-/// context to the project?", approved the local version): when he is stuck on the same step again, he first looks in his
-/// memory for a move that worked there before (UltimusSolutions, shared with the Quest Team); with none, his local AI (the
-/// one his chat can use, on Niduus's PC, never the internet) reads the quest step, what the game told him, what is around
-/// him, the diagnosis, his tries, tips and thoughts, guesses the cause and picks ONE of his unstuck moves. He makes it,
-/// checks whether it got him going, and writes the result down. Only unstuck moves a player makes: nothing finishes or
-/// skips a step for him (the Ultimus human rule). [Ultimus] StuckThinking turns it off; it applies at once.
+/// Thinking a stuck spot through: when he is stuck on the same step again, he first looks in his memory for a move that
+/// worked there before (UltimusSolutions, shared with the Quest Team); with none, his local AI (the one his chat can use,
+/// on Niduus's PC, never the internet) reads the quest step, what the game told him, what is around him, the diagnosis,
+/// his tries, tips and thoughts, guesses the cause and picks ONE of his unstuck moves. He makes it, checks whether it got
+/// him going, and writes the result down. Only unstuck moves a player makes: nothing finishes or skips a step for him (the
+/// Ultimus human rule). [Ultimus] StuckThinking turns it off; it applies at once.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -111,10 +110,10 @@ internal sealed partial class UltimusDirectorActor {
             return false;
         }
 
-        // Server data first (BotDataFirst, Niduus 2026-11-19): the AI is only for a roadblock. While the bots' own records
-        // (lessons from places like this, the watchdog book) still have a move to try, or his own round of moves isn't used
-        // up, his usual fix runs without the AI. A spot where a bot's watchdog stopped it with nothing known to free it is a
-        // roadblock at once.
+        // Server data first (BotDataFirst): the AI is only for a roadblock. While the bots' own records (lessons from places
+        // like this, the watchdog book) still have a move to try, or his own round of moves isn't used up, his usual fix
+        // runs without the AI. A spot where a bot's watchdog stopped it with nothing known to free it is a roadblock at
+        // once.
         var ownMoves = UltimusFixes.Order.Where(f => f != UltimusFixes.FLAG && !skip.Contains(f)).ToList();
         var usedUp = UltimusFixes.UsedUp(member.Zone, member.X, member.Y, skip) || BotShared.BotWatchdogBook.Trap(member.Zone, member.X, member.Y);
         var dataKnows = !usedUp && (BotShared.BotLessons.Best(_lastSituation, ownMoves, null, out _) is not null

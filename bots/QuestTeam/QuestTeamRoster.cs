@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,9 +35,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The four wizards of the Quest Team (Niduus, 2026-11-12: "a party of Ice, Life, Death and Storm"), always in that
-/// order: each on an account of its own (QuestTeam-Ice and so on, no password anyone knows), made at level 1 the way the
-/// character maker makes a wizard. They keep their progress; Ahziael's Restart makes four new ones.
+/// The four wizards of the Quest Team, always in that order: each on an account of its own (QuestTeam-Ice and so on, no
+/// password anyone knows), made at level 1 the way the character maker makes a wizard. They keep their progress;
+/// Ahziael's Restart makes four new ones.
 /// </summary>
 internal static class QuestTeamRoster {
 
@@ -67,8 +67,8 @@ internal static class QuestTeamRoster {
     };
 
     /// <summary>
-    /// Each role's name and gender, locked (Niduus, 2026-11-15: "They are now locked to Name and Gender"): set on every
-    /// load, so wizards made before get renamed and, when needed, their gender and looks changed to match. Not a setting.
+    /// Each role's name and gender, locked: set on every load, so wizards made before get renamed and, when needed, their
+    /// gender and looks changed to match. Not a setting.
     /// </summary>
     internal static (string Name, eGender Gender) Locked(string role) => role switch {
         "Ice" => ("Freya", eGender.Female),
@@ -145,8 +145,8 @@ internal static class QuestTeamRoster {
     }
 
     /// <summary>
-    /// The four are friends with each other (Niduus, 2026-11-12: "QT will friend each other"), so their friends lists
-    /// show the team and one left alone can try to go to the others.
+    /// The four are friends with each other, so their friends lists show the team and one left alone can try to go to
+    /// the others.
     /// </summary>
     internal static void MakeFriends(List<Member> members) {
         foreach (var member in members) {
@@ -202,8 +202,8 @@ internal static class QuestTeamRoster {
         }
 
         // The database finds accounts by name through an index that catches up a moment after a delete. Asking for a new
-        // account before then found the deleted one still there, so the new one was never made (Niduus, 2026-11-12:
-        // Restart gave "The Quest Team's wizards could not be made or loaded"). Wait until the old names are gone.
+        // account before then found the deleted one still there, so the new one was never made. Wait until the old names
+        // are gone.
         foreach (var role in Roles) {
             var username = USERNAME_PREFIX + role;
             if (!WaitFor(() => AccountCollection.GetAccountForCharacterList(username) is null)) {

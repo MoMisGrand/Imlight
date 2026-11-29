@@ -1,6 +1,5 @@
 /*
- * Quest rewards that went wrong, given back (Niduus, 2026-10-28: Grim Tales gave the Sprite pet instead of the Sprite
- * treasure card, and no quest gave its extra potion bottle). At every login:
+ * Quest rewards that went wrong, given back. At every login:
  *   - Potion bottles: a wizard has at least [Character] StartingPotions plus one bottle for each finished quest whose
  *     reward gives one (Grim Tales, A Whole New World, Missing Souls). Never lowered.
  *   - Missed items: a wizard who finished a quest below before its fix gets the reward once. A wizard who finishes it

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,7 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// What a Quest Tracker shows and how (Niduus, 2026-11-12: "It will show all your quest in catagory in the UI. Story, Main
-/// and Side quests. In the UI, you can click the quest and it will visually draw lines of where you have to go"). Plain
-/// choices and colours only.
+/// What a Quest Tracker shows and how. Plain choices and colours only.
 /// </summary>
 internal sealed class OverlayQuestList {
 
@@ -160,7 +158,7 @@ internal static class OverlayQuestData {
     internal static Snapshot? For(long window) {
         if (window == 0) {
             // The designers show the quests of a game being played now, when there is one, so the tracker looks exactly as
-            // it does in the game (Niduus, 2026-11-15); otherwise made-up quests.
+            // it does in the game; otherwise made-up quests.
             return Live() ?? Sample;
         }
 
@@ -247,7 +245,7 @@ internal static class OverlayQuestData {
                 s_picks[window] = quest;
             }
 
-            // Kept for the next time Ahziael opens (Niduus, 2026-11-15); a game window's pick only, not a page's.
+            // Kept for the next time Ahziael opens; a game window's pick only, not a page's.
             if (window > 0) {
                 SavePick(s_picks.GetValueOrDefault(window, ""));
             }
@@ -404,9 +402,8 @@ internal static class OverlayQuestData {
         }
     }
 
-    // The quest picked last in a game's Quest Tracker, kept across restarts and updates (Niduus, 2026-11-15: "Remember which
-    // quest you picked"). A window with no pick yet gets it back once its quests come, if the wizard still holds it; letting a
-    // quest go forgets it.
+    // The quest picked last in a game's Quest Tracker, kept across restarts and updates. A window with no pick yet gets it
+    // back once its quests come, if the wizard still holds it; letting a quest go forgets it.
     private static string PickFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         Edition.INSTALL_FOLDER_NAME, "overlay-quest-pick.txt");
 
@@ -871,7 +868,7 @@ internal static class OverlayQuestRouteDrawing {
         var look = OverlayQuestData.LookOf(window) ?? (OverlayUltimusData.IsSpectator(window) ? OverlayQuestData.AnyLook() : null) ?? new OverlayQuestList();
         var color = OverlayRenderer.Parse(look.ColorOf(route.Kind)) ?? Colors.Gold;
         var width = look.RouteWidth;
-        // The other steps' walks first, faded and thinner, so the nearest one's line reads on top (Niduus, 2026-11-14).
+        // The other steps' walks first, faded and thinner, so the nearest one's line reads on top.
         var faded = Color.FromArgb(0x60, color.R, color.G, color.B);
         foreach (var trail in route.Trails) {
             if (trail.Count == 0) {

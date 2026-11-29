@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,18 +30,17 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The top level gear in the game's own files, for True Form (Niduus, 2026-11-19: "bot is still repping 180 gear ... curious
-/// as to why not 190 gear"). The gear the server's other wizards pick from (BotGear.Catalog) is what a shop sells, a boss
-/// drops or a quest gives in the drop and shop lists the server has, and those lists have nothing from Ahmarra yet, so the
-/// level 190 gear was not in it and his best was level 180. This reads every item in the game's files once, in the
-/// background, and keeps the gear for the top levels (level 180 and up); True Form picks from both. Kept in
-/// logs/trueform/top-gear.txt so the next start does not read it all again (read again when the game's files change).
+/// The top level gear in the game's own files, for True Form. The gear the server's other wizards pick from
+/// (BotGear.Catalog) is what a shop sells, a boss drops or a quest gives in the drop and shop lists the server has, and
+/// those lists have nothing from Ahmarra yet, so the level 190 gear was not in it and his best was level 180. This reads
+/// every item in the game's files once, in the background, and keeps the gear for the top levels (level 180 and up); True
+/// Form picks from both. Kept in logs/trueform/top-gear.txt so the next start does not read it all again (read again when
+/// the game's files change).
 /// </summary>
 internal static class TrueFormTopGear {
 
     private const string FILE = "top-gear.txt";
-    // Every level (Niduus, 2026-11-20: "not all the best gear is at level cap"; "Sword of Kings (Life) literally gives 25"):
-    // his full setups pick from all of it; his own setup still keeps to the top level (TrueFormMaker.Dress).
+    // Every level: his full setups pick from all of it; his own setup still keeps to the top level (TrueFormMaker.Dress).
     private const int FROM_LEVEL = 0;
 
     private static volatile List<BotGear.Piece> s_pieces;
@@ -62,8 +61,7 @@ internal static class TrueFormTopGear {
 
             if (Interlocked.Exchange(ref s_started, 1) == 0) {
                 // On a low priority thread, so the first read (every item in the game's files) does not slow the server's
-                // launch (Niduus, 2026-11-19: the first start after v0.10.926 "took longer than usual"). Later starts read the
-                // kept list in logs/trueform/top-gear.txt and are quick.
+                // launch. Later starts read the kept list in logs/trueform/top-gear.txt and are quick.
                 new Thread(Read) { IsBackground = true, Priority = ThreadPriority.Lowest, Name = "True Form top gear" }.Start();
             }
 
@@ -72,8 +70,7 @@ internal static class TrueFormTopGear {
     }
 
     /// <summary>
-    /// Every jewel and pin in the game's files (Niduus, 2026-11-19: "max HP for tear is 155"; the +155 tear is not in the
-    /// server's drop and shop lists), or null while they are still being read. BotJewels takes them in.
+    /// Every jewel and pin in the game's files, or null while they are still being read. BotJewels takes them in.
     /// </summary>
     internal static IReadOnlyList<uint> JewelIds {
         get {
@@ -83,8 +80,7 @@ internal static class TrueFormTopGear {
     }
 
     /// <summary>
-    /// Every pet and mount in the game's files that is part of a set, or null while they are still being read (Niduus,
-    /// 2026-11-19: "the fossil pet and mount for the + damage for having 2 equipped").
+    /// Every pet and mount in the game's files that is part of a set, or null while they are still being read.
     /// </summary>
     internal static IReadOnlyList<SetPiece> SetPieces {
         get {
@@ -94,8 +90,7 @@ internal static class TrueFormTopGear {
     }
 
     /// <summary>
-    /// Every mount in the game's files, set or not, or null while they are still being read (Niduus, 2026-11-19: "Now TF is
-    /// missing a mount": with rentals and weak set mounts off he had none left).
+    /// Every mount in the game's files, set or not, or null while they are still being read.
     /// </summary>
     internal static IReadOnlyList<uint> MountIds {
         get {

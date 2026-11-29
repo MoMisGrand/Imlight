@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,11 @@ using Avalonia.Platform;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Wiki tab (Niduus, 2026-11-04: "Since we have everything from the wiki, might as well treat it as a wiki to an
-/// extent. Have the ability to look up mobs, their cheats and so on"): one search over every creature, spell and item,
-/// and a page for each like a wiki's. A creature's page has its school, rank, health, stats, where it is, who comes with
-/// it, its spells, its cheats and what it drops; a spell's page who casts it and who teaches or sells it; an item's page
-/// who drops it, which quests give it and who sells it. Names on a page open their own page. It only reads: changes are
-/// made on the Bosses, Customs and other tabs, which a button opens.
+/// The Wiki tab: one search over every creature, spell and item, and a page for each like a wiki's. A creature's page
+/// has its school, rank, health, stats, where it is, who comes with it, its spells, its cheats and what it drops; a
+/// spell's page who casts it and who teaches or sells it; an item's page who drops it, which quests give it and who
+/// sells it. Names on a page open their own page. It only reads: changes are made on the Bosses, Customs and other tabs,
+/// which a button opens.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

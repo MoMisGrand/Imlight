@@ -320,11 +320,11 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
     }
 
     private void SeedTriggerStates(List<Trigger> triggers, IEnumerable<Trigger> zoneFileTriggers) {
-        // A trigger whose activate events nothing in the zone posts stays enabled, since nothing could ever enable it.
-        // A trigger in the zone files with no activate event at all is one the game's designers switched off: they take
+        // A trigger whose activate events nothing in the zone posts stays enabled, since nothing could ever enable it. A
+        // trigger in the zone files with no activate event at all is one the game's designers switched off: they take
         // StartZone out of an old copy instead of deleting it. Lord Obsidian's Tomb top floor (Necropolis 5Room3_5) keeps
         // such copies of Pyromancer's Tomb's Drusilla taunt and forced fight; the live game never plays them, the server
-        // did (Niduus, 2026-11-25). Triggers the server adds itself (ZoneObjects event trips) have none and stay on.
+        // did. Triggers the server adds itself (ZoneObjects event trips) have none and stay on.
         var fromZoneFiles = new HashSet<Trigger>(zoneFileTriggers?.Where(t => t is not null) ?? [],
             ReferenceEqualityComparer.Instance);
         _unenforceableTriggers.Clear();
@@ -355,12 +355,11 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
     }
 
     /*
-     * STATE TRIGGERS
-     * A StateTrigger moves its own object from m_requiredState to m_nextState when it fires; the game files never put a
-     * result on it for that. Krokotopia's Throne Room of Fire shortcut is one: "Trigger Door1" fires on Krokenkahmen's
-     * defeat and its portcullis goes Idle_Closed -> Idle_Open, while "Trigger DoorCol1" (m_flagB, no states) fires on the
-     * same chain and its collision wall goes away. The server never read these fields, so the gate stayed shut (Niduus,
-     * 2026-11-04).
+     * STATE TRIGGERS A StateTrigger moves its own object from m_requiredState to m_nextState when it fires; the game
+     * files never put a result on it for that. Krokotopia's Throne Room of Fire shortcut is one: "Trigger Door1" fires on
+     * Krokenkahmen's defeat and its portcullis goes Idle_Closed -> Idle_Open, while "Trigger DoorCol1" (m_flagB, no
+     * states) fires on the same chain and its collision wall goes away. The server never read these fields, so the gate
+     * stayed shut.
      */
     private string CurrentObjectState(Trigger trigger) {
         var info = trigger.m_triggerObjInfo;
@@ -865,11 +864,10 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
         var teleports = passing.Where(x => HasTeleportResult(x.Trigger)).Select(x => x.Trigger).ToList();
 
         // A door the game ties to the very step the wizard is on wins over its everyday twin. The Commons' tunnel pairs
-        // "Trigger-ToRavenwoodLite" (to the quest's Ravenwood, where Mr. Lincoln waits, while "To Ravenwood!" Goal 1 is
-        // under way) with "TeleportToRavenwoodTrigger", whose "not on Goal 1 of any school's version" list also passes for a
-        // wizard on it (the other schools' versions it doesn't hold). The everyday door won, so the step's NPC was never
-        // reached and Ultimus went back and forth through the tunnel without end (Niduus, 2026-11-13: "I legit just don't see
-        // Ultimus anymore").
+        // "Trigger-ToRavenwoodLite" (to the quest's Ravenwood, where Mr. Lincoln waits, while "To Ravenwood!" Goal 1 is under
+        // way) with "TeleportToRavenwoodTrigger", whose "not on Goal 1 of any school's version" list also passes for a wizard
+        // on it (the other schools' versions it doesn't hold). The everyday door won, so the step's NPC was never reached and
+        // Ultimus went back and forth through the tunnel without end.
         if (teleports.Count > 1 && ZoneTrigger.QueryWizard(message.PlayerActor) is { } onWizard) {
             var onStep = teleports.Where(t => NamesOpenStep(t.m_requirements, onWizard)).ToList();
             if (onStep.Count > 0 && onStep.Count < teleports.Count) {
@@ -882,8 +880,8 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
 
         // With OpenAllDoors every door on the event passes, also the ones the game pairs by quest: Regent's Square's museum
         // door has "Trigger" (to the quest's Royal Museum, while A Mystery in Marleybone is on) and "Trigger 0" (to the
-        // everyday museum, once a later quest is done). The last one always won, so the first Marleybone quest sent the
-        // wizard to the wrong museum and they were stuck (Niduus 2026-11-09). The doors whose needs are really met come first.
+        // everyday museum, once a later quest is done). The last one always won, so the first Marleybone quest sent the wizard
+        // to the wrong museum and they were stuck. The doors whose needs are really met come first.
         if (doorsWithNeedsMet is { Count: > 0 } && teleports.Count > 1) {
             var met = teleports.Where(doorsWithNeedsMet.Contains).ToList();
             if (met.Count > 0 && met.Count < teleports.Count) {
@@ -910,7 +908,7 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
 
         // In a house zone a trigger naming its own destination beats one that only falls back to the world's hub. The
         // dorm's exit pairs the boys' and girls' door triggers (each to its Ravenwood tower) with the first quest's
-        // Trigger-WC-COMMONS-MAIN-002, which has none and would send the wizard to the Commons (Niduus, 2026-10-25).
+        // Trigger-WC-COMMONS-MAIN-002, which has none and would send the wizard to the Commons.
         var named = teleports.Where(NamesDestination).ToList();
         if (named.Count > 0 && named.Count < teleports.Count) {
             foreach (var fallback in teleports.Except(named)) {
@@ -1192,8 +1190,8 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
      * A dungeon copy runs its quests afresh each time (QuestService.TryGrantDungeonQuests), but the copy's doors asked the
      * wizard's registry whether a quest was done, and that remembers every earlier run. The Temple of Storms' way down to
      * the boss waits for the Test of Aptitude (KT-CRY5-C01-002): a wizard who passed it on an earlier run went down before
-     * passing either test this time, though the pad stayed dark (Niduus 2026-11-19). A quest this copy gave out is now
-     * judged by this copy; any other one still by the wizard's registry.
+     * passing either test this time, though the pad stayed dark. A quest this copy gave out is now judged by this copy;
+     * any other one still by the wizard's registry.
      */
     private bool? CopyJudgesQuest(string questName) {
         if (string.IsNullOrEmpty(questName) || QuestOptions.IsOff(questName)) {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,11 +22,10 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// All the way into a dungeon's elevator (Niduus, 2026-11-17: "MAKE IT FORCE ITSELF TO LOOK DEEP IN THE ELEVATORS FOR THE
-/// TRIGGERS"). Big Ben's teleporters up sit in a small elevator alcove past each floor's door, and our ground map draws the
-/// alcove's mouth (the door) as a wall, so a walk to the teleporter can end short of it and he stands there. When he stops
-/// short of a teleporter in a dungeon, he walks straight in: to its middle, then deeper into the alcove, then its left and
-/// right sides, as a player who pushes into the back of the elevator until it fires.
+/// All the way into a dungeon's elevator. Big Ben's teleporters up sit in a small elevator alcove past each floor's door,
+/// and our ground map draws the alcove's mouth (the door) as a wall, so a walk to the teleporter can end short of it and he
+/// stands there. When he stops short of a teleporter in a dungeon, he walks straight in: to its middle, then deeper into
+/// the alcove, then its left and right sides, as a player who pushes into the back of the elevator until it fires.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

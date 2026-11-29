@@ -1,16 +1,15 @@
 /*
- * More boss cheats (Niduus, 2026-10-22: "Get more expansive with cheats, think out of the box"). The When and Do kinds
- * added to the ones of CombatResolver.BossCheats.cs; each is listed at the top of BossCheats.cs.
+ * More boss cheats. The When and Do kinds added to the ones of CombatResolver.BossCheats.cs; each is listed at the top
+ * of BossCheats.cs.
  *
  * Whens: PlayerFlees (a player ran from the battle, answered at the start of the next round), PlayerDefeated (a player
  * falls) and PlayerHealthBelow (a player's health first drops under Percent of their most, once each player).
  * Dos: Reflect, StealPips, RemoveAuras, AddCharm, Boost, Immune, Stun, HealthTo, SwapHealth and PickOne.
  *
- * For players and creatures alike (Niduus, 2026-10-23: "ALL CHEATS are to be compatible for PLAYERS and CREATURES"):
- * Whens EnemyJoins (someone joins the other side after round Round) and AllyHealthBelow (someone on its own side first
- * drops under Percent, or Health); the If on the creature the When is about (Creature, NotCreature); the Do Wait (the
- * steps after it go off at the start of a round Rounds rounds later); the targets Summoner, LastAttacker, WeakestAlly
- * and StrongestAlly.
+ * For players and creatures alike: Whens EnemyJoins (someone joins the other side after round Round) and
+ * AllyHealthBelow (someone on its own side first drops under Percent, or Health); the If on the creature the When is
+ * about (Creature, NotCreature); the Do Wait (the steps after it go off at the start of a round Rounds rounds later);
+ * the targets Summoner, LastAttacker, WeakestAlly and StrongestAlly.
  */
 
 using System;
@@ -222,9 +221,9 @@ public partial class CombatResolver {
 
     /// <summary>
     /// PickOne: of the choices after it (Count of them, or all the rest when 0), only one is kept, picked at random by
-    /// Weights ("2, 1, 1": the first twice as likely as each other one; 1 each when left out). InTurn (Niduus,
-    /// 2026-10-24: Dewey's blade cycle): the choices go in turn, the first the first time the cheat goes off, the
-    /// second the next time, and round again. Each choice is Group steps (1 if 0), such as a line and its spell.
+    /// Weights ("2, 1, 1": the first twice as likely as each other one; 1 each when left out). InTurn: the choices go
+    /// in turn, the first the first time the cheat goes off, the second the next time, and round again. Each choice is
+    /// Group steps (1 if 0), such as a line and its spell.
     /// </summary>
     /// <param name="turn">How many times the cheat went off before.</param>
     private static List<BossCheats.CheatAction> PickSteps(List<BossCheats.CheatAction> steps, int turn = 0) {
@@ -290,8 +289,7 @@ public partial class CombatResolver {
     private int _convertedCount;
     private string _stepMark = "";
 
-    // The marks on each participant, by its global id (Mark, Unmark, the If "marked"; Niduus, 2026-10-24: Shadowbones's
-    // "Tag, you're it").
+    // The marks on each participant, by its global id (Mark, Unmark, the If "marked").
     private readonly Dictionary<ulong, HashSet<string>> _marks = [];
 
     private bool HasMark(CombatDuelSubCircle who, string mark)
@@ -404,13 +402,13 @@ public partial class CombatResolver {
             "aura" => aura,
             "dot" => overTime && e.m_effectType != kSpellEffects.kHealOverTime,
             "hot" => e.m_effectType == kSpellEffects.kHealOverTime,
-            // Niduus, 2026-10-26: a Dispel (Fire Dispel...) hanging on someone.
+            // A Dispel (Fire Dispel...) hanging on someone.
             "dispel" => e.m_effectType == kSpellEffects.kDispel,
-            // Niduus, 2026-10-29: a healing trap (Infection: less healing taken) and a healing blade (more healing given).
+            // A healing trap (Infection: less healing taken) and a healing blade (more healing given).
             "infection" => ward && e.m_effectType is kSpellEffects.kModifyIncomingHeal or kSpellEffects.kModifyIncomingHealFlat && !good,
             "healboost" => charm && e.m_effectType is kSpellEffects.kModifyOutgoingHeal or kSpellEffects.kModifyOutgoingHealFlat && good,
-            // Niduus, 2026-11-03 ("remove all mantles"): an accuracy charm (Black Mantle, Smoke Mantle) or a healing one
-            // (a -100% healing mantle), good or bad.
+            // ("remove all mantles"): an accuracy charm (Black Mantle, Smoke Mantle) or a healing one (a -100% healing
+            // mantle), good or bad.
             "mantle" => charm && e.m_effectType is kSpellEffects.kModifyAccuracy or kSpellEffects.kModifyOutgoingHeal or kSpellEffects.kModifyOutgoingHealFlat,
             _ => false,
         };
@@ -476,8 +474,8 @@ public partial class CombatResolver {
     // An aura-like effect with rounds lasts that long and is never used up; 0 rounds is the rest of the battle.
     private const int REST_OF_BATTLE = 999;
 
-    // Boosts made with Lasting (Niduus, 2026-10-29): a new aura does not push them off, as with shadow selves, so an
-    // enrage that stacks survives the boss's own aura spells. Spells and cheats that take auras off still do.
+    // Boosts made with Lasting: a new aura does not push them off, as with shadow selves, so an enrage that stacks
+    // survives the boss's own aura spells. Spells and cheats that take auras off still do.
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<SpellEffect, object> s_lastingBoosts = new();
 
     /// <summary>Whether a new aura leaves this aura where it is: a shadow self's buffs, or a lasting boost.</summary>
@@ -502,7 +500,7 @@ public partial class CombatResolver {
             return text;
         }
 
-        // A cheat variable's name in braces is its value ({rage}: SetVar; Niduus, 2026-10-26).
+        // A cheat variable's name in braces is its value ({rage}: SetVar).
         text = FillVars(text, owner);
 
         string NameOf(CombatDuelSubCircle c) => c is null ? ""
@@ -517,7 +515,7 @@ public partial class CombatResolver {
             .Replace("{round}", _duel.m_roundNum.ToString(), StringComparison.OrdinalIgnoreCase);
     }
 
-    // An aura's stats (Niduus, 2026-10-26: "support for aura's with multi stats"): "damage 50, resist 20, accuracy 10".
+    // An aura's stats: "damage 50, resist 20, accuracy 10".
     private static readonly (string Word, kSpellEffects Type, bool Minus)[] s_auraStats = [
         ("damage", kSpellEffects.kModifyOutgoingDamage, false), ("resist", kSpellEffects.kModifyIncomingDamage, true),
         ("healing in", kSpellEffects.kModifyIncomingHeal, false), ("heal", kSpellEffects.kModifyOutgoingHeal, false),
@@ -530,7 +528,7 @@ public partial class CombatResolver {
 
     /// <summary>
     /// "damage 50, fire pierce 20": each stat's effect type, its param (resist is less damage coming in) and its school
-    /// (the word before the stat, Niduus 2026-10-26: "Shadow Damage, Fire Pierce"; null: the block's school).
+    /// (the word before the stat).
     /// </summary>
     internal static List<(kSpellEffects Type, int Param, string School)> AuraStats(string text, int damage) {
         var stats = new List<(kSpellEffects, int, string)>();
@@ -594,9 +592,8 @@ public partial class CombatResolver {
     private static bool SameSchool(string a, string b)
         => string.Equals(string.IsNullOrWhiteSpace(a) ? "All" : a.Trim(), string.IsNullOrWhiteSpace(b) ? "All" : b.Trim(), StringComparison.OrdinalIgnoreCase);
 
-    // The game's aura that looks most like these stats (Niduus, 2026-10-27: "Aura doesn't want to work right or doesn't
-    // display properly"; an Ice damage aura was shown as Amplify, every school): the most stats it has of the same kind and
-    // school, then of the same kind, then the fewest others.
+    // The game's aura that looks most like these stats: the most stats it has of the same kind and school, then of the same
+    // kind, then the fewest others.
     private static (SpellTemplate Template, uint Id) AuraLookalike(List<(kSpellEffects Type, int Param, string School)> stats, string school) {
         int Exact(SpellTemplate t) => stats.Count(x => t.m_effects.Any(e => e.m_effectType == x.Type && SameSchool((string) e.m_sDamageType, x.School ?? school)));
         int Kind(SpellTemplate t) => stats.Count(x => t.m_effects.Any(e => e.m_effectType == x.Type));
@@ -639,7 +636,7 @@ public partial class CombatResolver {
                                 CombatDuelSubCircle receiver, string bossName, List<string> lines, CombatActionListObj combatActionList,
                                 float cinematicTimeSoFar, bool custom) {
         var stats = AuraStats(step.AuraStats, step.Amount);
-        // A named aura with no stats of its own keeps that spell's own (Niduus, 2026-11-03: "a 99 round version of Bulwark").
+        // A named aura with no stats of its own keeps that spell's own.
         if (stats.Count == 0 && (step.Spell.Length > 0 || step.SpellID != 0) && FindSpell(step.Spell, step.SpellID).Template is { } ownAura) {
             stats = [.. Flatten(ownAura).Where(e => e is not null && e.m_effectTarget == kEffectTarget.kSelf && e.m_effectParam != 0)
                 .Select(e => (e.m_effectType, e.m_effectParam, ((string) e.m_sDamageType ?? "").Trim() is { Length: > 0 } s ? s : null))];
@@ -861,9 +858,8 @@ public partial class CombatResolver {
             .FirstOrDefault();
     }
 
-    // The kinds of "add an effect of your own size" past blade, weakness, shield, trap, absorb, DoT, HoT and the globals
-    // (Niduus, 2026-10-26: "get expansive on the custom effects like being able to do pierce, flat and so on"): each
-    // one's effect, the sign of its amount and whether it helps whoever has it.
+    // The kinds of "add an effect of your own size" past blade, weakness, shield, trap, absorb, DoT, HoT and the
+    // globals: each one's effect, the sign of its amount and whether it helps whoever has it.
     private static readonly Dictionary<string, (kSpellEffects Type, int Sign, bool Good)> s_moreKinds = new(StringComparer.OrdinalIgnoreCase) {
         ["PierceBlade"] = (kSpellEffects.kModifyOutgoingArmorPiercing, 1, true),
         ["PierceWeakness"] = (kSpellEffects.kModifyOutgoingArmorPiercing, -1, false),
@@ -1096,11 +1092,11 @@ public partial class CombatResolver {
                     var look = lookName.Length > 0 || step.SpellID != 0 ? FindSpell(lookName, named ? step.SpellID : 0) : default;
 
                     // The game draws a charm or ward on a circle only from a spell it is shown being cast (it works out
-                    // the round itself), so one put on by the server alone never showed (Niduus, 2026-10-25: a 666% Shadow
-                    // blade "did not activate"). So a real spell of that kind and school is cast (named in "shown as", or
-                    // picked here: Shadowblade for a Shadow blade), and the effect it puts on is then given this size and
-                    // school on the server. With no "shown as", the effect keeps no spell id, so it counts on its own
-                    // next to a real one of that spell. A DoT or HoT is not drawn (no lookalike is cast for it).
+                    // the round itself), so one put on by the server alone never showed. So a real spell of that kind and
+                    // school is cast (named in "shown as", or picked here: Shadowblade for a Shadow blade), and the effect
+                    // it puts on is then given this size and school on the server. With no "shown as", the effect keeps no
+                    // spell id, so it counts on its own next to a real one of that spell. A DoT or HoT is not drawn (no
+                    // lookalike is cast for it).
                     if (look.Template is not null && step.Kind.ToLowerInvariant() is not ("dot" or "hot")) {
                         var lookId = look.Spell.m_templateID;
                         var before = _subCircles.Where(c => c?._hangingEffects is not null)
@@ -1160,7 +1156,7 @@ public partial class CombatResolver {
                         "resist" => CheatEffect(kSpellEffects.kModifyIncomingDamage, -amount, step.School, rounds, good: amount >= 0),
                         "heal" => CheatEffect(kSpellEffects.kModifyOutgoingHeal, amount, step.School, rounds, good: amount >= 0),
                         "accuracy" => CheatEffect(kSpellEffects.kModifyAccuracy, amount, step.School, rounds, good: amount >= 0),
-                        // Niduus, 2026-10-28 (the cheat ideas list): the other stats an aura can carry.
+                        // (the cheat ideas list): the other stats an aura can carry.
                         "critical" => CheatEffect(kSpellEffects.kCritBoost, amount, step.School, rounds, good: amount >= 0),
                         "block" => CheatEffect(kSpellEffects.kCritBlock, amount, step.School, rounds, good: amount >= 0),
                         "pierce" => CheatEffect(kSpellEffects.kModifyOutgoingArmorPiercing, amount, step.School, rounds, good: amount >= 0),
@@ -1227,7 +1223,7 @@ public partial class CombatResolver {
                     return true;
                 }
                 default:
-                    // Niduus, 2026-10-26 ("You can legit do anything"): CombatResolver.CreativeCheats.cs.
+                    // ("You can legit do anything"): CombatResolver.CreativeCheats.cs.
                     return TryCreativeCheatSteps(boss, cheat, step, trigger, receiver, bossName, lines, combatActionList, cinematicTimeSoFar,
                         custom, out cinematicTime);
             }

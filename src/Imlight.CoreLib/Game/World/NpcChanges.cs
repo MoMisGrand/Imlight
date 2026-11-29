@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * NPC CHANGES
  * ========================================================================
  *
- * PURPOSE:
- * Changes to the game's own vendors and trainers, from the app's Customs tab (Niduus, 2026-10-25: "add custom options
- * for existing vendors and trainers (In detail)"), read from spiraldb-extra/Customs/NpcChanges.json. The game files are
- * never changed. Each entry is one NPC template (every copy of it in the game):
+ * PURPOSE: Changes to the game's own vendors and trainers, from the app's Customs tab, read from
+ * spiraldb-extra/Customs/NpcChanges.json. The game files are never changed. Each entry is one NPC template (every copy
+ * of it in the game):
  *   TemplateID   the NPC.
  *   Name         a note for the app (its name); not used by the server.
  *   Shop         HideShop: no shop at all. ShopMode Add (its own items, with these added) or Replace (only these).
@@ -34,10 +33,9 @@
  *                RemoveTreasureCards (spell ids).
  *   Training     HideTraining, SpellMode Add or Replace, Spells (ID: the spell, Price: training points; -1 keeps the
  *                game's own cost), RemoveSpells (spell ids).
- *   Quests       HideQuests (it offers no quest) and QuestsOff (quest codes it no longer offers), from the app's
- *                Game Rules > NPCs page (Niduus, 2026-11-04: "a npc section too for quests and stuff to be able to be
- *                toggled of what they can and can't give"); that page also fills RemoveTreasureCardNames (card names)
- *                and RemoveRecipes (recipe names).
+ *   Quests       HideQuests (it offers no quest) and QuestsOff (quest codes it no longer offers), from the app's Game
+ *                Rules > NPCs page; that page also fills RemoveTreasureCardNames (card names) and RemoveRecipes
+ *                (recipe names).
  * The file is read again whenever it changes, and each NPC uses the new changes the next time a player talks to it.
  * An NPC that had no shop or spell list at all gets one when its zone is next loaded.
  *

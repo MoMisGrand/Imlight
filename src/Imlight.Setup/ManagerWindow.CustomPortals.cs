@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,12 +30,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's portals (Niduus, 2026-11-04: "allow for interaction prompts to be made and customized with the
-/// custom feature ... a prompt that changes the name layer to the direction and able to interact to teleport when in
-/// it. Include a setting in this to allow for interaction or walking. I would also like a 'Teleport here' feature"):
-/// one teleporter (the Shadow Portal by default) with its own prompt, used by pressing X in it or by walking in, that
-/// sends players where Teleport here was pressed. Saved in spiraldb-extra/Customs/Portals.json; the server puts them in
-/// the game at once.
+/// The Customs tab's portals: one teleporter (the Shadow Portal by default) with its own prompt, used by pressing X in
+/// it or by walking in, that sends players where Teleport here was pressed. Saved in
+/// spiraldb-extra/Customs/Portals.json; the server puts them in the game at once.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

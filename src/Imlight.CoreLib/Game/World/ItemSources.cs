@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -242,10 +242,9 @@ internal static class ItemSources {
     private sealed record GuideFile(List<GuideNpc> Npcs, List<GuideQuest> Quests, Dictionary<uint, GuideItem> Items);
 
     /// <summary>
-    /// Writes item-sources.json beside ids.csv for the Manager's Best Gear tab (Niduus, 2026-10-29: "If the player wants
-    /// to play legit, that's fine, the recommended gear will show them were to obtain it"): for every item a creature
-    /// drops or a quest gives, which ones, with where each creature stands (spiraldb-extra/Shops/npc-zones.json) and
-    /// whether the game lists it as a boss. Shops are in vendors.json already.
+    /// Writes item-sources.json beside ids.csv for the Manager's Best Gear tab: for every item a creature drops or a
+    /// quest gives, which ones, with where each creature stands (spiraldb-extra/Shops/npc-zones.json) and whether the
+    /// game lists it as a boss. Shops are in vendors.json already.
     /// </summary>
     internal static void WriteGuide(string folder) {
         try {
@@ -323,9 +322,9 @@ internal static class ItemSources {
     private sealed record TableUsersFile(List<UserNpc> Creatures, List<UserQuest> Quests, Dictionary<string, TableUsers> Tables);
 
     /// <summary>
-    /// Writes drop-table-users.json beside ids.csv for the Manager's drop table search (Niduus, 2026-10-30: "become
-    /// transparent about drop tables about from which mob/boss when searched"): for every drop table, the creatures that
-    /// drop it (with where they stand and whether the game lists them as a boss) and the quests that give it.
+    /// Writes drop-table-users.json beside ids.csv for the Manager's drop table search: for every drop table, the
+    /// creatures that drop it (with where they stand and whether the game lists them as a boss) and the quests that give
+    /// it.
     /// </summary>
     internal static void WriteTableUsers(string folder) {
         try {

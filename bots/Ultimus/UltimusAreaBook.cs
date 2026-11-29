@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,12 +31,11 @@ namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
 /// The area book: what an area's own files say about getting round it, laid out for Ultimus, the Quest Team and the Bot
-/// Players (Niduus, 2026-11-15: "World mapping did help our boy out. Any more to add?"; 2026-11-16: "Add more to this
-/// update around Ultimus"). Only what the files or the bots' own moves show, nothing guessed:
-/// every teleporter with where it lands (or that its landing is not known yet), the gates and doors that open later and
-/// what opens them (a creature beaten, a spot stepped on, a lever's state, a quest step), the lifts and moving floors and
-/// their stops, and the grounds (floors cut off by walls or water) with how many teleporters lead from one to another.
-/// Written to logs/ultimus/maps/&lt;area&gt;-book.txt, and its facts near the wizard go into the stuck thinking.
+/// Players. Only what the files or the bots' own moves show, nothing guessed: every teleporter with where it lands (or
+/// that its landing is not known yet), the gates and doors that open later and what opens them (a creature beaten, a spot
+/// stepped on, a lever's state, a quest step), the lifts and moving floors and their stops, and the grounds (floors cut
+/// off by walls or water) with how many teleporters lead from one to another. Written to
+/// logs/ultimus/maps/&lt;area&gt;-book.txt, and its facts near the wizard go into the stuck thinking.
 /// </summary>
 internal static class UltimusAreaBook {
 

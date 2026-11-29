@@ -1,5 +1,5 @@
 /*
- * `.willcast` (Niduus, 2026-10-27): the pet's Will Casts from chat, for anyone, next to the game's own Will Cast button.
+ * `.willcast`: the pet's Will Casts from chat, for anyone, next to the game's own Will Cast button.
  *   .willcast              lists them: in a battle whether each is ready, out of one what each costs and does.
  *   .willcast <number>     in a battle, casts that one before your card this round (what the button does).
  *   .willcast unlock [n]   unlocks a locked one with its reagents (all locked ones without a number).

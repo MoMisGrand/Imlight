@@ -1,7 +1,6 @@
 /*
- * Teleporter hubs of the app's Customs tab (Niduus, 2026-10-25: "a TP hud of 3 teleporters and to make those sub
- * teleporters link to the hub. This way, I can make questing faster ... on streets that do not have the hubs"), read
- * from spiraldb-extra/Customs/Teleporters.json. The game files are never changed.
+ * Teleporter hubs of the app's Customs tab, read from spiraldb-extra/Customs/Teleporters.json. The game files are
+ * never changed.
  *
  * A hub is a ring of teleporter stones (3 by default) like the game's own hub on Colossus Boulevard, each linked to one
  * street teleporter out on a street. Pressing X at a hub stone sends the player to its street teleporter; pressing X at
@@ -13,11 +12,11 @@
  *               a street teleporter) and so their global ids.
  *   Name        the hub's name, shown on its street teleporters' press-X box ("To <Name>").
  *   Zone, X, Y, Z, Yaw  where the hub stands: the middle of the ring.
- *   Style       the world whose teleporter stones it uses (Niduus, 2026-10-25: "maybe style of the hub"): WizardCity
- *               (Colossus Boulevard, the default), Marleybone, MooShu, Dragonspyre, Celestia or Zafaria.
+ *   Style       the world whose teleporter stones it uses: WizardCity (Colossus Boulevard, the default), Marleybone,
+ *               MooShu, Dragonspyre, Celestia or Zafaria.
  *   CenterPiece true puts the style's middle piece (the hub base the game's own hubs stand round) in the middle.
- *   LandX, LandY, LandZ, LandYaw  where a player coming back from a street arrives (Niduus: "TP location to avoid getting
- *               stuck"); left out, the middle of the ring (a step towards stone 1 when there is a middle piece).
+ *   LandX, LandY, LandZ, LandYaw  where a player coming back from a street arrives; left out, the middle of the ring (a
+ *               step towards stone 1 when there is a middle piece).
  *   Pads        the hub's stones, in order:
  *     Name        the stone's name on its press-X box, such as the street it goes to.
  *     X, Y, Z, Yaw  where the stone stands.
@@ -29,10 +28,7 @@
  * The stones are added to their zone's objects by ZoneObjects.cs, which watches this file as it does its own, so a hub
  * or street teleporter that is added, moved or deleted is so at once in every running copy of its zone.
  *
- * Portals (Niduus, 2026-11-04: "allow for interaction prompts to be made and customized ... remake how some of the
- * teleporters are with the shadow gate one ... a prompt that changes the name layer to the direction and able to interact
- * to teleport when in it. Include a setting in this to allow for interaction or walking. I would also like a 'Teleport
- * here' feature ... how it does in housing") are single teleporters of their own, in spiraldb-extra/Customs/Portals.json:
+ * Portals are single teleporters of their own, in spiraldb-extra/Customs/Portals.json:
  *   Id          its number (1, 2, 3...); its zone tag is CustomTeleporter_Portal_<Id>.
  *   Name        the prompt's name line, such as "To Colossus Boulevard" or "North: Ravenwood"; empty: "To <place it goes>".
  *   Prompt      the prompt's second line: Teleport (the default), Travel, Enter, Exit, Interact (the game's own "Press X

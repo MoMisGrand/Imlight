@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,8 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Bazaar;
 
 /// <summary>
-/// How the Bazaar keeps its stock ([Bazaar] Mode, Niduus 2026-11-14): Unlimited has everything always in stock; Actual
-/// works like the real game's Bazaar, where only what players sold is there, and each buy takes it away.
+/// How the Bazaar keeps its stock ([Bazaar] Mode): Unlimited has everything always in stock; Actual works like the
+/// real game's Bazaar, where only what players sold is there, and each buy takes it away.
 /// </summary>
 public enum BazaarMode : byte { Unlimited, Actual }
 
@@ -57,17 +57,16 @@ public sealed class BazaarQuote {
 }
 
 /// <summary>
-/// The whole Bazaar (Niduus, 2026-10-27: "Have the bazaar populate with stuff that is NOT no-auction items. All items in
-/// the start to be at 100+"): every item, snack, reagent and treasure card of the game files that the Bazaar may take,
-/// and how many of each are left. The Bazaar bot (its own program, see <see cref="BazaarBot"/>) keeps one; the game
-/// server keeps its own only while the bot is not running. Every [Bazaar] setting is read when it is used, so a change
-/// to Imlight.ini counts at once.
+/// The whole Bazaar: every item, snack, reagent and treasure card of the game files that the Bazaar may take, and how
+/// many of each are left. The Bazaar bot (its own program, see <see cref="BazaarBot"/>) keeps one; the game server keeps
+/// its own only while the bot is not running. Every [Bazaar] setting is read when it is used, so a change to Imlight.ini
+/// counts at once.
 /// </summary>
 public sealed class BazaarBook {
 
     // The template id goes with the bazaar's type bits on top; live entries use type 9. The game looks up a treasure
     // card's stock and price under its spell template id with type 0x60 (read from its Bazaar window, 2026-10-27), so
-    // cards sent with type 9 showed 0 in stock (Niduus, 2026-10-27: Treasure Cards "has their # set to 0").
+    // cards sent with type 9 showed 0 in stock.
     private const ulong BAZAAR_TYPE = 9UL << 40;
     private const ulong CARD_TYPE = 0x60UL << 40;
     public const int RECORD_BYTES = 20;
@@ -91,10 +90,8 @@ public sealed class BazaarBook {
     private static int StartStock => Math.Clamp(ConfigurationManager.GetValue("Bazaar.StartStock", 999), 1, MaxStock);
     private static int MaxStock => Math.Clamp(ConfigurationManager.GetValue("Bazaar.MaxStock", 999), 1, 1_000_000);
     /// <summary>
-    /// [Bazaar] Mode. Unlimited: buying never lowers the stock, everything always shows the start stock (Niduus,
-    /// 2026-10-28). Actual: the Bazaar starts empty, what players sell is put up, and buying takes it away (Niduus,
-    /// 2026-11-14: "Accumulative Bazaar, much like the real game where players have to sell items for them to be able
-    /// to be bought by other players").
+    /// [Bazaar] Mode. Unlimited: buying never lowers the stock, everything always shows the start stock. Actual: the
+    /// Bazaar starts empty, what players sell is put up, and buying takes it away.
     /// </summary>
     public static BazaarMode Mode
         => ConfigurationManager.GetValue("Bazaar.Mode", "Unlimited").Trim().ToLowerInvariant() switch {
@@ -149,7 +146,7 @@ public sealed class BazaarBook {
     public static BazaarBook Build(string stockFile) {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         // Item names come from the game's text. Not loaded by itself: without it every item had no name and was left out
-        // (v0.10.498 sold only treasure cards, Niduus 2026-10-27).
+        // (v0.10.498 sold only treasure cards).
         _ = Locale.Instance;
         var items = new List<BazaarItem>();
         var looked = 0;
@@ -204,14 +201,14 @@ public sealed class BazaarBook {
         var cost = Math.Max(0, (int) template.m_baseCost);
         var sell = Math.Max(1, (int) Math.Ceiling(cost * 0.5f));
 
-        // Snacks, reagents, jewels and pins stay at 1 gold, as they were for testing (Niduus, 2026-10-19).
+        // Snacks, reagents, jewels and pins stay at 1 gold, as they were for testing.
         var buy = kind != BazaarKind.Item || tabs.Contains(s_jewelTab) ? 1 : -1;
 
         return new BazaarItem(id, kind, name, RequiredLevel(template), buy, sell, tabs, IsRestricted(adjectives));
     }
 
-    // What the Bazaar never takes (Niduus, 2026-10-27: "Populate with items that are NOT No Trade, No Auction, Crowns, No
-    // Bazaar"). The game has no FLAG_NoBazaar; any adjective naming it counts, and BazaarAllowed lets an item in anyway.
+    // What the Bazaar never takes. The game has no FLAG_NoBazaar; any adjective naming it counts, and BazaarAllowed lets
+    // an item in anyway.
     private static bool IsRestricted(List<string> adjectives)
         => !adjectives.Contains("BazaarAllowed")
         && adjectives.Any(adjective => adjective is "FLAG_NoAuction" or "FLAG_NoTrade" or "FLAG_CrownsOnly"

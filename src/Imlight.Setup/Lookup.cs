@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -78,8 +78,8 @@ internal sealed class Lookup {
     internal static readonly string[] KINDS = [EVERYTHING, "Command", "Bundle", "Item", "Spell", "Creature", "NPC", TELEPORT_AREA, "Quest", "Phrase"];
 
     /// <summary>
-    /// A zone .tp takes you to (Niduus, 2026-10-26: "add teleport area list to manager in look up"), named as the game
-    /// names it, with its world, kind of area and access (spiraldb-extra/Zones/zone-details.json, from Wizard404).
+    /// A zone.tp takes you to, named as the game names it, with its world, kind of area and access
+    /// (spiraldb-extra/Zones/zone-details.json, from Wizard404).
     /// </summary>
     internal const string TELEPORT_AREA = "Teleport area";
 
@@ -165,7 +165,7 @@ internal sealed class Lookup {
             }
         }
 
-        // The game's bundles, written by the server (the list moved out of the game's chat, Niduus 2026-10-21).
+        // The game's bundles, written by the server (the list moved out of the game's chat).
         var bundles = Path.Combine(folder, "bundles.csv");
         if (File.Exists(bundles)) {
             foreach (var fields in ReadCsv(bundles)) {
@@ -200,8 +200,7 @@ internal sealed class Lookup {
     internal List<LookupEntry> Search(string kind, string query, int max, out int total, Func<LookupEntry, bool>? filter = null,
                                       string sort = SORT_BEST, Func<LookupEntry, bool>? favorite = null) {
         var words = SearchText.Words(query);
-        // An empty search lists everything of the kind (Niduus, 2026-10-25: "have them all generate search results if left
-        // empty"), commands first.
+        // An empty search lists everything of the kind, commands first.
         var pool = kind == EVERYTHING ? _entries : _entries.Where(e => e.Kind == kind);
         var matches = pool.Where(e => words.All(e.Haystack.Contains) && (filter is null || filter(e))).ToList();
         total = matches.Count;

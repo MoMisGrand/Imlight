@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,10 @@ using Imcodec.Wad;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The game's own map page of an area, for under the minimap (Niduus, 2026-11-12: "USe the in-game maps for layout
-/// help"). Everything is read from the player's game files and never written: Root.wad's DoodleMapMap.xml names the
-/// area's map, GUI-WorldData.wad holds it (MapInfo: picture and turn) and the area's own .wad its Compass.xml, whose
-/// markers pin spots of the world to spots of the map page. The pages are drawn by hand, so they line up roughly.
+/// The game's own map page of an area, for under the minimap. Everything is read from the player's game files and
+/// never written: Root.wad's DoodleMapMap.xml names the area's map, GUI-WorldData.wad holds it (MapInfo: picture and
+/// turn) and the area's own.wad its Compass.xml, whose markers pin spots of the world to spots of the map page. The
+/// pages are drawn by hand, so they line up roughly.
 /// </summary>
 internal static class OverlayGameMap {
 

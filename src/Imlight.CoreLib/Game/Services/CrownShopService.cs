@@ -1,6 +1,7 @@
 /*
  * Imlight
  * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -112,8 +113,8 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_PCS_SEGDATA_REQUEST))]
     private void ReceiveCrownShopSegDataRequest(WIZARD_12_PROTOCOL.MSG_PCS_SEGDATA_REQUEST message) {
         var wizard = GetActiveWizard();
-        // An item window left open asks again while the game is still reconnecting, before a wizard is in
-        // (Niduus's log, 2026-11-13); it asks again once the wizard is back.
+        // An item window left open asks again while the game is still reconnecting, before a wizard is
+        // in; it asks again once the wizard is back.
         if (wizard?.MagicSchoolBehavior is null || wizard.Account is null) {
             return;
         }
@@ -291,6 +292,13 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
         var isGift = message.Recipient != 0;
         if (isGift && catalogItem.m_noGift) {
             SendPurchaseError(s_errorNoGiftThisItem);
+            return;
+        }
+
+        // An item priced only in one currency can't be bought with the other one for nothing.
+        var price = message.Type switch { 0 => catalogItem.m_goldCost, 1 => catalogItem.m_crownsCost, _ => -1 };
+        if (price == 0 && catalogItem.m_goldCost + catalogItem.m_crownsCost > 0) {
+            SendPurchaseError(s_errorNoPriceForType);
             return;
         }
 
@@ -689,8 +697,8 @@ internal class CrownShopService(SessionActor sessionActor) : MessageService(sess
         itemCoreObject.m_primaryColor = texture;
         itemCoreObject.m_secondaryColor = decal;
 
-        // A Crown Shop item goes in the backpack even past its limit, as in the game (Niduus, 2026-10-25: "Crown items
-        // are the only items that can exceed the MAX count"). Snacks and reagents go in their bags.
+        // A Crown Shop item goes in the backpack even past its limit, as in the game. Snacks and reagents go in their
+        // bags.
         if (Wizard.IsBagStack(itemCoreObject)) {
             return ItemPlacement.Give(SessionActor.ActorRef, wizard, itemCoreObject) != Placement.Lost;
         }

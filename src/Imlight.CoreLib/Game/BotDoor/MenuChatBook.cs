@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,8 @@ namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
 /// The game's own Menu Chat phrases (the QuickChatEntry tree in Root.wad), so server-played wizards speak only in Menu
-/// Chat, as a menu-chat player does (Niduus, 2026-11-13: "Able to use Menu Chat to conversate and only Menu Chat"). A
-/// phrase goes out by its chat ID (MSG_REQUESTRADIALQUICKCHAT), and every game shows it from its own menu.
+/// Chat, as a menu-chat player does. A phrase goes out by its chat ID (MSG_REQUESTRADIALQUICKCHAT), and every game
+/// shows it from its own menu.
 /// </summary>
 internal static class MenuChatBook {
 
@@ -173,7 +173,7 @@ internal static class MenuChatBook {
 
         var english = Locale.GetEnglishName(text);
         // A phrase names its text by a bare key ("chatEntryKey73"): it was taken for the text itself, so Ultimus heard
-        // "chatEntryKey73" for every phrase and never answered a hello (Niduus, 2026-11-13: "bots do not respond to Menu chats").
+        // "chatEntryKey73" for every phrase and never answered a hello.
         if (english.Length == 0 && !text.Contains(' ')) {
             english = Locale.FindInAnyTable(text);
             if (english.Length == 0 && text.StartsWith("chatEntryKey", StringComparison.OrdinalIgnoreCase)) {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -198,7 +198,7 @@ internal static class HouseMusic {
 
     /// <summary>
     /// Gives a playlist of one scroll the loop-one style. In the other styles the client lets the zone music play for a
-    /// moment each time the scroll ends before it starts it again (Niduus, 2026-10-23).
+    /// moment each time the scroll ends before it starts it again.
     /// </summary>
     /// <param name="player">The state, changed in place.</param>
     /// <returns><c>true</c> when the style was changed.</returns>
@@ -214,7 +214,7 @@ internal static class HouseMusic {
 
     /// <summary>
     /// The item as the game gets it: a one-scroll player saved in another style is sent in the loop-one style, so one placed
-    /// before that rule loops without the zone music too (Niduus, 2026-10-23).
+    /// before that rule loops without the zone music too.
     /// </summary>
     internal static PlacedItem Looping(PlacedItem item) {
         if (item is null || !IsPlayer(item.TemplateId) || string.IsNullOrEmpty(item.Custom)) {

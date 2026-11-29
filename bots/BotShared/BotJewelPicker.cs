@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,8 +26,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Which jewel a bot puts in a socket, as players pick them (Niduus, 2026-11-19), counting what its gear and the jewels
-/// already put in give:
+/// Which jewel a bot puts in a socket, as players pick them, counting what its gear and the jewels already put in give:
 /// <list type="bullet">
 /// <item>Flat damage is not sought after; flat resist only to every school, and under a % damage jewel.</item>
 /// <item>Circle: % damage or pierce, whichever raises its hits more now ("circle is a toss out").</item>
@@ -74,8 +73,7 @@ internal sealed class BotJewelPicker {
         }
 
         // His real power pip chance, from everything but the jewels about to be picked again: his level, set bonuses,
-        // pet talents and mount count too, which the gear alone misses (Niduus, 2026-11-20: True Form at 110% power pip,
-        // "he can trade up his 10% power pip for 7% universal accuracy or 16% myth accuracy").
+        // pet talents and mount count too, which the gear alone misses.
         try {
             if (wizard?.GameStats is { } game) {
                 var real = (game.m_powerPipBase + game.m_powerPipBonusPercentAll) * 100.0;
@@ -137,15 +135,14 @@ internal sealed class BotJewelPicker {
             return 0;
         }
 
-        // Another school's stats count for nothing: his second ("weaving") school is the commander's to pick, not his
-        // (Niduus, 2026-11-20: a Fire pin in his Ice tank robe, "we hadn't even begun to choose his weaving school").
+        // Another school's stats count for nothing: his second ("weaving") school is the commander's to pick, not
+        // his.
         var stats = Wanted(jewel.Stats).Where(Mine).ToList();
         // A full healing or full tank setup puts every socket on its one stat (outgoing healing, resist).
         // Full glass and universal damage: every socket on damage, pierce or accuracy, none on resist or health.
         if (_style is BotStyle.UniversalHitter) {
-            // Universal: pierce first (Niduus, 2026-11-19: "jewels for Uni should be Pierce"). Nearly every pierce jewel
-            // is a school's (the one his school can socket); it counts as pierce here, a little under an every-school one.
-            // A school's critical or damage jewel does not count.
+            // Universal: pierce first. Nearly every pierce jewel is a school's (the one his school can socket); it counts
+            // as pierce here, a little under an every-school one. A school's critical or damage jewel does not count.
             var uni = Capped(stats).Select(s => s.Kind == "ArmorPiercing" && s.School.Equals(_ownSchool, StringComparison.OrdinalIgnoreCase)
                 ? s with { School = "", Value = s.Value * 0.9f } : s).ToList();
             var score = BotGear.ScoreStats(uni, _school, _style);
@@ -153,8 +150,7 @@ internal sealed class BotJewelPicker {
         }
 
         // Universal Immunity: a jewel is worth the resist it adds to the schools still short of 100%, any school's resist
-        // (a Fire resist jewel when Fire is the one short), so every socket closes what is left (Niduus, 2026-11-20: "what
-        // did I say was the amount to be immune?", True Form stopped at 94%).
+        // (a Fire resist jewel when Fire is the one short), so every socket closes what is left.
         if (_gap is not null && _gap.Values.Any(g => g > 0)) {
             var closes = 0.0;
             foreach (var (school, gap) in _gap) {
@@ -199,8 +195,8 @@ internal sealed class BotJewelPicker {
                 }
 
                 // Accuracy or power pips already too high: universal accuracy next, so his other schools' spells (Sun,
-                // Shadow, treasure cards, a switched school) hit too (Niduus, 2026-11-19: "try to have the bot go for
-                // universal accuracy"). Ahead of school accuracy even before, a little, for the same points.
+                // Shadow, treasure cards, a switched school) hit too. Ahead of school accuracy even before, a little,
+                // for the same points.
                 foreach (var stat in stats.Where(s => s.Kind == "Accuracy" && s.School.Length == 0)) {
                     filled += stat.Value * (AccuracyFull || PipsFull ? 40 : 1);
                 }

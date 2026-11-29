@@ -1,4 +1,4 @@
-# Bots stay home check (Niduus, 2026-11-22: "I fear that someone may try them on live realm and that's not the mission").
+# Bots stay home check.
 #
 # The bots play only inside Niduus's own Imlight server, through its pretend game (headless sessions). They have no
 # network client and no login of their own, and this check keeps it that way: it fails (exit 1) when anything in the

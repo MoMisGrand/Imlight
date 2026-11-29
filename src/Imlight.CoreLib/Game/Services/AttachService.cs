@@ -251,7 +251,7 @@ internal class AttachService(SessionActor sessionActor) : MessageService(session
         AtticRegistry.Describe(_wizard);
 
         // A wizard whose XP went past the bar without the level following (or whose level a command set above its
-        // XP) is put right before the game gets the wizard, so the bar always fits (Niduus, 2026-11-01).
+        // XP) is put right before the game gets the wizard, so the bar always fits.
         RepairLevelAndExperience();
 
         // Tiny anti-cheat measure. When the character object is created, we recalculate the game stats.
@@ -266,8 +266,8 @@ internal class AttachService(SessionActor sessionActor) : MessageService(session
         _wizard.GameServerIp = gameServer.IP;
         _wizard.GameServerPort = (ushort) gameServer.Port;
 
-        // Items Ahziael gives back arrive now, so the game sees them; then the item check notes what the wizard holds
-        // (Niduus, 2026-10-28: items disappearing).
+        // Items Ahziael gives back arrive now, so the game sees them; then the item check notes what the wizard
+        // holds.
         ItemSafety.ItemHistory.DeliverPending(_wizard);
         ItemSafety.ItemAudit.Check(_wizard);
 
@@ -330,7 +330,7 @@ internal class AttachService(SessionActor sessionActor) : MessageService(session
 
             // Misc
             ShowSubscriberIcon = 0,
-            // 1 made the game block the gift button ("This is not accessible on the Test Realm", Niduus 2026-10-21).
+            // 1 made the game block the gift button ("This is not accessible on the Test Realm").
             TestServer = 0,
 
             // Every captured login sends 1, in every zone; the client hides its Pick Up All button while it is 0.

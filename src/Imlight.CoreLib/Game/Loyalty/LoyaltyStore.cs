@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,8 +35,7 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Loyalty;
 
 /// <summary>
-/// Majid's Loyalty Store (Niduus, 2026-10-25: "Loyalty shop is not present and have all his rotations viewable via
-/// manager and able to have configs for when his wares rotate and a option in configs to announce his rotation").
+/// Majid's Loyalty Store.
 ///
 /// Majid (WC-Shop-NPC-Loyalty, 1507720) stands in the Wizard City Shopping District. His wares change every so often:
 /// the rotations are the game's monthly ones, shipped in spiraldb-extra/LoyaltyStore/Rotations.json (Wizard404). They

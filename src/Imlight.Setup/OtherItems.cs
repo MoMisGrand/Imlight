@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -90,9 +90,8 @@ internal sealed class OtherItem {
 }
 
 /// <summary>
-/// Every item of the game that the Gear and Furniture tabs don't show (Niduus, 2026-10-28: "Implement more to the
-/// Database section"): reagents, jewels and pins, pet snacks, elixirs and potions, henchmen, emotes, transformations
-/// and packs, read from ObjectData in Root.wad.
+/// Every item of the game that the Gear and Furniture tabs don't show: reagents, jewels and pins, pet snacks,
+/// elixirs and potions, henchmen, emotes, transformations and packs, read from ObjectData in Root.wad.
 /// </summary>
 internal sealed class ItemBook {
 

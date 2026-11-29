@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,10 +28,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The Quest Team's gear and decks (Niduus, 2026-11-12): each wizard wears the best gear for its school and level that it
-/// has, walks to a shop in the world it is in to buy better gear with its own gold, and changes its deck before each fight
-/// for what is coming (Game/BotShared). All of it the way a player does: the backpack's equip, the shop window's buy and
-/// the deck window's add and remove.
+/// The Quest Team's gear and decks: each wizard wears the best gear for its school and level that it has, walks to a shop
+/// in the world it is in to buy better gear with its own gold, and changes its deck before each fight for what is coming
+/// (Game/BotShared). All of it the way a player does: the backpack's equip, the shop window's buy and the deck window's
+/// add and remove.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
@@ -58,9 +58,6 @@ internal sealed partial class QuestTeamDirectorActor {
     private readonly HashSet<string> _solo = new(StringComparer.Ordinal);
     private readonly Dictionary<string, DateTime> _friendTriedAt = new(StringComparer.Ordinal);
 
-    // Niduus, 2026-11-12: "If they are left in a instance check, they will attempt to teleport to all of their team mates,
-    // if busy, it assumes the instance it's in (If shared the same location data) is a solo instance, thus will prep it's
-    // deck for a solo fight in place".
     private void KeepSoloInstances() {
         for (var i = 0; i < _team.Count && i < _actors.Count; i++) {
             var member = _team[i];
@@ -160,8 +157,8 @@ internal sealed partial class QuestTeamDirectorActor {
                 continue;
             }
 
-            // Short of gold: Ahziael gives it, so shopping and potions never hold the quests up (Niduus, 2026-11-12:
-            // "Give them gold to prevent slow downs"), and the log says so.
+            // Short of gold: Ahziael gives it, so shopping and potions never hold the quests up, and the log says
+            // so.
             var level = wizard.MagicSchoolBehavior?.Level ?? 1;
             var floor = 500 + (level * 200);
             if (wizard.GameStats is { } stats && stats.m_currentGold < floor / 4) {
@@ -171,8 +168,8 @@ internal sealed partial class QuestTeamDirectorActor {
                 Note(member.Role, $"{member.Name} was short of gold; Ahziael gives it {give} gold (now {stats.m_currentGold}).", QuestTeamLink.COMMAND);
             }
 
-            // A full backpack: the gear it will never wear is sold, as a player quick-sells (Niduus, 2026-11-12: "sell junk
-            // when the backpack is full"), logged with what went and the gold it brought.
+            // A full backpack: the gear it will never wear is sold, as a player quick-sells, logged with what went and the
+            // gold it brought.
             if (wizard.BackpackFreeSlots < 3 && BotGear.Junk(wizard, StyleOf(member)) is { Count: > 0 } junk) {
                 var sold = wizard.RemoveItemsFromInventory(junk.Select(j => j.Item.m_globalID.Full), "sold by the Quest Team (backpack full)").ToHashSet();
                 var gold = junk.Where(j => sold.Contains(j.Item.m_globalID.Full))
@@ -186,8 +183,7 @@ internal sealed partial class QuestTeamDirectorActor {
                 }
             }
 
-            // Their school's Ghulture, ridden between quests for its speed and stats (Niduus, 2026-11-12: "they are given
-            // the class ghulture mounts for speed and stats").
+            // Their school's Ghulture, ridden between quests for its speed and stats.
             if (wizard.EquipmentBehavior?.GetItemInSlot(EquipmentSlotType.Mount) is null && _mountGiven.Add(member.Role)) {
                 var mountId = Imlight.CoreLib.Shared.Character.AdeptStarterGear.GhultureFor(wizard.MagicSchoolBehavior?.MagicSchool ?? Imlight.CoreLib.Shared.Behaviors.MagicSchool.Balance);
                 var mount = (wizard.InventoryBehavior?.Items ?? []).FirstOrDefault(it => (ulong) it.m_templateID == mountId);
@@ -214,7 +210,7 @@ internal sealed partial class QuestTeamDirectorActor {
             }
 
             // Always the Essential badge as their title, picked as a player picks it, and picked again if anything changes
-            // it (Niduus, 2026-11-13: "locked to the Essential badge for display"; it was the newest story badge).
+            // it.
             if (BotBadge.ToPick(wizard) is var essential and not 0
                 && (_badgeAsked.GetValueOrDefault(member.Role) != essential || DateTime.UtcNow >= _badgeAskedAt.GetValueOrDefault(member.Role))) {
                 _badgeAsked[member.Role] = essential;
@@ -240,7 +236,7 @@ internal sealed partial class QuestTeamDirectorActor {
 
     /// <summary>
     /// Turns off the item cards its gear gives that it never plays, and turns back on the ones it plays, as a player clicks
-    /// them in the deck window (Niduus, 2026-11-13: "They're also able to disable item cards"). Ahziael shows them crossed out.
+    /// them in the deck window. Ahziael shows them crossed out.
     /// </summary>
     private void KeepItemCards(int index) {
         var member = _team[index];

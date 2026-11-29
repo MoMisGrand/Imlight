@@ -19,9 +19,8 @@
  * HATCHMAKING KIOSK
  * ========================================================================
  *
- * PURPOSE:
- * Offers one service option on a hatchmaking kiosk; using it opens the kiosk window, where pets
- * are listed and hatched (see HatchService). Niduus, 2026-10-20.
+ * PURPOSE: Offers one service option on a hatchmaking kiosk; using it opens the kiosk window, where
+ * pets are listed and hatched (see HatchService)..
  *
  * USAGE EXAMPLE:
  * Attached by the component registry to an object whose template has a HatchmakingKioskBehavior.

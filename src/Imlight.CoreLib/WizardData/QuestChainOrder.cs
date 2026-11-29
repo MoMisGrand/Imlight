@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,9 @@ namespace Imlight.CoreLib.WizardData;
 /// The game's quest chains are numbered steps of one code: KT-BAL-C04-001, -002, -003. The captured quests keep the
 /// first step's needs (school, level) but many later steps came with no needs at all, so their giver offered every one
 /// of them at once, to wizards of any school: Alhazred listed the whole Krokotopia Balance chain (Takin' the Omnibus,
-/// Winds of Change, Red Heat, Good Day Sunshine, Sun King...) to a wizard who had done none of it (Niduus 2026-11-04:
-/// "why does he have like 500 quests for me?"). A later step with no needs of its own now needs the step before it
-/// done, as the steps that kept their needs already do (KT-BAL-C06-002 needs KT-BAL-C06-001 "Complete").
+/// Winds of Change, Red Heat, Good Day Sunshine, Sun King...) to a wizard who had done none of it. A later step with
+/// no needs of its own now needs the step before it done, as the steps that kept their needs already do
+/// (KT-BAL-C06-002 needs KT-BAL-C06-001 "Complete").
 /// </summary>
 public static partial class QuestChainOrder {
 

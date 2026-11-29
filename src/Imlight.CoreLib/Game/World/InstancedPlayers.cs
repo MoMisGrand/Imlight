@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,9 +19,8 @@
  * INSTANCED PLAYERS
  * ========================================================================
  *
- * PURPOSE:
- * Knows which characters are in an instanced zone (a dungeon, a sigil's private copy, an arena), so a
- * teleport to a friend or group mate there is refused, as on live (Niduus, 2026-10-22).
+ * PURPOSE: Knows which characters are in an instanced zone (a dungeon, a sigil's private copy, an
+ * arena), so a teleport to a friend or group mate there is refused, as on live.
  *
  * USAGE EXAMPLE:
  * InstancedPlayers.Enter(charId, zone);   // Zone, when a player joins an instance
@@ -66,9 +65,8 @@ internal static class InstancedPlayers {
         => s_zones.ContainsKey(charId);
 
     /// <summary>
-    /// What kind of place the character is in, for the friends list (Niduus, 2026-11-14: "include the zone they are in
-    /// and mark if Dungeon or Instance"): "Dungeon" for an instance with battles, "Instance" for one without, null when
-    /// they are in no instance.
+    /// What kind of place the character is in, for the friends list: "Dungeon" for an instance with battles, "Instance"
+    /// for one without, null when they are in no instance.
     /// </summary>
     internal static string KindOf(ulong charId)
         => s_zones.TryGetValue(charId, out var zone) && zone is global::Imlight.CoreLib.Game.Zone.Core.Zone copy

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -44,8 +44,7 @@ internal class CommandUltimus : CommandProtocol {
     [AuthRequired(AuthLevel.QualityAssurance)]
     private void TeleportCommand([Remainder] string who = "") {
         who = (who ?? "").Trim();
-        // Ultimus, or a TCO7 member named (Niduus, 2026-11-16: the TCO7 are each their own Ultimus): ".ultimus tp Tulkar".
-        // A Kitharas Family member by its name or its own word: ".ultimus tp Moon".
+        // Ultimus, or a TCO7 member named A Kitharas Family member by its name or its own word: ".ultimus tp Moon".
         var seat = (who.Length > 0 && UltimusSeat.Named(who) is { IsTeamBot: true } named ? named : null)
                    ?? UltimusSeat.Ultimus;
         var members = UltimusDirector.MembersOf(seat);
@@ -102,9 +101,8 @@ internal class CommandUltimus : CommandProtocol {
     }
 
     // ---------------------------------------------------------------------
-    // More commands for the bots (Niduus, 2026-11-19: "Expand on commands to give the bots (Ulti and TCO7 included)").
-    // A name picks the bot: none = Ultimus, a TCO7 name (Tulkar, Cyndr, ...), or "all". They use the same files as Ahziael's
-    // buttons, so nothing here moves a bot or does a step for it (the Ultimus human rule).
+    // More commands for the bots. A name picks the bot: none = Ultimus, a TCO7 name (Tulkar, Cyndr,...), or "all". They use
+    // the same files as Ahziael's buttons, so nothing here moves a bot or does a step for it (the Ultimus human rule).
     // ---------------------------------------------------------------------
 
     private static List<UltimusSeat> Seats(string who) {

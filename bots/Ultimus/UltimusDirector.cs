@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,15 +32,14 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus, the Solo Quester (Niduus, 2026-11-12: "Can we create a Solo Quester called Ultimus? ... It's primary goal will
-/// be to complete the Main Story quests above all else. This will basically be a fork of current QT"). One Balance wizard
-/// named Ultimus who plays the Main Story alone from level 1, the way a player does: it walks everywhere, talks to NPCs,
-/// fights, trains and shops. Unlike the Quest Team it welcomes players into its battles and joins a player's battle when
-/// the creature its quest needs is in it; it never joins the Quest Team, and the Quest Team keeps out of its way. What it
-/// does goes to its own log (logs/ultimus); a quest that can't be done, Ultimus stuck, a fight lost again and again, or a
-/// quest taking too long is an issue Ahziael announces, with a debug report (debug/issue-NNNN.txt) detailed enough to fix
-/// the quest from. Something odd it notices is logged in pink (ABNORMAL), and what it learns from its mistakes goes to
-/// learned.jsonl. QT learns to play as a team, Ultimus learns to play solo; both are the body of the bots to come.
+/// Ultimus, the Solo Quester. One Balance wizard named Ultimus who plays the Main Story alone from level 1, the way a
+/// player does: it walks everywhere, talks to NPCs, fights, trains and shops. Unlike the Quest Team it welcomes players
+/// into its battles and joins a player's battle when the creature its quest needs is in it; it never joins the Quest Team,
+/// and the Quest Team keeps out of its way. What it does goes to its own log (logs/ultimus); a quest that can't be done,
+/// Ultimus stuck, a fight lost again and again, or a quest taking too long is an issue Ahziael announces, with a debug
+/// report (debug/issue-NNNN.txt) detailed enough to fix the quest from. Something odd it notices is logged in pink
+/// (ABNORMAL), and what it learns from its mistakes goes to learned.jsonl. QT learns to play as a team, Ultimus learns to
+/// play solo; both are the body of the bots to come.
 /// </summary>
 internal static class UltimusDirector {
 
@@ -143,8 +142,8 @@ internal static class UltimusDirector {
     internal static void SetBusy(IActorRef zone, float x, float y) => s_busyOf.Value = zone is null ? null : new Busy(zone, x, y, DateTime.UtcNow.AddSeconds(5));
 
     /// <summary>
-    /// Whether Ultimus (or a TCO7 member) is going for, or fighting, a creature near (x, y) in this area (Niduus, 2026-11-12:
-    /// the Quest Team "will always attempt to avoid colliding with Ultimus"): the Quest Team picks another creature.
+    /// Whether Ultimus (or a TCO7 member) is going for, or fighting, a creature near (x, y) in this area: the Quest Team
+    /// picks another creature.
     /// </summary>
     public static bool IsBusyNear(IActorRef zone, float x, float y, float range = 700) {
         if (zone is null) {
@@ -259,9 +258,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         /// slow while he levelled from 12 toward 14 for it): not counted against the quest.</summary>
         public double GrindSeconds;
 
-        /// <summary>Time he spent on another quest while holding this one (Niduus's log, 2026-11-14: "Serpent Staff", an instance
-        /// quest he held since the start, was flagged slow and over its 30-minute budget while he finished ten story quests): not
-        /// counted against this quest either.</summary>
+        /// <summary>Time he spent on another quest while holding this one: not counted against this quest either.</summary>
         public double ParkedSeconds;
         public bool BudgetTold;
 
@@ -536,8 +533,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                 _dialogSince = DateTime.UtcNow;
             }
 
-            // Dialogs read to the end (Niduus, 2026-11-12: "read dialogs to the end and flag dialogs that never finish"):
-            // a minute of dialog after dialog with no end is a dialog that never finishes.
+            // Dialogs read to the end: a minute of dialog after dialog with no end is a dialog that never finishes.
             if (DateTime.UtcNow - _dialogSince > TimeSpan.FromSeconds(60)) {
                 var stuck = _team.Where(m => m.Talking || DateTime.UtcNow - m.LastDialog < TimeSpan.FromSeconds(1)).Select(m => m.Role).ToList();
                 var quest = _currentQuest ?? _target?.Quest;
@@ -551,8 +547,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         _dialogSince = DateTime.MaxValue;
 
         // On a dungeon or tower sigil, counting down: he stands still on it until it takes him in, with whoever stepped on
-        // with him (Niduus, 2026-11-14: "I hopped on his Sigil for a dungeon/tower and he got off"). Nothing else is planned,
-        // walked or unstuck meanwhile, as a player waits on the pad.
+        // with him. Nothing else is planned, walked or unstuck meanwhile, as a player waits on the pad.
         if (Services.ZoneService.IsCountingDown(_team[0].GlobalId)) {
             if (_doing != "on the sigil, waiting for the countdown") {
                 Think("I am on the sigil and its countdown runs: I stay on it, with anyone who joined me, until it takes us in.", "sigil-wait");
@@ -694,8 +689,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         // Every new move checked against his mission, with its "because" (UltimusDirector.Guard.cs).
         var target = MissionCheck(leader, PickTarget(group));
         // In a group he goes along with his group mate: their pace, their battles. His own floor duties, stuck fights and
-        // set-aside work wait (Niduus, 2026-11-16: in Big Ben he stepped on the first room's circle alone while Walter was
-        // still loading in, so the fight started without him).
+        // set-aside work wait.
         var withGroup = target?.Key?.StartsWith(PARTY_KEY, StringComparison.Ordinal) == true;
         // The wisps a fight just left come before the floor's next duty: they are gone in seconds (UltimusDirector.Smart.cs).
         var afterFightWisp = target?.Key is { } wispKey
@@ -797,8 +791,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         }
 
         if (target.Problem.Length > 0) {
-            // A person does not give up on a step at once (Niduus, 2026-11-13: steps were skipped within seconds): it
-            // looks about the area first, and only a step that stays unworkable for a while is written up (flagged, never skipped).
+            // A person does not give up on a step at once: it looks about the area first, and only a step that stays unworkable for
+            // a while is written up (flagged, never skipped).
             if (!_problemSince.TryGetValue(target.Key, out var since)) {
                 _problemSince[target.Key] = since = DateTime.UtcNow;
                 Note("Ultimus", $"can't see how to do \"{target.What}\" yet ({target.Problem}): looks around the area before giving up.");
@@ -844,14 +838,14 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             UltimusPlanner.FIGHT => 40f,
             // A thing to use: within 300 the step itself decides (it clicks what the game offers from there, walks closer
             // when nothing is offered, and fights what guards it). At 25 he never got there: the Frozen Forge stands in its
-            // wall and he stopped 135 from its middle for hours (Niduus's log, 2026-11-14, v0.10.860).
+            // wall and he stopped 135 from its middle for hours.
             UltimusPlanner.USE => 300f,
             _ => 25f,
         };
 
         var distance = UltimusPlanner.Far(leader.X, leader.Y, target.X, target.Y);
         // The game already offers it (he is in its range): he is there, wherever its middle is. An NPC behind a counter, a
-        // door or a thing set into a wall can't be walked onto (the Frozen Forge, Niduus's log, 2026-11-14).
+        // door or a thing set into a wall can't be walked onto (the Frozen Forge).
         if (distance > reach && distance <= 300 && target.GlobalId != 0 && leader.Options.ContainsKey(target.GlobalId)) {
             reach = distance;
         }
@@ -1002,8 +996,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             return Source("teach", teaching);
         }
 
-        // Off the main story (an event, a gauntlet, a house, a side world his step does not name): leaving it comes first
-        // (Niduus, 2026-11-14). Then a wrong area the way went to: back out the same way (UltimusDirector.Bounds.cs).
+        // Off the main story (an event, a gauntlet, a house, a side world his step does not name): leaving it comes
+        // first. Then a wrong area the way went to: back out the same way (UltimusDirector.Bounds.cs).
         if (LeaveOffStory(leader) is { } leave) {
             return Source("leave-off-story", leave);
         }
@@ -1099,7 +1093,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                     return Source("dungeon-first", TopUpBeforeFight(leader, dungeonStep) ?? dungeonStep);
                 }
 
-                // Anywhere: a way that opens with a quest he holds, that quest first (BotGates, Niduus, 2026-11-15).
+                // Anywhere: a way that opens with a quest he holds, that quest first (BotGates).
                 if (GateQuestFirst(group, target) is { } gateStep) {
                     return Source("gate-first", TopUpBeforeFight(leader, gateStep) ?? gateStep);
                 }
@@ -1127,8 +1121,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             return Source("next-quest", UltimusPlanner.ForGiver(leader, quest, giver));
         }
 
-        // Under-leveled for the next story quest: he fights creatures for the XP, as a player does (Niduus, 2026-11-14: no XP
-        // command; he quests as a human). UltimusDirector.Push.cs.
+        // Under-leveled for the next story quest: he fights creatures for the XP, as a player does. UltimusDirector.Push.cs.
         if (_currentQuest is null && UltimusPlanner.LevelBlocked(leader.Wizard) is var (blocked, level)) {
             return Source("level-gate", XpTarget(leader, level, $"'{UltimusText.Title((string) blocked.m_questName)}' needs level {level}", gate: true));
         }
@@ -1169,8 +1162,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
     private string _storyWorld;
 
-    // A new world's story begun: the last one is done, bookmarked in the quest log with the date and time (Niduus,
-    // 2026-11-12: "Keep going, book marking where they got the world completed in logs with date and time").
+    // A new world's story begun: the last one is done, bookmarked in the quest log with the date and time.
     private void NoteWorld(string quest) {
         if (string.IsNullOrEmpty(quest) || QuestTemplateCollection.GetQuestByName(quest) is not { } template || !QuestStory.IsMain(template)) {
             return;
@@ -1204,9 +1196,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
     private List<string> _usernames = [];
 
-    // A copy of the team's accounts and wizards before each new world (Niduus, 2026-11-12: "a snapshot before each new
-    // world"), saved as Account Transfer files in the Ultimus folder's Snapshots, so a broken world can be undone by
-    // loading one in Ahziael's Account Transfer tab.
+    // A copy of the team's accounts and wizards before each new world, saved as Account Transfer files in the Ultimus
+    // folder's Snapshots, so a broken world can be undone by loading one in Ahziael's Account Transfer tab.
     private void Snapshot(string world) {
         var names = _usernames.ToList();
         var folder = Path.Combine(UltimusWire.Folder, "Snapshots");
@@ -1236,10 +1227,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     private readonly HashSet<uint> _plannedBypassUsed = [];
 
     /// <summary>
-    /// Niduus, 2026-11-15: "Send him to train as soon as his planned spell opens up. - Yes, even while one is not picked in the
-    /// EXE". The next spell of his training plan (pinned in Ahziael, or the one his fights chose) can be learned now: he says
-    /// so and goes. Side trips closed after one ran long don't hold it back, once for each spell (never out of a dungeon or
-    /// while healing).
+    /// The next spell of his training plan (pinned in Ahziael, or the one his fights chose) can be learned now: he says so and
+    /// goes. Side trips closed after one ran long don't hold it back, once for each spell (never out of a dungeon or while
+    /// healing).
     /// </summary>
     private bool PlannedTrainingReady(List<UltimusMember.Status> group) {
         var me = group.Count > 0 ? group[0] : null;
@@ -1317,8 +1307,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         var leader = group[0];
 
         // Never out of a dungeon for it: the trip waits until they are out. A school house is a private copy too, but it is
-        // where the teachers stand, not a dungeon: inside one he trains (Niduus's log, 2026-11-21 12:26: Ultimus walked into
-        // the Life school for Imp, found "nothing to do" there because it is a copy, walked out, and came back, twice).
+        // where the teachers stand, not a dungeon: inside one he trains.
         if (group.Any(m => m.Wizard?.ZoneIsInstance == true && !TrainerRoom(m.Zone))) {
             return null;
         }
@@ -1376,8 +1365,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         return !_clicks.TryGetValue(key, out var done) || DateTime.UtcNow - done.Last > CLICK_AGAIN;
     }
 
-    // Quick hands (Niduus, 2026-11-13: "Have Ultimus be more responsive"): a click a second at most, the same thing clicked
-    // again after 12 seconds when it did nothing.
+    // Quick hands: a click a second at most, the same thing clicked again after 12 seconds when it did nothing.
     private static readonly TimeSpan CLICK_AGAIN = TimeSpan.FromSeconds(12);
 
     // When each member last pressed a teleporter, and how long every teleporter sleeps after one (1.5 s delay + 5 s cool
@@ -1461,7 +1449,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             Note(member.Role, $"{member.Name} talks to them ({option.Service}).");
             _actors[index].Tell(new UltimusMember.Interact(target.GlobalId, option.Service, option.Index, target.What));
             // Talking can take the leader somewhere (Merle Ambrose sends a new wizard on to Unicorn Way): the others, left
-            // behind, then talk to the same NPC to follow (Niduus, 2026-11-12: "they are stuck facing Merle").
+            // behind, then talk to the same NPC to follow.
             if (index == 0) {
                 _leaderLastTarget = target;
             }
@@ -1524,8 +1512,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             // passes on the way that he hasn't used for the step is used, as a player picks up what they find.
             var searching = _collectSearch.TryGetValue(target.Key, out var searchSince);
             // Searching ends after 10 minutes: the step is planned again from the start (the arrow, the step's area), not
-            // searched for 10 hours (his PC log, 2026-11-14: the Entrance Hall, "Taking it to the Tuts").
-            // 6 minutes, not 10 (Niduus, 2026-11-15: get unstuck faster).
+            // searched for 10 hours (his PC log, 2026-11-14: the Entrance Hall, "Taking it to the Tuts"). 6 minutes, not
+            // 10.
             if (searching && DateTime.UtcNow - searchSince > TimeSpan.FromMinutes(6)) {
                 _collectSearch.Remove(target.Key);
                 UltimusPlanner.SetAside(target.Key, TimeSpan.FromMinutes(2));
@@ -1553,7 +1541,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             // the whole time (his PC log, 2026-11-14). A player clicks what lights up.
             var far = UltimusPlanner.Far(member.X, member.Y, target.X, target.Y);
             // By it for 10 seconds and the game offers nothing to click: with creatures by it, they are fought first and it is
-            // tried again (Niduus, 2026-11-14: the Frozen Forge with Odji Sokkwi still standing).
+            // tried again.
             if (index == 0 && far <= 300 && _useNear.Key != target.Key) {
                 _useNear = (target.Key, DateTime.UtcNow);
             }
@@ -1610,7 +1598,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
             if (usable.Count == 0 && everything.Count > 0) {
                 // He clicked it and nothing happened: a few seconds for the step to finish, then, with creatures by it, they
-                // are fought first and it is tried again (Niduus, 2026-11-14, the Frozen Forge with Odji Sokkwi standing).
+                // are fought first and it is tried again.
                 var lastUse = everything.Select(id => _clicks.TryGetValue($"{target.Key}|{index}|{id}", out var c) ? c.Last : DateTime.MinValue).Max();
                 if (DateTime.UtcNow - lastUse < TimeSpan.FromSeconds(6)) {
                     return;
@@ -1755,9 +1743,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     // Areas laid out this run (logs/ultimus/maps), once each.
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> s_laidOut = new(StringComparer.OrdinalIgnoreCase);
 
-    // The area he walks in, laid out ahead of time from the game's own walk map (Niduus, 2026-11-15: "have them all layed
-    // out for him so he knows where"): its floors and the stairs and ramps between them. The way
-    // finder walks by the same map; the file is for reading what he knows.
+    // The area he walks in, laid out ahead of time from the game's own walk map: its floors and the stairs and ramps
+    // between them. The way finder walks by the same map; the file is for reading what he knows.
     internal static void SaveZoneLayout(string zone) {
         UltimusMapCheck.Start();
         if (string.IsNullOrEmpty(zone) || !s_laidOut.TryAdd(zone, 0)) {
@@ -1812,10 +1799,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         var member = _team[index];
         SaveZoneLayout(member.Zone);
 
-        // Creatures it is not here to fight, watched all the way, as a player watches them walk about (Niduus,
-        // 2026-11-13: "I just saw him willingly put himself in battle. Have detections for mobs"): one walking up close
-        // has it step back out of its reach, and one near the way has the way planned again round it.
-        // Short of the level his story needs: creatures on the way are XP, not walked round (UltimusDirector.Smart.cs).
+        // Creatures it is not here to fight, watched all the way, as a player watches them walk about: one walking up
+        // close has it step back out of its reach, and one near the way has the way planned again round it. Short of
+        // the level his story needs: creatures on the way are XP, not walked round (UltimusDirector.Smart.cs).
         var seek = index == 0 && target.Kind != UltimusPlanner.FIGHT && SeekFights(member);
         var avoid = seek ? null : CreaturesToAvoid(member, target);
         var near = avoid?.Select(c => (c.X, c.Y, Far: UltimusPlanner.Far(member.X, member.Y, c.X, c.Y))).OrderBy(c => c.Far).FirstOrDefault();
@@ -1838,8 +1824,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             return;
         }
 
-        // Round the creatures it does not need to fight, not into a battle (Niduus, 2026-11-13: "avoid battles as much as
-        // possible"), and by the area's teleporters when walls or water cut the step off (UltimusDirector.Routes.cs).
+        // Round the creatures it does not need to fight, not into a battle, and by the area's teleporters when walls or
+        // water cut the step off (UltimusDirector.Routes.cs).
         var (toX, toY, what) = WayTo(member, target);
         // Stopped short of a dungeon teleporter: straight in, deep into its elevator (UltimusDirector.DeepPad.cs).
         var deepPad = index == 0 ? DeepIntoPad(member, toX, toY) : null;
@@ -1874,16 +1860,15 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         }
         // From the floor he stands on to the step's own floor, by the stairs or ramps between (UltimusDirector.Floors.cs).
         var toZ = UltimusPlanner.Far(toX, toY, target.X, target.Y) < 60 ? TargetZ(member, target) : float.NaN;
-        // A walk he already knows works from about here (RouteMemory) is taken first, before a way by sight or the map's
-        // (Niduus, 2026-11-15: "our boy doesn't seem to remember his successful path and assume it immediately").
-        // A known walk is flat: not for a step on another floor (it may end under or over it, not on its floor).
+        // A walk he already knows works from about here (RouteMemory) is taken first, before a way by sight or the
+        // map's. A known walk is flat: not for a step on another floor (it may end under or over it, not on its floor).
         var known = !(MathF.Abs(toZ - member.Z) > OTHER_FLOOR) && RouteMemory.Knows(member.Zone, member.X, member.Y, toX, toY);
         if (known && index == 0) {
             Think($"I have walked to \"{what}\" from about here before and it worked: I take that same way again.", "proven|" + what);
         }
 
-        // The shortcut by sight keeps off the street's creature paths as well as the creatures standing there now (Niduus,
-        // 2026-11-15: "short cutting streets by walking through mob paths"): a straight line across a patrol is no shortcut.
+        // The shortcut by sight keeps off the street's creature paths as well as the creatures standing there now: a
+        // straight line across a patrol is no shortcut.
         var sightAvoid = seek ? null : (walkAvoid ?? []).Concat(avoid ?? []).ToList();
         var points = (known || MathF.Abs(toZ - member.Z) > OTHER_FLOOR ? null : SightWalk(member, toX, toY, what, sightAvoid))
                      ?? OverlayQuestPath.Walk(member.CharId, member.Zone, member.X, member.Y, toX, toY, body: true, avoid: walkAvoid, fromZ: member.Z, toZ: toZ);
@@ -1901,19 +1886,16 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             }
         }
         // A walk that goes nowhere while the step is far: said once per step, with the spots, so the log shows where the
-        // map gives no way (Niduus's log, 2026-11-13: it stood at The Oasis's start for an hour with nothing said).
-        // No way: the walk goes nowhere, or the step is on ground walls or water cut off and no known teleporter leads
-        // there (the walk then only reaches the edge nearest it: Big Ben's sixth floor, where he stood at the floor's
-        // south wall under Meowiarty for an hour; Niduus's log, 2026-11-15 23:29).
+        // map gives no way. No way: the walk goes nowhere, or the step is on ground walls or water cut off and no known
+        // teleporter leads there (the walk then only reaches the edge nearest it: Big Ben's sixth floor, where he stood
+        // at the floor's south wall under Meowiarty for an hour).
         var noWay = UltimusPlanner.Far(member.X, member.Y, toX, toY) > 300
                     && (points.Count == 0 || UltimusPlanner.Far(member.X, member.Y, points[^1].X, points[^1].Y) < 60
                         || (navHeights is null && _viaPad is null && OverlayQuestPath.Apart(member.Zone, member.X, member.Y, toX, toY)));
-        // No way, but a teleporter on his ground whose landing nobody knows yet: he walks into it to see where it goes, as
-        // a player tries the next door (Big Ben's floors past the fifth; Niduus, 2026-11-15: "I think he's stuck in Big Ben").
-        // Once it has moved him it is learned, and the way finder chains it with the rest.
-        // The teleporter on just past a floor door that is open now: the map still has the door shut, so it shows no way
-        // through, but a player walks straight through the open door onto it (Niduus, 2026-11-16, Big Ben: he stood 300
-        // short of "Level20 to Boss" past the open Door21 and never reached Meowiarty's room).
+        // No way, but a teleporter on his ground whose landing nobody knows yet: he walks into it to see where it goes, as a
+        // player tries the next door (Big Ben's floors past the fifth). Once it has moved him it is learned, and the way
+        // finder chains it with the rest. The teleporter on just past a floor door that is open now: the map still has the
+        // door shut, so it shows no way through, but a player walks straight through the open door onto it.
         if (noWay && (target.Key ?? "").StartsWith("floor|through|", StringComparison.Ordinal)
             && UltimusPlanner.Far(member.X, member.Y, toX, toY) <= 1500) {
             points = [(member.X, member.Y), (toX, toY)];
@@ -1923,8 +1905,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         }
 
         // The same for any walk to a teleporter just past a door open now: following a group mate up to "Level20 to Boss"
-        // he stopped at the open Door21 and never went into Meowiarty's room (Niduus, 2026-11-17: "he didn't go in the
-        // final room").
+        // he stopped at the open Door21 and never went into Meowiarty's room.
         if (noWay && InDungeon(member) && UltimusPlanner.Far(member.X, member.Y, toX, toY) <= 2500
             && BotFloors.OpenDoorBeforeAt(BotFloors.BookOf(member.Zone), FloorLive(member), toX, toY) is { } openDoor) {
             points = [(member.X, member.Y), (openDoor.X, openDoor.Y), (toX, toY)];
@@ -2080,11 +2061,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                 CheckLanding(_leaderZone, _leaderLastX, _leaderLastY, leader, meant);
             }
 
-            // Going in and out of areas again and again is a way that loops (Niduus's log, 2026-11-12: "to Savarstaad Pass"
-            // while already in Savarstaad Pass, every few seconds): an issue (flagged for Niduus, never skipped).
+            // Going in and out of areas again and again is a way that loops: an issue (flagged for Niduus, never skipped).
             // Only coming back into the same area again and again counts: a quick trip through many areas (The Commons,
-            // Ravenwood, the World Tree, the Spiral Door's landing and The Oasis) is no loop (Niduus's log, 2026-11-13: "A
-            // Whole New World" was skipped as a loop on its way to Krokotopia).
+            // Ravenwood, the World Tree, the Spiral Door's landing and The Oasis) is no loop.
             _zoneChanges.Add((DateTime.UtcNow, leader.Zone ?? ""));
             _zoneArrivedAt = DateTime.UtcNow;
             _zoneChanges.RemoveAll(t => DateTime.UtcNow - t.At > TimeSpan.FromSeconds(90));
@@ -2236,7 +2215,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                     StoryProgress();
                 }
 
-                // Fights won for each step, to see how many kills a drop or a count takes (Niduus: "flag abnormal drops").
+                // Fights won for each step, to see how many kills a drop or a count takes.
                 if (_target is { Kind: UltimusPlanner.FIGHT } fought) {
                     _fightsFor[fought.Key] = _fightsFor.GetValueOrDefault(fought.Key) + 1;
                 }
@@ -2264,7 +2243,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             _fellIn = (recall.Zone, DateTime.UtcNow);
         }
 
-        // Learning from it (Niduus, 2026-11-12: "Both documenting mistakes for future learning").
+        // Learning from it.
         var level = member.Wizard?.MagicSchoolBehavior?.Level ?? 0;
         UltimusLink.Learned("lost-fight", lostTo?.Quest ?? "", lostTo?.Goal ?? "", member.Zone ?? "",
             $"Lost the fight for \"{lostTo?.What ?? "this step"}\" alone at level {level} ({_losses[key]} time(s)).",
@@ -2276,7 +2255,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         PlanAfterLoss(member, key, _losses[key]);
         if (_losses[key] >= UltimusWire.LossesBeforeIssue) {
             // A fight he keeps losing is too hard for him now, not broken: he flags it and keeps going at it as a player would
-            // (rested, careful), never skipping it (Niduus, 2026-11-14).
+            // (rested, careful), never skipping it.
             Issue("quest", lostTo?.Quest, $"The team lost the fight for \"{lostTo?.What ?? "this step"}\" {_losses[key]} times. He rests and tries again; nothing is skipped.",
                 key: key + "|losses" + (_losses[key] > UltimusWire.LossesBeforeIssue ? "|again" : ""), broken: false,
                 level: _losses[key] > UltimusWire.LossesBeforeIssue ? UltimusLink.CRITICAL : null);
@@ -2292,9 +2271,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
             var most = Math.Max(1, stats.m_baseHitpoints + stats.m_bonusHitpoints);
             var key = "potion|" + i;
-            // Potions are kept for right before the boss (Niduus, 2026-11-16). Away from a boss only under a quarter of his
-            // health, and in a dungeon the last one stays for its boss unless he is nearly down: on Big Ben's floors he drank
-            // them at 25-35% health, so he met Meowiarty with none, six times (his log, 2026-11-17).
+            // Potions are kept for right before the boss. Away from a boss only under a quarter of his health, and in a
+            // dungeon the last one stays for its boss unless he is nearly down: on Big Ben's floors he drank them at 25-35%
+            // health, so he met Meowiarty with none, six times (his log, 2026-11-17).
             var below = stats.m_currentHitpoints / (double) most;
             var keepLast = InDungeon(_team[i]) && stats.m_potionCharge < 2 && below >= POTION_LAST_BELOW;
             if (below < POTION_ONLY_BELOW && !keepLast && stats.m_potionCharge >= 1 && CanClick(key)) {
@@ -2426,9 +2405,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             _lastProgress = DateTime.UtcNow;
         }
 
-        // Nothing has changed for a long while: stuck. A quarter sooner than the setting says (Niduus, 2026-11-13: "engage
-        // with its restart timer 25% sooner if idle for too long"), and it does something about it: a fresh look at the way
-        // (another way when there is one), and the second time running, back to where the area starts.
+        // Nothing has changed for a long while: stuck. A quarter sooner than the setting says, and it does something about
+        // it: a fresh look at the way (another way when there is one), and the second time running, back to where the area
+        // starts.
         var idle = TimeSpan.FromMinutes(UltimusWire.StuckMinutes * UltimusDirectorActor.SOONER);
         if (DateTime.UtcNow - _lastProgress > idle) {
             _lastProgress = DateTime.UtcNow;
@@ -2444,9 +2423,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     }
 
     private readonly HashSet<string> _noWaySaid = [];
-    // At a door that offers nothing to click (Niduus, 2026-11-13: Ultimus stood in the Pyramid's doorway in The Oasis,
-    // "I need him more responsive and more active to correct mistakes"): a doorway is walked through, as a player walks in;
-    // still nothing, the door is pressed straight away, as a player presses X; and it is written up when nothing works.
+    // At a door that offers nothing to click: a doorway is walked through, as a player walks in; still nothing, the door is
+    // pressed straight away, as a player presses X; and it is written up when nothing works.
     private (string Key, DateTime Since, float FromX, float FromY)? _doorWait;
 
     // A door the game offers him (an Interact option) within 250 of an exit's point, standing within 300 of it: that door.
@@ -2517,10 +2495,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     }
 
     // At a walk-through exit that does not take it on: standing inside it already (arrived there, so the game never saw
-    // it walk in), it steps back out and walks in again, as a player does (Niduus's log, 2026-11-13: stuck at The Oasis's
-    // start, where it lands, on the way to Altar of Kings). Walking in at the one point never took it on in v0.10.851, so
-    // now it wanders the exit's whole area as a player feeling for the trigger does (Niduus, 2026-11-14: "Built in a zone
-    // transfer wandering feature around the areas like this for the zone transfer. Make it smarter"): each try walks out
+    // it walk in), it steps back out and walks in again, as a player does. Walking in at the one point never took it on
+    // in v0.10.851, so now it wanders the exit's whole area as a player feeling for the trigger does: each try walks out
     // and in again through another part of the exit (the middle, then rings further out, from all sides). When every part
     // was walked and the game still never took it on, Ahziael takes it through to the area the exit leads to, written up
     // pink (ABNORMAL), in his thoughts and in the mistakes book.
@@ -2553,8 +2529,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
         var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         try {
-            // Written for one version of the server only: an update may have fixed the exit (Niduus, 2026-11-14: the Grand
-            // Arena exit was on the list until its fix), so after an update the list starts over and he tries each again.
+            // Written for one version of the server only: an update may have fixed the exit, so after an update the list
+            // starts over and he tries each again.
             var path = Path.Combine(UltimusWire.SharedFolder, STUBBORN_EXITS_FILE);
             var lines = File.Exists(path) ? File.ReadAllLines(path) : [];
             var version = "version " + ServerStamp();
@@ -2577,7 +2553,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     }
 
     // A whole round at an exit failed: where he stood on each try, the exit's reach, and where it should take him, so the exit
-    // can be fixed from this one file (Niduus, 2026-11-14). The newest round first; the file keeps the last 40 rounds.
+    // can be fixed from this one file. The newest round first; the file keeps the last 40 rounds.
     private void WriteExitTries(UltimusMember.Status leader, UltimusPlanner.Target target, int tries, double seconds) {
         try {
             var reach = OverlayQuestRoute.ExitReach(leader.Zone, target.X, target.Y);
@@ -2647,8 +2623,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                                  < OverlayQuestRoute.ExitReach(leader.Zone, target.X, target.Y) - 40f;
         }
 
-        // Not there yet: too far, or right over or under it on another floor (Niduus, 2026-11-15: he stood on the Entrance
-        // Hall's deck over the way into the Grand Arena, which is on the ground below).
+        // Not there yet: too far, or right over or under it on another floor.
         var exitZ = TargetZ(leader, target);
         if (UltimusPlanner.Far(leader.X, leader.Y, target.X, target.Y) > 260 || OtherFloor(leader, target)) {
             _exitWait = null;
@@ -2705,8 +2680,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
         // Out far enough to really leave the exit: the game only takes him on when he walks in from outside. A big exit
         // (Entrance Hall's to Grand Arena reaches 382 from its middle) held him inside on every try when he only stepped
-        // 300 back (Niduus's log, 2026-11-14: 8 tries at (7393, 50), never taken on), so the step back now clears its
-        // whole reach, on floor he can stand on (another side when that one is wall).
+        // 300 back, so the step back now clears its whole reach, on floor he can stand on (another side when that one is
+        // wall).
         var reach = OverlayQuestRoute.ExitReach(leader.Zone, target.X, target.Y);
         var back = MathF.Max(300f, far + reach + 120f);
         var outside = (X: spot.X + (MathF.Cos(from) * back), Y: spot.Y + (MathF.Sin(from) * back));
@@ -2744,9 +2719,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         _actors[0].Tell(new UltimusMember.WalkTo(points, "walks out of the exit and in again through another part of it"));
     }
 
-    // Every part of the exit was walked and the game never took him on. Niduus, 2026-11-14: "I don't want Ahziael to move
-    // Ultimus. I want Ultimus to search and find his way": he is never carried through. The exit is reported (once) and
-    // written in the mistakes book, and he walks well away and comes back at it another way, then sweeps it again.
+    // Every part of the exit was walked and the game never took him on. He is never carried through. The exit is reported
+    // (once) and written in the mistakes book, and he walks well away and comes back at it another way, then sweeps it
+    // again.
     private int _exitRounds;
 
     private void ExitNotTaking(UltimusMember.Status leader, UltimusPlanner.Target target) {
@@ -2808,8 +2783,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         }
 
         // The same flags and fixes as standing still (UltimusFixes): a spot where no progress was made gets the next fix not
-        // tried there yet, never the same one again (Niduus's log, 2026-11-13: "goes back to where The Oasis starts" every
-        // six minutes, for hours).
+        // tried there yet, never the same one again.
         Unstick(0, $"made no progress for {minutes} minutes");
     }
 
@@ -2856,9 +2830,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         Count("issues raised");
         var template = string.IsNullOrEmpty(quest) ? null : QuestTemplateCollection.GetQuestByName(quest);
 
-        // A broken step is flagged, never skipped (Niduus, 2026-11-14: "He is not allowed to use commands to JUMP to the next
-        // main quest. HIS ENTIRE PURPOSE IS TO QUEST AS IF HE IS A HUMAN. His only exceptions ... to unstuck"). He keeps
-        // trying it as a player would, with unstuck moves only, until Niduus fixes it; the debug report says what to fix.
+        // A broken step is flagged, never skipped. He keeps trying it as a player would, with unstuck moves only, until
+        // Niduus fixes it; the debug report says what to fix.
         level ??= kind switch { "slow" => UltimusLink.MINOR, "team" => UltimusLink.CRITICAL, _ => UltimusLink.NOTABLE };
         var flagged = kind == "quest" && broken && !string.IsNullOrEmpty(quest);
         Note("Ultimus", $"ISSUE{(string.IsNullOrEmpty(quest) ? "" : $" in {UltimusText.Title(quest)}")}: {text}", flagged ? UltimusLink.CRITICAL : level);
@@ -2871,10 +2844,9 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
             UltimusLink.Send(new UltimusRequest { Op = "quest", Event = "broken", Quest = quest, Title = UltimusText.Title(quest), Text = "a broken step, flagged; not skipped" });
         }
 
-        // What most likely breaks it (Niduus, 2026-11-13: "detail character and quest detection to determine when/if a quest
-        // can/cannot be completed ... to assume what is breaking it has its accuracy go up way higher"): checked against the
-        // quest data, the wizard and the live server, and put first in the issue and its debug report.
-        // Kept for good at this step, even when it happened once: read first the next time (UltimusDirector.Push.cs).
+        // What most likely breaks it: checked against the quest data, the wizard and the live server, and put first in the
+        // issue and its debug report. Kept for good at this step, even when it happened once: read first the next time
+        // (UltimusDirector.Push.cs).
         if (kind == "quest") {
             RememberStep(quest, _target?.Quest == quest ? _target.Goal : "", text);
         }
@@ -2892,7 +2864,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     private void Report(string kind, string quest, string text, Imcodec.ObjectProperty.TypeCache.QuestTemplate template) {
         // A quest that is only slow, while he is in a battle or busy with another quest, is not blocked: the quest checks
         // then guessed "the wizard lacks something the quest requires" with High confidence for a quest he simply had not
-        // got to yet (Niduus's log, 2026-11-14, "Serpent Staff"). Say plainly what he is doing instead of guessing a cause.
+        // got to yet. Say plainly what he is doing instead of guessing a cause.
         var me = _team.Count > 0 ? _team[0] : null;
         var fighting = me is not null && CombatDuelComponent.IsInBattle(me.GlobalId);
         var elsewhere = !string.IsNullOrEmpty(_target?.Quest) && !string.Equals(_target.Quest, quest, StringComparison.OrdinalIgnoreCase);
@@ -2958,9 +2930,8 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     }
 
     /// <summary>
-    /// The facts a quest is debugged from, one "Name: value" each (Niduus, 2026-11-12: "incorporate you into him so you
-    /// can also run quest debugs from that Quester"): the quest's and step's codes and data file, what the step asks, where
-    /// the quest arrow points, what Ultimus was going for, and what the server last said to it.
+    /// The facts a quest is debugged from, one "Name: value" each: the quest's and step's codes and data file, what the
+    /// step asks, where the quest arrow points, what Ultimus was going for, and what the server last said to it.
     /// </summary>
     private List<string> DebugFacts(string quest, Imcodec.ObjectProperty.TypeCache.QuestTemplate template) {
         var facts = new List<string>();
@@ -3083,7 +3054,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
 
         try {
             var list = OverlayQuestTracker.Build(wizard, null, pick ?? "");
-            // Each quest's world by its full name, for the quest boxes on Ahziael's pages (Niduus, 2026-11-15).
+            // Each quest's world by its full name, for the quest boxes on Ahziael's pages.
             foreach (var row in (list["quests"] as JsonArray ?? []).OfType<JsonObject>()) {
                 row["wn"] = WorldName((string) row["w"] ?? "");
             }
@@ -3128,18 +3099,17 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                     ["spells"] = new JsonArray([.. (wizard?.SpellbookBehavior?.LearnedSpellTemplateIds?.ToList() ?? [])
                         .Select(id => UltimusText.SpellName(id)).Where(n => !string.IsNullOrEmpty(n)).Distinct().Order().Select(n => (JsonNode) n)]),
                     // His training plan from his own fights, for his Training plan card in Ahziael.
-                    // For the card's points bar and its Pin button (Niduus, 2026-11-15).
+                    // For the card's points bar and its Pin button.
                     ["charId"] = member.CharId.ToString(),
                     ["trainingGoal"] = wizard is null ? "" : BotShared.BotTrainingPlan.For(wizard, member.CharId)?.Goal ?? "",
                     ["trainingNeeds"] = wizard is null ? 0 : BotShared.BotTrainingPlan.For(wizard, member.CharId)?.Points ?? 0,
                     ["trainingPlan"] = wizard is null ? "" : BotShared.BotTrainingPlan.Card(BotShared.BotTrainingPlan.For(wizard, member.CharId),
                         wizard.MagicSchoolBehavior?.TrainingPoints ?? 0),
                 });
-                // Stats, deck cards and school, the same sheet as the Quest Team's (Niduus, 2026-11-13: "view their gear,
-                // stats and their current deck and quest").
+                // Stats, deck cards and school, the same sheet as the Quest Team's.
                 BotShared.BotSheet.Fill((JsonObject) members[^1], wizard, member.Role);
-                // Every quest he holds, as the overlay's Quest Tracker lists them (Niduus, 2026-11-15: "portray exactly how they
-                // do in game"), for the Quest Tracker box on Ahziael's Ultimus page.
+                // Every quest he holds, as the overlay's Quest Tracker lists them, for the Quest Tracker box on Ahziael's
+                // Ultimus page.
                 ((JsonObject) members[^1])["questTracker"] = BotQuestTrackerFor(wizard, _currentQuest);
                 // His quest tracker in detail: world, area, steps with counts, why, next, parked and needs help (Tracker.cs).
                 if (member == _team[0]) {
@@ -3162,10 +3132,10 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
                 ["at"] = DateTime.UtcNow.ToString("o"),
                 ["today"] = Summary(),
                 ["members"] = members,
-                // Where he is in his world's story, and a time to the next world at his pace (Niduus, 2026-11-15: "CURR/END").
+                // Where he is in his world's story, and a time to the next world at his pace.
                 ["progress"] = _team.Count > 0 ? BotShared.BotProgress.Json(BotShared.BotProgress.ULTIMUS, _team[0].Wizard, _currentQuest ?? _target?.Quest, note: true) : null,
             };
-            // True Form's own lines for his page in Ahziael (Niduus, 2026-11-19: "add TF page in Ahziael").
+            // True Form's own lines for his page in Ahziael.
             if (_seat.IsTrueForm) {
                 var home = TrueForm.Home;
                 status["trueForm"] = new JsonObject {
@@ -3209,8 +3179,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
     private DateTime _nextOddLook = DateTime.MinValue;
     private readonly HashSet<string> _oddTold = [];
 
-    // Niduus, 2026-11-12: "Ultimus and QT are to report in PINK abnormal behavior they've notice". Things that are not a
-    // broken step but not what a player would expect either; each told once.
+    // Things that are not a broken step but not what a player would expect either; each told once.
     private void NoticeOddities() {
         if (DateTime.UtcNow < _nextOddLook || _team.Count == 0) {
             return;
@@ -3279,8 +3248,7 @@ internal sealed partial class UltimusDirectorActor : ReceiveActor, IWithTimers {
         }
     }
 
-    // The day's tally, for Ahziael's Ultimus page and a summary at the end of each day (Niduus, 2026-11-12: "daily
-    // summary").
+    // The day's tally, for Ahziael's Ultimus page and a summary at the end of each day.
     private readonly Dictionary<string, long> _today = new(StringComparer.Ordinal);
     private DateTime _todayDate = DateTime.Now.Date;
 

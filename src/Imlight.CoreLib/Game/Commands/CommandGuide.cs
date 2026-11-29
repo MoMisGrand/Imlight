@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,8 +36,7 @@ internal sealed record CommandGuideEntry(string Section, string Name, string Typ
 
 /// <summary>
 /// Every command this server build understands, in one list shared by the server's `.help` and Ahziael's Commands and
-/// Lookup tabs (Niduus, 2026-11-04: "implement a majority of what ahziael can do as commands to help people execute
-/// them properly"). Ahziael compiles this file too (Imlight.Setup.csproj links it), so a command added here shows in
+/// Lookup tabs. Ahziael compiles this file too (Imlight.Setup.csproj links it), so a command added here shows in
 /// both. Add every new command here, in the topic it belongs to.
 /// </summary>
 internal static class CommandGuide {

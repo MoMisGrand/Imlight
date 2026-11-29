@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,7 @@ namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
 /// The street's creature areas (<see cref="MobSpawnAreas"/>, read from the area's creature paths, so known even while the
-/// creatures are dead) for every way finder: the Minimap's quest line, the Quest Team, Ultimus and the Bot Players (Niduus,
-/// 2026-11-13: go round the mobs unless the step needs them, and head into their area when it does).
+/// creatures are dead) for every way finder: the Minimap's quest line, the Quest Team, Ultimus and the Bot Players.
 /// </summary>
 internal static class RouteMobs {
 
@@ -98,9 +97,8 @@ internal static class RouteMobs {
 
     /// <summary>
     /// The walk-through exits of this area that do NOT go to <paramref name="toZone"/>, as spots for a walk's avoid list
-    /// on the way to an exit: a walk to one exit bends round the others instead of stepping into one by mistake (Niduus's
-    /// log, 2026-11-15: "to Wolfminster Abbey" from Regent's Square walked through the Post Office's door on the way and
-    /// went in). Doors that need a click are not counted (walking by them takes nobody in). Null when there are none.
+    /// on the way to an exit: a walk to one exit bends round the others instead of stepping into one by mistake. Doors
+    /// that need a click are not counted (walking by them takes nobody in). Null when there are none.
     /// </summary>
     internal static List<(float X, float Y)> OtherExits(IActorRef zone, string zonePath, string toZone, float fromX, float fromY, float toX, float toY,
         IEnumerable<(float X, float Y)> more = null) {

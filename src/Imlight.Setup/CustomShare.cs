@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -76,13 +76,11 @@ internal sealed class ShareIncoming {
 internal sealed record ShareReading(string MadeWith, string Made, List<ShareIncoming> Items, List<string> LeftOut);
 
 /// <summary>
-/// Sharing customs (Niduus, 2026-10-29: "have every single custom able to be imported and exported for easy sharing with
-/// safeguards to make sure those files do not touch anything else besides Ahziael"). A share file (.ahziael) is plain
-/// JSON text: the format's name, and a list of customs, each its kind, key, name and contents. Nothing in it is run.
-/// Import only writes Ahziael's own custom files: the place each kind goes is fixed in s_kinds, a key must be a plain
-/// name (no folders, no ".."), the path is checked to be inside that place, and contents must be JSON of the shape
-/// the kind has. Before writing, the files it changes are zipped into the install folder's "Import backups", so Undo
-/// last import puts them back.
+/// Sharing customs. A share file (.ahziael) is plain JSON text: the format's name, and a list of customs, each its kind,
+/// key, name and contents. Nothing in it is run. Import only writes Ahziael's own custom files: the place each kind goes
+/// is fixed in s_kinds, a key must be a plain name (no folders, no ".."), the path is checked to be inside that place,
+/// and contents must be JSON of the shape the kind has. Before writing, the files it changes are zipped into the install
+/// folder's "Import backups", so Undo last import puts them back.
 /// </summary>
 internal static class CustomShare {
 
@@ -128,7 +126,7 @@ internal static class CustomShare {
         new("garden", "Garden growth", "sparkle", ShareShape.Whole, false, "garden-growth.json"),
         new("announcements", "Announcement words", "chat", ShareShape.Whole, false, "announcements.json"),
         new("dropodds", "Drop odds", "dice", ShareShape.Whole, true, "DropOdds.json", OwnOnly: true),
-        // Made in Blood Moon (Niduus, 2026-11-23).
+        // Made in Blood Moon.
         new("customgear", "Blood Moon gear", "star", ShareShape.List, true, "Customs/CustomGear.json", KeyField: "Id", ListProperty: "Gear", NumberField: "Id"),
         new("customcard", "Blood Moon cards", "sparkle", ShareShape.List, true, "Customs/CustomCards.json", KeyField: "Id", ListProperty: "Cards", NumberField: "Id"),
     ];
@@ -499,9 +497,9 @@ internal static class CustomShare {
     }
 
     /// <summary>
-    /// Whether a custom of the file looks like a newer version of this PC's one with its number (Niduus, 2026-10-29: importing
-    /// an updated Malistaire twice made copies instead of replacing): a custom made from the same creature, or a vendor or
-    /// hub with the same name. Those replace by default; anything else takes a free number by default.
+    /// Whether a custom of the file looks like a newer version of this PC's one with its number: a custom made from the same
+    /// creature, or a vendor or hub with the same name. Those replace by default; anything else takes a free number by
+    /// default.
     /// </summary>
     private static bool IsUpdateOf(ShareKind kind, JsonNode? old, JsonNode data) {
         if (old is not JsonObject mine || data is not JsonObject theirs) {

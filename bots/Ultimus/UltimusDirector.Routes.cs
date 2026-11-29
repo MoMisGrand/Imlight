@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How Ultimus gets there like a player (Niduus, 2026-11-13: "more advance thinking, pathing and reasoning ... emulate the
-/// abilities of a normal human being doing the main story quest lines"): before a walk it checks whether walls or water
-/// cut the step off from where it stands, and if so it takes the area's teleporters (UltimusPads) instead of walking into
-/// the water's edge; it walks round creatures it does not need to fight on the way; and when stuck it tries another way (a
-/// teleporter whose landing is nearer the step) before it asks the server to send it back to the area's start.
+/// How Ultimus gets there like a player: before a walk it checks whether walls or water cut the step off from where it
+/// stands, and if so it takes the area's teleporters (UltimusPads) instead of walking into the water's edge; it walks
+/// round creatures it does not need to fight on the way; and when stuck it tries another way (a teleporter whose landing
+/// is nearer the step) before it asks the server to send it back to the area's start.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -72,11 +71,10 @@ internal sealed partial class UltimusDirectorActor {
     private DateTime _viaPadSeen;
     // Standing on a walked-onto teleporter that did not fire: when it got there, where it came from, and until when it
     // steps back off to walk in again, as a player does when a pad does not take them (TCO7 Cyndr stood 30 seconds on
-    // Triton Avenue's pad to the Tempest Nexus, 2026-11-16, then went all the way round by the Commons ten times).
-    // Stepping only 260 back kept them inside the pad's trigger (or beside a pad they were never on), so walking in again
-    // did nothing (Niduus, 2026-11-16 on 0.10.901: "they don't know how to get off a teleporter and go far enough away from
-    // it to then retry it again"): now they walk clear of the whole trigger, wait out the teleporter cool down there, and
-    // only then walk back in.
+    // Triton Avenue's pad to the Tempest Nexus, 2026-11-16, then went all the way round by the Commons ten times). Stepping
+    // only 260 back kept them inside the pad's trigger (or beside a pad they were never on), so walking in again did
+    // nothing: now they walk clear of the whole trigger, wait out the teleporter cool down there, and only then walk back
+    // in.
     private DateTime _padStandSince;
     private DateTime _padStepOffUntil;
     private DateTime _padStepOffGiveUp;
@@ -282,8 +280,7 @@ internal sealed partial class UltimusDirectorActor {
     /// <summary>
     /// Creatures to walk round on the way: every free creature in the area except the one it is going to fight (a player
     /// running to the next step does not run through a pack of creatures). On the way to a fight too: the creatures his
-    /// quests don't name are gone round, so only the one he means to fight (and its kind) starts the battle (Niduus,
-    /// 2026-11-19: "avoid ones that he doesn't need for his quest").
+    /// quests don't name are gone round, so only the one he means to fight (and its kind) starts the battle.
     /// </summary>
     private static List<(float X, float Y)> CreaturesToAvoid(UltimusMember.Status member, UltimusPlanner.Target target) {
         var fight = target.Kind is UltimusPlanner.FIGHT;
@@ -321,12 +318,11 @@ internal sealed partial class UltimusDirectorActor {
             return false;
         }
 
-        // A door on his ground that the area's files say opens on beating a creature: he beats the creatures by it first, as
-        // a player clears the room to open its door. Where none stand yet, he steps on the room's battle circle, which
-        // starts its fight (Big Ben: each floor's door by the teleporter up opens once the floor's elite is beaten, and the
-        // elite only comes out on the floor's battle circle; he stood at the sixth floor's south wall for hours, Niduus's
-        // log 2026-11-16 00:25, "check him again").
-        // A door already open is not fought for again (he stepped back on the sixth floor's used circle after its door opened).
+        // A door on his ground that the area's files say opens on beating a creature: he beats the creatures by it first, as a
+        // player clears the room to open its door. Where none stand yet, he steps on the room's battle circle, which starts its
+        // fight (Big Ben: each floor's door by the teleporter up opens once the floor's elite is beaten, and the elite only
+        // comes out on the floor's battle circle). A door already open is not fought for again (he stepped back on the sixth
+        // floor's used circle after its door opened).
         if (UltimusAreaBook.OpensOnFight(member.Zone, member.X, member.Y, GATE_NEAR, sameGround: true) is { } gate
             && !BotShared.BotFloors.Opens(Zone.Core.ZoneStates.Of(member.ZoneActor)?.GetObjectState(gate.Object) ?? "")
             && _gateFought.GetValueOrDefault(member.Zone + "|" + gate.Object) < DateTime.UtcNow - s_gateAgain) {

@@ -1,6 +1,6 @@
 /*
- * Boss changes from the app's Bosses tab (Niduus, 2026-10-21: "edit the bosses deck and stats"), read from
- * spiraldb-extra/BossOverrides/<template id>.json, one file per creature template. The game files are never changed.
+ * Boss changes from the app's Bosses tab, read from spiraldb-extra/BossOverrides/<template id>.json, one file per
+ * creature template. The game files are never changed.
  *
  * A creature's stats and deck are built when its zone loads (NpcComponent, StatsComponent, CombatCreatureEquipmentComponent
  * and CombatCreatureDeckComponent). The changes are laid over them each time the creature joins a battle, so a saved file
@@ -34,8 +34,7 @@
  *     Added    whole new cheats, after the file's own, as a BossCheats file writes them. A creature with no cheat file
  *              can have them too.
  *     OnlyThese true: only the Added cheats; the creature's cheat file is left out (and Changed with it), so they are
- *              numbered from 1 and a change to that file never reaches them (Niduus, 2026-10-29: a custom fight made
- *              to share, with every cheat its own).
+ *              numbered from 1 and a change to that file never reaches them.
  *   A form a boss is polymorphed into uses its own template's file (Haunted Malistaire: 1336037.json).
  * A custom creature of the Customs tab (Customs.cs) has a file of this format of its own, in spiraldb-extra/Customs,
  * with its CustomID, BaseTemplateID, Name (shown in battle), Drops and Forms; For reads it by the custom's key.

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * ASTRAL SCHOOLS
  * ========================================================================
  *
- * PURPOSE:
- * A second school a wizard can pick on top of their own: Sun, Moon, Star or Shadow (Niduus, 2026-10-27: "the
- * possibility of making some schools Moon, Sun, Star and/or Shadow"). The game only knows the 7 schools as a
- * wizard's school (icons, ranks, pips, trainers and gear exist for those alone), so the wizard keeps their real
- * school and the astral school adds its perks to their battle stats. `.astral` picks it.
+ * PURPOSE: A second school a wizard can pick on top of their own: Sun, Moon, Star or Shadow. The game only
+ * knows the 7 schools as a wizard's school (icons, ranks, pips, trainers and gear exist for those alone), so
+ * the wizard keeps their real school and the astral school adds its perks to their battle stats. `.astral`
+ * picks it.
  *
  * USAGE EXAMPLE:
  * AstralSchools.Apply(wizard.GameStats);   // after gear is added up, and again at the start of each battle
@@ -88,7 +87,7 @@ internal static class AstralSchools {
 
     // [AstralSchools] PowerPipsDouble: a wizard who took Sun, Moon, Star or Shadow counts power pips as 2 for that school's
     // spells, as for their own school's. Without it, a power pip counted as 1 for those spells, so wizards who took an astral
-    // school could not afford them with power pips (Niduus, 2026-11-19).
+    // school could not afford them with power pips.
     internal static bool PowerPipsDouble => ConfigurationManager.GetValue("AstralSchools.PowerPipsDouble", true);
 
     /// <summary>

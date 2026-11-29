@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,12 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The Calling of 7 (TCO7) as a team (Niduus, 2026-11-16): seven wizards, one per school, each played by Ultimus's whole
-/// brain (UltimusSeat). What only they do on top of him is here: they talk to each other when they meet (what each is on,
-/// a friendly hello), they team up when two of them are on the same story quest and go on alone otherwise ("I want them to
-/// quest either alone or with someone"), and they read everything Ultimus has done (his quest times, his lessons, his
-/// stuck spots and how he got out) to do better than him ("Have them able to link to Ultimus, meaning read EVERYTHING he's
-/// done thus far and try to preform better").
+/// The Calling of 7 (TCO7) as a team: seven wizards, one per school, each played by Ultimus's whole brain (UltimusSeat).
+/// What only they do on top of him is here: they talk to each other when they meet (what each is on, a friendly hello),
+/// they team up when two of them are on the same story quest and go on alone otherwise ("I want them to quest either alone
+/// or with someone"), and they read everything Ultimus has done (his quest times, his lessons, his stuck spots and how he
+/// got out) to do better than him ("Have them able to link to Ultimus, meaning read EVERYTHING he's done thus far and try
+/// to preform better").
 /// </summary>
 internal static class UltimusTco7 {
 
@@ -87,7 +87,7 @@ internal static class UltimusTco7 {
 
     internal static bool FreeOf(UltimusSeat seat) => s_free.Of(seat);
 
-    // ---- The squad (Niduus, 2026-11-19): up to four of them quest together for good ----
+    // --- The squad: up to four of them quest together for good ----
 
     // Set by ".ultimus squad" for this server run, per team; none = [TCO7] Squad (or [Kitharas] Squad) from Imlight.ini.
     private static readonly ConcurrentDictionary<string, string> s_squadOverride = new(StringComparer.OrdinalIgnoreCase);
@@ -446,7 +446,7 @@ internal sealed partial class UltimusDirectorActor {
 
     // ---------------------------------------------------------------------
     // Calling a teammate for a fight he keeps losing (Idunn lost to Bellows in Counterweight West 50 times on 2026-11-20 while
-    // her teammates quested alone; Niduus wants them to "quest either alone or with someone")
+    // her teammates quested alone)
     // ---------------------------------------------------------------------
 
     private const int HELP_CALL_LOSSES = 4;
@@ -616,9 +616,7 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // ---------------------------------------------------------------------
-    // The squad (Niduus, 2026-11-19: "an option for TCO7 for them to group on and work together exclusively... they will help
-    // each other catch up to the point that they're all on the same furthest progressed quest and then work through quests
-    // together"; before, a team-up split when their quests split, as at the Three Streets)
+    // The squad
     // ---------------------------------------------------------------------
 
     private DateTime _squadNextLook = DateTime.MinValue;

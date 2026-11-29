@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,11 +24,11 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Holder blocks (Niduus, 2026-11-19: "Let the blocking be more interactive"). Repeat, the "only if" blocks and Otherwise
-/// worked on "the next N blocks", a number typed in the block. Now they hold their blocks: the blocks inside show
-/// indented under them, closed by an end strip, and a block dropped inside (or dragged out) changes the number by itself.
-/// The cheat file stays as it was (the holder's Count, the server's "the next Count steps", counted flat, so a holder in
-/// a holder counts its own blocks too); only the editor shows and keeps it as a tree.
+/// Holder blocks. Repeat, the "only if" blocks and Otherwise worked on "the next N blocks", a number typed in the block.
+/// Now they hold their blocks: the blocks inside show indented under them, closed by an end strip, and a block dropped
+/// inside (or dragged out) changes the number by itself. The cheat file stays as it was (the holder's Count, the server's
+/// "the next Count steps", counted flat, so a holder in a holder counts its own blocks too); only the editor shows and
+/// keeps it as a tree.
 /// </summary>
 internal static class CheatFlow {
 
@@ -212,8 +212,8 @@ internal static class CheatFlow {
 }
 
 /// <summary>
-/// Warnings on blocks that can't work as they stand (Niduus, 2026-11-19: "Let the blocking be more interactive"): shown on
-/// the block itself while editing, so a cheat that would do nothing is seen before it is saved. They never stop a save.
+/// Warnings on blocks that can't work as they stand: shown on the block itself while editing, so a cheat that would do
+/// nothing is seen before it is saved. They never stop a save.
 /// </summary>
 internal static class CheatProblems {
 
@@ -260,9 +260,9 @@ internal static class CheatProblems {
 }
 
 /// <summary>
-/// "Try it" (Niduus, 2026-11-19: "Let the blocking be more interactive"): the cheat walked through in plain words, as the
-/// server would run its blocks, with each If and "only if" pretended true or false as the owner ticks them. No battle is
-/// needed and nothing is cast; it shows what goes off, in which order, how many times, and what is skipped.
+/// "Try it": the cheat walked through in plain words, as the server would run its blocks, with each If and "only if"
+/// pretended true or false as the owner ticks them. No battle is needed and nothing is cast; it shows what goes off, in
+/// which order, how many times, and what is skipped.
 /// </summary>
 internal static class CheatTry {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,11 @@
 /*
  * GROUND CONTOURS
  *
- * Smooth outlines of one kind of ground (paths, grass or water) for the overlay's minimap (Niduus, 2026-11-12: "the
- * corners are still there ... I want them smooth"). The game's collision ground is a rough mesh whose edges zig-zag in
- * little teeth. Its triangles are filled into a fine grid, the grid is blurred by about Smoothing game units, and the
- * outline is traced where it is half full (marching squares). Teeth smaller than the blur melt into smooth curves; the
- * shape keeps its place and size. Each outline is then thinned to the points it needs.
+ * Smooth outlines of one kind of ground (paths, grass or water) for the overlay's minimap. The game's collision ground
+ * is a rough mesh whose edges zig-zag in little teeth. Its triangles are filled into a fine grid, the grid is blurred
+ * by about Smoothing game units, and the outline is traced where it is half full (marching squares). Teeth smaller
+ * than the blur melt into smooth curves; the shape keeps its place and size. Each outline is then thinned to the
+ * points it needs.
  */
 
 using System;

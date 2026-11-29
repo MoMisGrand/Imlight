@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,9 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Niduus's own overlay add-ons (Niduus, 2026-11-12: "have all UI's crafted by me as their own section in the repo for
-/// the EXE to find and option to download"). They live in the <see cref="REPO_FOLDER"/> folder of Niduus/Imlight on
-/// GitHub; Ahziael lists that folder and downloads the ones picked. A download goes through the same check as an add-on
-/// file (<see cref="OverlayAddon.FromJson"/>), so it can only add texts, boxes, pictures and minimaps, never run anything.
+/// Niduus's own overlay add-ons. They live in the <see cref="REPO_FOLDER"/> folder of Niduus/Imlight on GitHub; Ahziael
+/// lists that folder and downloads the ones picked. A download goes through the same check as an add-on file (<see
+/// cref="OverlayAddon.FromJson"/>), so it can only add texts, boxes, pictures and minimaps, never run anything.
 /// </summary>
 internal static class OverlayAddonShelf {
 

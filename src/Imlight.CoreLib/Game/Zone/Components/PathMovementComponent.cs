@@ -214,9 +214,9 @@ internal sealed class PathMovementComponent(ZoneEntity entity) : ZoneEntityCompo
             travelTimeInMilli = TRAVEL_TIME_CLAMP_MINIMUM_IN_MS;
         }
 
-        // m_location stays where the creature is and follows it every quarter second (GetPosition). It used to jump
+        // M_location stays where the creature is and follows it every quarter second (GetPosition). It used to jump
         // to the next node at once, so for up to a quarter second a wisp was where the game had not drawn it yet and
-        // walking into it did nothing (Niduus, 2026-10-26: "wisp detection could use some work").
+        // walking into it did nothing.
         BroadcastMovement(_currentNode);
         RestartMoveInterval(travelTimeInMilli);
         _lastMoveTime = DateTime.Now;

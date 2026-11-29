@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Imlight.CoreLib.WizardData;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Reads the server's game data files again while it runs (Niduus, 2026-10-28: "hotload not just new builds, but updates
-/// as a whole"). Ahziael copies an update's new spiraldb-extra files in while the server keeps running, then writes
-/// reload-game-data.txt next to the server; the server reads SpiralDB and spiraldb-extra again and swaps them in, and
-/// every <see cref="ReloadingLazy{T}"/> loads its file again the next time it is used. Nobody is disconnected.
+/// Reads the server's game data files again while it runs. Ahziael copies an update's new spiraldb-extra files in while
+/// the server keeps running, then writes reload-game-data.txt next to the server; the server reads SpiralDB and
+/// spiraldb-extra again and swaps them in, and every <see cref="ReloadingLazy{T}"/> loads its file again the next time
+/// it is used. Nobody is disconnected.
 /// </summary>
 internal static class GameDataReload {
 

@@ -1,7 +1,6 @@
 /*
- * Cheats closer to the real bosses (Niduus, 2026-10-25: "Expand on existing cheats and search methods"). The Whens, Ifs
- * and Do of this file are listed at the top of BossCheats.cs; like every cheat, they work for players and creatures
- * alike.
+ * Cheats closer to the real bosses. The Whens, Ifs and Do of this file are listed at the top of BossCheats.cs; like
+ * every cheat, they work for players and creatures alike.
  *
  * Whens: EffectRemoved (someone else's spell takes one of its effects off: Xibalba's Blessing when its aura is taken,
  * Empress of Flames's Scald once every DoT is cleared) and AllyCasts (someone on its own side casts: The Rat and The
@@ -96,7 +95,7 @@ public partial class CombatResolver {
                 case kSpellEffects.kPolymorph:
                     found.Add("Polymorph");
                     break;
-                // Crowd control (Niduus, 2026-11-03: "Stun, Beguile, Spy, Confused").
+                // Crowd control.
                 case kSpellEffects.kMindControl:
                     found.Add("Beguile");
                     break;

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,8 @@ using Avalonia.VisualTree;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Favorites in the Database lists (Niduus, 2026-10-28: "allow for people to favorite stuff in the database in that
-/// respected category so that way, people can quickly get the desired results they want FIRST before the rest of the
-/// list"): a star on each row, kept per list, and the starred ones that match the search and filters come first. They
-/// are kept in a file next to the app on this PC, which updates never touch.
+/// Favorites in the Database lists: a star on each row, kept per list, and the starred ones that match the search and
+/// filters come first. They are kept in a file next to the app on this PC, which updates never touch.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

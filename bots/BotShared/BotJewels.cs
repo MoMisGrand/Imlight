@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,10 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The jewels and pins a wizard can get in the real game (Niduus, 2026-11-19: "Give him jewels that would be appropriate
-/// for his play style. Give knowledge of how to access and obtain jewels, then how to use them"): every jewel a shop
-/// sells, a boss drops, a quest gives or a sold recipe crafts, never a Crowns-only, retired or dev one. Each with its
-/// shape, the stats it gives (read as gear is, BotGear.StatsOf) and, for a pet jewel, the pet talent it gives. Read once,
-/// after the gear and the game's books (UltimusLookup) are read.
+/// The jewels and pins a wizard can get in the real game: every jewel a shop sells, a boss drops, a quest gives or a sold
+/// recipe crafts, never a Crowns-only, retired or dev one. Each with its shape, the stats it gives (read as gear is,
+/// BotGear.StatsOf) and, for a pet jewel, the pet talent it gives. Read once, after the gear and the game's books
+/// (UltimusLookup) are read.
 /// </summary>
 internal static class BotJewels {
 

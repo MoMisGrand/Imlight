@@ -12,12 +12,11 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// One server-played wizard at a time (Niduus, 2026-11-13: "pages ... that allow me to select members of QT (or default in
-/// the case of Ultimus) to view their gear, stats and their current deck and quest"). Shared by the Quest Team and Ultimus
-/// pages: give it the "members" of a status.json; each member is a JSON object with role, name, level, school, zone,
-/// health, mana, questNow, stepNow, questList[], stats[], gear[], deckCards[], deckSize, deckFor, spells[], and deckGrid[],
-/// itemGrid[] (with "off"), treasureGrid[] and deckMax for the card pictures (all optional;
-/// the server's BotSheet.Fill writes stats, deckCards, deckSize, school and mana). With one member the picker hides.
+/// One server-played wizard at a time. Shared by the Quest Team and Ultimus pages: give it the "members" of a status.json;
+/// each member is a JSON object with role, name, level, school, zone, health, mana, questNow, stepNow, questList[],
+/// stats[], gear[], deckCards[], deckSize, deckFor, spells[], and deckGrid[], itemGrid[] (with "off"), treasureGrid[] and
+/// deckMax for the card pictures (all optional; the server's BotSheet.Fill writes stats, deckCards, deckSize, school and
+/// mana). With one member the picker hides.
 /// </summary>
 internal sealed class WizardSheet {
 
@@ -26,12 +25,11 @@ internal sealed class WizardSheet {
     private readonly TextBlock _title = Text(strong: true, size: 16);
     private readonly TextBlock _where = Text();
     private readonly TextBlock _quest = Text();
-    // The quest box and the Quest Tracker exactly as the game's overlay draws them (Niduus, 2026-11-15: "Detail all of Quest
-    // Tracker UI and Ultimus/QT quest sections in EXE to portray exactly how they do in game").
+    // The quest box and the Quest Tracker exactly as the game's overlay draws them.
     private readonly ContentControl _gameQuest = new();
     private readonly ContentControl _gameTracker = new();
-    // The quest's way on a small map, like the spectator's on the game (Niduus, 2026-11-15); a click on a quest in the
-    // Quest Tracker here draws that one's way instead.
+    // The quest's way on a small map, like the spectator's on the game; a click on a quest in the Quest Tracker here
+    // draws that one's way instead.
     private readonly ContentControl _gameMap = new();
     private readonly TextBlock _gameMapNote = new() { TextWrapping = TextWrapping.Wrap, FontSize = 12, MaxWidth = 240, Foreground = ManagerTheme.MUTED_BRUSH };
     private string _pagePick = "";
@@ -92,8 +90,7 @@ internal sealed class WizardSheet {
     }
 
     /// <summary>
-    /// The quest book starts closed (the Quest Team page: Niduus, 2026-11-13, "Both XP and Quest are to be shared in a more
-    /// compact manor for QT as that's based on 4 characters and that would clutter the page. Maybe a drop down section").
+    /// The quest book starts closed.
     /// </summary>
     internal bool Compact {
         get => !_bookBox.IsExpanded;
@@ -114,8 +111,8 @@ internal sealed class WizardSheet {
         var deck = Section(null, _deck, 1, 0, _deckTitle);
         columns.Children.Add(deck);
         columns.Children.Add(Section(null, _spells, 1, 2, _spellsTitle));
-        // The XP bar under the name, as the game shows it at the bottom of the screen (Niduus, 2026-11-13), and the quest
-        // book under the rest, a drop-down that opens as the game's "All Current Quests" page.
+        // The XP bar under the name, as the game shows it at the bottom of the screen, and the quest book under the rest,
+        // a drop-down that opens as the game's "All Current Quests" page.
         var xpLabel = Text("XP", strong: true);
         xpLabel.VerticalAlignment = VerticalAlignment.Center;
         _xp.MaxWidth = 560;
@@ -221,8 +218,8 @@ internal sealed class WizardSheet {
             ? TrackerText(quest, tracker, others)
             : (quest.Length > 0 ? $"Quest now: {quest}" + (step.Length > 0 ? $"\nStep: {step}" : "") : "Quest now: none") +
               (others.Count > 0 ? $"\nAlso holds: {string.Join(", ", others)}" : "");
-        // With the game's icons when the window gives them and the server sends the rows (Niduus, 2026-11-13); built again
-        // only when they change.
+        // With the game's icons when the window gives them and the server sends the rows; built again only when they
+        // change.
         if (StatIcon is not null && m["statRows"] is JsonArray statRows && statRows.Count > 0) {
             var key = Key(m) + Pictures + statRows.ToJsonString();
             if (key != _statsKey) {
@@ -254,8 +251,8 @@ internal sealed class WizardSheet {
         var deckFor = S(m, "deckFor");
         _deckTitle.Text = "Deck" + (size > 0 ? $" ({size} cards)" : "") + (deckFor.Length > 0 ? $", made ready for {deckFor}" : "");
         if (CardThumb is not null && m["deckGrid"] is JsonArray) {
-            // As pictures, like the game's deck window (Niduus, 2026-11-13); built again only when the deck changes, so
-            // the 3-second refresh does not repaint the cards.
+            // As pictures, like the game's deck window; built again only when the deck changes, so the 3-second refresh
+            // does not repaint the cards.
             var gridKey = Key(m) + "|" + Pictures + "|" + m["deckGrid"]?.ToJsonString() + m["itemGrid"]?.ToJsonString() + m["treasureGrid"]?.ToJsonString() + m["treasureStockGrid"]?.ToJsonString() + m["deckMax"];
             if (gridKey != _gridKey) {
                 _gridKey = gridKey;
@@ -283,10 +280,10 @@ internal sealed class WizardSheet {
         ShowSpells(m);
     }
 
-    // Ultimus's quest tracker in detail (Niduus, 2026-11-14): the quest, its world and level, each open step in the game's
-    // words with counts and where, what he does now and why, the step after, parked steps and the needs-help flag.
-    // The quest box and the Quest Tracker as the overlay draws them, in the look of the pieces on the player's overlay
-    // (or the add-ons' own look when they aren't on it). Built again only when what they show changes.
+    // Ultimus's quest tracker in detail: the quest, its world and level, each open step in the game's words with counts
+    // and where, what he does now and why, the step after, parked steps and the needs-help flag. The quest box and the
+    // Quest Tracker as the overlay draws them, in the look of the pieces on the player's overlay (or the add-ons' own look
+    // when they aren't on it). Built again only when what they show changes.
     private void ShowAsInGame(JsonObject m) {
         if (Status is not { } status) {
             _gameRow.IsVisible = false;
@@ -363,7 +360,7 @@ internal sealed class WizardSheet {
 
     private long FeedKey => Team ? OverlayUltimusData.TEAM_KEY : Seat.Length > 0 ? OverlayUltimusData.ANYONE_KEY : OverlayUltimusData.KEY;
 
-    /// <summary>On a TCO7 member's page (Niduus, 2026-11-16), its name: the map is Spectate Anyone's, watching that member.</summary>
+    /// <summary>On a TCO7 member's page, its name: the map is Spectate Anyone's, watching that member.</summary>
     internal string Seat { get; set; } = "";
 
     // The small map: the spectator's own map of the one shown (its quest's way, or the picked quest's), when the overlay is
@@ -552,7 +549,7 @@ internal sealed class WizardSheet {
                 Text = words, Foreground = Brushes.White, Opacity = 0.75, FontSize = 12, Margin = new Thickness(6, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center,
             });
-            // Where it comes from: each worn piece that gives to it, then the rest (Niduus, 2026-11-14).
+            // Where it comes from: each worn piece that gives to it, then the rest.
             var from = List(row["from"]);
             ToolTip.SetTip(line, from.Count == 0 ? words : words + "\n\nFrom:\n" + string.Join("\n", from));
             list.Children.Add(line);
@@ -582,8 +579,7 @@ internal sealed class WizardSheet {
             line.Opacity = 0.55;
         }
 
-        // Under the piece, its sockets (shape, jewel, what it gives) and under the pet its talents (Niduus, 2026-11-20: "we
-        // should put sub areas for the Pin/Jewel icons and pet for Talents.... Make it more in detail and nicer").
+        // Under the piece, its sockets (shape, jewel, what it gives) and under the pet its talents.
         var jewels = (row["jewels"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
         var talents = (row["talents"] as JsonArray)?.OfType<JsonObject>().ToList() ?? [];
         if (jewels.Count == 0 && talents.Count == 0) {
@@ -733,7 +729,7 @@ internal sealed class WizardSheet {
             window.Children.Add(Frame(Slots(treasure.Select(c => Card(c.Id, c.School, c.N, false)), treasure.Count, s_slot)));
         }
 
-        // Every treasure card it owns, in the deck or not, the number on each how many (Niduus, 2026-11-19).
+        // Every treasure card it owns, in the deck or not, the number on each how many.
         if (m["treasureStockGrid"] is JsonArray) {
             var stock = Cards(m["treasureStockGrid"]);
             window.Children.Add(Text($"Treasure Card stock: {stock.Sum(c => c.N)} cards, {stock.Count} kinds (every one it owns, in its deck or not)", strong: true));
@@ -759,9 +755,9 @@ internal sealed class WizardSheet {
         return window;
     }
 
-    // The trained spells beside the deck, as the game's spellbook (Niduus, 2026-11-13: "Include a Trained Spell Section next
-    // to this"): the cards it can put in a deck by school, the number on a card how many copies are in the deck now, the ones
-    // left out faded; then its other spells (fishing, gardening, travel) by name. Built again only when they change.
+    // The trained spells beside the deck, as the game's spellbook: the cards it can put in a deck by school, the number on a
+    // card how many copies are in the deck now, the ones left out faded; then its other spells (fishing, gardening, travel)
+    // by name. Built again only when they change.
     private void ShowSpells(JsonObject m) {
         var grid = m["spellGrid"] as JsonArray;
         var others = List(m["spellsOther"]);
@@ -823,7 +819,7 @@ internal sealed class WizardSheet {
             var header = Text($"Other spells ({others.Count})", strong: true);
             header.Margin = new Thickness(0, 6, 0, 0);
             _spells.Children.Add(header);
-            // Each name its own word, so pointing at it shows the spell's card (Niduus, 2026-11-13: "hover overs do not work here").
+            // Each name its own word, so pointing at it shows the spell's card.
             var ids = (m["otherGrid"] as JsonArray ?? []).OfType<JsonObject>()
                 .Select(c => (Name: (string?) c["name"] ?? "", Id: (uint?) c["id"] ?? 0, School: (string?) c["school"] ?? ""))
                 .Where(c => c.Name.Length > 0).GroupBy(c => c.Name).ToDictionary(g => g.Key, g => g.First());

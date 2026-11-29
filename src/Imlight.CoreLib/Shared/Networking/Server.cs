@@ -76,8 +76,7 @@ public abstract class Server : ReceiveProtocolDispatcher {
         this._factoryProps = factoryProps;
 
         // The address set in Imlight.ini, otherwise this computer. Nothing is looked up online here: ClientAddress gives
-        // home network and internet players the right address when they connect (Niduus, 2026-10-30: the server sent
-        // every start to ipify.org, which nobody needs to know).
+        // home network and internet players the right address when they connect.
         this.Ip = string.IsNullOrWhiteSpace(ip) ? "127.0.0.1" : ip;
 
         _tcpListenerRef = CreateTcpListener(deferListening);
@@ -88,7 +87,7 @@ public abstract class Server : ReceiveProtocolDispatcher {
     protected virtual void ReceiveAllocateSocket(SERVER_100_PROTOCOL.MSG_ALLOCATESOCKET message) {
         // A connection that closes at once (the Manager checks every 2 s whether the server is up) can have its socket
         // gone before this runs: reading RemoteEndPoint then threw, which restarted the whole login server and took the
-        // game servers with it, so the game could only reconnect in a loop (Niduus, 2026-10-23). Nothing here may throw.
+        // game servers with it, so the game could only reconnect in a loop. Nothing here may throw.
         string remote;
         try {
             remote = message.Socket.RemoteEndPoint?.ToString();

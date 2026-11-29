@@ -1,8 +1,8 @@
 /*
- * Players switch their own cheats (Niduus, 2026-10-28: "How can we approach users using their own cheats? Phantom
- * commands?"). A player cheat with PlayersSwitch on (the Manager's "Players can switch this" box) can be turned off
- * and back on by each wizard that has it, with `.cheat off <name>` / `.cheat on <name>`; PlayersStartOff makes it start
- * off until the wizard switches it on. The server owner still picks who has a cheat (its "who gets it" Ifs).
+ * Players switch their own cheats. A player cheat with PlayersSwitch on (the Manager's "Players can switch this" box)
+ * can be turned off and back on by each wizard that has it, with `.cheat off <name>` / `.cheat on <name>`;
+ * PlayersStartOff makes it start off until the wizard switches it on. The server owner still picks who has a cheat (its
+ * "who gets it" Ifs).
  *
  * What each wizard picked is kept in spiraldb-extra/PlayerCheatSwitches.json:
  *   { "<character id>": { "name:free blades": false, "number:3": true } }
@@ -91,11 +91,10 @@ internal static class PlayerCheatSwitches {
 }
 
 /// <summary>
-/// Cheats whose When is "Pressed" (Niduus, 2026-11-11: players "activate their cheats" from their Ahziael): a wizard
-/// presses one with `.cheat use &lt;name&gt;` (typed, or sent from Ahziael and its overlay), and it goes off in their battle
-/// at the next look at the Always cheats: the start of the round, or right after the next move. A press waits 90
-/// seconds at most. A player cheat is pressed only by the wizard that has it; a creature's "Pressed" cheat goes off when
-/// a wizard in its battle presses a cheat of that name (that wizard is "the attacker").
+/// Cheats whose When is "Pressed": a wizard presses one with `.cheat use &lt;name&gt;` (typed, or sent from Ahziael and its
+/// overlay), and it goes off in their battle at the next look at the Always cheats: the start of the round, or right after
+/// the next move. A press waits 90 seconds at most. A player cheat is pressed only by the wizard that has it; a creature's
+/// "Pressed" cheat goes off when a wizard in its battle presses a cheat of that name (that wizard is "the attacker").
 /// </summary>
 internal static class PlayerCheatPresses {
 

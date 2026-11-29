@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -66,12 +66,12 @@ internal sealed class WispGoldComponent(ZoneEntity entity) : ZoneEntityComponent
         });
 
         // The game's own gold wisp (WC_WispGold) plays the same pickup sparkle and sound as a health wisp. Nothing
-        // showed or played, and nothing said how much it gave (Niduus, 2026-10-27).
+        // showed or played, and nothing said how much it gave.
         SendPlayerStateChange(playerWizard);
         var said = $"You picked up {goldGained} gold.";
 
-        // [World] GoldWispsGiveCrowns (Niduus, 2026-10-27: "Gold Wisps give players GOLD (With a config in manager to
-        // gain crowns)"): on top of the gold, GoldWispCrowns crowns go to the wizard's account. Read live.
+        // [World] GoldWispsGiveCrowns: on top of the gold, GoldWispCrowns crowns go to the wizard's account. Read
+        // live.
         var crowns = Math.Clamp(ConfigurationManager.GetValue("World.GoldWispCrowns", 10), 0, 1_000_000);
         if (ConfigurationManager.GetValue("World.GoldWispsGiveCrowns", false) && crowns > 0
             && playerWizard.Account is { } account) {

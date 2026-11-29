@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,9 @@ using System.Linq;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The "Clean up" button on the Ahziael tab > Privacy (Niduus, 2026-10-30: leave no traces of playing on a private server). It
-/// finds what Ahziael and its server left behind (logs, command history, copies on the desktop, downloads in the
-/// Windows temp folder) and removes it. Wizard101's own files are never touched; accounts, characters, customs and
-/// backups are kept.
+/// The "Clean up" button on the Ahziael tab > Privacy. It finds what Ahziael and its server left behind (logs, command
+/// history, copies on the desktop, downloads in the Windows temp folder) and removes it. Wizard101's own files are never
+/// touched; accounts, characters, customs and backups are kept.
 /// </summary>
 internal static class PrivacyCleanup {
 

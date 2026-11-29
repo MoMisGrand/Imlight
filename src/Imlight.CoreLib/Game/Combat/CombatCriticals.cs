@@ -38,11 +38,10 @@
  * blocked. Vengeance and Conviction add to their side of the roll, then are
  * consumed.
  * 
- * HARD RULE (Niduus, 2026-10-28, not a setting): only an ENEMY can block a
- * crit. A crit from a teammate (a crit heal on an ally, for players and
- * creatures alike) rolls as if the receiver had no block, lands the full
- * multiplier and never uses up the receiver's Conviction. Live lets the
- * receiving teammate block it; Ahziael never does.
+ * HARD RULE: only an ENEMY can block a crit. A crit from a teammate (a crit heal on an ally, for
+ * players and creatures alike) rolls as if the receiver had no block, lands the full multiplier and
+ * never uses up the receiver's Conviction. Live lets the receiving teammate block it; Ahziael never
+ * does.
  * 
  * TODO:
  * 

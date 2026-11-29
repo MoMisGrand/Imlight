@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Which creatures really count for a fight or collect step (Niduus, 2026-11-14, "learn which creatures/spots actually drop
-/// the item"): after each battle won for a step, whether the step's count went up is written down for that creature. The
-/// planner then goes for the ones that gave first, and when the step's own creature tags match nothing in the area, it
-/// still knows which creatures worked before. Kept in logs/ultimus/drop-memory.json, across restarts. The Quest Team
-/// reads and adds to the same memory (Niduus, 2026-11-14: "all"), so every bot learns from the others' fights.
+/// Which creatures really count for a fight or collect step: after each battle won for a step, whether the step's count
+/// went up is written down for that creature. The planner then goes for the ones that gave first, and when the step's own
+/// creature tags match nothing in the area, it still knows which creatures worked before. Kept in
+/// logs/ultimus/drop-memory.json, across restarts. The Quest Team reads and adds to the same memory, so every bot learns
+/// from the others' fights.
 /// </summary>
 internal static class UltimusDrops {
 

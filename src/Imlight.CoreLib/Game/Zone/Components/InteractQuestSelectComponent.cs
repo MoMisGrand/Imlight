@@ -101,8 +101,8 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
         // Only show interaction option if player has an active usage goal that matches this object. An object already
         // used (the staff stands in the Throne Room of Fire's map platform) stays usable for a wizard whose own step
         // still needs it: its state is shared by the whole instance, so the step that came later, or a teammate's,
-        // could never be done (Niduus, 2026-11-04).
-        // A teleporter taken away by an older build stays usable (IsTravel): Zoom's Survey Camp stone, 2026-11-25.
+        // could never be done. A teleporter taken away by an older build stays usable (IsTravel): Zoom's Survey Camp
+        // stone, 2026-11-25.
         if ((!_collectedBy.Contains(playerCharacter.CharId) || IsTravel) && HasActiveMatchingUsageGoal(playerCharacter)) {
             yield return new InteractableOption { m_serviceName = ServiceName };
         }
@@ -336,14 +336,12 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
 
         var goalMax = activeGoals.Max(g => g.Goal.m_tallyCounter?.m_count ?? 1);
 
-        // Collection goals (tally count > 1, e.g. the Triton cogs) consume the object:
-        // each use takes that instance away. Single-use objects (levers,
-        // fairy cages) persist and manage their own post-use state via the goal's
-        // completeResults (dyna-mods).
-        // Only for the wizard who picked it up, as in the live game: every other wizard on the quest still finds it there.
-        // Taken from the whole area, a gemstone in Krokotopia's Hall of Champions ("Get Some Bling") came back only when
-        // the area emptied, which a busy area never does: with fifteen wizards there, no gem was left for 45 minutes and
-        // nobody could finish the step (Niduus's log, 2026-11-20 20:45-21:30).
+        // Collection goals (tally count > 1, e.g. the Triton cogs) consume the object: each use takes that instance away.
+        // Single-use objects (levers, fairy cages) persist and manage their own post-use state via the goal's
+        // completeResults (dyna-mods). Only for the wizard who picked it up, as in the live game: every other wizard on
+        // the quest still finds it there. Taken from the whole area, a gemstone in Krokotopia's Hall of Champions ("Get
+        // Some Bling") came back only when the area emptied, which a busy area never does: with fifteen wizards there, no
+        // gem was left for 45 minutes and nobody could finish the step.
         if (goalMax > 1 && !InteractObjectStateComponent.KeepsStateAfterGoalUse(Entity.Template as GameObjectTemplate)
             && !StaysAfterUse(activeGoals, goalMax)) {
             var leaveServiceRangeMsg = new GAME_5_PROTOCOL.MSG_LEAVESERVICERANGE {

@@ -279,9 +279,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
     }
 
-    // [Battle] MobsJoinLate (Niduus, 2026-10-22: "Can we add the 'late' feature to mobs? Have it on by default"):
-    // as on live, a monster that walks (or spawns) into a running battle's circle joins it on a free enemy circle,
-    // within the usual creature cap, and fights from the next round. Off: monsters walk past running battles.
+    // [Battle] MobsJoinLate: as on live, a monster that walks (or spawns) into a running battle's circle joins it
+    // on a free enemy circle, within the usual creature cap, and fights from the next round. Off: monsters walk
+    // past running battles.
     private static bool s_mobsJoinLate => ConfigurationManager.GetValue("Battle.MobsJoinLate", true);
 
     private void JoinLateMob(CoreObject creature, IActorRef suspect, ZoneEntity entity) {
@@ -296,22 +296,17 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             return;
         }
 
-        // Each refusal is logged, so a monster that walked in and did not join says why (Niduus, 2026-10-22: "Mobs
-        // join late isn't working").
+        // Each refusal is logged, so a monster that walked in and did not join says why.
         string name = npc.NameOverride ?? creature.m_debugName;
         void Refused(string why) => Logger.Information("Late mob join: {0} ({1}) walked into duel {2} but did not join: {3}",
             Logger.Args(name, creature.m_templateID.Full, Duel?.m_duelID.Full ?? SigilId, why));
 
         // Battles whose enemies are set (tutorial and scripted fights, a ZoneObjects encounter that gathers its own
         // minions) take nobody who wanders by, and a wandering boss does not join someone else's fight. A plain boss
-        // fight does take a monster that walks in, as in the game (Niduus, 2026-10-23: a Rotted Fodder walked into the
-        // Harvest Lord's battle and stood there).
-        // A boss standing in the circle as the battle is made is part of the same fight and joins it before the first
-        // round (Niduus, 2026-10-23: the Fairy Queen stood beside Rattlebones in the Rattlebones Exalted Challenge and
-        // never came in, "it is a boss"). A boss that walks in once the rounds have begun joins too, or vanishes like
-        // any monster when it can't: turned away, it stood on the circle outside the fight (Niduus, 2026-11-04: two
-        // Krokomummies in the Throne Room of Fire came 0.7 s after round 1 began, "They should be in the battle or
-        // despawn").
+        // fight does take a monster that walks in, as in the game. A boss standing in the circle as the battle is made
+        // is part of the same fight and joins it before the first round. A boss that walks in once the rounds have
+        // begun joins too, or vanishes like any monster when it can't: turned away, it stood on the circle outside the
+        // fight.
         var bossOfThisFight = npc.IsBossMonster;
         if (_tutorialDirector.IsActive || _encounter is not null || _encounterBattleCounted) {
             Refused(_tutorialDirector.IsActive ? "tutorial battle" : "the battle has its own minions");
@@ -332,14 +327,13 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             return;
         }
 
-        // The battle's size rule (Niduus, 2026-10-25: "1 player = 2 mobs in battle, 2 = 3 mobs, 3 and 4 players = 4
-        // mobs"; Unicorn Way, whose circles the zone data marks as starter circles, one per wizard: IsSlotAvailable). A
-        // monster that walks into a full battle vanishes ("They should despawn upon hitting the battle if it's full")
-        // and its spawner brings it back later, instead of walking through the fight. A boss fight's own group (the
-        // boss, and anyone standing in the circle with it before the first round) is not cut down by this rule.
-        // Only in a dungeon or other private copy: out on a shared street, boss-rank creatures that wander together (the
-        // Ronin Keyholders of Tatakai Outpost, MooShu) walked in one after another and filled all four circles against one
-        // wizard, past the battle's size rule (his log, 2026-11-19: Ultimus lost 40+ fights to four Keyholders).
+        // The battle's size rule. A monster that walks into a full battle vanishes ("They should despawn upon hitting the
+        // battle if it's full") and its spawner brings it back later, instead of walking through the fight. A boss fight's
+        // own group (the boss, and anyone standing in the circle with it before the first round) is not cut down by this
+        // rule. Only in a dungeon or other private copy: out on a shared street, boss-rank creatures that wander together
+        // (the Ronin Keyholders of Tatakai Outpost, MooShu) walked in one after another and filled all four circles
+        // against one wizard, past the battle's size rule (his log, 2026-11-19: Ultimus lost 40+ fights to four
+        // Keyholders).
         var bossGroup = Entity.Zone?.IsInstance == true && (bossOfThisFight || (Duel.m_roundNum == 0 && HasBossInBattle()));
         if (bossGroup ? GetAvailableSubCircleTeamCreature() is null : !IsSlotAvailable(CombatTeam.Monster)) {
             Refused(bossGroup ? $"the enemy side is full ({CreatureCount} monsters); it vanishes"
@@ -360,11 +354,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
 
         // Every monster that walks in, a boss of this fight too, fills the first free circle, so two monsters stand on
-        // circles 1 and 2, not 1 and 4 (Niduus, 2026-10-25: two Lost Souls in Wizard City stood on the outer circles
-        // with a gap; "The only time this is to occur is in the rattlebones fight"). A boss used to take the circle
-        // nearest to where it stood, which put Krokotopia's second bosses (Prince Mahu's Khurkmummy, Krokenkahmen's)
-        // on circle 3 or 4 with a gap (Niduus, 2026-11-04). The Fairy Queens keep circle 4 by their passive Circle
-        // cheat, which AddParticipant puts first.
+        // circles 1 and 2, not 1 and 4. A boss used to take the circle nearest to where it stood, which put
+        // Krokotopia's second bosses (Prince Mahu's Khurkmummy, Krokenkahmen's) on circle 3 or 4 with a gap. The Fairy
+        // Queens keep circle 4 by their passive Circle cheat, which AddParticipant puts first.
         AddParticipant(creature, suspect);
         var circle = SubCircles.FirstOrDefault(x => x?.ParticipantObject?.m_globalID == creature.m_globalID);
         if (circle is null) {
@@ -380,9 +372,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
                 circle.SlotIndex, now ? " and plays this round" : Duel.m_roundNum == 0 ? ", from the first round" : ", from the next round"));
     }
 
-    // [Battle] NoMobsJoinAfterKill (Niduus, 2026-10-28: "during the turns, if a mob is registered to be dead, prevent new
-    // ones from joining. Have this as a toggle, this is in design to make questing faster and better"). Read on each
-    // walk-in, so the switch works live. .joinme, a boss's minions and an encounter's reinforcements are not walk-ins.
+    // [Battle] NoMobsJoinAfterKill. Read on each walk-in, so the switch works live..joinme, a boss's minions and an
+    // encounter's reinforcements are not walk-ins.
     private static bool s_noMobsJoinAfterKill => ConfigurationManager.GetValue("Battle.NoMobsJoinAfterKill", true);
 
     // A death counts from the moment the spell lands, before the round's end takes the fallen monster off its circle.
@@ -390,9 +381,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         && c.OccupiedTeam == CombatTeam.Monster && c.ParticipantGameStats is { m_currentHitpoints: <= 0 });
 
     /// <summary>
-    /// A monster that joins a running battle (walking in, or by .joinme) plays the round it joins in, as late wizards
-    /// do (Niduus, 2026-10-22, with [Battle] MobsJoinLate on). Before or during planning its circle is sent to everyone
-    /// and its AI picks a move now; once the spells play, it comes in with the next round.
+    /// A monster that joins a running battle (walking in, or by.joinme) plays the round it joins in, as late wizards
+    /// do. Before or during planning its circle is sent to everyone and its AI picks a move now; once the spells play,
+    /// it comes in with the next round.
     /// </summary>
     /// <returns>Whether it plays this round.</returns>
     private bool JoinLateCreatureNow(CombatDuelSubCircle circle) {
@@ -430,8 +421,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
     }
 
-    // [Battle] ResetTimerWhenMobJoins (Niduus, 2026-10-25: "when enemies join the battle, reset the timer"): a monster
-    // that joins mid-planning starts the countdown over for everyone. Read on each join, so the switch works live.
+    // [Battle] ResetTimerWhenMobJoins: a monster that joins mid-planning starts the countdown over for everyone. Read
+    // on each join, so the switch works live.
     private static bool s_resetTimerWhenMobJoins => ConfigurationManager.GetValue("Battle.ResetTimerWhenMobJoins", true);
 
     private void RestartPlanningTimerForLateMob() {
@@ -497,7 +488,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         // Get the sigil template.
         _sigilTemplate = (CombatSigilTemplate) SigilFactory.GetSigilTemplate(_combatSigilObjectInfo.m_sigilType);
 
-        // A duel circle is always on the floor, not only during a duel (Niduus, 2026-10-23).
+        // A duel circle is always on the floor, not only during a duel.
         ShowDuelCircle();
     }
 
@@ -531,8 +522,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             return;
         }
 
-        // A wizard is in one battle at a time (Niduus, 2026-10-25: "a player can only be in ONE battle at a time"): two
-        // monsters touching a wizard at once, or a wizard walking between two circles, must not start a second one.
+        // A wizard is in one battle at a time: two monsters touching a wizard at once, or a wizard walking between two
+        // circles, must not start a second one.
         var startingPlayer = message.StartingParticipants?.Values.FirstOrDefault(x => x?.m_templateID == 1);
         if (startingPlayer is null || !TryClaimPlayer(startingPlayer)) {
             return;
@@ -758,8 +749,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     [MessageHandler(typeof(COMBAT_106_PROTOCOL.MSG_PLANNINGPHASEBEGIN))]
     private void ReceivePlanningPhaseBegin() {
         // A planning phase never begins over a round whose spells are playing, nor twice: the game then rushes the
-        // round's animations to show the planning screen (Niduus, 2026-11-13: "the whole first round set of damage and
-        // animations all popped off in a few seconds"). A round that ended before its planning began left this timer.
+        // round's animations to show the planning screen. A round that ended before its planning began left this
+        // timer.
         if (!_isActive || Duel.m_duelPhase is kDuelPhase.kPhase_Execution or kDuelPhase.kPhase_Planning) {
             Logger.Debug("Duel {0} | Round {1} | Planning not begun again: the round is in {2}.",
                 Logger.Args(Duel?.m_duelID.Full ?? 0, Duel?.m_roundNum ?? 0, Duel?.m_duelPhase));
@@ -807,8 +798,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
     /// <summary>
     /// Whether the round may end because everyone has moved. Creatures pick as the round opens, before planning; a round
-    /// that ended then played its spells while the planning phase that followed began over them, and the game rushed
-    /// the animations through (Niduus, 2026-11-13). Only a round in planning ends.
+    /// that ended then played its spells while the planning phase that followed began over them, and the game rushed the
+    /// animations through. Only a round in planning ends.
     /// </summary>
     internal bool PlanningMayEnd => Duel?.m_duelPhase == kDuelPhase.kPhase_Planning;
 
@@ -899,7 +890,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
 
         // Conceding a PvP duel is the Flee button, and it counts at any time: on the other side's turn too, or
-        // outside of the planning phase (Niduus, 2026-10-23: concede did nothing).
+        // outside of the planning phase.
         if (IsPvPDuel && (CombatMoveType) message.MoveType == CombatMoveType.Flee) {
             HandleFleeAction(caster);
 
@@ -1084,10 +1075,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     }
 
     /// <summary>
-    /// Follows the game on this PC through the round's animations (Niduus, 2026-10-26: "Sometimes turns just
-    /// immediately rush", then "Animations might need a bit more tightening"). Before the estimate runs out, the round
-    /// ends as soon as the game has played its last spell ([Battle] EndRoundWhenGameDone). When the estimate runs out
-    /// while the game is still playing, the round waits on in steps of half a second, until the game is done or [Battle]
+    /// Follows the game on this PC through the round's animations. Before the estimate runs out, the round ends as soon
+    /// as the game has played its last spell ([Battle] EndRoundWhenGameDone). When the estimate runs out while the game
+    /// is still playing, the round waits on in steps of half a second, until the game is done or [Battle]
     /// WaitForGameSeconds have passed.
     /// </summary>
     /// <returns>Whether the round waits on.</returns>
@@ -1189,8 +1179,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
     /// <summary>
     /// Moves each wizard's health globe as the round plays: one MSG_UPDATEHEALTH per step that changed their health,
-    /// when that step's animation is over. The globe only moved on the next round's combat health (Niduus,
-    /// 2026-10-22: "when it became the next turn, it did sync, but want it live and dynamic").
+    /// when that step's animation is over. The globe only moved on the next round's combat health.
     /// </summary>
     private void ScheduleHealthGlobes() {
         CancelHealthGlobes();
@@ -1261,7 +1250,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
         LogRoundWaitOver();
 
-        // Kick cheats (Niduus, 2026-11-03: "kick that wizard out of the duel and lock his spot"): out once the round has played.
+        // Kick cheats: out once the round has played.
         KickOut();
 
         // Minions their wizards dismissed while the spells went off (CombatDuelComponent.Minions.cs).
@@ -1519,7 +1508,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
 
         // A wizard who has a minion already sends it away for the new one, which takes its circle
-        // (PlayerMinions.OnePerWizard; Niduus, 2026-11-12: casting a new minion only passed).
+        // (PlayerMinions.OnePerWizard).
         var replaced = ReplaceOwnMinions(message.Caster);
 
         // A creature's summon (the Fairy Queen's fairies) brings its minion in on its own side, not the wizards'.
@@ -1544,8 +1533,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
         // Determine which team goes up first. Tutorial duels override this with the golems first.
         Duel.m_firstTeamToAct = (int) DetermineFirstTeam();
-        // In the Deckathalon tower the wizards go first ([Deckathalon] PlayersFirst, read live; Niduus, 2026-10-27:
-        // "In Deckathalon, add a config where the player ALWAYS goes first").
+        // In the Deckathalon tower the wizards go first ([Deckathalon] PlayersFirst, read live).
         if (Events.Deckathalon.IsFloorZone(Entity.Zone?.ZonePath) && ConfigurationManager.GetValue("Deckathalon.PlayersFirst", true)) {
             Duel.m_firstTeamToAct = (int) CombatTeam.Player;
         }
@@ -1583,11 +1571,10 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             Logger.Args(Duel.m_duelID.Full, DUEL_GRACE_PERIOD_IN_SECONDS));
     }
 
-    // A spiraldb-extra/ZoneObjects encounter (Niduus, 2026-10-21: Malistaire the Undying with 3 random Draconians):
-    // a battle started against its boss gets MinionCount different minions on the boss's side. The zone's own
-    // creatures of the encounter's templates that are walking the room come first, as on live where the minions are
-    // there before the battle (Niduus, 2026-10-22); a short wait later, the ones still missing are spawned, picked at
-    // random among the templates not already in. They take the free enemy circles before the first round.
+    // A spiraldb-extra/ZoneObjects encounter: a battle started against its boss gets MinionCount different minions on
+    // the boss's side. The zone's own creatures of the encounter's templates that are walking the room come first, as
+    // on live where the minions are there before the battle; a short wait later, the ones still missing are spawned,
+    // picked at random among the templates not already in. They take the free enemy circles before the first round.
     private void AddEncounterMinions(CombatDuelSubCircle bossCircle, CoreObject boss) {
         _battle++;
         _encounter = null;
@@ -1738,7 +1725,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             || SubCircles.Any(x => x?.ParticipantObject?.m_globalID == creature.m_globalID)
             // The encounter says how many minions fight (MinionCount), so the usual cap of 2 creatures plus one per
             // wizard does not apply: with one wizard in, only 1 of the room's Draconians joined and the other 2 stayed
-            // walking the room while 2 more were spawned into the circle (Niduus, 2026-10-22). A free circle is enough.
+            // walking the room while 2 more were spawned into the circle. A free circle is enough.
             || GetAvailableSubCircleTeamCreature() is null) {
             return;
         }
@@ -1784,10 +1771,10 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         BringMinionsForPlayers();
     }
 
-    // Reinforcements (ZoneObjects encounter; Niduus, 2026-10-28, Lemuria's 8 heroes "in the SAME fight"): after a round,
-    // each enemy circle that is free, or held by a minion defeated this round, takes the next waiting minion, which
-    // fights from the next round. A dead minion's circle is cleared here rather than when its actor goes (it checks it
-    // still holds the circle, OnMinionRemoved), so the next one is in before the round that follows.
+    // Reinforcements (ZoneObjects encounter): after a round, each enemy circle that is free, or held by a minion
+    // defeated this round, takes the next waiting minion, which fights from the next round. A dead minion's circle is
+    // cleared here rather than when its actor goes (it checks it still holds the circle, OnMinionRemoved), so the next
+    // one is in before the round that follows.
     private void BringReinforcements() {
         if (_reinforcements.Count == 0 || !_isActive || IsPvPDuel) {
             return;
@@ -1831,7 +1818,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         m_maxArchmasteryTeam1 = CombatDuelSubCircle.SchoolGaugeOn ? 100f : 0f,
         // TODO: boss cheats. No boss has scripted behavior yet: combat triggers are always empty and
         // NPCBehaviorTemplate.m_triggerList is never read. Needs a trigger hook (round start, spell cast, health
-        // thresholds) and a script per boss. Not to be taken from Wizard101 Central (Niduus, 2026-10-18).
+        // thresholds) and a script per boss. Not to be taken from Wizard101 Central.
         m_duelModifier = new DuelModifier() {
             m_battlefieldEffects = [],
             m_combatTriggers = [],
@@ -2060,9 +2047,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     /// A cheat's minion (or a custom's form): a creature, as that custom when customId is set, on the side of whoever's
     /// cheat it is (a player cheat's minion fights for the wizard).
     /// </summary>
-    /// otherSide (Summon Minion's "the other side", Niduus 2026-11-04): it comes in on the side against whoever's cheat
-    /// it is instead (a wizard's cheat brings a creature to fight the wizards; a creature's cheat brings one to the
-    /// wizards' side, where it fights as their minion).
+    /// OtherSide (Summon Minion's "the other side"): it comes in on the side against whoever's cheat it is instead (a
+    /// wizard's cheat brings a creature to fight the wizards; a creature's cheat brings one to the wizards' side, where
+    /// it fights as their minion).
     internal CombatDuelSubCircle SpawnBossMinion(uint creatureTid, CombatDuelSubCircle boss, int customId, bool otherSide = false) {
         if (!otherSide) {
             return SpawnAndAssignMinion(creatureTid, boss, forEnemies: boss.OccupiedTeam == CombatTeam.Monster, customId: customId);
@@ -2151,8 +2138,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         && (CoreObjectFactory.GetCoreTemplate(obj.m_templateID) as GameObjectTemplate)?.m_behaviors?
             .OfType<NPCBehaviorTemplate>().Any(npc => npc.IsBoss()) == true);
 
-    // Passive "Circle" (BossCheats.cs; Niduus, 2026-10-24): the circle, 1-4 of its side, a creature's cheat file (or,
-    // for the wizard played on this PC, the player cheats) says it always takes, or 0.
+    // Passive "Circle" (BossCheats.cs): the circle, 1-4 of its side, a creature's cheat file (or, for the wizard
+    // played on this PC, the player cheats) says it always takes, or 0.
     private static int PassiveCircleOf(CoreObject participant) {
         if (participant is null) {
             return 0;
@@ -2203,8 +2190,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             return;
         }
 
-        // The Quest Team never joins a battle with someone else's wizard in it (Niduus, 2026-11-12: "never join battles
-        // that have players in them"); walking past one, they keep walking.
+        // The Quest Team never joins a battle with someone else's wizard in it; walking past one, they keep walking.
         // Ultimus and the Quest Team never share a battle either (the bots folder answers, through BotDoor).
         if (isPlayer && BotDoor.Side?.RefusesJoiner(this, participantObject) == true) {
             return;
@@ -2264,9 +2250,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     }
 
     // A wizard who joins a battle that is running must see every creature in it, and a creature that joins must be seen
-    // by every wizard in it (Niduus, 2026-10-22: after coming back into a battle the enemy circles were empty while the
-    // battle went on; the game had no object for the creature, so it drew nothing and its name was blank). Each creature
-    // sends its object to the wizard again; a game that has it already ignores the copy.
+    // by every wizard in it. Each creature sends its object to the wizard again; a game that has it already ignores the
+    // copy.
     private void ShowCreaturesOfDuel(CombatDuelSubCircle joined) {
         if (joined is null || !joined.Occupied) {
             return;
@@ -2286,8 +2271,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             }
 
             // The wizard's game makes every object of the battle where the zone left it; each one is sent onto its
-            // circle, as everyone else saw it walk in (Niduus, 2026-10-23: after a relog the returning wizard saw two of
-            // four enemies on their circles and his friend in the wrong place).
+            // circle, as everyone else saw it walk in.
             if (joined.IsHumanPlayer && other.ParticipantObject is { } otherObject) {
                 placeOnCircles.Add(new WIZARD_12_PROTOCOL.MSG_AGGRO {
                     GlobalID = otherObject.m_globalID,
@@ -2563,9 +2547,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     /// game only; the server's hand stays as it is. It goes out before the round's actions, and the game casts only
     /// cards it finds in the caster's hand, so it must still hold the cards played this round: the server has already
     /// discarded them by now. Sending the hand after the round (the cards gone) made the game skip the player's own
-    /// card whenever a pet or a free cast went off in the same round ("Participant (sc 4) does not spell in hand",
-    /// Niduus's log 2026-10-22: Aberrant - Shadow Global and Meteor Strike with Pet - Sleet Storm, Headless Horseman,
-    /// Tower Shield with a Daybreaker). Cards the round added to the hand are kept too.
+    /// card whenever a pet or a free cast went off in the same round ("Participant (sc 4) does not spell in hand").
+    /// Cards the round added to the hand are kept too.
     /// </summary>
     private void SendHandWith(CombatDuelSubCircle circle, List<Spell> extra, List<Spell> handBeforeRound = null) {
         if (circle is null || circle.IsAiCreature || circle.ParticipantActor is null) {
@@ -2756,7 +2739,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             IsTreasureCard = isTreasureCard,
             IsBattleCard = isBattleCard,
             // 0 would name circle 0 as a shadow pact target: the client then drew the shadow icon next to every
-            // picked card instead of the target circle's symbol (Niduus, 2026-10-25).
+            // picked card instead of the target circle's symbol.
             ShadowPactTarget = -1,
         };
         // The chosen card is for the side of the caster only; the other side sees it when it is cast.
@@ -3168,8 +3151,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
                 Logger.Args(Duel.m_duelID.Full, caster.SlotIndex, spell.m_templateID, caster.DescribePipsFor(spell)));
 
             // The game itself only lets a wizard pick a card they can pay for, so a wizard's pick stands: when the
-            // server counts the pips differently (school pips, Niduus 2026-11-09: 6 Life pips and Regenerate turned
-            // into a pass), the card is cast and the pips they have are spent. Creatures and minions still pass.
+            // server counts the pips differently (school pips), the card is cast and the pips they have are spent.
+            // Creatures and minions still pass.
             if (!caster.IsHumanPlayer) {
                 CombatResolver.AddCombatMove(CombatMoveType.Pass, caster, null, null);
 
@@ -3290,9 +3273,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
     }
 
-    // drainMana: only the Flee button costs mana. Logging out, a dropped connection or leaving the zone took it all as
-    // well (Niduus, 2026-10-22: after logging out of a battle and back in to rejoin it, his mana was gone).
-    // The wizards a Kick cheat with Ban sent out of this battle (their global ids).
+    // DrainMana: only the Flee button costs mana. Logging out, a dropped connection or leaving the zone took it all as
+    // well. The wizards a Kick cheat with Ban sent out of this battle (their global ids).
     private readonly HashSet<ulong> _bannedFromDuel = [];
 
     /// <summary>
@@ -3340,8 +3322,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         var actor = caster.ParticipantActor;
         var participantObjId = caster.ParticipantObject.m_globalID;
 
-        // A wizard who logs out or drops keeps their pips for when they come back into this battle (Niduus asked: a
-        // relog mid-battle must not hand out fresh pips). Health already lives on the wizard and carries over.
+        // A wizard who logs out or drops keeps their pips for when they come back into this battle. Health already
+        // lives on the wizard and carries over.
         if (!drainMana && caster._wizard is not null && caster.CombatParticipant?.m_pipCount is { } leftPips) {
             _pipsOfLeavers[caster._wizard.CharId] = leftPips;
         }
@@ -3456,8 +3438,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         Duel.m_flatParticipantList.Add(participant);
     }
 
-    // [Battle] LateJoinersJoinImmediately (Niduus, 2026-10-22: "joining late should immediately put that wizard in"):
-    // a wizard who steps in after the round began plays this round, not the next one.
+    // [Battle] LateJoinersJoinImmediately: a wizard who steps in after the round began plays this round, not the next
+    // one.
     private static bool s_lateJoinersJoinImmediately => ConfigurationManager.GetValue("Battle.LateJoinersJoinImmediately", true);
     // The least planning time a wizard who joins mid-planning gets; the countdown is made longer for everyone if less is left.
     private const double LATE_JOIN_MIN_PLANNING_SECONDS = 15;
@@ -3557,8 +3539,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
     /// <summary>
     /// A wizard or monster who joins once the round has begun missed that round's pip, which DoPipGain gave out at the
-    /// round's start, and started with only their gear's pips: a wizard with no pip gear had none at all
-    /// (Niduus, 2026-11-11: "my second test wizard started with NO PIPS"). They play this round, so they get it now.
+    /// round's start, and started with only their gear's pips: a wizard with no pip gear had none at all. They play
+    /// this round, so they get it now.
     /// </summary>
     private void GiveLateJoinerRoundPip(CombatDuelSubCircle circle) {
         if (circle.CombatParticipant is null || !circle.IsAlive) {
@@ -3631,7 +3613,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
 
         void Inform(string text) => message.Actor.Tell(new EXTENDEDBASE_2_PROTOCOL.MSG_SERVERMESSAGE { Message = text });
-        // .cf / .cl (Niduus, 2026-10-22) are the f and l queues; .c1 / .c2 the ones around the caster's card.
+        // Cf /.cl are the f and l queues;.c1 /.c2 the ones around the caster's card.
         var name = (message.When switch { 'f' => "cf", 'l' => "cl", _ => message.AtStart ? "c1" : "c2" }) + (message.SkipCast ? "s" : "");
         if (Duel.m_duelPhase != kDuelPhase.kPhase_Planning) {
             Inform($"Wait until it is your turn to pick a card, then try .{name} again.");
@@ -3646,8 +3628,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
             return;
         }
 
-        // pN / eN on an empty circle or a defeated participant (Niduus, 2026-10-22): say who stands where instead of
-        // casting it on someone else. A repeated spell sends one message per copy, so it is said once.
+        // PN / eN on an empty circle or a defeated participant: say who stands where instead of casting it on
+        // someone else. A repeated spell sends one message per copy, so it is said once.
         if (TargetProblem(subCircle, message) is { } problem) {
             if (_lastTargetProblem != (message.Actor, (long) Duel.m_roundNum, problem)) {
                 _lastTargetProblem = (message.Actor, (long) Duel.m_roundNum, problem);
@@ -3725,7 +3707,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         });
     }
 
-    // .wegofirst / .theygofirst (Niduus, 2026-10-22): which side acts first, from this round's spells on.
+    // Wegofirst /.theygofirst: which side acts first, from this round's spells on.
     [MessageHandler(typeof(COMBAT_106_PROTOCOL.MSG_CHEATTURNORDER))]
     private void ReceiveCheatTurnOrder(COMBAT_106_PROTOCOL.MSG_CHEATTURNORDER message) {
         var subCircle = SubCircles.FirstOrDefault(x => x is not null && x.ParticipantActor == message.Actor);
@@ -3746,7 +3728,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         Logger.Information("Duel {0} | Up first sent again: team {1}, phase {2}.", Logger.Args(SigilId, Duel.m_firstTeamToAct, Duel.m_duelPhase));
     }
 
-    // .joinme (Niduus, 2026-10-20): a creature joins this battle on the enemy side and fights from the next round.
+    // Joinme: a creature joins this battle on the enemy side and fights from the next round.
     [MessageHandler(typeof(COMBAT_106_PROTOCOL.MSG_CHEATJOINME))]
     private void ReceiveCheatJoinMe(COMBAT_106_PROTOCOL.MSG_CHEATJOINME message) {
         var subCircle = SubCircles.FirstOrDefault(x => x is not null && x.ParticipantActor == message.Actor);
@@ -3897,10 +3879,10 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         };
         ZoneBroadcast(combatMatchResult);
 
-        // A won battle keeps its victory scene a moment, as the real game does: in a packet capture (Niduus,
-        // 2026-10-22) the game asks for the Victory Dance right after the victory phase and the battle ends about
-        // 0.8 s later. Ending at once (phase 7 straight after 6) meant the game never asked and put the wizard
-        // straight back on their mount.
+        // A won battle keeps its victory scene a moment, as the real game does: in a packet capture the game asks
+        // for the Victory Dance right after the victory phase and the battle ends about 0.8 s later. Ending at
+        // once (phase 7 straight after 6) meant the game never asked and put the wizard straight back on their
+        // mount.
         _victoryWinners.Clear();
         if (playersWin && s_victorySceneSeconds > 0) {
             EnactActionOnSubCircles(circle => {
@@ -4004,7 +3986,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
 
         // A forfeit costs the wizard nothing outside of the duel: no mana is drained and nobody is sent to a hub.
         // A duel circle's wizard stays in the zone, so the game is told it left the battle, as after fleeing;
-        // otherwise it stayed in a battle that no longer had it (Niduus, 2026-10-23).
+        // otherwise it stayed in a battle that no longer had it.
         if (_isCircleDuel && session is not null) {
             if (caster._wizard is not null) {
                 RestoreCircleHealth(caster._wizard.CharId);
@@ -4238,7 +4220,7 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         });
         BattleDrops.Spawn(Entity.ZoneRef, Entity.ActiveGameObject.m_location, wizards);
 
-        // A beaten boss that cheats leaves a Second Chance Chest for the wizards of the battle (Niduus, 2026-10-27).
+        // A beaten boss that cheats leaves a Second Chance Chest for the wizards of the battle.
         Imlight.CoreLib.Game.DropTables.SecondChanceChests.Spawn(Entity.ZoneRef, Entity.ActiveGameObject.m_location,
             lootKeysOfDefeatedMobs, allyCharIds);
     }
@@ -4374,8 +4356,8 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
         }
 
         // A wizard defeated in a battle their team won stays where they are and gets up with a little health, as on
-        // live (Niduus, 2026-10-22: his friend was sent out of the Malistaire room after they won). Only a lost battle
-        // or a flee sends a wizard to the hub or the room's exit. Die = Delete keeps its rule: still dead at the end.
+        // live. Only a lost battle or a flee sends a wizard to the hub or the room's exit. Die = Delete keeps its
+        // rule: still dead at the end.
         if (!circle.IsAlive && playersWin && !Duel.m_bPVP && !s_dieDelete) {
             ReviveAfterWin(circle);
 
@@ -4432,10 +4414,9 @@ internal sealed partial class CombatDuelComponent(ZoneEntity entity)
     // m_unknown_uint_4 = 1122, while Colossus Boulevard, Triton Avenue, Firecat Alley and the Sunken City leave both 0.
     private bool IsNewbieSigil => _combatSigilObjectInfo is { m_unknown_uint_4: not 0 };
 
-    // [Battle] MaxMonsters (Niduus, 2026-10-26, a player's suggestion: "change how many mobs can join a fight at max ...
-    // 1.. 2.. 3.. or 4"): 1 to 4 is how many monsters a battle holds, however many wizards are in it and on Unicorn Way
-    // too, in place of the size rule below. 0 (off) keeps the size rule. Like that rule, it only turns away monsters
-    // that walk in: a boss fight's own group, encounters and .joinme are not cut down.
+    // [Battle] MaxMonsters: 1 to 4 is how many monsters a battle holds, however many wizards are in it and on Unicorn
+    // Way too, in place of the size rule below. 0 (off) keeps the size rule. Like that rule, it only turns away monsters
+    // that walk in: a boss fight's own group, encounters and.joinme are not cut down.
     private static int s_maxMonsters => ConfigurationManager.GetValue("Battle.MaxMonsters", 0);
 
     private bool IsSlotAvailable(CombatTeam team) {

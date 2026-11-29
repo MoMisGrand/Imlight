@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -52,26 +52,24 @@ internal enum BotStyle {
     FullHealer,
     // True Form's full tank setup: everything on resist.
     FullTank,
-    // True Form's full glass setup: everything on damage, pierce and accuracy of his school, nothing on resist or health
-    // (Niduus, 2026-11-19: "if he goes full glass, he is to go exactly that").
+    // True Form's full glass setup: everything on damage, pierce and accuracy of his school, nothing on resist or
+    // health.
     GlassCannon,
     // True Form's own school set ("go myth"): the most balanced set for it, damage, resist, health, accuracy and pierce
-    // all counted (Niduus, 2026-11-20: "When told to go a set (Go myth) it will go the most balanced set possible").
+    // all counted.
     Balanced,
     // True Form's defensive set ("go defensive"): resist and health first, some damage kept.
     Defensive,
-    // True Form's Universal Immunity: 100% resist to every school (Niduus, 2026-11-20: "Apply term Universal Immunity. This
-    // is more efficient on Ice and does require the Road Warrior set"). Only every-school resist counts, then health.
+    // True Form's Universal Immunity: 100% resist to every school. Only every-school resist counts, then health.
     Immunity,
 }
 
 /// <summary>
-/// Gear for the server's own wizards, the Quest Team and Bot Players (Niduus, 2026-11-12: "Implement gear, they focus on
-/// their class over universal and will always look for the recommended gear that's obtainable for them", corrected "to be
-/// best for their school and level"). Every hat, robe, boots, wand, athame, amulet, ring and deck the game lets a wizard
-/// get (a shop sells it, a quest gives it or a boss drops it; never Crowns-only or retired), scored for the wizard's school
-/// and job: stats for its own school count fully, stats for every school a little less, other schools' not at all. A
-/// wizard only wears what its level and school allow. Works on a wizard that is never saved and has no game.
+/// Gear for the server's own wizards, the Quest Team and Bot Players. Every hat, robe, boots, wand, athame, amulet, ring
+/// and deck the game lets a wizard get (a shop sells it, a quest gives it or a boss drops it; never Crowns-only or
+/// retired), scored for the wizard's school and job: stats for its own school count fully, stats for every school a little
+/// less, other schools' not at all. A wizard only wears what its level and school allow. Works on a wizard that is never
+/// saved and has no game.
 /// </summary>
 internal static class BotGear {
 
@@ -162,8 +160,7 @@ internal static class BotGear {
         }
 
         // A piece whose stats could not all be read yet (the stat tables still loading when it was first asked about) is
-        // read again next time, not kept as a piece worth nothing (Niduus, 2026-11-13: "Why does Ultimus not use the Adept
-        // robe": it read as nothing, so a dropped Cloak of the Watchful took its place).
+        // read again next time, not kept as a piece worth nothing.
         if (piece is null || !s_partial.Contains(templateId)) {
             s_pieces[templateId] = piece;
         }
@@ -231,9 +228,7 @@ internal static class BotGear {
     }
 
     // ---------------------------------------------------------------------
-    // Gear the server's wizards never wear (Niduus, 2026-11-12: "noticed the bots putting on dev gear like the QA robe.
-    // Prevent that. Not just QA gear but any Dev gear and spells" and "Remove Deckathalon decks from all bots. They are
-    // not allowed to equip them")
+    // Gear the server's wizards never wear
     // ---------------------------------------------------------------------
 
     private static readonly ConcurrentDictionary<uint, bool> s_forbidden = new();
@@ -291,17 +286,14 @@ internal static class BotGear {
                 || objectName.StartsWith("Deck-DU", StringComparison.OrdinalIgnoreCase) || objectName.Contains("-DU-T", StringComparison.OrdinalIgnoreCase)
                 || file.Contains("Deckathalon", StringComparison.OrdinalIgnoreCase) || file.Contains("Deck-DU", StringComparison.OrdinalIgnoreCase);
 
-            // Creature and stand-in gear in the game's files that players never get (Niduus, 2026-11-20: "all bots are banned
-            // from dev gear", True Form wore GR_AZ_Parasaur_Priest_C_StatHat, a level 1 hat with +100% critical chance and
-            // +88% outgoing healing, "Stats Amulet" and "NV Polymorph Stats Ring"): no English name, a creature (GR_) or
+            // Creature and stand-in gear in the game's files that players never get: no English name, a creature (GR_) or
             // polymorph or stat-holder name, or stats no player's piece has.
             var creature = shown.Length == 0 || shown.Contains('_')
                 || s_standIn.IsMatch(shown) || s_standIn.IsMatch(objectName)
                 || objectName.StartsWith("GR_", StringComparison.OrdinalIgnoreCase) || objectName.StartsWith("Creature", StringComparison.OrdinalIgnoreCase)
                 || file.Contains("/Creature", StringComparison.OrdinalIgnoreCase) || file.Contains("/NPC", StringComparison.OrdinalIgnoreCase)
                 || file.Contains("/Polymorph", StringComparison.OrdinalIgnoreCase);
-            // Stats added up per kind (Niduus, 2026-11-20: "Valiant Jouster's Sabatons", no level, +1198 max health five times,
-            // 5,990 health), and a stat line repeated three times or more, which no player's piece has.
+            // Stats added up per kind, and a stat line repeated three times or more, which no player's piece has.
             var stats = StatsOf(template);
             var tooStrong = stats.Any(TooStrong)
                 || stats.GroupBy(st => (st.Kind, st.School)).Any(g => TooStrong(new Stat(g.Key.Kind, g.Key.School, g.Sum(st => st.Value))))
@@ -383,10 +375,10 @@ internal static class BotGear {
         return new Stat(kind, school, InPoints(effect, CanonicalStatEffects.GetCanonicalStatValue(info)));
     }
 
-    // The game's value in points, as its windows show it (+15% damage is 15). The server gives a percent stat as a
-    // fraction (0.15) unless its category is exactly "Damage", "Accuracy", "Piercing" or "ReduceDamage": "MythDamage",
-    // "AllDamage", "MythArmorPiercing", power pip and healing stats came as 0.15, so a +15% damage piece weighed less than a
-    // point of health, and a mount's +1% damage read as 0 (Niduus, 2026-11-19: True Form rode a mount for its looks).
+    // The game's value in points, as its windows show it (+15% damage is 15). The server gives a percent stat as a fraction
+    // (0.15) unless its category is exactly "Damage", "Accuracy", "Piercing" or "ReduceDamage": "MythDamage", "AllDamage",
+    // "MythArmorPiercing", power pip and healing stats came as 0.15, so a +15% damage piece weighed less than a point of
+    // health, and a mount's +1% damage read as 0.
     private static readonly string[] s_alreadyPoints = ["Accuracy", "Damage", "Piercing", "ReduceDamage"];
     private static readonly ConcurrentDictionary<string, bool> s_percentTables = new(StringComparer.Ordinal);
 
@@ -454,10 +446,9 @@ internal static class BotGear {
            && (piece.SchoolNeeded.Length == 0 || piece.SchoolNeeded.Equals(school, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
-    /// For the Solo style (Ultimus): the share of its attack damage each damage type takes, the biggest 1 (Niduus,
-    /// 2026-11-13: "Given that it's a balance ... Hydra, Spectral Blast and Nested Fury do elemental and some that do
-    /// spiritual like Chimera"). The server boosts a hit by the caster's damage for the hit's damage type, so a Balance
-    /// wizard whose Hydra lands as Fire, Ice and Storm gains from those schools' damage and pierce. Set from its deck.
+    /// For the Solo style (Ultimus): the share of its attack damage each damage type takes, the biggest 1. The server
+    /// boosts a hit by the caster's damage for the hit's damage type, so a Balance wizard whose Hydra lands as Fire,
+    /// Ice and Storm gains from those schools' damage and pierce. Set from its deck.
     /// </summary>
     // Kept per seat (Ultimus, each TCO7 member and each Kitharas wizard): one shared value let every seat's deck and
     // creatures move every other seat's gear, so Ultimus put a robe on and took it off again within a minute, over and
@@ -518,15 +509,15 @@ internal static class BotGear {
     internal static bool NoPips;
 
     /// <summary>
-    /// While set, a second school whose hitting stats count nearly as much as his own school's (True Form's weave school,
-    /// Niduus, 2026-11-20: "Go ice weave fire ... Able to take up 2 classes at once").
+    /// While set, a second school whose hitting stats count nearly as much as his own school's (True Form's weave
+    /// school).
     /// </summary>
     [ThreadStatic]
     internal static string WeaveSchool;
 
     /// <summary>
     /// While set, stats his commander asked for more of (kind, school; "" = every school): they count double, and count even
-    /// when they are another school's (Niduus, 2026-11-20: "Get more Ice Accuracy will have TF make efforts to fit that").
+    /// when they are another school's.
     /// </summary>
     [ThreadStatic]
     internal static IReadOnlyList<(string Kind, string School)> Pushes;
@@ -601,10 +592,9 @@ internal static class BotGear {
             share = own ? Math.Max(0.5, mix) : Math.Max(share, mix);
         }
 
-        // Resist protects against the schools that hit him, not his own (Niduus, 2026-11-17: "Universal resist will help
-        // more with ALL mobs vs his current robe for SELECTIVE mobs", unless one school, such as Balance, is his real
-        // problem). Alone: a resist to every school counts in full; one school's resist counts by the share of the hits he
-        // meets of that school (SoloResistMix), his own school's no more than any other.
+        // Resist protects against the schools that hit him, not his own. Alone: a resist to every school counts in full;
+        // one school's resist counts by the share of the hits he meets of that school (SoloResistMix), his own school's no
+        // more than any other.
         if (style == BotStyle.Solo && stat.Kind.Contains("ReduceDamage", StringComparison.Ordinal)) {
             share = all ? 1.0
                 : SoloResistMix.TryGetValue(stat.School, out var metShare) ? Math.Clamp(metShare, 0.15, 0.9)
@@ -617,10 +607,9 @@ internal static class BotGear {
             share = Math.Max(share, 0.9);
         }
 
-        // Universal Immunity: only a resist to every school counts; one school's resist leaves the others open.
-        // A school still short of 100% (ImmunityGap, set while True Form builds it): that school's own resist counts too, as
-        // much as the share of the seven schools it closes (Niduus, 2026-11-20: "think about everything possible to achieve
-        // his goal").
+        // Universal Immunity: only a resist to every school counts; one school's resist leaves the others open. A school
+        // still short of 100% (ImmunityGap, set while True Form builds it): that school's own resist counts too, as much as
+        // the share of the seven schools it closes.
         if (style == BotStyle.Immunity && stat.Kind.Contains("ReduceDamage", StringComparison.Ordinal)) {
             share = all ? 1.0 : ImmunityGap is { } gaps && gaps.TryGetValue(stat.School, out var gap) && gap > 0 ? 0.35 : 0;
         }
@@ -640,9 +629,8 @@ internal static class BotGear {
             "PowerPips" => 1.5, "StartingPips" => 10, "Damage" => 0.2, "Healing" => 0.2, "MaxMana" => 0.02, _ => 0,
         },
         // Everything on damage to every school (the stats are scored with no school, so only every-school ones count);
-        // min-maxed, so nothing on resist or health.
-        // Universal: every-school accuracy weighs more, so his other schools' spells land too (Niduus, 2026-11-20: "uni
-        // build missing damage and acc").
+        // min-maxed, so nothing on resist or health. Universal: every-school accuracy weighs more, so his other
+        // schools' spells land too.
         BotStyle.UniversalHitter => kind switch {
             "Damage" => 10, "ArmorPiercing" => 4, "Accuracy" => 5, "PowerPips" => 2.5, "StartingPips" => 15, "FlatDamage" => 1,
             "CriticalHit" => 0.3, _ => 0,
@@ -754,9 +742,7 @@ internal static class BotGear {
     }
 
     // ---------------------------------------------------------------------
-    // Alone, by goals (Niduus, 2026-11-14: "As a balance player, he would want gear that fits him better overall ... Enough
-    // accuracy. Enough resist, Enough HP, attempt to gain 100% power pip chance with Damage being the top priority along
-    // side pierce. Granted that he is a solo quester, his priority is to survive while also being able to do damage")
+    // Alone, by goals
     // ---------------------------------------------------------------------
 
     /// <summary>What a solo wizard wants from its whole outfit (Ultimus's playbook gives the numbers).</summary>
@@ -806,7 +792,7 @@ internal static class BotGear {
     // The game's stat tables keep most percent stats as shares (0.12 for 12%), and only a few come out of the tables
     // already times 100. The goals are in percent, so a share is turned into percent here. Before, the totals read 12%
     // damage as 0.12%, no outfit ever met a floor and no swap was ever worth making, so Ultimus never put on the Adept
-    // robe (Niduus, 2026-11-14: "He still isn't using the adept robe").
+    // robe.
     private static readonly HashSet<string> s_percentKinds = new(StringComparer.Ordinal) {
         "Damage", "ArmorPiercing", "Accuracy", "ReduceDamage", "PowerPips",
     };
@@ -879,11 +865,10 @@ internal static class BotGear {
 
     /// <summary>
     /// Pieces from the catalog that bring the wizard's whole outfit toward its goals, by the very measure that picks what it
-    /// wears (BestSwap): up to <paramref name="perSlot"/> a slot, best gain first. The Bazaar and shop trips weighed a
-    /// piece on its own against the worn one, while what he wears is weighed on the whole outfit: at level 37 Ultimus wore
-    /// his starter Adept Sorcerer's set with 2% resist (wanting 19%) and 49,000 gold to spare, the Bazaar never had a
-    /// "clear upgrade" for two days, and the Wysteria Stone and Hingen's Dirk he bought on 2026-11-19 went back into his
-    /// backpack (Niduus, 2026-11-21: "neglecting to go to the Bazaar for gear upgrades").
+    /// wears (BestSwap): up to <paramref name="perSlot"/> a slot, best gain first. The Bazaar and shop trips weighed a piece
+    /// on its own against the worn one, while what he wears is weighed on the whole outfit: at level 37 Ultimus wore his
+    /// starter Adept Sorcerer's set with 2% resist (wanting 19%) and 49,000 gold to spare, the Bazaar never had a "clear
+    /// upgrade" for two days, and the Wysteria Stone and Hingen's Dirk he bought on 2026-11-19 went back into his backpack.
     /// </summary>
     internal static List<(EquipmentSlotType Slot, Piece Piece, double Gain)> OutfitUpgrades(Wizard wizard, Goals goals, Func<Piece, bool> allowed,
                                                                                          double least, int perSlot = 4) {
@@ -954,7 +939,7 @@ internal static class BotGear {
 
     /// <summary>
     /// Gear in the backpack worth nothing to this wizard: not worn, not better than what it wears, and not a Crowns item.
-    /// Sold when the backpack is full (Niduus, 2026-11-12). Anything the gear list does not know is left alone.
+    /// Sold when the backpack is full. Anything the gear list does not know is left alone.
     /// </summary>
     internal static List<(WizClientObjectItem Item, Piece Piece)> Junk(Wizard wizard, BotStyle style) {
         var junk = new List<(WizClientObjectItem, Piece)>();

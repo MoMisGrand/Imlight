@@ -12,16 +12,14 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Bot Players card on Bots > Street Bots (on Game Rules > Battles and World until 2026-11-19), and its log on the Logs tab (Niduus, 2026-11-12: bots get
-/// "their own mini server like how Bazaar has one", off by default, killed when turned off, with logs). The server starts
-/// the mini server (a second copy of Imlight.Director with --bots) only while [BotPlayers] Enabled is on. It writes its log,
-/// roster and a status file in Server\logs\bot-players; this card reads them. This is the test stage: bots come out with
-/// .bot test, walk, and pass in a battle they join.
+/// The Bot Players card on Bots > Street Bots (on Game Rules > Battles and World until 2026-11-19), and its log on the Logs tab. The server starts the mini
+/// server (a second copy of Imlight.Director with --bots) only while [BotPlayers] Enabled is on. It writes its log, roster and a status file in
+/// Server\logs\bot-players; this card reads them. This is the test stage: bots come out with.bot test, walk, and pass in a battle they join.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
     private const string BOT_PLAYERS_FOLDER = "bot-players";
-    // Niduus, 2026-11-19: the bots are one page with sub pages; the street Bot Players have their own tab there.
+    // The bots are one page with sub pages; the street Bot Players have their own tab there.
     private const string STREET_BOTS_TAB = "Street Bots";
 
     private Control StreetBotsTab() => Page(BotPlayersCard());
@@ -42,8 +40,8 @@ internal sealed partial class ManagerWindow {
     private string _botLogText = "";
     private string _botSheetsText = "";
 
-    // The bots out now, as the Quest Team and Ultimus pages show their wizards: stats, gear, deck and trained spells
-    // (Niduus, 2026-11-13: the Trained Spells section "goes to QT and Bots as well").
+    // The bots out now, as the Quest Team and Ultimus pages show their wizards: stats, gear, deck and trained
+    // spells.
     private readonly WizardSheet _botSheet = new("No bots out right now. Once bots are out, pick one here to see its stats, gear, deck and trained spells.") { Compact = true };
 
     private string BotPlayersFolder => Path.Combine(_manager.LogFolder, BOT_PLAYERS_FOLDER);

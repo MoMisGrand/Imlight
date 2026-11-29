@@ -1,7 +1,6 @@
 /*
  * Repairs to quests captured from the live game, checked against the real game's own quest files (Wizard404).
- * spiraldb-extra/QuestFixes.json lists them; at boot each one is applied to its quest (Niduus 2026-10-31, "double
- * check main quests"). Two kinds:
+ * spiraldb-extra/QuestFixes.json lists them; at boot each one is applied to its quest. Two kinds:
  *  - lines: dialog the capture missed or got wrong. The giver's reminder when you talk to them mid-quest
  *    ("Underway"), what an NPC says when you walk in somewhere or use something (a step's "Completion"), or a quest
  *    offer that holds the quest before's lines ("replace": true swaps the whole dialog for these lines).

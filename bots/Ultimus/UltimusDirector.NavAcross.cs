@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,9 +36,9 @@ internal sealed partial class UltimusDirectorActor {
     /// The game's own walk map's way (zone.nav) to a spot on another piece of our ground map, with its heights, or null.
     /// Our ground map can show two pieces of floor as cut apart where the game has a long way round between them (a drop
     /// and a ramp up again). The way finder then walks the loose map, walls only, and that can head off the wrong way.
-    /// Niduus's log, 2026-11-20 19:40-20:32: in the Tower Archives (Dragonspyre, Portal Combat) Ultimus walked north to
-    /// y 12000-30000 again and again on his way to the "ToWizT" teleporter at (9177, -7685), whose floor our map shows
-    /// apart from the entrance. The game's walk map goes there in one go: down past (1680, -7431) and up onto the pad.
+    /// 19:40-20:32: in the Tower Archives (Dragonspyre, Portal Combat) Ultimus walked north to y 12000-30000 again and
+    /// again on his way to the "ToWizT" teleporter at (9177, -7685), whose floor our map shows apart from the entrance.
+    /// The game's walk map goes there in one go: down past (1680, -7431) and up onto the pad.
     /// </summary>
     private (List<(float X, float Y)> Points, float[] Heights)? NavAcross(string zone, float x, float y, float z, float toX, float toY, float toZ) {
         if (string.IsNullOrEmpty(zone) || UltimusPlanner.Far(x, y, toX, toY) < 300) {

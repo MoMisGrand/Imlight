@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,8 @@ using Avalonia.LogicalTree;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The filters under a search box, made the same way on every tab (Niduus, 2026-10-25: "have all searches be in detail
-/// like the gear search and have them all generate search results if left empty as seen in gear and spells. Cover every
-/// single detail possible to search for"): a small label over each drop-down, number box or tick, laid out in a row that
-/// wraps, each one showing the list again as soon as it changes.
+/// The filters under a search box, made the same way on every tab: a small label over each drop-down, number box or
+/// tick, laid out in a row that wraps, each one showing the list again as soon as it changes.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -46,9 +44,9 @@ internal sealed partial class ManagerWindow {
     private static Control SearchTick(CheckBox box) => WithMargin(box, new Thickness(4, 18, 10, 6));
 
     /// <summary>
-    /// Filters tucked behind a Filters button (Niduus, 2026-10-26, mockup F: "Make this the default for all search
-    /// areas"): the button says how many are set, each filter that is set shows as a chip with an x that sets it back,
-    /// and Clear all sets them all back. The filters themselves show in a row that wraps when the button is clicked.
+    /// Filters tucked behind a Filters button: the button says how many are set, each filter that is set shows as a
+    /// chip with an x that sets it back, and Clear all sets them all back. The filters themselves show in a row that
+    /// wraps when the button is clicked.
     /// </summary>
     private static Control SearchFilters(params Control[] filters) {
         var panel = new WrapPanel();
@@ -78,9 +76,9 @@ internal sealed partial class ManagerWindow {
     }
 
     /// <summary>
-    /// The details of what was clicked, in a pop-up over the list (Niduus, 2026-10-26, mockup L): hidden until something
-    /// is picked, with Previous and Next to step through the list, and a close button (or Esc, or a click beside it) that
-    /// hides it again, so the list always has the whole page.
+    /// The details of what was clicked, in a pop-up over the list: hidden until something is picked, with Previous and
+    /// Next to step through the list, and a close button (or Esc, or a click beside it) that hides it again, so the list
+    /// always has the whole page.
     /// </summary>
     private sealed class DetailsPopup : Panel {
 
@@ -177,8 +175,8 @@ internal sealed partial class ManagerWindow {
         box.SelectedItem = picked is not null && list.Contains(picked) ? picked : first;
     }
 
-    // Niduus, 2026-11-13: "add sort and searches for schools: Moon, Sun, Star and Shadow". The seven schools, then the
-    // astral schools and Shadow, always offered in this order even when the game files have none of that school yet.
+    // The seven schools, then the astral schools and Shadow, always offered in this order even when the game files
+    // have none of that school yet.
     private static readonly string[] s_schoolOrder = ["Fire", "Ice", "Storm", "Myth", "Life", "Death", "Balance", "Moon", "Sun", "Star", "Shadow"];
 
     /// <summary>Where a school goes when sorting by school: the schools in game order, then any other, then none.</summary>
@@ -195,7 +193,6 @@ internal sealed partial class ManagerWindow {
         => school.Equals("All", StringComparison.OrdinalIgnoreCase) || school.Equals("Any", StringComparison.OrdinalIgnoreCase)
            || school.Equals("Generic", StringComparison.OrdinalIgnoreCase);
 
-    // Niduus, 2026-11-13: "Add option to search items that are auctionable and non."
     private const string AUCTION_YES = "Can be auctioned";
     private const string AUCTION_NO = "Can't be auctioned";
 
@@ -210,8 +207,8 @@ internal sealed partial class ManagerWindow {
     };
 
     /// <summary>
-    /// Niduus, 2026-11-13: "Add option to search items that cost purely gold". True when the item has a gold price and
-    /// nothing else: no Crowns price, no Crowns Only mark, and no Arena tickets or PvP coins.
+    /// True when the item has a gold price and nothing else: no Crowns price, no Crowns Only mark, and no Arena
+    /// tickets or PvP coins.
     /// </summary>
     private static bool CostsGoldOnly(int gold, int crowns, bool crownsOnly, int otherCurrency)
         => gold > 0 && crowns == 0 && !crownsOnly && otherCurrency == 0;
@@ -296,8 +293,7 @@ internal sealed partial class ManagerWindow {
         private readonly DockPanel _row;
 
         /// <summary>
-        /// Puts the search's "N of M found" line at the end of the Filters row (Niduus, 2026-10-28: "allow for the UI to be
-        /// cleaner and use up some more of the loose space"), instead of on a row of its own under it.
+        /// Puts the search's "N of M found" line at the end of the Filters row, instead of on a row of its own under it.
         /// </summary>
         internal void ShowCount(TextBlock count) {
             count.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;

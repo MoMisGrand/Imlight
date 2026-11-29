@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -43,14 +43,13 @@ using Imlight.RemoteAdmin;
 namespace Imlight.CoreLib.Game.Tools.RemoteAdmin;
 
 /// <summary>
-/// Lets Ahziael on another PC manage this server (Niduus, 2026-10-30), for accounts with the Administrator rank only.
-/// Off until [Remote Admin] Enabled is true, and follows that switch and the port live. The connection is TLS with a
-/// certificate made here once; Ahziael remembers its fingerprint. Logins are checked against the server's own accounts,
-/// and an address with 5 wrong ones in 15 minutes is turned away until they age out. What a remote admin can change is
-/// limited to data files (RemoteAdminPaths) and the settings RemoteAdminIni does not lock; nothing is sent anywhere else.
+/// Lets Ahziael on another PC manage this server, for accounts with the Administrator rank only. Off until [Remote Admin]
+/// Enabled is true, and follows that switch and the port live. The connection is TLS with a certificate made here once;
+/// Ahziael remembers its fingerprint. Logins are checked against the server's own accounts, and an address with 5 wrong
+/// ones in 15 minutes is turned away until they age out. What a remote admin can change is limited to data files
+/// (RemoteAdminPaths) and the settings RemoteAdminIni does not lock; nothing is sent anywhere else.
 ///
-/// The same port lets any player download a copy of their own account to take to another server (Niduus, 2026-10-31:
-/// "Allow for players using the Ahziael application whilst in another server, to copy their player data"), while
+/// The same port lets any player download a copy of their own account to take to another server, while
 /// [Remote Admin] PlayerDownloads is on (the default). A player logs in with their own game username and password and
 /// can do nothing else: no files, no settings, no other account (AccountTransfer).
 /// </summary>
@@ -220,8 +219,7 @@ public static class RemoteAdminServer {
     /// <summary>
     /// An Ahziael overlay that came in on the game's own port (TcpListenerActor saw TLS instead of the game): served
     /// here as an overlay link only, so every player who can play on this server gets their minimap and Quest Tracker
-    /// with no other port to open (Niduus, 2026-11-16). Logins, admin work and account downloads stay on the Remote
-    /// Admin port.
+    /// with no other port to open. Logins, admin work and account downloads stay on the Remote Admin port.
     /// </summary>
     public static void ServeOverlayFromGamePort(Socket socket) {
         TcpClient client;

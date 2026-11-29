@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,8 +27,8 @@ namespace Imlight.CoreLib.Shared.Resources;
 /// A game archive (.wad) as the server keeps it in memory: its list of files and the data files the server reads
 /// (zone layouts, triggers, templates, collision, text), without the 3D models, animations, pictures and sounds only
 /// the game draws. Those are 98% of an area's archive and 40% of Root.wad, and the server read every archive whole
-/// into memory (Niduus, 2026-11-15: the server at 9.4 GB). A part that was left out (the server never asks for one
-/// today) is still read when asked, from the cache file, so every file reads exactly as before.
+/// into memory. A part that was left out (the server never asks for one today) is still read when asked, from the
+/// cache file, so every file reads exactly as before.
 /// </summary>
 internal sealed class SlimWadStream : Stream {
 

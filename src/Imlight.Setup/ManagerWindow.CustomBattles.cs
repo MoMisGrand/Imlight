@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's battles and duel circles (Niduus, 2026-10-23: "Make creating a Sigil and Duel Circle as easy as
-/// Vendor/Trainers"): one press puts a battle circle with a creature on it, or a duel circle, where the wizard stands.
-/// Both go into the zone's own custom area (made when it has none), which then opens on its own page to be changed like any
-/// other; the server adds them at once.
+/// The Customs tab's battles and duel circles: one press puts a battle circle with a creature on it, or a duel circle,
+/// where the wizard stands. Both go into the zone's own custom area (made when it has none), which then opens on its own
+/// page to be changed like any other; the server adds them at once.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,9 +23,8 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// A quest thing that won't work yet because its boss or creatures still stand (Niduus, 2026-11-14, the Frozen Forge in
-/// Odji's Chamber): the team tries it first, as some bosses can be skipped; when it does not work, they fight what stands
-/// by it, then try it again (BotUseGuards).
+/// A quest thing that won't work yet because its boss or creatures still stand: the team tries it first, as some bosses
+/// can be skipped; when it does not work, they fight what stands by it, then try it again (BotUseGuards).
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 

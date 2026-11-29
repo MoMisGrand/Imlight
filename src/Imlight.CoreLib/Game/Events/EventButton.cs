@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,9 +32,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Events;
 
 /// <summary>
-/// The game's event button (Niduus, 2026-10-25: "event button is missing from UI"): the "Now" button at the top of the
-/// HUD, which the game calls the Class Project button (ClassEventButton in HUDWindow.gui). Read from the client
-/// (WizardGraphicalClient r806919):
+/// The game's event button: the "Now" button at the top of the HUD, which the game calls the Class Project button
+/// (ClassEventButton in HUDWindow.gui). Read from the client (WizardGraphicalClient r806919):
 ///   MSG_UPDATECLASSPROJECTBUTTON  Buffer is a ClassProjectUpdateList: the ids of the events that are on. The HUD shows
 ///                                 the button when the list is not empty and the wizard is level 10 or higher.
 ///   MSG_REQUESTCLASSPROJECTINFO   the button sends it; the answer's Buffer is a ClassProjectActiveList and its
@@ -235,8 +234,8 @@ internal static class EventButton {
             ? Deckathalon.TopWithIds(running.Key, 100).Select(e => (e.CharId, Points: Math.Max(0, e.Score.Points / 10))).ToList()
             : ClassProjects.ActiveOf(projectId) is { } other ? ClassProjects.TopWithIds(other, 100).Select(e => (e.CharId, e.Progress.Points)).ToList() : [];
 
-        // Each row needs the wizard's id and packed name keys, or the game shows the points with no name
-        // (Niduus, 2026-10-25: "Where are the Deckathalon leaderboards at?").
+        // Each row needs the wizard's id and packed name keys, or the game shows the points with no
+        // name.
         var board = Serialize(new ClassProjectLeaderboard {
             m_leaderboardSize = entries.Count,
             m_topEntry = 0,

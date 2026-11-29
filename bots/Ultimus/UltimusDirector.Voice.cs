@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,8 +35,8 @@ namespace Imlight.CoreLib.Game.Ultimus;
 /// Ultimus's voice. He hears players near him and whispers to him, typed or Menu Chat, and answers through the bots' shared
 /// social core (BotSocial): the real answer to what they asked (his quest and its step, where he is, his level, where an
 /// NPC stands, how a creature fights), friendly small talk, and a polite no to anything that would change his plan
-/// (grouping, following, trading, teleporting): the Main Story comes first (Niduus, 2026-11-12). He talks typed or in Menu
-/// Chat (Niduus, 2026-11-14). He never talks with the Quest Team, and the Quest Team never hears him.
+/// (grouping, following, trading, teleporting): the Main Story comes first. He talks typed or in Menu Chat. He never talks
+/// with the Quest Team, and the Quest Team never hears him.
 /// </summary>
 internal static class UltimusVoice {
 
@@ -80,8 +80,7 @@ internal static class UltimusVoice {
 
     /// <summary>
     /// A player wrote in group chat (the /party line): Ultimus (and each TCO7 member) hears it when he is in that group,
-    /// wherever they are, so his group's talk and his leader's orders reach him in battle too (Niduus, 2026-11-15:
-    /// "acknowledge group members in battle talking so he knows when a command is given").
+    /// wherever they are, so his group's talk and his leader's orders reach him in battle too.
     /// </summary>
     internal static void GroupSaid(ulong charId, string name, string text, bool typed = true) {
         if (UltimusRoster.IsMember(charId) || QuestTeam.QuestTeamRoster.IsMember(charId)) {
@@ -181,11 +180,9 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     /// <summary>
-    /// Players talking near Ultimus or whispering to him, typed or Menu Chat (Niduus, 2026-11-14: "Improve the bots ability to
-    /// socialize", "He is free to use text chat", "to ask what quest he's doing, he will respond with it"). The shared social
-    /// core (BotSocial) works out what they mean and answers with his real data; he answers in their way of talking: Menu
-    /// Chat when they used it and a Menu Chat line fits, typed otherwise. "What quest" always gets his quest and its step,
-    /// never "busy".
+    /// Players talking near Ultimus or whispering to him, typed or Menu Chat. The shared social core (BotSocial) works out
+    /// what they mean and answers with his real data; he answers in their way of talking: Menu Chat when they used it and a
+    /// Menu Chat line fits, typed otherwise. "What quest" always gets his quest and its step, never "busy".
     /// </summary>
     private void AnswerPlayers() {
         while (UltimusVoice.TryTake(out var heard)) {
@@ -245,8 +242,8 @@ internal sealed partial class UltimusDirectorActor {
                 continue;
             }
 
-            // "How do I train Tower Shield?", "where do I get this hat?": from the real game's data, never the AI's guess
-            // (Niduus, 2026-11-16: "He will answer what he finds in the game's VANILLA files").
+            // "How do I train Tower Shield?", "where do I get this hat?": from the real game's data, never the AI's
+            // guess.
             if (heard.Typed && UltimusLookup.Answer(heard.SpeakerCharId, heard.Text) is { Length: > 0 } looked) {
                 Think($"{heard.SpeakerName} asked \"{UltimusText.Short(heard.Text, 80)}\", so I look it up in the real game's data.",
                     "lookup|" + heard.SpeakerCharId + "|" + heard.Text);
@@ -287,8 +284,8 @@ internal sealed partial class UltimusDirectorActor {
                 continue;
             }
 
-            // Server data first (BotDataFirst, Niduus 2026-11-19): his own answer from his real facts is said as it is, and
-            // what he learned from the AI before comes next; the AI is asked only when none of his own data knows anything.
+            // Server data first (BotDataFirst): his own answer from his real facts is said as it is, and what he learned
+            // from the AI before comes next; the AI is asked only when none of his own data knows anything.
             if (heard.Typed && BotShared.BotDataFirst.On) {
                 if (!KeywordKnowsNothing(reply)) {
                     Think($"I know this from my own records, so I answer from them, not the AI.", "data-first|" + heard.SpeakerCharId + "|" + heard.Text);
@@ -458,12 +455,11 @@ internal sealed partial class UltimusDirectorActor {
         Note("Ultimus", $"{heard.SpeakerName} {how}: \"{heard.Text}\"; Ultimus {(heard.Whisper ? "whispers back" : channel != 0 ? "answers in group chat" : "says")} ({by}): \"{text}\"");
         NoteTalk(heard.SpeakerCharId, "player", heard.Text);
         NoteTalk(heard.SpeakerCharId, "me", text);
-        // Who answered, marked in his Thoughts (Niduus, 2026-11-15, "all"): the AI or his normal chat.
+        // Who answered, marked in his Thoughts: the AI or his normal chat.
         Think($"[{(by == "keyword chat" ? "normal chat" : by)}] I answered {heard.SpeakerName}: \"{UltimusText.Short(text, 120)}\"",
             "answered|" + heard.SpeakerCharId + "|" + text);
-        // A long answer goes in a few messages, each within the chat's length, a moment apart (Niduus, 2026-11-14: "allow for him
-        // to send in multiple messages. Aware of the chat limits"). The whole answer still counts as one line for his
-        // spam and repeat guards (BotSocial), and the next line waits until the last part is out.
+        // A long answer goes in a few messages, each within the chat's length, a moment apart. The whole answer still counts as
+        // one line for his spam and repeat guards (BotSocial), and the next line waits until the last part is out.
         var parts = ChatParts(text);
         for (var i = 0; i < parts.Count; i++) {
             IActorRef actor = _actors[0];
@@ -542,7 +538,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // A player in his own battle talking: his team in the fight, so it is for him (orders like "heal me" or "wait"
-        // come this way; Niduus, 2026-11-15).
+        // come this way).
         if (InMyBattle(me, heard.SpeakerCharId)) {
             return true;
         }
@@ -552,8 +548,8 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // True Form takes orders from his group in any chat, named or not (Niduus, 2026-11-19: "Bots need better obedience
-        // to commands"); "defend" said near him by his group's player is for him.
+        // True Form takes orders from his group in any chat, named or not; "defend" said near him by his group's player is
+        // for him.
         if (_seat.IsTrueForm && GroupRegistry.AreGrouped(me.CharId, heard.SpeakerCharId) && TrueForm.LooksLikeOrder(heard.Text)) {
             return true;
         }
@@ -613,8 +609,7 @@ internal sealed partial class UltimusDirectorActor {
         var progress = "";
         var goal = quest?.m_goals?.FirstOrDefault(g => g is not null && target is not null && string.Equals(target.Quest, questName, StringComparison.OrdinalIgnoreCase)
             && g.m_goalName == target.Goal);
-        // The step he is on: the one he is heading for, else the active step his quest book holds (2026-11-14: "what step"
-        // got only the quest name while he was off healing).
+        // The step he is on: the one he is heading for, else the active step his quest book holds.
         if (goal is null && quest is not null && me.Wizard?.QuestBehavior?.CurrentQuestInstances?
                 .FirstOrDefault(q => q is not null && string.Equals(q.QuestName, questName, StringComparison.OrdinalIgnoreCase)) is { } held) {
             var active = held.GoalProgress?.FirstOrDefault(g => g is not null && held.IsGoalActive(g.GoalName));
@@ -653,8 +648,8 @@ internal sealed partial class UltimusDirectorActor {
             StuckNow: StuckReport(me, title, step), Progress: $"My last step done or XP gained was {Minutes((DateTime.UtcNow - _progressAt).TotalSeconds)} ago");
     }
 
-    // "Stuck?" answered from his real state (Niduus, 2026-11-15): where he is, what he is trying, for how long, and what he
-    // does about it. Null when nothing says he is stuck (then the usual "No, I'm fine" answer).
+    // "Stuck?" answered from his real state: where he is, what he is trying, for how long, and what he does about it. Null
+    // when nothing says he is stuck (then the usual "No, I'm fine" answer).
     private string StuckReport(UltimusMember.Status me, string quest, string step) {
         var idle = DateTime.UtcNow - _progressAt;
         var trips = _zoneTrail.Count >= 3 && _zoneTrail.Select(z => z.Zone).Distinct(StringComparer.OrdinalIgnoreCase).Count() <= 3;
@@ -677,9 +672,8 @@ internal sealed partial class UltimusDirectorActor {
         _ => goal.m_tallyCounter?.m_count ?? 0,
     };
 
-    // "Where is Headmaster Ambrose?": from his NPC book (every person the story worlds' quests name, from the game's own
-    // area files, so also in places he hasn't been). "Where is <a friend>?": the way a player knows it, from the friends
-    // list (Niduus, 2026-11-15: "If he's friends with someone, he should be able to say where they are at from natural means").
+    // "Where is Headmaster Ambrose?": from his NPC book (every person the story worlds' quests name, from the game's own area
+    // files, so also in places he hasn't been). "Where is <a friend>?": the way a player knows it, from the friends list.
     private static string NpcTip(UltimusMember.Status me, string who, string quest = null) {
         if (FriendWhere(me, who) is { } friendAt) {
             return friendAt;
@@ -690,8 +684,8 @@ internal sealed partial class UltimusDirectorActor {
             return null;
         }
 
-        // Only what the game's files say (Niduus, 2026-11-15: "only accurate data"): every area someone by that name stands
-        // in, not just the first one found, and the one his own quest needs said first, from the Quest Atlas.
+        // Only what the game's files say: every area someone by that name stands in, not just the first one found, and the
+        // one his own quest needs said first, from the Quest Atlas.
         var forQuest = UltimusAtlas.OfQuest(quest)
             .Where(s => string.Equals(s.Person, name, StringComparison.OrdinalIgnoreCase))
             .Select(s => s.RealZone is { Length: > 0 } real ? real : s.StepZone)

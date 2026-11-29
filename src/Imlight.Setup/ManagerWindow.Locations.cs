@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -57,8 +57,7 @@ internal sealed class LocationRow {
 }
 
 /// <summary>
-/// The Locations tab (Niduus, 2026-11-04: "Implement locations in the UI with display name and code name, with .tp able
-/// to read either or"): every zone of the game with the name players know it by (Unicorn Way) and its code name
+/// The Locations tab: every zone of the game with the name players know it by (Unicorn Way) and its code name
 /// (WizardCity/WC_Streets/WC_Unicorn), searchable by either, with a button that teleports the wizard there. It also
 /// says where typing `.tp` with the name goes, by the same matching the server uses (ZoneNameMatch).
 /// </summary>
@@ -335,7 +334,7 @@ internal sealed partial class ManagerWindow {
 
         var command = $".tp {row.Code}";
         var byName = row.Zone.Name.Length > 0 && row.ByName == row.Zone ? $".tp {row.Zone.Name}" : null;
-        // Teleport, Lock or Unlock and its rooms in one place (Niduus, 2026-11-19), then Copy.
+        // Teleport, Lock or Unlock and its rooms in one place, then Copy.
         _locationsDetails.Children.Add(WithMargin(ZoneActions(row.Code, row.Name), new Thickness(0, 6, 0, 0)));
         _locationsDetails.Children.Add(new WrapPanel {
             Children = {

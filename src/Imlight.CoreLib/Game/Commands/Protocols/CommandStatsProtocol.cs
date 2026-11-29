@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.stats` (Niduus, 2026-10-23: "make sure the server is getting it as well and gear is always as said on the
-/// client"): the damage, resist, pierce and accuracy the server fights with, school by school, to hold next to the
+/// `.stats`: the damage, resist, pierce and accuracy the server fights with, school by school, to hold next to the
 /// game's own Stats page. No diminishing returns: these are the plain sums of gear, jewels and pet. `.stats damage`
 /// turns the per-hit damage lines on or off.
 /// </summary>

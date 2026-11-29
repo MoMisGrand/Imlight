@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,15 +26,13 @@
  *
  * The Krokotopia ships and the Dragonspyre flight allow 100 players, so they loaded as one shared zone that stayed up.
  * The ship stayed where the first trip left it: the next wizard to board stood on a ship already parked at the far
- * dock, nothing moved, and the trip's own clock still ran (Niduus, 2026-11-03: "i got stuck on the boat when getting
- * on it"). Now every boarding gets the player's own fresh copy of the ride, so the ship always starts at its first
- * dock and flies, and the copy goes away once they are off.
+ * dock, nothing moved, and the trip's own clock still ran. Now every boarding gets the player's own fresh copy of the
+ * ride, so the ship always starts at its first dock and flies, and the copy goes away once they are off.
  *
  * [Instance] RideCopies (default true, live) turns this off again.
  *
- * Skipping a ride (Niduus, 2026-11-04: "the boat trip in krok doesn't have a skip"): the ship's own skip sign
- * (KT_TeleportToOasis) works on both ships and takes the player straight to where the trip ends, and `.skip` does the
- * same on any ride (the Dragonspyre flight has no sign).
+ * Skipping a ride: the ship's own skip sign (KT_TeleportToOasis) works on both ships and takes the player straight to
+ * where the trip ends, and `.skip` does the same on any ride (the Dragonspyre flight has no sign).
  *
  * Nothing in the game files is changed; the rides are recognised from their own trigger script.
  */

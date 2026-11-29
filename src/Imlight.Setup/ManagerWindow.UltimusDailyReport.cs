@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,11 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Ultimus's daily report (Niduus, 2026-11-16: "a plain summary in Ahziael of what he did, where he got stuck, and what he
-/// learned"). One day at a time, picked from the last two weeks, in three parts: what he did (quests, levels, worlds, fights
-/// and how they went, bosses he read up on, players he taught or helped), where he got stuck (the day's worst spots and
-/// each stuck moment), and what he learned (the lessons from his mistakes and his own end-of-day review). Read only from the
-/// files the server writes in his folder (journal.json, effort.txt, stuck-days.json, learned.jsonl, learned-today.txt), so
-/// nothing in it is made up.
+/// Ultimus's daily report. One day at a time, picked from the last two weeks, in three parts: what he did (quests, levels,
+/// worlds, fights and how they went, bosses he read up on, players he taught or helped), where he got stuck (the day's worst
+/// spots and each stuck moment), and what he learned (the lessons from his mistakes and his own end-of-day review). Read
+/// only from the files the server writes in his folder (journal.json, effort.txt, stuck-days.json, learned.jsonl,
+/// learned-today.txt), so nothing in it is made up.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

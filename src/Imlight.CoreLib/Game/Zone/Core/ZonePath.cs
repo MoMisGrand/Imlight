@@ -152,10 +152,10 @@ public sealed class ZonePath : ZoneEntity {
 
         // Otherwise, start the interval. Each tick brings up to the spawner's respawn rate (m_respawnRate) back, as the
         // game files mean it: a Dragonspire ore spawner with 5 at most and a 20 minute interval brings all 5 back at
-        // once, Unicorn Way's ghosts 2 every 30 seconds. One per tick left busy streets thin (Niduus, 2026-10-29: "some
-        // streets don't really have a lot of mob spawns"): each battle takes its monsters, and those that walk into a
-        // full battle vanish, faster than one a tick brought back. It still ticks in an instanced zone; CanSpawn is what
-        // stops a defeated spawn point from ever refilling there (see _defeatedInInstance).
+        // once, Unicorn Way's ghosts 2 every 30 seconds. One per tick left busy streets thin: each battle takes its
+        // monsters, and those that walk into a full battle vanish, faster than one a tick brought back. It still ticks
+        // in an instanced zone; CanSpawn is what stops a defeated spawn point from ever refilling there (see
+        // _defeatedInInstance).
         var wave = new ZONE_102_PROTOCOL.MSG_PATHSPAWNINTERVAL {
             SpawnObject = spawnObject,
             Count = (int) Math.Clamp(spawnObject.m_respawnRate, 1u, MAX_SPAWNS_ALLOWED),
@@ -163,7 +163,7 @@ public sealed class ZonePath : ZoneEntity {
 
         // The first spawn comes as the zone loads, as a spawner without an interval's does: a housing gauntlet's boss
         // (Rattlebones, whose spawner has an interval) came 5 seconds after the zone, while the Fairy Queen (none) stood
-        // there from the start (Niduus, 2026-10-24: "Rattlebones does spawn but not immediate").
+        // there from the start.
         if (!fillNow) {
             Timers.StartPeriodicTimer(timerKey, wave, TimeSpan.Zero, interval);
 
@@ -400,8 +400,8 @@ public sealed class ZonePath : ZoneEntity {
         HandleCreatureSpawn(spawnObject, message);
 
         // A spawner marked "activate at max" fills up to its maximum when switched on, as on live. Morganthe's fight at
-        // Mirror Lake (Zafaria, "Spawn pointSpiders", 4 at most) brought one Starburst Spider instead of four (Niduus,
-        // 2026-11-25). CanSpawn stops it at the maximum.
+        // Mirror Lake (Zafaria, "Spawn pointSpiders", 4 at most) brought one Starburst Spider instead of four. CanSpawn
+        // stops it at the maximum.
         if (spawnObject.m_activateAtMax) {
             var max = (int) Math.Clamp(spawnObject.m_maxNumberOfSpawns, 1u, MAX_SPAWNS_ALLOWED);
             for (var i = 1; i < max; i++) {
@@ -687,9 +687,9 @@ public sealed class ZonePath : ZoneEntity {
     }
 
     private SpawnItem PickSpawnItem(SpawnObject spawnObject) {
-        // A ZoneObjects distinct spawner (Niduus, 2026-10-22: Malistaire's 3 Draconians are 3 different ones) picks
-        // by chance among the templates it has no living creature of; with none left it spawns nothing.
-        // Creatures the On and Off tab turned off are left out; the others share their chance.
+        // A ZoneObjects distinct spawner picks by chance among the templates it has no living creature of; with
+        // none left it spawns nothing. Creatures the On and Off tab turned off are left out; the others share their
+        // chance.
         var on = spawnObject.m_spawnList.Where(i => !IsItemOff(i)).ToList();
         if (on.Count == 0) {
             return null;

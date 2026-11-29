@@ -1,31 +1,26 @@
 /*
- * Presets for the Customs tab's vendors and trainers (Niduus, 2026-10-23: "make Presets for Trainers and Vendors.
- * Include a Preset Vendor that sells housing gauntlets. All of them, including the one shots"; "add Vanilla Vendors").
- * The server works them out from the game files on each boot and writes them to the ID lookup folder (presets.json),
- * beside ids.csv; the app's "Add from a preset" copies one into a new vendor or trainer (CustomNpcs.cs), which is then
- * edited like any other.
+ * Presets for the Customs tab's vendors and trainers. The server works them out from the game files on each boot and
+ * writes them to the ID lookup folder (presets.json), beside ids.csv; the app's "Add from a preset" copies one into a
+ * new vendor or trainer (CustomNpcs.cs), which is then edited like any other.
  *
- * Vendors (Niduus, 2026-10-23: "Split Trainer for Gauntlets. Bundle Gauntlets, One Shot gauntlets, Rematches"), from
- * every item with a housing sigil (HousingSigilBehavior), the game's test ones left out:
- *   Pack Gauntlets     the ones the game has a booster pack of, their own crown shop pack (Niduus, 2026-10-24: "Also
- *                      include Pack gauntlets as their own vendor"): the Night Mire Gauntlet and the Night Mire Hoard
- *                      Pack, and so on (PackOf). They are left out of the lists below.
+ * Vendors, from every item with a housing sigil (HousingSigilBehavior), the game's test ones left out:
+ *   Pack Gauntlets     the ones the game has a booster pack of, their own crown shop pack: the Night Mire Gauntlet
+ *                      and the Night Mire Hoard Pack, and so on (PackOf). They are left out of the lists below.
  *   Bundle Gauntlets   the ones kept after a run (no m_usedDisposableDungeonTemplateID).
  *   One-Shot Gauntlets the ones used up after one run (that id names the trophy they become), not rematches.
  *   Rematches          the one-shot boss rematches (object names with "Rematch").
  *   the house sellers' lists (HouseVendors): each reagent kind and jewel shape, Hao's pet snacks and Doctor Purreau's
  *                      elixir recipes, in their own windows.
  *   Garden Seeds       the seeds the game's garden vendors sell; All Seeds: every seed of the game, by name, in parts.
- *   Spellements: <School>  the Spellements of that school's upgradable spells (Niduus, 2026-10-28: "add school
- *                      specific vendors for spellements to custom section"), from the game's TieredSpells.xml: each
- *                      spell group's Spellement (m_shardType) goes to the school of its tier one spell.
+ *   Spellements: <School>  the Spellements of that school's upgradable spells, from the game's TieredSpells.xml:
+ *                      each spell group's Spellement (m_shardType) goes to the school of its tier one spell.
  * Trainers, each split into fixed parts of at most 50 spells, "<Name> 1 of 2" and so on, so a trainer always teaches
- * the same set and never pages (Niduus, 2026-10-23: "Split up Trainers into parts so they have a set train"):
+ * the same set and never pages:
  *   All <School> Spells  every spell some trainer of the game teaches, of that school (NpcSpellInventories).
  *   All Schools        all of those (the trainer hall's book).
  *   the test trainers' lists: enchantments, Extract spells, Shadow spells, monster and boss spells.
  *   Vanilla <School> Trainer  the spells the school's own trainers teach and the ones other trainers teach its
- *                      wizards, as Niduus's "All <School> Spells" pages list them (spiraldb-extra/Presets/
+ *                      wizards, as All <School> Spells" pages list them (spiraldb-extra/Presets/
  *                      VanillaTrainers.json, by name). Each name is the game's card of that name a trainer teaches,
  *                      else the template the file names; a name with neither is logged.
  */
@@ -287,8 +282,8 @@ internal static class CustomNpcPresets {
         }
     }
 
-    // Niduus (2026-10-24): "make a recipe vendor". A vendor for each crafting station of the game, with every recipe
-    // made there, by name, in parts of at most RECIPE_PART_SIZE; buying one teaches it (ShopService.BuyRecipe).
+    // A vendor for each crafting station of the game, with every recipe made there, by name, in parts of at most
+    // RECIPE_PART_SIZE; buying one teaches it (ShopService.BuyRecipe).
     private static IEnumerable<Preset> RecipeVendors() {
         var byType = new Dictionary<string, List<(uint Id, string Name)>>(StringComparer.OrdinalIgnoreCase);
         foreach (var (file, id) in Crafting.Crafting.AllRecipes) {
@@ -336,9 +331,8 @@ internal static class CustomNpcPresets {
         }
     }
 
-    // Niduus (2026-10-25): "make seed vendor for gardening". What the game's garden vendors sell (Farley and the
-    // others, with spiraldb-extra/NpcInventory/garden-*.json), and every seed of the game by name, in parts of at most
-    // RECIPE_PART_SIZE.
+    // What the game's garden vendors sell (Farley and the others, with spiraldb-extra/NpcInventory/garden-*.json), and
+    // every seed of the game by name, in parts of at most RECIPE_PART_SIZE.
     private static IEnumerable<Preset> SeedVendors() {
         var seeds = Gardening.GardenTemplates.SeedItems.ToHashSet();
         var sold = SpiralDB.NpcInventories.Values
@@ -412,8 +406,8 @@ internal static class CustomNpcPresets {
             }
         }
 
-        // Niduus (2026-10-25): "Add trainer for Gardening and Fishing spells". Every garden spell the game's garden
-        // trainers sell, by rank; a custom trainer sells them as those trainers do (gold, from the rank each needs).
+        // Every garden spell the game's garden trainers sell, by rank; a custom trainer sells them as those trainers
+        // do (gold, from the rank each needs).
         yield return Trainer("Garden Spells", "Every garden spell, by gardening rank. Each costs its gold price and needs its rank, as at Farley.",
             Gardening.GardenLessons.All.Where(lesson => lesson.Trainers.Count > 0)
                 .OrderBy(lesson => lesson.Level).ThenBy(lesson => lesson.Order)

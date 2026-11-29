@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,12 +31,12 @@
  * NOTE:
  * - The mirror NPC's MagicMirrorShopBehaviorTemplate lists its options (m_shopOptions). Each option is an item template
  *   (ObjectData/MagicMirrorShopOptions/...) with a VisualAttributeBehaviorTemplate saying what part it changes.
- * - The window sends the option template ids it picked and 0 for each part it left alone (seen in Niduus's log,
- *   2026-10-24). An option id becomes its look number from the game's avatar table (HumanTemplate.xml in Root.wad):
- *   its file's place in its part's list (face paint and glasses count from 1, 0 is none; a hair color is its place
- *   in the one list of every style's colors). Eyebrow and lip colors have no file and use their mirror order, which
- *   is the color order. A part left alone keeps what the wizard has now. Every request is logged, and
- *   magic-mirror-data.txt (next to the server) lists the options and their numbers.
+ * The window sends the option template ids it picked and 0 for each part it left alone. An option id becomes its
+ *   look number from the game's avatar table (HumanTemplate.xml in Root.wad): its file's place in its part's list
+ *   (face paint and glasses count from 1, 0 is none; a hair color is its place in the one list of every style's
+ *   colors). Eyebrow and lip colors have no file and use their mirror order, which is the color order. A part left
+ *   alone keeps what the wizard has now. Every request is logged, and magic-mirror-data.txt (next to the server)
+ *   lists the options and their numbers.
  * - The look is written into WizardCharacterBehavior the way the game's own MSG_MAGICMIRRORCHANGEPLAYER handler does
  *   it (read from WizardGraphicalClient.exe, 2026-10-25), so character select and every zone draw it:
  *   hair style m_nHairModel, hair color m_nHairColor (low 7 bits) + m_extendedHairColor (the rest), skin
@@ -218,8 +218,7 @@ internal static class MagicMirror {
             request.LipColorID
         ];
 
-        // The window sends 0 for every part that was not changed (Niduus's log, 2026-10-24); those keep the look the
-        // wizard has now.
+        // The window sends 0 for every part that was not changed; those keep the look the wizard has now.
         var look = Current(saved, avatar);
         var text = new StringBuilder();
         for (var i = 0; i < Parts.Length; i++) {
@@ -295,9 +294,9 @@ internal static class MagicMirror {
     }
 
     /// <summary>
-    /// A random look a new wizard could have picked (Bot Players, Niduus 2026-11-12: "random looks"): a hair style and a
-    /// color of that style, skin, face, eyes, nose and mouth from the game's own lists; face paint and an accessory now
-    /// and then. Eyebrow and lip colors stay as they are (-1). Null when the game's lists can't be read.
+    /// A random look a new wizard could have picked (Bot Players): a hair style and a color of that style, skin, face,
+    /// eyes, nose and mouth from the game's own lists; face paint and an accessory now and then. Eyebrow and lip colors
+    /// stay as they are (-1). Null when the game's lists can't be read.
     /// </summary>
     internal static int[] RandomLook(eGender gender, Random random) {
         var table = TableOf(gender);
@@ -565,8 +564,7 @@ internal static class MagicMirror {
                 return FaceIndex(table, name) ?? Find(table.m_faceElementList, stem, byGeometry: true);
 
             case VisualAttributeType.VAT_FacePaint:
-                // 0 is no face paint; the paints count from 1 (Niduus, 2026-10-24: number 3 showed Balance, the
-                // girl list's third paint).
+                // 0 is no face paint; the paints count from 1.
                 return stem.Length == 0 ? 0 : Find(table.m_skinDecalList2, stem, byGeometry: false) + 1;
 
             case VisualAttributeType.VAT_EyeColor:

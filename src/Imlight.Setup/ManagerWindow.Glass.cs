@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,8 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Glass and glow (Niduus, 2026-10-26: "Push glass and glow but make it more organized ... most importantly make
-/// updates not hidden. Have it be nearly front and center. Keep name and created by in the same visual section"):
-/// soft colours drifting behind see-through panels, a pulsing server light, and the header: the name with "Created by
-/// Niduus" in one panel, and the update panel in the middle of the window on every page.
+/// Glass and glow: soft colours drifting behind see-through panels, a pulsing server light, and the header: the name
+/// with "Created by Niduus" in one panel, and the update panel in the middle of the window on every page.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -151,7 +149,7 @@ internal sealed partial class ManagerWindow {
     /// in the middle, and the server's state on the right.
     /// </summary>
     private Control Header() {
-        // A slim bar (Niduus, 2026-10-26, mockup L), so the pages under it have the room.
+        // A slim bar, so the pages under it have the room.
         var brand = new StackPanel {
             Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 0, 0, 0),
             Children = {

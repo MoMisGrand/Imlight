@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -136,7 +136,7 @@ internal sealed partial class ServerManager(string installFolder) {
         return "The server is starting. It is ready for players when the dot turns green.";
     }
 
-    // What everyone playing is told before the app stops the server (Niduus, 2026-10-23); an update sets its own.
+    // What everyone playing is told before the app stops the server; an update sets its own.
     internal static string StopNotice { get; set; }
 
     private const string ANNOUNCEMENTS_FILE = "server-announcements.txt";
@@ -159,8 +159,8 @@ internal sealed partial class ServerManager(string installFolder) {
     }
 
     /// <summary>
-    /// Sends an announcement to everyone playing on the server (Niduus, 2026-10-23: "add a announcement to the manager
-    /// so I can announce something to the whole server"): a box in the middle of the screen, a chat line, or both.
+    /// Sends an announcement to everyone playing on the server: a box in the middle of the screen, a chat line, or
+    /// both.
     /// </summary>
     internal void Announce(string text, bool box, bool chat) {
         text = (text ?? "").ReplaceLineEndings(" ").Trim();
@@ -584,9 +584,9 @@ internal sealed partial class ServerManager(string installFolder) {
     }
 
     /// <summary>
-    /// Whether the app updates Imlight by itself when it opens. Off on a fresh install (Niduus, 2026-11-15: "Turn off
-    /// Auto Update features in base Ahziael"); turning it on is saved on this PC in the install folder, so it is loaded
-    /// on every launch and kept by updates (an update never deletes files it did not ship).
+    /// Whether the app updates Imlight by itself when it opens. Off on a fresh install; turning it on is saved on this
+    /// PC in the install folder, so it is loaded on every launch and kept by updates (an update never deletes files it
+    /// did not ship).
     /// </summary>
     internal bool AutoUpdate {
         get => File.Exists(Path.Combine(InstallFolder, AUTO_UPDATE_ON_FILE));
@@ -603,7 +603,7 @@ internal sealed partial class ServerManager(string installFolder) {
 
     /// <summary>
     /// Whether the app looks for a new Imlight every 5 minutes while it is open and installs one straight away, without
-    /// asking (Niduus, 2026-11-15). Off unless turned on; saved on this PC like <see cref="AutoUpdate"/>.
+    /// asking. Off unless turned on; saved on this PC like <see cref="AutoUpdate"/>.
     /// </summary>
     internal bool InstantUpdate {
         get => File.Exists(Path.Combine(InstallFolder, INSTANT_UPDATE_ON_FILE));
@@ -615,8 +615,7 @@ internal sealed partial class ServerManager(string installFolder) {
     private const string INSTANT_UPDATE_ON_FILE = "instant-update-on.txt";
 
     /// <summary>
-    /// Whether the server is built for live patches (Niduus, 2026-11-20: a switch at the top of Ahziael, off by default;
-    /// off means updates work exactly as before). Saved on this PC like <see cref="AutoUpdate"/>; the build reads it
+    /// Whether the server is built for live patches. Saved on this PC like <see cref="AutoUpdate"/>; the build reads it
     /// (SetupSteps.BuildServerAsync) and the server reads [LivePatches] Enabled.
     /// </summary>
     internal bool LivePatches {
@@ -696,7 +695,7 @@ internal sealed partial class ServerManager(string installFolder) {
     /// <summary>
     /// Whether an update restart leaves the server's own bots out (Ultimus, the TCO7, the Kitharas Family, the Quest Team
     /// and street bots): it does not wait for them to leave a dungeon or finish a battle, only for people. On unless the
-    /// marker file says off (Niduus, 2026-11-20: "Have server ignore bots for restart").
+    /// marker file says off.
     /// </summary>
     internal bool RestartIgnoresBots {
         get => !File.Exists(Path.Combine(InstallFolder, RESTART_WAITS_FOR_BOTS_FILE));
@@ -723,7 +722,7 @@ internal sealed partial class ServerManager(string installFolder) {
         }
 
         // Playing on a server that isn't on this PC: Ahziael types the command into the game's chat (GameInput), so it
-        // runs on any server for an account allowed to use it (Niduus, 2026-10-31).
+        // runs on any server for an account allowed to use it.
         if (TypesIntoGame) {
             GameInput.Send(command);
             RememberCommand(command);

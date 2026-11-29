@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,18 +27,17 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Never stuck in one place (Niduus, 2026-11-13: "Parameters should be in place to prevent that"), as the Quest Team: when
-/// Ultimus should be getting somewhere and has stood still over a minute it steps aside and finds its way again, the next
-/// time it goes further off with a fresh try at every click, and after that it is written up pink (ABNORMAL).
+/// Never stuck in one place, as the Quest Team: when Ultimus should be getting somewhere and has stood still over a minute
+/// it steps aside and finds its way again, the next time it goes further off with a fresh try at every click, and after
+/// that it is written up pink (ABNORMAL).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
     /// <summary>How long a wizard that is stepping aside is left to it before orders come again.</summary>
     private static readonly TimeSpan UNSTICK_FOR = TimeSpan.FromSeconds(6);
 
-    // Ultimus acts on standing still a quarter sooner than the Quest Team (Niduus, 2026-11-13: "Ultimus needs to engage
-    // with its restart timer 25% sooner if idle for too long"), and on standing still at all after 30 seconds, not 75
-    // ("I need him more responsive and more active to correct mistakes").
+    // Ultimus acts on standing still a quarter sooner than the Quest Team, and on standing still at all after 30
+    // seconds, not 75 ("I need him more responsive and more active to correct mistakes").
     internal const double SOONER = 0.75;
     private static readonly TimeSpan STILL_FOR = TimeSpan.FromSeconds(30);
     private readonly BotStuck _stuck = new(STILL_FOR);
@@ -108,9 +107,9 @@ internal sealed partial class UltimusDirectorActor {
         var step = goal is not null ? $"{goal.Quest}|{goal.Goal}|{goal.What}" : _doing;
 
         // Written down (RouteMemory): the way finder bends round this spot from now on, for every bot, and a proven walk
-        // through it no longer counts (Niduus, 2026-11-13: "adapt to new paths to get to his quest goal").
-        // Not Zoom's: he stands at his teleport spots beside NPCs, and RouteMemory is shared, so every bot's way finder would
-        // bend round quest NPCs (Private Quinn, Lizzo FireSpitter, Shelus Gruffheart in Firecat Alley, 2026-11-22).
+        // through it no longer counts. Not Zoom's: he stands at his teleport spots beside NPCs, and RouteMemory is shared, so
+        // every bot's way finder would bend round quest NPCs (Private Quinn, Lizzo FireSpitter, Shelus Gruffheart in Firecat
+        // Alley, 2026-11-22).
         if (!_seat.IsScout) {
             RouteMemory.Stuck(member.CharId, member.Zone, member.X, member.Y);
         }
@@ -122,9 +121,8 @@ internal sealed partial class UltimusDirectorActor {
             return;
         }
 
-        // Ten alarms at one spot on one step: the same moves again are no use (Niduus, 2026-11-14, approved: at the Frozen
-        // Forge he tried the same four fixes 75 times). He changes his approach: the creatures around him are fought, or,
-        // with none, the step is set aside for a while.
+        // Ten alarms at one spot on one step: the same moves again are no use. He changes his approach: the creatures
+        // around him are fought, or, with none, the step is set aside for a while.
         if (index == 0 && TenAlarms(member, goal, step, quest, where)) {
             return;
         }
@@ -136,10 +134,9 @@ internal sealed partial class UltimusDirectorActor {
         _clicks.Clear();
 
         // Every flag is written down with what was done about it, and the same or a nearby flag for the same step never
-        // gets the same fix twice (Niduus, 2026-11-13: "It should never allow itself to make the same or adjacent abnormal
-        // flags more than once. I want Ultimus to strictly improve"): what worked there before first, else a fix not
-        // tried there yet (UltimusFixes). Boxed in (a small patch cut off by a fence or a ledge with no teleporter on it):
-        // stepping aside is no use. Stuck where the area starts: going back there is no use.
+        // gets the same fix twice: what worked there before first, else a fix not tried there yet (UltimusFixes). Boxed in
+        // (a small patch cut off by a fence or a ledge with no teleporter on it): stepping aside is no use. Stuck where
+        // the area starts: going back there is no use.
         var skip = new List<string>();
         var boxedIn = BoxedIn(member);
         if (boxedIn) {
@@ -148,8 +145,7 @@ internal sealed partial class UltimusDirectorActor {
 
         // Walking but no closer (a progress check, no progress, a time budget): a small step aside freed him 7 times in 26
         // tries in his logs of 2026-11-13/14 (1 in 13 after two progress checks), the Commons button 8 in 11, so it is
-        // skipped and the longer moves come first (Niduus, 2026-11-15: "speed up his ability to fix problems ... according
-        // to log data").
+        // skipped and the longer moves come first.
         var notCloser = BotLessons.Of(false, "", "", why).Seen == BotLessons.NOT_CLOSER;
         if (notCloser) {
             skip.Add(UltimusFixes.ASIDE);
@@ -159,8 +155,7 @@ internal sealed partial class UltimusDirectorActor {
             skip.Add(UltimusFixes.START);
         }
 
-        // Inside a dungeon the Commons button throws the dungeon away (Niduus's log, 2026-11-14: it took him out of Odji's
-        // Chamber while his step was in it), so it is never one of his fixes there.
+        // Inside a dungeon the Commons button throws the dungeon away, so it is never one of his fixes there.
         var inDungeon = InDungeon(member);
         if (inDungeon) {
             skip.Add(UltimusFixes.START);
@@ -184,10 +179,9 @@ internal sealed partial class UltimusDirectorActor {
             skip.Add(UltimusFixes.GO);
         }
 
-        // The creature (often a boss) for his step never showed up in this area: walking about can't make it come. Leaving
-        // and coming back in can (the room is entered again, as a player does when a boss doesn't show), so going back to
-        // where the area starts comes first, and the spot is reported (Niduus, 2026-11-14: Krokenkahmen never spawned
-        // in the Throne Room of Fire and he waited at his spot for 15 minutes). Nothing is skipped: he still has to win the fight.
+        // The creature (often a boss) for his step never showed up in this area: walking about can't make it come. Leaving and
+        // coming back in can (the room is entered again, as a player does when a boss doesn't show), so going back to where the
+        // area starts comes first, and the spot is reported. Nothing is skipped: he still has to win the fight.
         var absent = (_doing ?? "").Contains("no creature for this step is in", StringComparison.OrdinalIgnoreCase);
         if (absent) {
             skip.AddRange([UltimusFixes.ASIDE, UltimusFixes.OTHER_WAY, UltimusFixes.HOP, UltimusFixes.AWAY]);
@@ -211,7 +205,7 @@ internal sealed partial class UltimusDirectorActor {
         _lastSituation = situation;
 
         // Stuck on this step here before: what worked here first, else his local AI thinks it through while the usual fix runs
-        // (UltimusDirector.Reason.cs, Niduus, 2026-11-14). Only unstuck moves; nothing is skipped.
+        // (UltimusDirector.Reason.cs). Only unstuck moves; nothing is skipped.
         if (index == 0 && ReasonAboutStuck(member, goal, step, quest, where, why, skip)) {
             return;
         }
@@ -254,7 +248,7 @@ internal sealed partial class UltimusDirectorActor {
                 return;
             case UltimusFixes.HOP:
             case UltimusFixes.GO:
-                // Fixes from before Niduus's rule (2026-11-14: Ahziael never moves him), still named in old notes: he walks well
+                // Fixes from before the rule that Ahziael never moves him, still named in old notes: he walks well
                 // away and comes back another way instead.
                 Aside(index, member, 900f, 2500f, "walks well away and comes back another way (he finds his own way)");
                 return;
@@ -264,8 +258,8 @@ internal sealed partial class UltimusDirectorActor {
                 Aside(index, member, 150f, 600f, "steps aside while the step waits");
                 return;
             case UltimusFixes.FLAG:
-                // He quests as a human does (Niduus, 2026-11-14): no step is finished for him. Every move fix was tried here,
-                // so the spot goes to Niduus as a broken one, and he starts the round of fixes again.
+                // He quests as a human does: no step is finished for him. Every move fix was tried here, so the spot goes to
+                // Niduus as a broken one, and he starts the round of fixes again.
                 Issue("quest", quest, $"{member.Name} tried every way to get free at {where} while {_doing} and is still stuck there. " +
                                       "He waits for a fix and keeps trying; nothing is skipped.",
                     key: $"unstick-flag|{member.Zone}|{(int) (flag.X / 600)}|{(int) (flag.Y / 600)}", level: UltimusLink.CRITICAL);
@@ -362,8 +356,7 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// The way to a spot to get unstuck; when the map gives no way from here at all (a walk that goes nowhere), a straight
-    /// line, as a player who can't see the way just walks off in one direction (Niduus's log, 2026-11-13: at The Oasis's
-    /// start every step aside went nowhere, so it never moved at all).
+    /// line, as a player who can't see the way just walks off in one direction.
     /// </summary>
     private List<(float X, float Y)> WalkOrStraight(UltimusMember.Status member, float toX, float toY) {
         var points = OverlayQuestPath.Walk(member.CharId, member.Zone, member.X, member.Y, toX, toY, body: true);

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,9 +19,7 @@
  * INTERACT DECKATHALON PORTAL COMPONENT
  * ========================================================================
  *
- * PURPOSE:
- * The live game's way into the Deckathalon (Niduus, 2026-10-25: "There is a portal that is suppose to spawn in the
- * Library to take you to that part of the arena for Deckathalon. Once there, THAT portal takes your in"):
+ * PURPOSE: The live game's way into the Deckathalon:
  *   - the Library's WC-Teleport-LibToArena portal (shown only while a Deckathalon is on) goes to the tower portals of
  *     the Duel Arena;
  *   - the arena's HO-TreasureTower_01_<School> portal (shown only while that school's Deckathalon is on) starts the
@@ -108,9 +106,8 @@ internal sealed class InteractDeckathalonPortalComponent(ZoneEntity entity)
     public void OnServiceInteraction(IActorRef playerActor, Wizard playerCharacter, CoreObject playerObject, uint serviceOptionIndex) {
         try {
             if (TowerSchool is { } school) {
-                // During the event, the game's portal window comes first, as in the live game (Niduus, 2026-10-25:
-                // "Going into Deckathalon tower doesn't give me proper UI but instead makes me just enter"); with a
-                // saved checkpoint it also asks where to start ("I should get a UI asking where I want to start from
+                // During the event, the game's portal window comes first, as in the live game; with a saved
+                // checkpoint it also asks where to start ("I should get a UI asking where I want to start from
                 // previous check points"). Practice climbs (no event on) start right away.
                 if (Deckathalon.IsEventTower(school) && !playerCharacter.IsInDuel) {
                     var checkpoint = Deckathalon.CheckpointOf(playerCharacter, school);

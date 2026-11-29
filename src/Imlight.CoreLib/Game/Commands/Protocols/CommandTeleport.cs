@@ -35,9 +35,8 @@ internal class CommandTeleport : CommandProtocol {
         "gm", "gmisland", "gm_island", "gmis", "gm_is", "gm_isl", "gm_isla", "gm_islan", "gm_island"
     ];
 
-    // .tp takes a zone's code name (WizardCity/WC_Streets/WC_Unicorn, or just WC_Unicorn) or the name players know it by
-    // (Unicorn Way), with small typos forgiven (Niduus, 2026-11-04: ".tp able to read either"). Database > Locations
-    // in the Manager lists both names of every zone.
+    // Tp takes a zone's code name (WizardCity/WC_Streets/WC_Unicorn, or just WC_Unicorn) or the name players know it by
+    // (Unicorn Way), with small typos forgiven. Database > Locations in the Manager lists both names of every zone.
     [Command("teleport")]
     [Alias("tp", "port")]
     [AuthRequired(AuthLevel.QualityAssurance)]
@@ -80,7 +79,7 @@ internal class CommandTeleport : CommandProtocol {
                 (match.Others.Count > 3 ? $" and {match.Others.Count - 3} more." : "."));
         }
 
-        // Game Rules > Teleport Rooms can close a room to teleporting (Niduus, 2026-11-04).
+        // Game Rules > Teleport Rooms can close a room to teleporting.
         if (TeleportRooms.Refusal(target.Code, Context.Character.Zone) is { } closed) {
             InformSenderClient($"{shown}: {closed}");
 
@@ -92,7 +91,7 @@ internal class CommandTeleport : CommandProtocol {
     }
 
     // The Manager's quest step buttons: right to where a step of a quest happens (Game/Tools/QuestStepSpots), even when
-    // the quests or doors before it are not done (Niduus, 2026-10-28).
+    // the quests or doors before it are not done.
     [Command("tpstep")]
     [Alias("stepto")]
     [AuthRequired(AuthLevel.QualityAssurance)]

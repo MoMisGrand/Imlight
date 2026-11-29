@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,11 +25,10 @@ using Imlight.CoreLib.Game.Zone.Core;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Keeps a server-played wizard (the Quest Team and Ultimus) from standing in one place forever (Niduus, 2026-11-13:
-/// "Parameters should be in place to prevent that"). Each look says whether a wizard that should be getting somewhere has
-/// stood still too long, and how many times it already tried to free itself there; the director picks what to do.
-/// A wizard is only looked at while nothing excuses it (a battle, a dialog, a pause, a rest): a gap between looks starts
-/// the count again, so a long battle is never taken for being stuck.
+/// Keeps a server-played wizard (the Quest Team and Ultimus) from standing in one place forever. Each look says whether a
+/// wizard that should be getting somewhere has stood still too long, and how many times it already tried to free itself
+/// there; the director picks what to do. A wizard is only looked at while nothing excuses it (a battle, a dialog, a
+/// pause, a rest): a gap between looks starts the count again, so a long battle is never taken for being stuck.
 /// </summary>
 internal sealed class BotStuck {
 
@@ -152,9 +151,8 @@ internal sealed class BotStuck {
     }
 
     /// <summary>
-    /// Reads an area's walls, ground and walk points before a wizard that just arrived takes a step there (Niduus,
-    /// 2026-11-13: "take a moment after each zone transfer for those collisions to be recognized"). Safe to call from any
-    /// thread; each area is read once and kept.
+    /// Reads an area's walls, ground and walk points before a wizard that just arrived takes a step there. Safe to call
+    /// from any thread; each area is read once and kept.
     /// </summary>
     internal static void ReadArea(string zonePath) {
         if (string.IsNullOrEmpty(zonePath)) {

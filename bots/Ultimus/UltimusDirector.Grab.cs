@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,12 +25,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Timing a grab (Niduus, 2026-11-14: "better detection for environment interactables for quests. He's just getting into
-/// fights because of their placement, which he should still go and get them when mobs are not around long enough to
-/// catch him in a fight, unless he needs them"). A quest thing to click (a gemstone, a crate) with creatures walking about
-/// near it: he waits at a spot out of their reach and watches them, and goes for it when none of them can reach it before
-/// he has grabbed it and walked off. Creatures the step needs (the one it fights, or ones that counted for it before) are
-/// no reason to wait. After 2 minutes of no opening he goes anyway, as a player would, and fights if he must.
+/// Timing a grab. A quest thing to click (a gemstone, a crate) with creatures walking about near it: he waits at a spot
+/// out of their reach and watches them, and goes for it when none of them can reach it before he has grabbed it and walked
+/// off. Creatures the step needs (the one it fights, or ones that counted for it before) are no reason to wait. After 2
+/// minutes of no opening he goes anyway, as a player would, and fights if he must.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

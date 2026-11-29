@@ -44,6 +44,7 @@ using System;
 using System.Collections.Generic;
 using Akka.Actor;
 using Imcodec.CoreObject;
+using Imcodec.Cryptography;
 using Imcodec.IO;
 using Imcodec.MessageLayer.Generated;
 using Imcodec.ObjectProperty;
@@ -63,8 +64,8 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
 
     private const uint NO_AGGRO_EFFECT_STRINGID = 1618528611;
 
-    // [Battle] NoAggroSeconds (live): how long monsters leave a wizard alone after a won battle (Niduus, 2026-11-02:
-    // 12, was a fixed 3). 0 = no wait. From 0 to 120.
+    // [Battle] NoAggroSeconds (live): how long monsters leave a wizard alone after a won battle. 0 = no wait. From 0
+    // to 120.
     private static uint NoAggroSeconds => (uint) Math.Clamp(ConfigurationManager.GetValue("Battle.NoAggroSeconds", 12), 0, 120);
 
     /// <summary>
@@ -113,8 +114,11 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         UnEquipMount();
 
         // A battle is fought in the wizard's own look: Play as Pet ends, and the pet comes back beside them.
-        Commands.Protocols.CommandPetFormProtocol.End(GetActiveWizard(), SessionActor.ActorRef, SessionActor.GetZoneActor(),
-            text => InformGameClient(text));
+        var wasPet = Commands.Protocols.CommandPetFormProtocol.End(GetActiveWizard(), SessionActor.ActorRef,
+            SessionActor.GetZoneActor(), text => InformGameClient(text));
+        if (wasPet) {
+            HoldAtCircleAfterPetForm(message);
+        }
 
         // Set the persistent location and orientation of the wizard
         var wizard = GetActiveWizard();
@@ -126,6 +130,35 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         var orientationDegrees = (float) (orientationRadians * (180 / Math.PI));
         var orientation = (byte) (orientationDegrees / 360 * 256);
         wizard.SetPersistentOrientation(orientation);
+    }
+
+    // Turning back from the pet look resets the game's own walking state, which let a wizard who came into a battle as
+    // their pet walk off their circle. The game is told again to walk to the circle and stand there, after the switch.
+    private void HoldAtCircleAfterPetForm(COMBAT_106_PROTOCOL.MSG_ACTORADDEDTODUEL message) {
+        var wizard = GetActiveWizard();
+        var session = SessionActor.ActorRef;
+        if (wizard is null || message.Duel is not { } duel) {
+            return;
+        }
+
+        var gameObjectId = wizard.GameObjectID;
+        var sigilId = duel.SigilId;
+        var position = message.SlotPosition;
+        var yaw = message.SlotOrientation;
+        _ = System.Threading.Tasks.Task.Run(async () => {
+            await System.Threading.Tasks.Task.Delay(400);
+            session.Tell(new GAME_5_PROTOCOL.MSG_ENTERSTATE { GameObjectID = gameObjectId, State = StringHash.Compute("Sigil") });
+            session.Tell(new WIZARD_12_PROTOCOL.MSG_AGGRO {
+                GlobalID = gameObjectId,
+                LocX = position.X,
+                LocY = position.Y,
+                LocZ = position.Z,
+                Yaw = yaw,
+                SigilGID = sigilId,
+            });
+            await System.Threading.Tasks.Task.Delay(900);
+            session.Tell(new GAME_5_PROTOCOL.MSG_ENTERSTATE { GameObjectID = gameObjectId, State = StringHash.Compute("Stationary") });
+        });
     }
 
     [MessageHandler(typeof(COMBAT_106_PROTOCOL.MSG_COMBATDEFEAT))]
@@ -185,7 +218,7 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         // A Beastmoon beast's health globe shows what the beast has left (Game/Battlegrounds/BeastCombat.cs).
         Imlight.CoreLib.Game.Battlegrounds.BeastCombat.ShowHealth(GetActiveWizard(), SessionActor.ActorRef);
         // Creatures leave a wizard alone for [Battle] NoAggroSeconds (default 12) after a won battle; one touched then
-        // starts the next battle the moment it ends (Niduus, 2026-10-25 / 2026-11-02).
+        // starts the next battle the moment it ends.
         var noAggroSeconds = NoAggroSeconds;
         if (noAggroSeconds > 0) {
             RemoveNoAggroEffect();
@@ -463,7 +496,7 @@ internal class CombatService(SessionActor sessionActor) : MessageService(session
         });
     }
 
-    // The game's Dismiss button on the wizard's minion (Niduus, 2026-11-12: "dismiss button is not working").
+    // The game's Dismiss button on the wizard's minion.
     [MessageHandler(typeof(DOODLEDOUG_MESSAGES_51_PROTOCOL.MSG_DISMISS_SUMMON))]
     private void ReceiveDismissSummon(DOODLEDOUG_MESSAGES_51_PROTOCOL.MSG_DISMISS_SUMMON message) {
         Logger.Information("Session {0} | Dismiss button on the minion in circle {1}.",

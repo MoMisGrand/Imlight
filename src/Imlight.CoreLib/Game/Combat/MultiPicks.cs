@@ -1,8 +1,8 @@
 /*
  * Picks for "select your targets" spells (kMultiTargetEnemy: Qismah's Curse, the Fusion spells, the tier B AoEs; and
- * kMultiTargetFriendly) when no wizard clicks them: a monster's AI, and a cheat's Cast or FreeCast with a Pick (Niduus,
- * 2026-10-26). The picks go in the cast's PickedTargets, as a wizard's clicks do, so the spell hits only them and the game
- * is sent only them as the cast's targets, so it plays the spell on those.
+ * kMultiTargetFriendly) when no wizard clicks them: a monster's AI, and a cheat's Cast or FreeCast with a Pick. The picks
+ * go in the cast's PickedTargets, as a wizard's clicks do, so the spell hits only them and the game is sent only them as
+ * the cast's targets, so it plays the spell on those.
  */
 
 using System;

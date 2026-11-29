@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using System.Text;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Backups of everything a server owner made (Niduus, 2026-11-12: "Implement features that preserve a servers custom data
-/// to avoid a total wipe"), after a player whose Ahziael would not open asked whether to uninstall it: uninstalling
-/// deleted every setting, custom, cheat, overlay and add-on. Backups go to Documents\Ahziael backups, outside Ahziael's
-/// folder, so an uninstall or a broken install never takes them along. One is made each day Ahziael opens, before every
-/// update, before an uninstall and before a restore; a new install offers the newest one back.
+/// Backups of everything a server owner made, after a player whose Ahziael would not open asked whether to uninstall it:
+/// uninstalling deleted every setting, custom, cheat, overlay and add-on. Backups go to Documents\Ahziael backups,
+/// outside Ahziael's folder, so an uninstall or a broken install never takes them along. One is made each day Ahziael
+/// opens, before every update, before an uninstall and before a restore; a new install offers the newest one back.
 /// </summary>
 /// <remarks>
 /// A backup is one zip with three parts: <c>Ahziael/</c> (Ahziael's own files: favorites, overlay designs, add-ons,
@@ -58,8 +57,8 @@ internal static class ServerBackup {
 
     // Not Ahziael's own work: made again by setup, by the update or by the game, or only logs. Source (the server's
     // code and its build files, downloaded fresh by every update) and Build were most of every backup: about 430 of
-    // its 437 MB on Niduus's PC (2026-11-19, "too much space being taken over for Backups"), and zipping them took
-    // nearly three minutes of each update. AppWindow is the old app window's browser data, no longer used.
+    // its 437 MB on Niduus's PC, and zipping them took nearly three minutes of each update. AppWindow is the old
+    // app window's browser data, no longer used.
     private static readonly HashSet<string> s_skippedAppFolders = new(StringComparer.OrdinalIgnoreCase) {
         "Server", "Game files", "Pending", "Logs", "Aurorium", "Import backups", "Source", "Source.previous", "Source-2",
         "Source-2.previous", "Build", "AppWindow",
@@ -131,8 +130,8 @@ internal static class ServerBackup {
         var target = Path.Combine(folder, name);
         var temp = target + ".part";
         var counts = new Dictionary<string, int>();
-        // The backup made while an update installs is packed the quick way, so the update waits less (Niduus, 2026-11-19:
-        // "make restarts and applications faster"); it is a little bigger. The daily one is packed tightest.
+        // The backup made while an update installs is packed the quick way, so the update waits less; it is a little
+        // bigger. The daily one is packed tightest.
         var level = kind == BEFORE_UPDATE ? CompressionLevel.Fastest : CompressionLevel.Optimal;
         try {
             using (var zip = ZipFile.Open(temp, ZipArchiveMode.Create)) {

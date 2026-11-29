@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,11 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// A bot's deck (Niduus, 2026-11-12): the vanilla spells a wizard of its school would have at its level, from the real
-/// game's trainers (quest-taught school spells included), and nothing above it: a level 50 Ice wizard never has a spell
-/// of a later world. Like players train, it also has a few universal helpers (Weakness, Tower Shield, Feint) once its
-/// level allows them, and some bots took Life as their second school for its heals. The deck never runs out: the battle
-/// reshuffles it when it gets low (CombatDuelComponent.Bots.cs).
+/// A bot's deck: the vanilla spells a wizard of its school would have at its level, from the real game's trainers
+/// (quest-taught school spells included), and nothing above it: a level 50 Ice wizard never has a spell of a later
+/// world. Like players train, it also has a few universal helpers (Weakness, Tower Shield, Feint) once its level allows
+/// them, and some bots took Life as their second school for its heals. The deck never runs out: the battle reshuffles
+/// it when it gets low (CombatDuelComponent.Bots.cs).
 /// </summary>
 internal static class BotDeck {
 

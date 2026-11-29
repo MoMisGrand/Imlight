@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,7 +23,7 @@ using Avalonia.Controls;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Home's "Create Account on Login" switch (Niduus, 2026-10-27): [Login Server] CreateAccountOnLogin, live.
+/// Home's "Create Account on Login" switch: [Login Server] CreateAccountOnLogin, live.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

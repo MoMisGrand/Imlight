@@ -16,10 +16,9 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Codes card on the Game Rules page (Niduus, 2026-10-23: "Make a code section in the manager under server. This will
-/// allow the creation of codes and their time limits."). Each code has its text, an optional start and end, the uses
-/// per account, an on/off switch and what it gives: items picked by name, gold and crowns. Saved to codes.json next
-/// to the server, which reads it again whenever it changes. Who redeemed what is in code-redemptions.json.
+/// The Codes card on the Game Rules page. Each code has its text, an optional start and end, the uses per account, an
+/// on/off switch and what it gives: items picked by name, gold and crowns. Saved to codes.json next to the server, which
+/// reads it again whenever it changes. Who redeemed what is in code-redemptions.json.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -232,7 +231,7 @@ internal sealed partial class ManagerWindow {
         void RenderResults() {
             results.Children.Clear();
             var query = (search.Text ?? "").Trim();
-            // An empty box lists items too (Niduus, 2026-10-25: "have them all generate search results if left empty").
+            // An empty box lists items too.
             var words = SearchText.Words(query);
             var catalog = DropCatalog().Where(i => i.Kind == "Item").ToList();
             var found = query.Length > 0 && query.All(char.IsDigit)

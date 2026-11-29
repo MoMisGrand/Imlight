@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -106,9 +106,9 @@ internal sealed record PatchNote(Version Version, string Kind, string Title, str
 }
 
 /// <summary>
-/// The What's New page (Niduus, 2026-11-09, mockup "Patch notes 1": "Have actual notes for patches"): versions down the
-/// left with what each holds, and on the right each change as a card that says New, Fixed or Changed, in plain words, with
-/// a button that opens where it is, how to test it, and a Tested tick that is kept on this PC.
+/// The What's New page: versions down the left with what each holds, and on the right each change as a card that says New,
+/// Fixed or Changed, in plain words, with a button that opens where it is, how to test it, and a Tested tick that is kept
+/// on this PC.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -107,8 +107,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
     private ulong _countingId;
 
     // The sigil countdown this player is in, if any. Kept in s_countingDown by the player's game object too, so the
-    // server's own wizards (Ultimus) hold still on the pad while it runs (Niduus, 2026-11-14: he stepped off his sigil
-    // when Niduus joined him on it).
+    // server's own wizards (Ultimus) hold still on the pad while it runs.
     private ZONE_102_PROTOCOL.MSG_STARTSIGILENTRY _activeSigilEntry {
         get => _activeSigilEntryValue;
         set {
@@ -133,8 +132,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         => s_countingDown.TryGetValue(globalId, out var since) && DateTime.UtcNow - since < TimeSpan.FromMinutes(2);
     private DateTime _sigilEntryStarted;
     // After the countdown starts the player is moved onto the pad; their position may lag behind for a moment.
-    // Moves while the player is being put on their circle are not theirs; after that any move stops the countdown
-    // (Niduus, 2026-10-21: "Sigil cancellation should be from any movement").
+    // Moves while the player is being put on their circle are not theirs; after that any move stops the
+    // countdown.
     private static readonly TimeSpan SIGIL_SETTLE_TIME = TimeSpan.FromSeconds(2.5);
     private const float SIGIL_MOVE_TOLERANCE = 10.0f;
     private DateTime _sigilSettleUntil;
@@ -293,8 +292,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
         // While the game downloads the place a door leads to, the player still stands where door volumes overlap. Jade
         // Palace's Water Dojo door (the early MooShu quest) sits partly inside the gate to Shoshun Village, so the gate took
-        // the player away while the dojo loaded and they ended up in the wrong zone (Niduus 2026-11-09). A second door
-        // waits until the first one's download is done; commands and anything else still go through.
+        // the player away while the dojo loaded and they ended up in the wrong zone. A second door waits until the first
+        // one's download is done; commands and anything else still go through.
         if (message.ByZoneDoor && _transferGate.State == ZoneTransferState.Nacked && DateTime.UtcNow < _patchWaitUntil
             && GetActiveWizard() is { QueuedZoneName: { Length: > 0 } waiting }
             && !string.Equals(waiting, message.DestinationZone, StringComparison.OrdinalIgnoreCase)) {
@@ -306,7 +305,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
         // A dungeon's way out that names no destination goes back to the last spot outside any instance. So does the
         // exit of a room that is not an instance (Arcanum's Hall of Shadow, whose exit the game renamed since SpiralDB's
-        // capture, kept the player in), as long as that spot is in another zone (Niduus, 2026-10-29).
+        // capture, kept the player in), as long as that spot is in another zone.
         if (message.LeaveInstance && string.IsNullOrEmpty(message.DestinationZone)) {
             var leaving = GetActiveWizard();
             if (leaving is null || string.IsNullOrEmpty(leaving.SafeZone)
@@ -413,12 +412,11 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
                 // A teleporter within the area (Triton Avenue's "To Lower Triton", the Kraken isle's way over) waits a moment
                 // with its sparkle before it sends the wizard, as in the game. It sent them the instant they touched it, so
-                // whoever landed beside the way back was sent straight back, over and over (Niduus, 2026-11-13: "there is no
-                // delays to this teleporter"). While one is on its way, touching another does nothing.
+                // whoever landed beside the way back was sent straight back, over and over. While one is on its way, touching
+                // another does nothing.
                 var delay = TeleporterDelaySeconds;
                 // Just sent by a teleporter: the one they land on (often the way back) does nothing for a few seconds, and
-                // as they are already standing in it, it only works again once they walk off and back on (Niduus,
-                // 2026-11-13: "THE TELEPORTERS DO NOT PUT ME ON A COOL DOWN ... I AM STUCK").
+                // as they are already standing in it, it only works again once they walk off and back on.
                 if (message.ByZoneDoor && DateTime.UtcNow < _doorCooldownUntil) {
                     Logger.Debug("Session {0}: a teleporter was touched {1:0.0} s before the cool down after the last one ended; ignored.",
                         Logger.Args(SessionActor.SessionID, (_doorCooldownUntil - DateTime.UtcNow).TotalSeconds));
@@ -525,8 +523,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
     /// <summary>
     /// Whether the wizard still has a quest to do in this dungeon: one of its own quests, or a step of a quest that is in
-    /// it. Then leaving it gives the recall even after a boss in it was beaten (Niduus, 2026-11-16, Big Ben: a floor
-    /// elite counted as "the boss", so fleeing Meowiarty gave him and Ultimus no recall).
+    /// it. Then leaving it gives the recall even after a boss in it was beaten.
     /// </summary>
     private static bool QuestStillHere(Wizard wizard, string zone) {
         try {
@@ -563,8 +560,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
     /// Whether a transfer goes into a dungeon, raid or private copy, which is what Dungeon Recall is for. A private
     /// transfer into an instance is one (a sigil, a raid gate, the button, [Instance] PrivateZones); a door or teleport
     /// into an instance is one only when it leads on from one (the dungeon's next room). Anything else that loads as an
-    /// instance, such as a shop or house interior in the open world, is not (Niduus, 2026-10-28: "Should only affect
-    /// dungeons, raids and instances").
+    /// instance, such as a shop or house interior in the open world, is not.
     /// </summary>
     private bool EntersDungeon(ZONE_102_PROTOCOL.MSG_ZONETRANSFER message, ZONE_102_PROTOCOL.MSG_ZONETRANSFERRSP zoneDetails) {
         var wizard = GetActiveWizard();
@@ -683,8 +679,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             return;
         }
 
-        // A player already counting down stays where they stand when the countdown restarts (Niduus, 2026-10-21: the
-        // players moved when a new one came on).
+        // A player already counting down stays where they stand when the countdown restarts.
         var restarted = false;
         if (message.Restart && _activeSigilEntry is not null && !_transferGate.IsQueued) {
             // No timer end on screen: the new start below restarts the countdown the player already sees.
@@ -818,7 +813,7 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
     /// <summary>
     /// The countdown is drawn by the pad itself and counts down in each game on its own, so everyone in the zone is
-    /// told, not only the player on it (Niduus, 2026-10-21: the timer should show whenever a player is on the sigil).
+    /// told, not only the player on it.
     /// </summary>
     private void SendSigilTimer(Imcodec.MessageLayer.IMessage timerMessage) {
         if (ZoneActor is null) {
@@ -855,9 +850,9 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         }
 
         // The small hatchery pads are not sigils the game counts the player as standing on, so it sends this the
-        // moment the countdown starts (Niduus, 2026-10-20); the distance check at the end of the countdown stands in.
-        // The hatchery pads too: with two players on a duo pad the game sent this a few seconds into the countdown
-        // although both stood still (Niduus, 2026-10-20). The distance check at the end of the countdown stands in.
+        // moment the countdown starts; the distance check at the end of the countdown stands in. The hatchery pads
+        // too: with two players on a duo pad the game sent this a few seconds into the countdown although both stood
+        // still. The distance check at the end of the countdown stands in.
         if (_activeSigilEntry.NoSnap || _activeSigilEntry.OnFailed is CHARACTER_103_PROTOCOL.MSG_HATCHTRIPFAILED) {
             Logger.Information("{0}: the game says the player left the pad; ignored for this pad.", Logger.Args(SigilLogName(_activeSigilEntry)));
 
@@ -925,6 +920,18 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         Logger.Information("{0} pressed the Commons button in {1}.", Logger.Args(wizard.CharId, wizard.Zone));
         SendTeleportEffects();
 
+        // From a house preview, the button goes back to where the wizard was shopping.
+        if (IsHousePreviewZone(wizard.Zone)) {
+            Logger.Information("{0} leaves the house preview {1}.", Logger.Args(wizard.CharId, wizard.Zone));
+            Timers.StartSingleTimer("zonetransfer", new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+                LeaveInstance = true,
+                SendToClient = true,
+                OwnerCharId = wizard.CharId,
+            }, TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME));
+
+            return;
+        }
+
         // A visitor the owner sends away answers with this message too, so a house zone leaves the way its exit
         // trigger does. Anywhere else, the button goes to this world's hub, or the Commons when the world has none.
         if (!HouseExits.TryResolve(wizard.Zone, out var destinationZone, out var destinationLocation)) {
@@ -951,6 +958,40 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         var delay = TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME);
         Timers.StartSingleTimer("zonetransfer", tpmsg, delay);
     }
+
+    /// <summary>
+    /// A house's Preview button, in the housing shops and the Crown Shop: the wizard goes to a copy of the house's preview
+    /// zone of their own (the deed's preview zone). The Commons button there brings them back to where they were.
+    /// </summary>
+    [MessageHandler(typeof(GAME_5_PROTOCOL.MSG_PREVIEW_ISLAND))]
+    private void ReceivePreviewIsland(GAME_5_PROTOCOL.MSG_PREVIEW_ISLAND message) {
+        var wizard = GetActiveWizard();
+        if (wizard is null || _transferGate.IsQueued || Timers.IsTimerActive("zonetransfer")) {
+            return;
+        }
+
+        if (!HouseTemplates.TryGet(message.TemplateID, out var house) || string.IsNullOrEmpty(house.PreviewZone)) {
+            Logger.Information("{0} asked to preview house {1}, which has no preview zone.", Logger.Args(wizard.CharId, message.TemplateID));
+            InformGameClient("This house has no preview.");
+
+            return;
+        }
+
+        Logger.Information("{0} previews house {1} in {2}.", Logger.Args(wizard.CharId, message.TemplateID, house.PreviewZone));
+        SendTeleportEffects();
+        Timers.StartSingleTimer("zonetransfer", new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+            DestinationZone = house.PreviewZone,
+            DestinationLocation = "Start",
+            SendToClient = true,
+            IsPrivate = true,
+            OwnerCharId = wizard.CharId,
+        }, TimeSpan.FromSeconds(TELEPORT_EFFECTS_TIME));
+    }
+
+    // The shops' house preview zones (Housing_AvalonTier1/Exterior_Preview and the like).
+    internal static bool IsHousePreviewZone(string zone)
+        => !string.IsNullOrEmpty(zone) && zone.StartsWith("Housing", StringComparison.OrdinalIgnoreCase)
+            && zone.Contains("_Preview", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// The hub the Commons button leads to from <paramref name="zone"/>, from the game's WorldHubZones.xml. A part of a
@@ -1009,8 +1050,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
     }
 
     /// <summary>
-    /// Picks the house the Home button goes to and gets it ready (Niduus, 2026-10-22): the dorm when no house is
-    /// equipped, the equipped house when one is, and the dorm from inside any house that is not the dorm.
+    /// Picks the house the Home button goes to and gets it ready: the dorm when no house is equipped, the
+    /// equipped house when one is, and the dorm from inside any house that is not the dorm.
     /// </summary>
     /// <param name="wizard">The character who pressed Home.</param>
     /// <param name="entry">The house entry for the transfer when this returns <c>true</c>.</param>
@@ -1287,8 +1328,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             return;
         }
 
-        // Stepping off the pad stops the countdown right away, not only when it runs out (Niduus, 2026-10-21: the
-        // countdown went on after stepping off). The game's own walk-off message is not sent for every pad.
+        // Stepping off the pad stops the countdown right away, not only when it runs out. The game's own walk-off
+        // message is not sent for every pad.
         if (_activeSigilEntry is { NoSigil: false } entry && GetActiveWizard() is { } wizard) {
             var here = wizard.Location;
             if (DateTime.UtcNow < _sigilSettleUntil) {
@@ -1684,14 +1725,13 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
         }
 
         // A friend's spot arrives as coordinates, but the teleport request names a location in the house zone. Both
-        // visits that sent coordinates here hung on the loading screen (Niduus, 2026-10-22); the transfer itself still
-        // takes the player to the coordinates.
+        // visits that sent coordinates here hung on the loading screen; the transfer itself still takes the player to
+        // the coordinates.
         var requestLocation = entry.Kind == HouseEntryKind.Teleport && IsCoordinates(location) ? HouseDeeds.EntryLocation : location;
         SendToSocket(entry.CreateRequest(requestLocation));
 
         StartDeedZoneTimeout();
-        // A door into a house's inside goes unanswered just the same (Niduus, 2026-10-23: "The house could not be prepared"
-        // after the castle's front door), so it gets the same fallback.
+        // A door into a house's inside goes unanswered just the same, so it gets the same fallback.
         if (entry.Kind is HouseEntryKind.Teleport or HouseEntryKind.Door) {
             Timers.StartSingleTimer(HouseTeleportFallbackKey, new SERVICE_101_PROTOCOL.MSG_HOUSETELEPORT_FALLBACK(), HouseTeleportFallbackTime);
         }
@@ -1963,8 +2003,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
     private void DoTeleport(string location) {
         var coords = Util.GetVectorFromCompactString(location);
 
-        // The spot is checked first, so the wizard never lands inside a wall, a pillar or furniture (Niduus 2026-11-12,
-        // see SafeLanding): street teleporters, custom teleporters, raids and teleports within the same area.
+        // The spot is checked first, so the wizard never lands inside a wall, a pillar or furniture: street
+        // teleporters, custom teleporters, raids and teleports within the same area.
         var zonePath = GetActiveWizard()?.Zone;
         if (Zone.Core.SafeLanding.Enabled && !string.IsNullOrEmpty(zonePath) && (coords.X != 0 || coords.Y != 0 || coords.Z != 0)) {
             var wanted = new System.Numerics.Vector3(coords.X, coords.Y, coords.Z);
@@ -2003,8 +2043,8 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
 
         // The teleport effect put the wizard in the game's "Teleport" state (it fades the wizard out and blocks talking
         // and battles). A move to another zone loads the wizard anew, but one within the same area kept them in it, so
-        // after a street teleporter, a recall or a teleport to someone close by the wizard stayed faded out for everyone
-        // (Niduus, 2026-11-13: models missing after teleports). The wizard is brought back into the world here.
+        // after a street teleporter, a recall or a teleport to someone close by the wizard stayed faded out for
+        // everyone. The wizard is brought back into the world here.
         SendBackInWorld();
     }
 

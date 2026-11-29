@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Orders read by what was just said (Niduus, 2026-11-19: "have bots improve interactions and commands by context and adding
-/// additional thought for asking context"). An order that could mean two people ("blade" in a group of three, "heal him" with
-/// two teammates) gets a short question ("Blade who: you, me or Walter?") and the answer finishes it; a word two letters off
-/// an order gets "Did you mean ...?"; "again" repeats the last order; "Walter too" puts the last order on Walter as well.
-/// Only for his group leader, as every order (UltimusDirector.Orders.cs).
+/// Orders read by what was just said. An order that could mean two people ("blade" in a group of three, "heal him" with two
+/// teammates) gets a short question ("Blade who: you, me or Walter?") and the answer finishes it; a word two letters off an
+/// order gets "Did you mean...?"; "again" repeats the last order; "Walter too" puts the last order on Walter as well. Only
+/// for his group leader, as every order (UltimusDirector.Orders.cs).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

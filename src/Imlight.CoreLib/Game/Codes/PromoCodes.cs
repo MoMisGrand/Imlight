@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -84,11 +84,9 @@ internal sealed class PromoRedemptionFile {
 }
 
 /// <summary>
-/// Promo codes (Niduus, 2026-10-23: "Make a code section in the manager under server. This will allow the creation of
-/// codes and their time limits. So if I type in HYPER it will redeem the code and say "Success on redeeming: [reward]"").
-/// The Manager's Codes card writes codes.json next to the server; it is read again whenever it changes. Who redeemed
-/// what is kept in code-redemptions.json. A code redeemed in game is given to that wizard at once; one redeemed at
-/// character select is given to the next wizard of the account that enters the game.
+/// Promo codes. The Manager's Codes card writes codes.json next to the server; it is read again whenever it changes. Who
+/// redeemed what is kept in code-redemptions.json. A code redeemed in game is given to that wizard at once; one redeemed
+/// at character select is given to the next wizard of the account that enters the game.
 /// </summary>
 internal static class PromoCodes {
 

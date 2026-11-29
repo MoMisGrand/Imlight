@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,13 +19,10 @@
  * SAGA SPELLEMENT PACKS
  * ========================================================================
  *
- * PURPOSE:
- * The Malistaire, Morganthe, Spider and Dasein Saga Spellement Packs have seven slots each (two
+ * PURPOSE: The Malistaire, Morganthe, Spider and Dasein Saga Spellement Packs have seven slots each (two
  * Spellements_P_Elemental_Arc01_01, two Spellements_P_Spiritual_Arc01_01, three Spellements_P_School_Arc01_01). SpiralDB
- * has no Elemental or Spiritual list, so those gave a Spellement of any arc, and its School list holds every school,
- * so nothing favoured the opener's school (Niduus, 2026-10-27: "the arc specific
- * spellement packs are NOT giving correct spellements from said arc ... as well as not giving a majority to the
- * school of the pack opener's school").
+ * has no Elemental or Spiritual list, so those gave a Spellement of any arc, and its School list holds every school, so
+ * nothing favoured the opener's school.
  *
  * Each slot now gives a Spellement of the pack's own arc, from spiraldb-extra/Packs/SagaSpellements.json
  * (tools/pack-tables/make_saga_spellements.py makes it from Wizard404's pack pages):

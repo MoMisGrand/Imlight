@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,14 +19,12 @@
  * STREET TELEPORTER
  * ========================================================================
  *
- * PURPOSE:
- * The game's own street teleporter stones (Niduus 2026-10-27: "existing street teleporters do not work"): a street's
- * hub of three stones (WC_Firecat_TeleporterA/B/C) and, far down the street, the "To Teleporter Hub" stone of each
- * (WC_Firecat_TeleporterA_ToMain). The game files give them nothing but a Press X; where they go is the server's
- * part. A stone sends the wizard to its partner in the same zone: the hub stone to its far stone and back.
+ * PURPOSE: The game's own street teleporter stones: a street's hub of three stones (WC_Firecat_TeleporterA/B/C) and,
+ * far down the street, the "To Teleporter Hub" stone of each (WC_Firecat_TeleporterA_ToMain). The game files give
+ * them nothing but a Press X; where they go is the server's part. A stone sends the wizard to its partner in the
+ * same zone: the hub stone to its far stone and back.
  *
- * Each world names its pairs its own way (Niduus 2026-10-28: "street teleporters do not always work on streets where
- * they exist in vanilla"):
+ * Each world names its pairs its own way:
  *   WC_Firecat_TeleporterA            / WC_Firecat_TeleporterA_ToMain
  *   MS_NEW_Ham_TeleporterA            / MS_NEW_Ham_TeleporterA_ToMain
  *   KT_TeleporterB_Arena              / KT_TeleporterB_ToHub_Arena (and _BackToHub_, _ToMain_)
@@ -82,8 +80,7 @@ internal sealed partial class StreetTeleporterComponent(ZoneEntity entity) : Zon
     private const float LAND_LIFT = 10f;
 
     // How far a landing spot must be from any teleporter stone of the zone: the stones are game objects, not part of
-    // the zone's walls, so the wall check cannot see them, and a walk point can sit right on one (Niduus 2026-11-03:
-    // Royal Hall's Biti's Chamber stone C has a walk point 44 units from it and put him inside the obelisk).
+    // the zone's walls, so the wall check cannot see them, and a walk point can sit right on one.
     private const float STONE_GAP = 140f;
 
     // The walk grid is coarse (a point every ~480 units), so a far walk point is only the direction: the wizard lands
@@ -166,8 +163,8 @@ internal sealed partial class StreetTeleporterComponent(ZoneEntity entity) : Zon
         var y = partner.m_location.Y + (dy / length * ARRIVE_DISTANCE);
         var z = partner.m_location.Z;
 
-        // That guess can be inside a wall where the street bends (Niduus 2026-11-02, Firecat Alley), so the wizard
-        // lands on the game's own walk grid instead, on a point clear of walls and fountains (see WalkPoint).
+        // That guess can be inside a wall where the street bends, so the wizard lands on the game's own walk grid
+        // instead, on a point clear of walls and fountains (see WalkPoint).
         if (WalkPoint(partner, x, y) is { } ground) {
             // A little above the point's ground height, so the wizard drops onto the floor rather than into it.
             (x, y, z) = (ground.X, ground.Y, ground.Z + LAND_LIFT);
@@ -250,8 +247,7 @@ internal sealed partial class StreetTeleporterComponent(ZoneEntity entity) : Zon
         return others[0];
     }
 
-    // A walk point of the zone's own walk grid by the stone, clear of the zone's walls and fountains (some grid points
-    // are inside them: Niduus 2026-11-02, the Wormguts Tower stone put him in Firecat Alley's fountain). Of the clear
+    // A walk point of the zone's own walk grid by the stone, clear of the zone's walls and fountains. Of the clear
     // points on the stone's floor no more than a little further than the nearest clear one, the one nearest (guessX,
     // guessY); with no clear point, the one with the most room. Null when the zone has no walk grid or none is close.
     private Vector3? WalkPoint(CoreObjectInfo stone, float guessX, float guessY) {

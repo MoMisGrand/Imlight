@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Imlight.CoreLib.Game.Tools;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// Never stuck in one place (Niduus, 2026-11-13: "Parameters should be in place to prevent that"): a wizard that should be
-/// getting somewhere and has stood still for over a minute steps aside and finds its way again; the next time a teammate
-/// goes to the leader and the leader goes further off; after that it is written up pink (ABNORMAL) for Ahziael too.
-/// The whole team standing still with nothing to excuse it counts as the leader being stuck.
+/// Never stuck in one place: a wizard that should be getting somewhere and has stood still for over a minute steps aside
+/// and finds its way again; the next time a teammate goes to the leader and the leader goes further off; after that it is
+/// written up pink (ABNORMAL) for Ahziael too. The whole team standing still with nothing to excuse it counts as the
+/// leader being stuck.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 
@@ -38,8 +38,8 @@ internal sealed partial class QuestTeamDirectorActor {
     /// <summary>How long a wizard that is stepping aside is left to it before orders come again.</summary>
     private static readonly TimeSpan UNSTICK_FOR = TimeSpan.FromSeconds(6);
 
-    // 45 seconds of standing still, not 75 (Niduus, 2026-11-15: get unstuck faster): Ultimus acts after 30 and a short
-    // normal pause (a dialog, a battle, a rest) never counts, so the team can act sooner without fussing.
+    // 45 seconds of standing still, not 75: Ultimus acts after 30 and a short normal pause (a dialog, a battle, a
+    // rest) never counts, so the team can act sooner without fussing.
     private readonly BotStuck _stuck = new(TimeSpan.FromSeconds(45));
     private readonly HashSet<string> _tipsNoted = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _solutionsNoted = new(StringComparer.OrdinalIgnoreCase);
@@ -173,23 +173,23 @@ internal sealed partial class QuestTeamDirectorActor {
             _clicks.Clear();
         }
 
-        // What players told Ultimus about this quest while he was stuck on it, shared with the team (Niduus, 2026-11-14):
-        // written in the team's log once per quest, so Niduus sees it next to where the team got stuck.
+        // What players told Ultimus about this quest while he was stuck on it, shared with the team: written in the
+        // team's log once per quest, so Niduus sees it next to where the team got stuck.
         if (index == 0 && Ultimus.UltimusTips.For(quest) is { Count: > 0 } tips && _tipsNoted.Add(quest)) {
             Note(member.Role, $"{member.Name}: players told Ultimus about {QuestTeamText.Title(quest)}: " +
                               string.Join(" | ", tips.Select(t => $"\"{t}\"")), QuestTeamLink.NOTABLE);
         }
 
-        // What Ultimus learned at this spot (the bots' mistakes book, Niduus, 2026-11-13: "other bots know what mistakes were
-        // made and what to do to prevent them"): when stepping a little aside did not free him here, the team goes further.
+        // What Ultimus learned at this spot (the bots' mistakes book): when stepping a little aside did not free him here,
+        // the team goes further.
         var lesson = BotMistakes.Near(BotMistakes.STUCK, member.Zone, member.X, member.Y);
         var goFar = tries >= 2;
         // Whether the bots' own records know a way out here (server data first, BotDataFirst).
         var dataKnowsAFix = lesson is { Worked.Length: > 0 };
 
         // What Ultimus worked out when he was stuck on this quest, and what got him going (UltimusSolutions, shared like his
-        // drop memory and tips; Niduus, 2026-11-14): written in the team's log once per quest, and when going well away is
-        // what worked for him, the team goes further at once.
+        // drop memory and tips): written in the team's log once per quest, and when going well away is what worked for him,
+        // the team goes further at once.
         if (index == 0 && Ultimus.UltimusSolutions.ForTeam(quest, member.Zone, member.X, member.Y) is { } solved) {
             if (_solutionsNoted.Add(quest)) {
                 Note(member.Role, $"{member.Name}: Ultimus was stuck on {QuestTeamText.Title(quest)} too. {solved.Line}", QuestTeamLink.NOTABLE);
@@ -205,9 +205,9 @@ internal sealed partial class QuestTeamDirectorActor {
             goFar |= lesson.Worked.Length > 0 && lesson.Worked != "step aside" || lesson.Tried.Contains("step aside") && lesson.Worked.Length == 0;
         }
 
-        // Nothing known for this spot: what freed Ultimus or the team in situations like this one, in any world (BotLessons,
-        // Niduus, 2026-11-15: every success future-proof). The team only steps aside or walks well away, so any longer
-        // move that worked there (another route, the Commons button) means going well away.
+        // Nothing known for this spot: what freed Ultimus or the team in situations like this one, in any world
+        // (BotLessons). The team only steps aside or walks well away, so any longer move that worked there (another route,
+        // the Commons button) means going well away.
         var situation = BotLessons.Of(member.Wizard?.ZoneIsInstance == true || OverlayQuestRoute.IsDungeon(member.Zone),
             (_target ?? _leaderLastTargetForStuck)?.Kind, "open ground", "stood still");
         if (index == 0 && !goFar && lesson is null
@@ -217,7 +217,7 @@ internal sealed partial class QuestTeamDirectorActor {
             Note(member.Role, $"{member.Name}: {learnedLine}");
         }
 
-        // What got a bot going by this spot after its watchdog went off (BotWatchdogBook, Niduus 2026-11-19).
+        // What got a bot going by this spot after its watchdog went off (BotWatchdogBook).
         var watchdogLine = "";
         var watchdogFix = index == 0 ? BotWatchdogBook.Advice(member.Zone, member.X, member.Y,
             [Ultimus.UltimusFixes.ASIDE, Ultimus.UltimusFixes.AWAY, Ultimus.UltimusFixes.OTHER_WAY, Ultimus.UltimusFixes.START], out watchdogLine) : null;
@@ -239,8 +239,8 @@ internal sealed partial class QuestTeamDirectorActor {
             }
         }
 
-        // The team writes its own results into the shared stuck memory too (Niduus, 2026-11-15: idea 1): stuck again by the
-        // spot of its last move, that move failed; the move it makes now is written down and checked (CheckTeamTry).
+        // The team writes its own results into the shared stuck memory too: stuck again by the spot of its last move, that
+        // move failed; the move it makes now is written down and checked (CheckTeamTry).
         if (index == 0) {
             if (_teamTry is { } last && string.Equals(last.Zone, member.Zone ?? "", StringComparison.OrdinalIgnoreCase)
                                      && MathF.Sqrt(((last.X - member.X) * (last.X - member.X)) + ((last.Y - member.Y) * (last.Y - member.Y))) <= 800) {

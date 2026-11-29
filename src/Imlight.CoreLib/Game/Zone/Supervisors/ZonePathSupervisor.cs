@@ -67,8 +67,8 @@ internal sealed class ZonePathSupervisor(Core.Zone zone) : ZoneEntitySupervisor(
     // The paths by id, so a ZoneObjects creature removed while the zone runs can be found.
     private readonly Dictionary<ulong, IActorRef> _paths = [];
 
-    // ZoneObjects creatures added, removed or changed while the zone runs (Niduus, 2026-10-23: a battle added in the
-    // Customs tab counts at once). A removed one's path takes its creature away and stops; an added one gets a path.
+    // ZoneObjects creatures added, removed or changed while the zone runs. A removed one's path takes its creature
+    // away and stops; an added one gets a path.
     [MessageHandler(typeof(ZONE_102_PROTOCOL.MSG_ZONEOBJECTSCHANGED))]
     public override void ReceiveZoneObjectsChanged(ZONE_102_PROTOCOL.MSG_ZONEOBJECTSCHANGED message) {
         base.ReceiveZoneObjectsChanged(message);

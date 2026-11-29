@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -131,7 +131,7 @@ internal class LoyaltyStoreService(SessionActor sessionActor) : MessageService(s
                 return;
             }
 
-            // A pack opens right away, as from the Crown Shop (Niduus 2026-10-25: "should open the pack").
+            // A pack opens right away, as from the Crown Shop.
             var isPack = CoreObjectFactory.GetCoreTemplate(ware.TemplateId) is Imcodec.ObjectProperty.TypeCache.BoosterPackTemplate;
             // A pack that would not fit in the backpack and bank stays closed, and the tokens go back like below.
             var packRefused = isPack && !PackManager.OpenPack(SessionActor.ActorRef, wizard, ware.TemplateId);

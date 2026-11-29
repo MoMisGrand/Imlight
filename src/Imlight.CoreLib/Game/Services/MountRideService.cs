@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,9 @@
  * MULTI-PERSON MOUNTS
  * ========================================================================
  *
- * PURPOSE:
- * Lets group mates ride along on a mount with more than one seat (Niduus, 2026-10-27: "start work on multi person
- * mounts"). As the driver it keeps this wizard's entry in MountRides up to date; as a passenger it offers the
- * "Press X to Ride" prompt near a group mate's mount, sits this wizard down, keeps them with the driver (zone
- * changes, battles) and gets them off again.
+ * PURPOSE: Lets group mates ride along on a mount with more than one seat. As the driver it keeps this wizard's
+ * entry in MountRides up to date; as a passenger it offers the "Press X to Ride" prompt near a group mate's
+ * mount, sits this wizard down, keeps them with the driver (zone changes, battles) and gets them off again.
  *
  * NOTE:
  * Everything is checked on a short timer, so a group change, a logout or a mount change on either side is noticed
@@ -286,7 +284,7 @@ internal class MountRideService : MessageService {
     }
 
     // The prompt shows for a wizard outside the driver's group too: pressing X then says to join the group first,
-    // where no prompt at all left them guessing (Niduus 2026-10-28).
+    // where no prompt at all left them guessing.
     private static bool CanBoard(Wizard wizard, MountDriver driver, IActorRef zone)
         => driver.CharId != wizard.CharId
            && driver.HasFreeSeat

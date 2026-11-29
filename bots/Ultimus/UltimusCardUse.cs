@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,13 +29,11 @@ using Imcodec.ObjectProperty.TypeCache;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How likely each wizard of Ultimus's brain (Ultimus and the TCO7) is to play each card, learned from his own fights
-/// (Niduus, 2026-11-18: "I want him to log likely hood of cards based on his usage as he continues to quest. For example,
-/// if his likely hood of using cleanse charm is basically 0% and has low usage (like 5 to 0 for example) then he'd disable
-/// it"). Every round he counts the cards in his hand and the one he casts; per card he keeps the fights it was in his hand,
-/// the fights he cast it in, the rounds in hand and the casts. A card in his hand in <see cref="MIN_FIGHTS"/> or more
-/// fights and never cast is "rarely played": an item card is turned off, a treasure card stays in his book, a main deck
-/// spell makes way for another. Heals never count as rarely played (an easy fight needs none, a boss does). Every
+/// How likely each wizard of Ultimus's brain (Ultimus and the TCO7) is to play each card, learned from his own fights.
+/// Every round he counts the cards in his hand and the one he casts; per card he keeps the fights it was in his hand, the
+/// fights he cast it in, the rounds in hand and the casts. A card in his hand in <see cref="MIN_FIGHTS"/> or more fights
+/// and never cast is "rarely played": an item card is turned off, a treasure card stays in his book, a main deck spell
+/// makes way for another. Heals never count as rarely played (an easy fight needs none, a boss does). Every
 /// <see cref="RETRY_LEVELS"/> levels such a card gets a new try, its count starting over. Kept in card-use.json and written
 /// for Niduus in card-use.txt in each wizard's own folder.
 /// </summary>
@@ -211,8 +209,7 @@ internal static class UltimusCardUse {
     private static int Percent(Use use) => use.Fights == 0 ? 0 : (int) Math.Round(100.0 * use.FightsCast / use.Fights);
 
     /// <summary>
-    /// card-use.json (the counts) and card-use.txt (for Niduus: every card he has held, most played first, with the ones he
-    /// no longer plays and why), at most every 30 seconds unless forced.
+    /// Card-use.json (the counts) and card-use.txt, at most every 30 seconds unless forced.
     /// </summary>
     internal static void Save(string folder, bool force = false) => Save(folder, BookOf(folder), force);
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,10 +27,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// His spells in talk, from his real spellbook and deck (Niduus, 2026-11-16: "Do you have hex?" got "Yes, I have Hex learned
-/// since it is a Balance school spell", a guess, and then "okay, get ready to use it" got "I'll blade up"). "Do you have X?",
-/// "do you know X?", "is X in your deck?" are answered from what he has learned and what is in his deck; the card talked about
-/// is kept a few minutes, so "use it" / "cast that" from his group leader means that card.
+/// His spells in talk, from his real spellbook and deck. "Do you have X?", "do you know X?", "is X in your deck?" are answered
+/// from what he has learned and what is in his deck; the card talked about is kept a few minutes, so "use it" / "cast that"
+/// from his group leader means that card.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,12 +36,12 @@
  * - The copies' battle circles are a newer kind of sigil object (class 490043331, a Battleground sigil) the server
  *   could not read, so no fight started there: AdvancedCombatSigilObjectInfo reads them as ordinary combat circles.
  * - An Adv_ creature without drops, cheats or a deck of its own on this server uses its normal creature's.
- * - Custom fights (Niduus, 2026-10-29: "allow for custom fights to have the advanced mode"): a room of the Customs tab
- *   (Customs/Rooms.json, a zone with @variant for an added sigil's private copy) can have an Advanced version, the
- *   room's name with ~Advanced on the end, naming the customs its creatures are in Advanced Mode. A sigil leading to
- *   such a room offers the button, and Advanced goes into the same zone with the variant plus ~Advanced: a copy of
- *   its own, with the room's ZoneObjects files, whose spawners spawn the Advanced room's customs first and the room's
- *   for the creatures it does not name. This comes before the game's Advanced copy of the zone.
+ * Custom fights: a room of the Customs tab (Customs/Rooms.json, a zone with @variant for an added sigil's private
+ *   copy) can have an Advanced version, the room's name with ~Advanced on the end, naming the customs its creatures
+ *   are in Advanced Mode. A sigil leading to such a room offers the button, and Advanced goes into the same zone with
+ *   the variant plus ~Advanced: a copy of its own, with the room's ZoneObjects files, whose spawners spawn the
+ *   Advanced room's customs first and the room's for the creatures it does not name. This comes before the game's
+ *   Advanced copy of the zone.
  */
 
 using System;

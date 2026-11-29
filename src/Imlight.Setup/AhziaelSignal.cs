@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,11 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Ahziael signal (Niduus, 2026-11-22: "Bots can only run while receiving a Ahziael signal from the LOCAL HOST").
-/// While Ahziael runs the server (Imlight.exe --start, which stays open as long as the server does), it answers on this
-/// PC only (127.0.0.1, [Bots] AhziaelSignalPort, default 12395). The server is started with a fresh random token in
-/// IMLIGHT_AHZIAEL_TOKEN; the bots send a random challenge and Ahziael answers with HMAC-SHA256(token, challenge), so only
-/// the Ahziael that started this server can answer for it. The bots' side is bots/BotShared/BotAhziaelSignal.cs.
+/// The Ahziael signal. While Ahziael runs the server (Imlight.exe --start, which stays open as long as the server does),
+/// it answers on this PC only (127.0.0.1, [Bots] AhziaelSignalPort, default 12395). The server is started with a fresh
+/// random token in IMLIGHT_AHZIAEL_TOKEN; the bots send a random challenge and Ahziael answers with HMAC-SHA256(token,
+/// challenge), so only the Ahziael that started this server can answer for it. The bots' side is
+/// bots/BotShared/BotAhziaelSignal.cs.
 /// </summary>
 internal sealed class AhziaelSignal : IDisposable {
 

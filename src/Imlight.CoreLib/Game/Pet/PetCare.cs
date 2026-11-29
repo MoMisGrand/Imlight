@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -61,7 +61,7 @@ internal static class PetCare {
     /// <param name="send">Sends a message to the owner's game.</param>
     /// <param name="growth">What the snacks did.</param>
     /// <param name="happinessOnly">Fed from the pet's happiness bar: like the real game it gives no XP or stats, only
-    /// happiness, as much as the snack's XP would be (Niduus, 2026-10-26).</param>
+    /// happiness, as much as the snack's XP would be.</param>
     /// <returns>Null when it worked, otherwise the reason in plain words.</returns>
     internal static string Feed(Wizard wizard, WizClientObjectItem pet, ulong snackTemplateId, int count,
             Action<IMessage> send, out PetProgress.PetGrowth growth, bool happinessOnly = false) {
@@ -185,8 +185,8 @@ internal static class PetCare {
     }
 
     /// <summary>
-    /// Drops the reagents (and anything else) the pet's template names for each age it just reached, Ancient and up
-    /// (Niduus, 2026-10-27: "Add pet reagent drops to each pet age on Ancient+"), with the loot popup.
+    /// Drops the reagents (and anything else) the pet's template names for each age it just reached, Ancient and
+    /// up, with the loot popup.
     /// </summary>
     internal static void GrantLevelLoot(IActorRef session, CoreObject playerObj, Wizard wizard, WizClientObjectItem pet,
             PetProgress.PetGrowth growth) {

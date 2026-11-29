@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,10 +28,9 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Hive mind's pages on GitHub (Niduus, 2026-11-19: "project from a new github folder after the same name. This way, when
-/// it updates on github, it displays in the EXE"). Ahziael reads the <see cref="REPO_FOLDER"/> folder of Niduus/Imlight (and
-/// the folders inside it, one deep), downloads only pages that changed, and keeps the last copy on this PC so the tab still
-/// shows them with no internet. Pages are plain text with a few marks (# title, ## heading, - point), never code.
+/// The Hive mind's pages on GitHub. Ahziael reads the <see cref="REPO_FOLDER"/> folder of Niduus/Imlight (and the folders
+/// inside it, one deep), downloads only pages that changed, and keeps the last copy on this PC so the tab still shows them
+/// with no internet. Pages are plain text with a few marks (# title, ## heading, - point), never code.
 /// </summary>
 internal static class HiveMindShelf {
 

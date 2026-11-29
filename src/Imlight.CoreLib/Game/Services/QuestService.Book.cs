@@ -7,9 +7,9 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// `.questbook` (Niduus, 2026-11-04: "players can view their next steps"): each quest in the wizard's quest book with
-/// the step they are on (step 2 of 5), the step after it, and the quest it opens once done. Anyone can use it. Ahziael's
-/// Quests page, My Quests tab, shows the same with buttons to go to a step, finish it or finish the quest.
+/// `.questbook`: each quest in the wizard's quest book with the step they are on (step 2 of 5), the step after it, and
+/// the quest it opens once done. Anyone can use it. Ahziael's Quests page, My Quests tab, shows the same with buttons to
+/// go to a step, finish it or finish the quest.
 /// </summary>
 internal partial class QuestService {
 

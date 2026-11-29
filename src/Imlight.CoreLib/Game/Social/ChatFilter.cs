@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Social;
 
 /// <summary>
-/// The chat levels (Niduus, 2026-10-26), checked with the game's own word lists, the ones the client reads to colour
-/// what is typed (Root.wad ChatFilter/*.txt, ChatFilter.cpp in the client):
+/// The chat levels, checked with the game's own word lists, the ones the client reads to colour what is typed
+/// (Root.wad ChatFilter/*.txt, ChatFilter.cpp in the client):
 /// - Menu chat (<see cref="ChatMode.Closed"/>): no typed chat at all, only the chat menu.
 /// - Text chat (<see cref="ChatMode.Filtered"/>): a message with a yellow word (not on WhiteListBase) or a red one
 ///   (CarlinListBase or BlackListBase) reaches the others as "...".

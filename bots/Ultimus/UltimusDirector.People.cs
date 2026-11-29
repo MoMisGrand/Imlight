@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,7 @@ using Imlight.CoreLib.Game.Combat;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Memory of people (Niduus, 2026-11-16: "he remembers who he's talked to and what they were working on, and picks up where
-/// they left off"). Each player who talks to him is kept in players.json with what they were on at the time, read from
+/// Memory of people. Each player who talks to him is kept in players.json with what they were on at the time, read from
 /// their own quest book (their quest, its area and world, their level), the last few things they asked him and what they
 /// did together (a quest he walked them through, a fight he helped in). When they come back after an hour or more he picks
 /// up from there: "Last time you were on X. Still on it?" or "you've finished it since, nice work!". Asked "do you remember

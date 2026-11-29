@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,8 +36,8 @@ using Imlight.CoreLib.Game.Bank;
 namespace Imlight.CoreLib.Game.Events;
 
 /// <summary>
-/// The game's other events (Niduus, 2026-10-25: "Implement other events that exist in the files like the scrolls"),
-/// run from the game's own event templates, Root.wad ClassProjects/*.xml (ClassProjectTemplate, 171 of them):
+/// The game's other events, run from the game's own event templates, Root.wad ClassProjects/*.xml
+/// (ClassProjectTemplate, 171 of them):
 ///   Scroll of Fortune   &lt;Year&gt;&lt;Season&gt;SOF, a season pass: always on, like the live game, the one whose
 ///                       m_autoStart date and m_maximumLengthInDays cover today. A point for each creature beaten;
 ///                       68 reward tiers claimed from its window.
@@ -455,8 +455,8 @@ internal static class ClassProjects {
 
     /// <summary>
     /// The window's claim button (MSG_CLASSPROJECTCLAIMREWARD): gives the reward tier's items once, when the wizard has
-    /// its points. Works while the event is on and for a week after it ended (Niduus, 2026-10-25), the Deckathalon's
-    /// reward bar included. Returns what to tell them.
+    /// its points. Works while the event is on and for a week after it ended, the Deckathalon's reward bar included.
+    /// Returns what to tell them.
     /// </summary>
     internal static string Claim(IActorRef session, Wizard wizard, uint projectId, int index) {
         if (ClaimableOf(projectId) is not { } running) {
@@ -596,7 +596,7 @@ internal static class ClassProjects {
 
                 return;
             // Treasure cards, reagents (the Spellements of the Scroll of Fortune) and pet snacks have their own bags; in
-            // the backpack the game never shows them (Niduus, 2026-10-26: "scroll of fortune drops don't work").
+            // the backpack the game never shows them.
             case SpellTemplate or ReagentItemTemplate or PetSnackItemTemplate:
                 PackManager.GrantDroppedItem(session, wizard, (uint) id, template);
                 given.Add(NameOf(template, id));

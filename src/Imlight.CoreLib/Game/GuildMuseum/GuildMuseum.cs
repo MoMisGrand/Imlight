@@ -19,11 +19,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.GuildMuseum;
 
 /*
- * The Guild Museum (missing-features list, rated 4; Niduus, 2026-10-24): the two galleries behind the museum island of
- * the guild grounds, Avalon and Khrysalis. Each gallery has 22 exhibits, each exhibit a few artifacts (housing items and
- * gear of that world), and each artifact fills with essence from defeating the creature that has it (the game's own
- * "Hobgoblin Plunderer in Caer Lyon" lines). An exhibit goes up a tier when every one of its artifacts has the essence
- * of that tier (the game's m_tier1..3 numbers, added up), so its stand has four looks: empty and tiers 1 to 3.
+ * The Guild Museum (missing-features list, rated 4): the two galleries behind the museum island of the guild grounds,
+ * Avalon and Khrysalis. Each gallery has 22 exhibits, each exhibit a few artifacts (housing items and gear of that
+ * world), and each artifact fills with essence from defeating the creature that has it (the game's own "Hobgoblin
+ * Plunderer in Caer Lyon" lines). An exhibit goes up a tier when every one of its artifacts has the essence of that tier
+ * (the game's m_tier1..3 numbers, added up), so its stand has four looks: empty and tiers 1 to 3.
  *
  * The live game keeps the essence for the whole guild on its chat server. Here it is kept in guild-museum.json next to
  * the server so it lasts through restarts: for the guild (Game/Social/Guilds) with [GuildMuseum] SharedByGuild, so the

@@ -10,10 +10,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Spells > Unlearn dev/boss spells (Niduus, 2026-10-29: "add an 'Unlearn dev/boss' spells button to spells. This way,
-/// people can test spells while also remaining legit to their desired characters"). Sends '.unlearnboss yes' to the
-/// picked wizard; the server (BossDevSpells) takes Merle's boss spells and the dev spells out of their spellbook and decks,
-/// gives back the training points they cost and writes fast-forward/&lt;wizard id&gt;-unlearn-result.txt, shown here.
+/// Spells > Unlearn dev/boss spells. Sends '.unlearnboss yes' to the picked wizard; the server (BossDevSpells) takes
+/// Merle's boss spells and the dev spells out of their spellbook and decks, gives back the training points they cost and
+/// writes fast-forward/&lt;wizard id&gt;-unlearn-result.txt, shown here.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -23,9 +22,9 @@ internal sealed partial class ManagerWindow {
     private DateTime _ubSent;
     private bool _ubFilling;
 
-    // Max Spellements (Niduus, 2026-11-04: "so players can get all paths for their trained spells more accessibly"):
-    // sends '.maxspellements' to the picked wizard; the server (TieredSpells.MaxKnownGroups) teaches every tier of every
-    // path of the upgradable spells it knows and writes fast-forward/<wizard id>-maxspellements-result.txt, shown here.
+    // Max Spellements: sends '.maxspellements' to the picked wizard; the server (TieredSpells.MaxKnownGroups) teaches
+    // every tier of every path of the upgradable spells it knows and writes fast-forward/<wizard
+    // id>-maxspellements-result.txt, shown here.
     private readonly StackPanel _msResult = new() { Spacing = 2 };
     private readonly DispatcherTimer _msTimer = new() { Interval = TimeSpan.FromSeconds(2) };
     private DateTime _msSent;

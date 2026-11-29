@@ -71,15 +71,15 @@ public class Logger {
         ?? "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}";
     private static readonly string s_logLevel = ConfigurationManager.Settings["Logging.LogLevel"].AsString()
         ?? "INFO";
-    // Old daily logs are deleted by themselves: the newest [Logging] KeepLogFiles files stay (default 7; Niduus, 2026-11-22:
-    // "I want to clear up some space on my PC"). The bot results are kept for good in the Hive mind archive.
+    // Old daily logs are deleted by themselves: the newest [Logging] KeepLogFiles files stay (default 7). The bot results
+    // are kept for good in the Hive mind archive.
     private static readonly int s_keepFiles = int.TryParse(ConfigurationManager.Settings["Logging.KeepLogFiles"].AsString(), out var keep) && keep > 0
         ? keep : 7;
     private static readonly string s_seqUrl = ConfigurationManager.Settings["Logging.SeqSinkUrl"].AsString()
         ?? "http://localhost:5341";
 
-    // The log stays on this computer: no computer name is added, and Seq only gets it when Seq runs on this computer
-    // (Niduus, 2026-10-30: nothing about a player's server may leave their PC).
+    // The log stays on this computer: no computer name is added, and Seq only gets it when Seq runs on this
+    // computer.
     public static ILogger Log { get; } = CreateLog();
 
     private static ILogger CreateLog() {

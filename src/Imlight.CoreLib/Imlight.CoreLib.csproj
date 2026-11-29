@@ -28,7 +28,7 @@
     </ItemGroup>
 
     <!--
-      Live patches (Niduus, 2026-11-20: fixes go into the running server without a restart; Ahziael's "Live patches" switch,
+      Live patches: fixes go into the running server without a restart. Ahziael's "Live patches" switch,
       off by default, builds with -p:LivePatches=true). .NET can only change a part that was built without the compiler's
       speed-ups, and the server needs the exact code it was built from to work out a patch, so a live patch build keeps a
       copy of this part's code and how it was built (obj/live-patch-baseline, put next to the server by Imlight.Director).

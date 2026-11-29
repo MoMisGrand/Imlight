@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,7 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Bazaar;
 
 /// <summary>
-/// The Bazaar bot: the Bazaar as a mini server of its own (Niduus, 2026-10-27: "I want the Bazaar to have it's own mini
-/// server so that way, it doesn't interfer too much with Imlight"). The game server starts it as a second copy of
+/// The Bazaar bot: the Bazaar as a mini server of its own. The game server starts it as a second copy of
 /// Imlight.Director with --bazaar. It reads the game files on its own, keeps every entry and its stock, restocks, and
 /// answers the game server over 127.0.0.1 ([Bazaar] Port). Players and their gold stay in the game server. It writes
 /// its own log (logs/bazaar-bot), which Ahziael shows, and stops by itself when the game server is gone.
@@ -115,7 +114,7 @@ public static class BazaarBot {
     }
 
     // Saves what changed every 10 seconds. There is no restocking: the Unlimited Bazaar never runs out, and the Actual
-    // Bazaar only has what players sold (Niduus, 2026-11-14).
+    // Bazaar only has what players sold.
     private static async Task SaveLoop() {
         while (true) {
             await Task.Delay(TimeSpan.FromSeconds(10));

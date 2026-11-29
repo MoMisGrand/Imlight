@@ -303,9 +303,9 @@ internal class BadgeService(SessionActor sessionActor) : MessageService(sessionA
 
     [MessageHandler(typeof(WIZARD3_56_PROTOCOL.MSG_REQUESTBADGELOOT))]
     private void ReceiveRequestBadgeLoot(WIZARD3_56_PROTOCOL.MSG_REQUESTBADGELOOT message) {
-        // The gift box beside a badge (Niduus, 2026-11-13: "badges with rewards are bugged when clicking the gift box").
-        // The game puts Data in the badge's m_badgeLoot and Data2 in its m_overcountLoot, each a LootInfoList, and with
-        // OpenDetails opens the badge window, which shows the first item's icon and name (or the reward text).
+        // The gift box beside a badge. The game puts Data in the badge's m_badgeLoot and Data2 in its m_overcountLoot,
+        // each a LootInfoList, and with OpenDetails opens the badge window, which shows the first item's icon and name
+        // (or the reward text).
         var catalog = BadgeCatalog.Current;
         if (!catalog.IsReady || !catalog.TryGet(message.BadgeID, out var definition)) {
             return;
@@ -573,8 +573,8 @@ internal class BadgeService(SessionActor sessionActor) : MessageService(sessionA
         }
 
         // The game marks most badges as no title (1,618 of 2,308: Spellwrights, bosses, quest badges), but its badge window
-        // still offers Equip on every earned badge. [Badges] AnyBadgeAsTitle (live, on by default) lets them all be
-        // worn (Niduus, 2026-11-13: some badges "aren't in roster to select"); off is the game's rule.
+        // still offers Equip on every earned badge. [Badges] AnyBadgeAsTitle (live, on by default) lets them all be worn;
+        // off is the game's rule.
         return definition.ShowTitle || AnyBadgeAsTitle ? 0 : s_selectBadgeError;
     }
 

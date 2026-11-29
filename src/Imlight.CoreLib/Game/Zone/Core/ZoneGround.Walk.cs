@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,9 @@ namespace Imlight.CoreLib.Game.Zone.Core;
 internal static partial class ZoneGround {
 
     /// <summary>
-    /// The ground as the Quest Tracker's walk needs it (Niduus, 2026-11-12: the line went straight across the Vault of
-    /// Ice's sunken pool, "I can't past this"): what each cell is (a path, grass, water, a wall, or nothing known) and how
-    /// high its ground is, so a drop or a ledge between two cells can't be walked over. Thin walls keep their cells.
+    /// The ground as the Quest Tracker's walk needs it: what each cell is (a path, grass, water, a wall, or nothing known)
+    /// and how high its ground is, so a drop or a ledge between two cells can't be walked over. Thin walls keep their
+    /// cells.
     /// </summary>
     /// <remarks>Heights is each cell's highest ground and Lows its lowest (a hall under a balcony has both).</remarks>
     internal sealed record WalkGround(float Left, float Top, float Cell, int Width, int Height, byte[] Kinds, float[] Heights, float[] Lows);
@@ -144,9 +144,8 @@ internal static partial class ZoneGround {
     /// <summary>
     /// Small holes in the ground (a gap between two ground pieces, a missing tile under a doorstep) closed up: a patch of
     /// no ground, wholly ringed by floor of about one height and no wider than <see cref="HOLE_SPAN"/>, is floor at that
-    /// height. Such a hole drew black on the Minimap and was a wall to the walk (Niduus, 2026-11-13: black areas
-    /// "accidentally impeding or blocking quest projection for QT and Ultimus"); the game's own walk map (zone.nav)
-    /// walks over them. A gap that is open to the edge, or ringed by ground at different heights (a pit, a drop), stays.
+    /// height. Such a hole drew black on the Minimap and was a wall to the walk; the game's own walk map (zone.nav) walks
+    /// over them. A gap that is open to the edge, or ringed by ground at different heights (a pit, a drop), stays.
     /// </summary>
     private static void FillHoles(byte[] kinds, float[] heights, float[] lows, int width, int height, float cell) {
         bool Void(int i) => kinds[i] == NONE && float.IsNaN(heights[i]);
@@ -222,11 +221,11 @@ internal static partial class ZoneGround {
 
     /// <summary>
     /// Bigger holes the game itself walks over: a patch of no ground, wholly ringed by floor, with one of the game's own
-    /// walk points (zone.nav) in it at about the height of that floor, is floor (Niduus, 2026-11-13: "use the map data
-    /// here to refine the mini map"). Checking every place against his game's files found 13 such spots in 9 places
-    /// (the seams across Avalon's High Road, Khrysalis's Central Keep, three in Dragonspyre, two house interiors), each
-    /// a wall to the quest line, Ultimus and the Quest Team. Each cell takes the height of the floor next to it, so a
-    /// sloped road stays a slope. A patch open to the edge, too big, or with no walk point stays as it is.
+    /// walk points (zone.nav) in it at about the height of that floor, is floor. Checking every place against his game's
+    /// files found 13 such spots in 9 places (the seams across Avalon's High Road, Khrysalis's Central Keep, three in
+    /// Dragonspyre, two house interiors), each a wall to the quest line, Ultimus and the Quest Team. Each cell takes the
+    /// height of the floor next to it, so a sloped road stays a slope. A patch open to the edge, too big, or with no
+    /// walk point stays as it is.
     /// </summary>
     private static void FillNavHoles(byte[] kinds, float[] heights, float[] lows, int width, int height, float left, float top, float cell, Vector3[] navPoints) {
         if (navPoints is not { Length: > 0 }) {
@@ -410,8 +409,8 @@ internal static partial class ZoneGround {
         var (ax, ay, bx, by, cx, cy) = (Gx(t.X1), Gy(t.Y1), Gx(t.X2), Gy(t.Y2), Gx(t.X3), Gy(t.Y3));
         var area = ((bx - ax) * (cy - ay)) - ((by - ay) * (cx - ax));
         if (t.Kind == WALL) {
-            // Its edges first: a wall standing straight up is only a line from above, and a line has no inside
-            // (Niduus, 2026-11-13: the team walked through such walls).
+            // Its edges first: a wall standing straight up is only a line from above, and a line has no
+            // inside.
             WallEdge(kinds, heights, lows, width, height, t, ax, ay, bx, by);
             WallEdge(kinds, heights, lows, width, height, t, bx, by, cx, cy);
             WallEdge(kinds, heights, lows, width, height, t, cx, cy, ax, ay);
@@ -437,8 +436,7 @@ internal static partial class ZoneGround {
                 var at = (y * width) + x;
                 if (kind == WALL) {
                     // A sliver smaller than a cell (a thin fence) still marks its cell; but not a wall wholly over a
-                    // wizard's head (an arch, a roof walked under) or wholly under the ground (Niduus, 2026-11-12: the
-                    // line went the long way round a street's archway).
+                    // wizard's head (an arch, a roof walked under) or wholly under the ground.
                     if ((inside || small) && Blocks(t, heights[at], lows[at])) {
                         kinds[at] = WALL;
                     }

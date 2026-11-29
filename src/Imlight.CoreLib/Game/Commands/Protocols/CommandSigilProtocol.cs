@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,9 @@
  * HOUSE GAUNTLETS
  * ========================================================================
  *
- * PURPOSE:
- * Sets a house gauntlet's sigil by hand, in the game (Niduus, 2026-10-24: "Can we make a feature so I can manually
- * adjust the sigil?"). It works on the placed gauntlet nearest to the caller and saves for its template, so every copy
- * of that gauntlet takes it (GauntletSigils, gauntlet-sigils.json). The pad moves at once.
+ * PURPOSE: Sets a house gauntlet's sigil by hand, in the game. It works on the placed gauntlet nearest to the caller
+ * and saves for its template, so every copy of that gauntlet takes it (GauntletSigils, gauntlet-sigils.json). The pad
+ * moves at once.
  *
  * USAGE EXAMPLE:
  * .sigil here          // the pad's centre goes where you stand; its arc faces away from the gauntlet
@@ -32,11 +31,10 @@
  *
  * NOTE:
  * - Quality assurance and higher, or the owner of the house the caller is in.
- * - Round 13 (Niduus, 2026-10-24: "can't move this forward, backwards, left or right. Need those commands"): the nudges
- *   move the pad in the gauntlet's own frame, from where it stands now (its default or a saved .sigil here): forward is
- *   further out from the gauntlet's front, left and right are as seen standing before the gauntlet, looking at it. Left
- *   is the frame's +side (sin yaw, cos yaw), which is a guess at the game's handedness; if they come out swapped, the
- *   LeftSign is the one thing to flip.
+ * Round 13: the nudges move the pad in the gauntlet's own frame, from where it stands now (its default or a saved.sigil
+ *   here): forward is further out from the gauntlet's front, left and right are as seen standing before the gauntlet,
+ *   looking at it. Left is the frame's +side (sin yaw, cos yaw), which is a guess at the game's handedness; if they
+ *   come out swapped, the LeftSign is the one thing to flip.
  *
  * Created by: Claude
  * Version: KALI 1.0

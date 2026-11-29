@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,13 +31,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Best Gear tab on the Progress page (Niduus, 2026-10-29: "look at the best statistical choice of gear for my level
-/// ... in great detail such as best damage gear for my school, resist, health, healing, universal, weaving (and to what)
-/// and so on ... If the player wants to play legit, that's fine, the recommended gear will show them were to obtain
-/// it"). For a level and school (or a wizard's), the gear that gives the most of the picked stat in each slot, from the
-/// game's own item files (the Gear tab's GearBook), each with where to get it: the shops that sell it (vendors.json),
-/// the creatures that drop it and the quests that give it (item-sources.json, written by the server), the recipe that
-/// makes it, or the Crown Shop. It only reads; it changes nothing on the server.
+/// The Best Gear tab on the Progress page. For a level and school (or a wizard's), the gear that gives the most of the
+/// picked stat in each slot, from the game's own item files (the Gear tab's GearBook), each with where to get it: the
+/// shops that sell it (vendors.json), the creatures that drop it and the quests that give it (item-sources.json, written
+/// by the server), the recipe that makes it, or the Crown Shop. It only reads; it changes nothing on the server.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,9 +33,7 @@ using Imlight.RemoteAdmin;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Account Transfer tab on the Server page (Niduus, 2026-10-31: "Allow for players using the Ahziael application
-/// whilst in another server, to copy their player data for easy transfer from one to another. Obviously the host would
-/// have to download their files to implement"). A player downloads their own account from any Imlight server with their
+/// The Account Transfer tab on the Server page. A player downloads their own account from any Imlight server with their
 /// game username and password (RemoteSession.DownloadAccountAsync); the host of another server opens that file here and
 /// adds it (AccountTransfer). Hosts can also save any account of their own server as a file, and choose whether their
 /// players may download theirs ([Remote Admin] PlayerDownloads).

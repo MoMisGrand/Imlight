@@ -1,7 +1,6 @@
 /*
- * Roshambo decks (Niduus, 2026-10-31: "When on, mobs will have their existing deck exchanged with duplicates, only cards
- * that can roshambo are placed instead of the default cards"). The [Roshambo] section of Imlight.ini, read live: a
- * change counts from the next battle. The game files are never changed; only the deck a creature fights with is.
+ * Roshambo decks. The [Roshambo] section of Imlight.ini, read live: a change counts from the next battle. The game files
+ * are never changed; only the deck a creature fights with is.
  *
  * A Roshambo card is one the game itself marks as one:
  *   - the PvP_Roshambo adjective (the Rhoshambo Spells folder: the Gambit Jinns and Onis, the Ramp spells such as

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -84,8 +84,8 @@ internal sealed class BlockStack : Grid {
             return;
         }
 
-        // The whole block is a handle, not only its grip (Niduus, 2026-11-11: "When I try to click and drag it just
-        // doesn't let me"). Its boxes and buttons keep their own clicks: they handle the press before it gets here.
+        // The whole block is a handle, not only its grip. Its boxes and buttons keep their own clicks: they handle
+        // the press before it gets here.
         block.AddHandler(PointerPressedEvent, (_, e) => {
             if (!e.GetCurrentPoint(block).Properties.IsLeftButtonPressed || InsideBox(e.Source, block)) {
                 return;

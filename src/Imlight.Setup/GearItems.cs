@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -160,10 +160,9 @@ internal sealed class GearItem {
 }
 
 /// <summary>
-/// Every piece of gear in the game (Niduus, 2026-10-22: "Make a Gear category in the manager and have it portray gear as
-/// it would in game"), read from the item templates in Root.wad with the SpellBook's text and pictures. Stats are worked
-/// out the way the server does (CanonicalStatEffects): an equip effect names an effect template, the template names a
-/// stat table in GameEffectRuleData, and the effect's lookup index picks the number in that table.
+/// Every piece of gear in the game, read from the item templates in Root.wad with the SpellBook's text and pictures.
+/// Stats are worked out the way the server does (CanonicalStatEffects): an equip effect names an effect template, the
+/// template names a stat table in GameEffectRuleData, and the effect's lookup index picks the number in that table.
 /// </summary>
 internal sealed partial class GearBook {
 
@@ -215,7 +214,7 @@ internal sealed partial class GearBook {
         });
         gear.Items = [.. items.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase).ThenBy(i => i.Level).ThenBy(i => i.Id)];
         gear.Sets = [.. sets.OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase)];
-        // Pieces of a set can be found by the set's name (Niduus, 2026-10-25: "also to search for set bonuses").
+        // Pieces of a set can be found by the set's name.
         var setsById = sets.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First());
         foreach (var item in gear.Items) {
             if (item.SetId != 0 && setsById.TryGetValue(item.SetId, out var set)) {
@@ -311,7 +310,7 @@ internal sealed partial class GearBook {
     private GearItem? Read(uint id, string file, WizItemTemplate template) {
         var adjectives = (template.m_adjectiveList ?? []).Select(a => (string) a ?? "").ToList();
         var behaviors = (template.m_behaviors ?? []).Where(b => b is not null).ToList();
-        // A bundle (Niduus, 2026-10-22: "I want Bundle to be included") shows the items it gives.
+        // A bundle shows the items it gives.
         var bundle = template as ItemBundleTemplate;
         var slot = bundle is not null ? "Bundle" : SlotOf(adjectives, behaviors);
         if (slot is null) {
@@ -650,7 +649,7 @@ internal sealed partial class GearBook {
 
 /// <summary>
 /// What the item tooltip's marks mean, as the game's Help pages name them, with a plain-words line for pointing at
-/// each (Niduus, 2026-10-22: "marks such as no sell, no auction, no trade, crowns etc.").
+/// each.
 /// </summary>
 internal static class GearMarks {
 

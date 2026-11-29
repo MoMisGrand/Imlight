@@ -58,16 +58,16 @@ internal static class BadgeWire {
     // The game reads the badge list with the Transmit mask. Since the Ahmarra update (r813697, 2026-11-12) only the id,
     // progress, complete and original progress of a BadgeInfo carry that flag; the game has the rest itself. The old mask
     // (Public) also wrote the title and the other texts, so the game read a text as the next badge and threw the whole
-    // list away (WizardClient.log: "Failed to find type by name hash 808464432 ... class BadgeInfoList"), and the Badges
-    // page showed one empty group (Niduus, 2026-11-13). On older games every field has the flag, so all of them go out.
+    // list away (WizardClient.log: "Failed to find type by name hash 808464432... Class BadgeInfoList"), and the Badges
+    // page showed one empty group. On older games every field has the flag, so all of them go out.
     private const uint SerializationFlags = (uint) PropertyFlags.Prop_Transmit;
 
     internal static List<IMessage> Build(Wizard wizard, BadgeCatalog catalog, IReadOnlyCollection<BadgeDefinition> entries, bool full) {
         var ordered = full ? entries.OrderBy(d => d.Id).ToList() : entries.OrderBy(d => d.Index).ThenBy(d => d.Id).ToList();
 
         // A long list (a wizard with hundreds of badges) went out cut into MSG_BADGESEGMENT pieces, and the game showed an
-        // empty Badges page (Niduus, 2026-11-12, after .givemeallbadges). It now goes out as several whole lists that each
-        // fit in one message: the first replaces the list, the others add to it, like newly earned badges do.
+        // empty Badges page. It now goes out as several whole lists that each fit in one message: the first replaces the
+        // list, the others add to it, like newly earned badges do.
         if (ordered.Count > 1 && PackedSize(wizard, catalog, ordered) > MaxChunkBytes) {
             var parts = Math.Max(2, (PackedSize(wizard, catalog, ordered) / (MaxChunkBytes * 3 / 4)) + 1);
             var size = (ordered.Count + parts - 1) / parts;

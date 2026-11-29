@@ -44,7 +44,7 @@ public static class GlobalRegistryCollection {
         }
 
         // The live game turns its loyalty program on with this entry, and Majid (the Loyalty Store) is only placed
-        // while it is 1. This server always runs it (Game/Loyalty/LoyaltyStore.cs; Niduus 2026-10-25: "he's not here").
+        // while it is 1. This server always runs it (Game/Loyalty/LoyaltyStore.cs).
         if (string.Equals(entry, LOYALTY_PROGRAM_ENTRY, System.StringComparison.OrdinalIgnoreCase)) {
             return 1;
         }

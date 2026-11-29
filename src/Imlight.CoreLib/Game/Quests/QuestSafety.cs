@@ -3,9 +3,8 @@
  * QUEST SAFETY GUARDS
  * ========================================================================
  *
- * PURPOSE:
- * Keeps a quest from leaving a wizard stuck or giving its rewards twice (Niduus, 2026-10-31: "Add safety guards for side
- * quests"). The guards, each a switch in the [QuestSafety] section of Imlight.ini, read live:
+ * PURPOSE: Keeps a quest from leaving a wizard stuck or giving its rewards twice. The guards, each a switch in the
+ * [QuestSafety] section of Imlight.ini, read live:
  *   FixStepsThatCannotStart  a step whose requirements the wizard doesn't meet (a step for another school) is still
  *                            started when it is the only way on, so the quest never ends up with nothing to do. At
  *                            every zone load a quest with no step left to do moves on or is finished, and a quest that

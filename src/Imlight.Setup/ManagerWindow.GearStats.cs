@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Gear tab's stat filters (Niduus, 2026-10-25: "add to gear search in manager to filter and/or search for stats",
-/// "also to search for set bonuses"): up to three stats, each with a school and a lowest amount, matched all together
-/// (and) or any one of them (or), counted on the item itself, with its full set bonus, or on its set bonus alone. The
-/// set picker shows only gear that is part of a set, or the pieces of one set.
+/// The Gear tab's stat filters: up to three stats, each with a school and a lowest amount, matched all together (and)
+/// or any one of them (or), counted on the item itself, with its full set bonus, or on its set bonus alone. The set
+/// picker shows only gear that is part of a set, or the pieces of one set.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

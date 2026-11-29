@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,15 +23,14 @@
  * Answers the two questions the game's map page (the spellbook's map tab) asks the server.
  *
  * NOTE:
- * - Each time the map opens, the game sends MSG_REQUESTACTIVEMAPQUESTS and draws the map's pictures (NPC
- *   portraits, quest places, "Hedge Maze" signs) only once the answer comes. The server never answered, so the
- *   map showed its background and the player arrow only (Niduus, 2026-10-27). The answer is an
- *   ActiveMapQuestsCommon: two lists of StringHash values of picture paths. The game hashes every picture of the
- *   map (DoodleData m_image, '\' turned into '/') and marks a picture whose hash is in m_newQuestList or
- *   m_completedQuestList (WizardGraphicalClient 1.610, MapInfoManager 0x1409c2c50). Here the first list holds the
- *   portraits of NPCs with a quest to give the player, the second the portraits of the steps of quests ready to
- *   hand in. Pictures with tags (m_onTags) show from the tags of the player's quest steps (MSG_SENDGOAL ClientTags)
- *   and dynamods, as before.
+ * Each time the map opens, the game sends MSG_REQUESTACTIVEMAPQUESTS and draws the map's pictures (NPC portraits,
+ *   quest places, "Hedge Maze" signs) only once the answer comes. The server never answered, so the map showed its
+ *   background and the player arrow only. The answer is an ActiveMapQuestsCommon: two lists of StringHash values of
+ *   picture paths. The game hashes every picture of the map (DoodleData m_image, '\' turned into '/') and marks a
+ *   picture whose hash is in m_newQuestList or m_completedQuestList (WizardGraphicalClient 1.610, MapInfoManager
+ *   0x1409c2c50). Here the first list holds the portraits of NPCs with a quest to give the player, the second the
+ *   portraits of the steps of quests ready to hand in. Pictures with tags (m_onTags) show from the tags of the
+ *   player's quest steps (MSG_SENDGOAL ClientTags) and dynamods, as before.
  * - The zone ID is sent as 0 so the game never keeps the answer and asks again each time the map opens.
  * - MSG_MAPREQUIREMENTS carries the requirements of map pictures that only show when they are met
  *   (MapInfoRequirementsList); the answer lists the IDs whose requirements this wizard meets.

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,12 +31,11 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Combat;
 
 /// <summary>
-/// "Rewritten AI" (Niduus, 2026-11-11; design doc "Rewritten AI design"): a switch, Off by default, that makes creatures
-/// fight with reason. They score every enemy by threat (blades, pips, damage done, healing, spent blades, low health,
-/// school matchup, taunts), pick the card that makes sense for the fight, and plan as a team.
-/// This file holds the settings ([RewrittenAI] in Imlight.ini, read live), what each battle remembers (the ledger, filled
-/// by CombatEffectApplicator and CombatActionResolver whether the switch is on or off) and how a card is read. The
-/// choices themselves are in CombatCreatureAIComponent.Rewritten.cs.
+/// "Rewritten AI": a switch, Off by default, that makes creatures fight with reason. They score every enemy by threat
+/// (blades, pips, damage done, healing, spent blades, low health, school matchup, taunts), pick the card that makes sense
+/// for the fight, and plan as a team. This file holds the settings ([RewrittenAI] in Imlight.ini, read live), what each
+/// battle remembers (the ledger, filled by CombatEffectApplicator and CombatActionResolver whether the switch is on or
+/// off) and how a card is read. The choices themselves are in CombatCreatureAIComponent.Rewritten.cs.
 /// </summary>
 internal static class RewrittenAI {
 
@@ -406,7 +405,7 @@ internal static class RewrittenAI {
 
         // A card that deals damage is an attack, even when the damage's own target is not one of the enemy targets above
         // (a pet copy such as "Pet - Frost Beetle Storm" also carries a charm on the caster): read as a blade, the Kraken
-        // cast its Storm Beetle on itself (Niduus, 2026-11-12).
+        // cast its Storm Beetle on itself.
         if (!card.Hit && leaves.Any(e => CombatCharms.DamageEffects.Contains(e.m_effectType) && !IsFriendly(e.m_effectTarget))) {
             card.Hit = true;
             card.DamageSchool = (string) leaves.First(e => CombatCharms.DamageEffects.Contains(e.m_effectType)
@@ -522,8 +521,8 @@ internal static class RewrittenAI {
                 // The best-branch reading stands.
             }
         }
-        // An X-pip spell hits for the tier the caster's pips reach now, not its best (Niduus, 2026-11-18: "Does he know what
-        // X pip spells do and damage per pip?"); a damage-per-pip spell for the target's own pips.
+        // An X-pip spell hits for the tier the caster's pips reach now, not its best; a damage-per-pip spell for the
+        // target's own pips.
         try {
             if (card.XPip && card.Tiers.Length > 0 && card.Spell is not null && caster?.CombatParticipant is not null) {
                 // xPips: what the spell would be worth with that many pips (next round's, for holding back).

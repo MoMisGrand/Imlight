@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,9 @@ namespace Imlight.Setup;
 internal sealed record AiGuideTurn(bool FromPlayer, string Text);
 
 /// <summary>
-/// The AI Guide's talk with Claude (Niduus, 2026-10-28: "a AI section in the manager that is soley BYOK ... a guide of
-/// Ahziael and will not be able to create/modify the program"). Bring your own key only: the person's own Anthropic key,
-/// saved in the install folder on this PC and sent nowhere but to Anthropic. The guide is given no tools at all, so it
-/// can only answer in words: it cannot change Ahziael, the server, its settings or any file.
+/// The AI Guide's talk with Claude. Bring your own key only: the person's own Anthropic key, saved in the install folder
+/// on this PC and sent nowhere but to Anthropic. The guide is given no tools at all, so it can only answer in words: it
+/// cannot change Ahziael, the server, its settings or any file.
 /// </summary>
 internal static class AiGuide {
 

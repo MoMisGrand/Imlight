@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,13 +19,10 @@
  * KIOSK HOUSE PETS (pet.kiosk)
  * ========================================================================
  *
- * PURPOSE:
- * Fills the Pet Hatching Kiosk with the kiosk's own pets, so it is never empty (Niduus, 2026-11-21: "all pets in the
- * game with every known build ... random builds like looking like players just gunned a pet to mega, not caring about
- * talents, and full optimized stats, like all damage for a singular school or duo/trio school"). Every pet kind of
- * the game files gets a few: pets raised any old way from their own talent pool, and pets built for one job (damage
- * for one, two or three schools, critical, accuracy, pierce, resist, healing, pips, selfish stats). Every talent a
- * player can search for is shown by some of them, so Search Pet Talents always finds pets.
+ * PURPOSE: Fills the Pet Hatching Kiosk with the kiosk's own pets, so it is never empty. Every pet kind of the game
+ * files gets a few: pets raised any old way from their own talent pool, and pets built for one job (damage for one,
+ * two or three schools, critical, accuracy, pierce, resist, healing, pips, selfish stats). Every talent a player can
+ * search for is shown by some of them, so Search Pet Talents always finds pets.
  *
  * USAGE EXAMPLE:
  * var all = KioskHousePets.Listings();
@@ -81,8 +78,7 @@ internal static class KioskHousePets {
     // Raise when the builds change, so every server makes a new pet.kiosk.
     private const int VERSION = 4;
 
-    // A talent search that finds fewer pets than this makes more on the spot (Niduus, 2026-11-22: "there will always be
-    // at least 3+ pets in the kiosk that have what you're looking for").
+    // A talent search that finds fewer pets than this makes more on the spot.
     internal const int FEWEST_FOUND = 3;
 
     // How many pets a search with too few finds is topped up to.
@@ -259,7 +255,7 @@ internal static class KioskHousePets {
             }
 
             // A mix of popular talents, the way players hatch for them (Spell-Proof, Spell-Defy, Mighty, Pain-Giver and the
-            // like), so searches for common combinations find many pets (Niduus, 2026-11-21: "more pets, more combos").
+            // like), so searches for common combinations find many pets.
             for (var i = 0; i < MIXES_PER_KIND; i++) {
                 var (name, talents) = mixes.Mix(random);
                 Add(file, id, template, name, [.. talents, .. Shuffled(own, random)], Math.Max(MEGA, Math.Min(top, MEGA + random.Next(2))),
@@ -348,9 +344,9 @@ internal static class KioskHousePets {
     }
 
     /// <summary>
-    /// Makes kiosk pets that show the searched talents, for a talent search that found too few (Niduus, 2026-11-22:
-    /// the "no pets match" message should basically never show). A pet shows at most five talents, so with more picked
-    /// each new pet shows the first five of them. The new pets join the kiosk's own and are kept in pet.kiosk.
+    /// Makes kiosk pets that show the searched talents, for a talent search that found too few. A pet shows at most
+    /// five talents, so with more picked each new pet shows the first five of them. The new pets join the kiosk's own
+    /// and are kept in pet.kiosk.
     /// </summary>
     /// <param name="wanted">The talents searched for, in the order the player picked them.</param>
     /// <param name="have">How many pets the search found already.</param>
@@ -523,7 +519,7 @@ internal static class KioskHousePets {
         => [.. PetProgression.RollGenes(template.m_guaranteedTalents, template.m_talents, Random.Shared).Where(id => !IsDevTalent(id))];
 
     // Words that mark a developer's pet or talent (TestPet_FastHatch, Talent-PetPower-Test1), as a whole word so
-    // Tazmanian Devil and Devotion stay (Niduus, 2026-11-21: "so long as Dev pets/talents aren't in the pool").
+    // Tazmanian Devil and Devotion stay.
     private static readonly System.Text.RegularExpressions.Regex s_devWord = new(
         @"(^|[^A-Za-z])(Test\w*|QA|Dev|Debug|GM|Admin|Cheat)([^a-z]|$)|^Test", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -537,8 +533,8 @@ internal static class KioskHousePets {
             && (IsDevWord(template.m_objectName.ToString()) || IsDevWord(PetHatching.KindName(templateId)));
 
     /// <summary>
-    /// A pet kind the game has an English name for. Kinds without one showed as blank rows at the top of Browse Pets
-    /// (Niduus, 2026-11-21); the game never gives them to players.
+    /// A pet kind the game has an English name for. Kinds without one showed as blank rows at the top of Browse
+    /// Pets; the game never gives them to players.
     /// </summary>
     private static bool HasName(uint templateId)
         => CoreObjectFactory.GetCoreTemplate(templateId) is GameObjectTemplate template

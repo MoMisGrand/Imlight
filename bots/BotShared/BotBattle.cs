@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.CoreLib.Shared.Packets;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// How the server's own wizards (the Quest Team and Bot Players) play a battle round the way a person does (Niduus,
-/// 2026-11-12: "QT battles will play 1:1 as a human interaction will. ALL BOTS, not just QT will mimmick actual player
-/// activity"): each pick is the same click a game sends (the battle window's card, discard, pass and flee), made after a
-/// person's time to read the hand, one click after the other. What to pick stays each one's own brain (QuestTeamTactics,
-/// BotTactics); this is how the pick reaches the battle.
+/// How the server's own wizards (the Quest Team and Bot Players) play a battle round the way a person does: each pick is
+/// the same click a game sends (the battle window's card, discard, pass and flee), made after a person's time to read
+/// the hand, one click after the other. What to pick stays each one's own brain (QuestTeamTactics, BotTactics); this is
+/// how the pick reaches the battle.
 /// </summary>
 internal static class BotBattle {
 
@@ -78,9 +77,7 @@ internal static class BotBattle {
     /// <summary>
     /// The moves with each card's place in the hand as it is when its click lands. Every pick is made on the hand as dealt,
     /// but a discard takes its card out of the hand at once and the cards after it move up one place, so a later click on
-    /// the old place picked the next card (Niduus, 2026-11-16: "Ultimus just hit himself": he meant Elemental Shield on
-    /// himself, a discard landed first, and Scarab went off on him; then Hex). A discard of the card that is then cast is
-    /// left out.
+    /// the old place picked the next card. A discard of the card that is then cast is left out.
     /// </summary>
     internal static List<Move> InHandOrder(IReadOnlyList<Move> moves) {
         var cast = moves.Where(m => m.Type != CombatMoveType.Discard && m.Type is not (CombatMoveType.Pass or CombatMoveType.Flee))

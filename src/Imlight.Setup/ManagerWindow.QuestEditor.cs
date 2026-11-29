@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,12 +33,12 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Quest Editor tab (Niduus, 2026-10-25: "add custom options to quests (In detail)"): for any game quest, its
-/// rewards (experience, gold, training points, items), each step's count and NPC, who gives it and who it is handed in
-/// to, the level it needs, the quests it needs first, turning it off, skipping it or making it repeatable; and quests of
-/// your own, each a copy of a game quest with its own changes. Saved as spiraldb-extra/QuestOptions.json, which the
-/// server reads again within two seconds (Game/Quests/QuestOptions.cs), so no restart. The game's files never change.
-/// The server writes what the game's quests are (quest-details.json in the ID lookup folder) for this tab to show.
+/// The Quest Editor tab: for any game quest, its rewards (experience, gold, training points, items), each step's count
+/// and NPC, who gives it and who it is handed in to, the level it needs, the quests it needs first, turning it off,
+/// skipping it or making it repeatable; and quests of your own, each a copy of a game quest with its own changes. Saved
+/// as spiraldb-extra/QuestOptions.json, which the server reads again within two seconds (Game/Quests/QuestOptions.cs),
+/// so no restart. The game's files never change. The server writes what the game's quests are (quest-details.json in the
+/// ID lookup folder) for this tab to show.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

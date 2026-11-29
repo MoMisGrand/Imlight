@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -37,11 +37,10 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The "How to" guides (Niduus, 2026-10-22: "Make it very clear and user friendly of how users can make custom
-/// mobs/bosses/drop tables/areas and how to edit them"): numbered, click-by-click steps that name the buttons as the app
-/// shows them, all on the Guides tab. The Customs and Bosses tabs and the Cheats section keep one line each that opens
-/// their guide there. The words are kept here as data, so a guide is changed in one place; GuidesMarkdown() writes the
-/// same words as a printable page. The "?" hints beside the confusing boxes of the Customs tab are here too.
+/// The "How to" guides: numbered, click-by-click steps that name the buttons as the app shows them, all on the Guides
+/// tab. The Customs and Bosses tabs and the Cheats section keep one line each that opens their guide there. The words
+/// are kept here as data, so a guide is changed in one place; GuidesMarkdown writes the same words as a printable page.
+/// The "?" hints beside the confusing boxes of the Customs tab are here too.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -399,7 +398,7 @@ internal sealed partial class ManagerWindow {
                                        "arrow on one cheat, [Go back to the original] for an area, or put a backup back.")),
             ]),
 
-        // Niduus, 2026-10-22: "make the manager work with any imlight copy", so a friend with their own copy needs no patched app.
+        // So a friend with their own copy needs no patched app.
         new("source", "server", "Server", "Another server copy", "How to run another copy of the Imlight server",
             "This app can run " + ServerSource.DefaultName + ", someone else's copy from GitHub, or one in a folder on your PC.",
             [
@@ -433,7 +432,7 @@ internal sealed partial class ManagerWindow {
                              ServerSource.DefaultName + ". With another copy they say \"This server copy doesn't have this feature\" " +
                              "instead of doing nothing."),
             ]),
-        // Niduus, 2026-10-31: players take their account from one server to another.
+        // Players take their account from one server to another.
         new("move", "download", "Accounts", "Move an account", "How to move your account to another server",
             "Take every wizard, item, pet, quest and house from one Imlight server to another.",
             [
@@ -476,8 +475,8 @@ internal sealed partial class ManagerWindow {
     private readonly Border _newCustomGuideHost = new();
 
     /// <summary>
-    /// The Guides tab: a line on how to read the guides, the Make a custom wizard (moved here from the Customs tab,
-    /// Niduus, 2026-10-22: "move to guide"), then every guide, folded.
+    /// The Guides tab: a line on how to read the guides, the Make a custom wizard (moved here from the Customs
+    /// tab), then every guide, folded.
     /// </summary>
     private Control GuidesTab() {
         _newCustomSection = NewCustomWizard();
@@ -503,8 +502,8 @@ internal sealed partial class ManagerWindow {
         return Page([.. cards]);
     }
 
-    // Where a tab used to hold a guide of its own, it keeps one line that opens that guide on the Guides tab
-    // (Niduus, 2026-10-22: "move all the Guide-related UI's into the Guide section").
+    // Where a tab used to hold a guide of its own, it keeps one line that opens that guide on the Guides
+    // tab.
 
     /// <summary>The top of the Customs tab: a line that opens How to make a custom mob.</summary>
     private Control CustomsGuide() => GuideLink("mob", "How do customs work?");

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,12 +33,11 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// The Bot Players mini server, the bots' brain (Niduus, 2026-11-12: "These bots get hosted on their own mini server like
-/// how Bazaar is. While the option is off the mini server doesn't run"). The game server starts it as a second copy of
-/// Imlight.Director with --bots while [BotPlayers] Enabled is on, and stops it when it is turned off. It keeps the roster
-/// of bots (who they are, so the same bots come back, plus some new ones), decides how each one walks and what it does in a
-/// battle, and writes the bots' log (logs/bot-players), which Ahziael shows. The bots' bodies (what the players' games
-/// see) stay in the game server (BotBodies). It stops by itself when the game server is gone.
+/// The Bot Players mini server, the bots' brain. The game server starts it as a second copy of Imlight.Director with --bots
+/// while [BotPlayers] Enabled is on, and stops it when it is turned off. It keeps the roster of bots (who they are, so the
+/// same bots come back, plus some new ones), decides how each one walks and what it does in a battle, and writes the bots'
+/// log (logs/bot-players), which Ahziael shows. The bots' bodies (what the players' games see) stay in the game server
+/// (BotBodies). It stops by itself when the game server is gone.
 /// </summary>
 public static class BotBrain {
 
@@ -50,8 +49,7 @@ public static class BotBrain {
     private static volatile bool s_ready;
     private static bool s_dirty;
 
-    // How often a bot asked for is one from the roster that comes back, rather than a new one (Niduus: "Should come back
-    // and also some new bots as well").
+    // How often a bot asked for is one from the roster that comes back, rather than a new one.
     private static int ReturningPercent => Math.Clamp(ConfigurationManager.GetValue("BotPlayers.ReturningPercent", 70), 0, 100);
 
     private sealed class RosterEntry {
@@ -251,7 +249,7 @@ public static class BotBrain {
                 s_roster.Add(bot);
             }
 
-            // A bot that comes back is at the level of where it comes back (Niduus: a bot's level fits the world it is in).
+            // A bot that comes back is at the level of where it comes back.
             bot.Level = Math.Max(1, request.Level);
             bot.Times++;
             bot.LastSeen = now;
@@ -298,9 +296,8 @@ public static class BotBrain {
 
     private static BotWalkPlan Walk(BotRequest request) {
         lock (s_lock) {
-            // Like players in a street (Niduus, 2026-11-12: "only moving a few inches ... doesn't feel lively"): most run
-            // across the street from place to place; some stay around one part of it with longer stops, as if shopping or
-            // reading their quests; a few run all over it.
+            // Like players in a street: most run across the street from place to place; some stay around one part of it
+            // with longer stops, as if shopping or reading their quests; a few run all over it.
             var style = s_random.Next(10);
             var plan = style switch {
                 < 6 => new BotWalkPlan { Radius = 1800 + s_random.Next(1700), Points = 7 + s_random.Next(4), Speed = 380 + s_random.Next(60),

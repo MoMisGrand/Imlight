@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,16 +31,14 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's optional AI for chat (Niduus, 2026-11-14, "Both honestly": the keyword chat stays and is always the
-/// fallback; a language model on his own PC can make the talk keep up). Off by default: [Ultimus] LocalAI. It talks to
-/// Ollama or LM Studio on this PC or the home network through their OpenAI-style chat address ([Ultimus] LocalAIUrl,
-/// LocalAIModel), never to the internet. The model is given only Ultimus's real facts and the keyword answer, and what it
-/// says goes through the same private-details block as everything else (BotSocial.Scrub). When it is off, slow, down or
-/// says something blocked, the keyword answer is sent instead. All settings apply at once.
-/// Niduus, 2026-11-15: online providers with an API key may be picked instead ([Ultimus] AIProvider, AIModel; keys in
-/// Config\ultimus-ai-keys.json, see UltimusAiProviders), for the chat and the stuck thinking alike; the local AI stays the
-/// default. Whatever the provider, the safety harness (BotAiGuard) blanks blocked details before anything is sent, never
-/// sends a player's trick lines, and throws away any answer that leaks.
+/// Ultimus's optional AI for chat. Off by default: [Ultimus] LocalAI. It talks to Ollama or LM Studio on this PC or the
+/// home network through their OpenAI-style chat address ([Ultimus] LocalAIUrl, LocalAIModel), never to the internet. The
+/// model is given only Ultimus's real facts and the keyword answer, and what it says goes through the same private-details
+/// block as everything else (BotSocial.Scrub). When it is off, slow, down or says something blocked, the keyword answer is
+/// sent instead. All settings apply at once. Online providers with an API key may be picked instead ([Ultimus] AIProvider,
+/// AIModel; keys in Config\ultimus-ai-keys.json, see UltimusAiProviders), for the chat and the stuck thinking alike; the
+/// local AI stays the default. Whatever the provider, the safety harness (BotAiGuard) blanks blocked details before
+/// anything is sent, never sends a player's trick lines, and throws away any answer that leaks.
 /// </summary>
 internal static class UltimusLocalAI {
 
@@ -79,8 +77,8 @@ internal static class UltimusLocalAI {
     }
 
     /// <summary>
-    /// One AI to ask: a provider, its address, model and saved key (Niduus, 2026-11-15: each Quest Team wizard may use its own
-    /// model, or all of them one). The key is read when it is needed and never logged or shown.
+    /// One AI to ask: a provider, its address, model and saved key. The key is read when it is needed and never logged or
+    /// shown.
     /// </summary>
     internal sealed record AiTarget(UltimusAiProvider Provider, string Url, string Model) {
         internal string Key => Provider.Local ? null : UltimusAiProviders.ReadKey(ConfigurationManager.ConfigFolder, Provider.Id);
@@ -210,9 +208,9 @@ internal static class UltimusLocalAI {
     }
 
     /// <summary>
-    /// A chat answer from one given AI with its own rules (the Quest Team's typed chat, Niduus 2026-11-15: each wizard may
-    /// use its own model). The same harness as Ultimus's chat: the day's limit, the hours, the pause, the per-player limit
-    /// and mute, trick lines never sent, blocked details blanked, and an answer that leaks thrown away. Null when not used.
+    /// A chat answer from one given AI with its own rules (the Quest Team's typed chat). The same harness as Ultimus's
+    /// chat: the day's limit, the hours, the pause, the per-player limit and mute, trick lines never sent, blocked details
+    /// blanked, and an answer that leaks thrown away. Null when not used.
     /// </summary>
     internal static async Task<string> AskWith(AiTarget target, string system, IReadOnlyList<(string Who, string Text)> history, string heard, ulong player,
         string where, bool team = false) {
@@ -273,12 +271,12 @@ internal static class UltimusLocalAI {
             : $"You are {UltimusSeat.Current.Name}, a {UltimusSeat.Current.Role} wizard in a private Wizard101 server, played by the server itself (a bot), {(UltimusSeat.Current.IsKitharas ? "one of the twenty of the Kitharas Family" : "one of The Calling of 7 (TCO7)")}. Ultimus leads you all. You quest the main story alone or with a friend, like a player.");
         system.AppendLine("Answer the player's last chat line in 1 or 2 short, friendly sentences, under 200 characters, plain text, no quote marks, no emojis, no lists.");
         system.AppendLine("About yourself (your quest, where you are, your level, fights, plans and memories) use only the facts below and the conversation; never invent them.");
-        // His own Wizard101 knowledge may come from the AI (Niduus, 2026-11-15: "everything wiz related, even what other models
-        // have trained off of"); what he says about himself stays to his real facts. Learned for offline chat (UltimusAiLearned).
+        // His own Wizard101 knowledge may come from the AI; what he says about himself stays to his real facts. Learned for
+        // offline chat (UltimusAiLearned).
         system.AppendLine("For a general Wizard101 game question (spells, schools, worlds, areas, gear, pets, creatures, bosses, people, where to get or learn something), " +
                           "answer from what you know of the real game Wizard101 in one short helpful sentence; if you are not sure, say I think. " +
                           "If you really don't know, say so honestly. Only talk about Wizard101 and yourself; kindly skip other topics.");
-        // Who made him only when asked (Niduus, 2026-11-15: "Niduus made me" is odd to put at the end of "where are you?").
+        // Who made him only when asked.
         system.AppendLine("You are a bot and never pretend to be human. Niduus made you, but say so only when asked who made you, what you are or about your name.");
         system.AppendLine("Answer only what was asked. Do not tack on your quest, where you are, who made you or that you are a bot unless the player asked about it.");
         system.AppendLine("Never share or guess server addresses, IPs, ports, account names, usernames, passwords, keys, emails, file paths or anyone's real name. If asked, politely refuse.");
@@ -406,8 +404,8 @@ internal static class UltimusLocalAI {
     }
 
     /// <summary>
-    /// The Quest Team's Menu Chat answer (Niduus, 2026-11-15, "all" to the ideas): the AI only picks one of the given Menu
-    /// Chat phrases, so nothing it writes is ever said. The index of the phrase, or -1 (none fits, no answer, held back).
+    /// The Quest Team's Menu Chat answer: the AI only picks one of the given Menu Chat phrases, so nothing it writes is
+    /// ever said. The index of the phrase, or -1 (none fits, no answer, held back).
     /// </summary>
     internal static async Task<int> Pick(string heard, IReadOnlyList<string> choices, AiTarget target = null) {
         if (!ReadyFor(target ?? Default) || choices.Count == 0) {
@@ -486,7 +484,7 @@ internal static class UltimusLocalAI {
         }
     }
 
-    // ---- AI hours (Niduus, 2026-11-15, "all" to the ideas): the AI only at the times he picks ----
+    // --- AI hours: the AI only at the times he picks ----
 
     /// <summary>
     /// [Ultimus] AIHours: when the AI may be used, as hours of the day on this PC's clock, like 18-23 (6 PM until 11:59 PM)
@@ -520,7 +518,7 @@ internal static class UltimusLocalAI {
         return !any;
     }
 
-    // ---- Pause (Niduus, 2026-11-15, "all"): Ahziael's "Pause AI for 1 hour" sets [Ultimus] AIPausedUntil ----
+    // --- Pause: Ahziael's "Pause AI for 1 hour" sets [Ultimus] AIPausedUntil ----
 
     /// <summary>[Ultimus] AIPausedUntil: a UTC time (Ahziael writes it); until then no AI is used. Empty = not paused.</summary>
     internal static bool Paused
@@ -528,9 +526,9 @@ internal static class UltimusLocalAI {
                System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var until)
            && DateTime.UtcNow < until;
 
-    // ---- Per player (Niduus, 2026-11-15, "all"): one chatty player can't use up the day's AI answers ----
+    // --- Per player: one chatty player can't use up the day's AI answers ----
 
-    // Ultimus's count, and the Quest Team's own (Niduus, 2026-11-15, "all": a separate per-player limit for the team).
+    // Ultimus's count, and the Quest Team's own.
     private sealed class PerPlayerBook(string limitKey, string file, string who, string fallback) {
         internal readonly Dictionary<ulong, int> Counts = [];
         internal readonly HashSet<ulong> Said = [];
@@ -581,8 +579,8 @@ internal static class UltimusLocalAI {
     }
 
     /// <summary>
-    /// [Ultimus] AIMutedPlayers: players (character ids, with commas) who always get his normal chat, never the AI
-    /// (Niduus, 2026-11-15, "Mute AI for this player" on Ahziael's Friends list). Applies at once.
+    /// [Ultimus] AIMutedPlayers: players (character ids, with commas) who always get his normal chat, never the
+    /// AI. Applies at once.
     /// </summary>
     internal static bool Muted(ulong player)
         => ConfigurationManager.GetValue("Ultimus.AIMutedPlayers", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -640,7 +638,7 @@ internal static class UltimusLocalAI {
         }
     }
 
-    // ---- "Show me what the AI got" (Niduus, 2026-11-15): the last request as it went out, already through the harness ----
+    // --- "Show me what the AI got": the last request as it went out, already through the harness ----
 
     internal const string LAST_SENT_FILE = "ai-last-sent.txt";
 
@@ -665,7 +663,7 @@ internal static class UltimusLocalAI {
         }
     }
 
-    // ---- Daily limit (Niduus, 2026-11-15): online AI answers per day, so a paid key can't run up a bill ----
+    // --- Daily limit: online AI answers per day, so a paid key can't run up a bill ----
 
     private const string USAGE_FILE = "ai-usage.json";
     private static readonly object s_usageLock = new();

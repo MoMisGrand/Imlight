@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,16 +29,14 @@ namespace Imlight.CoreLib.Game.Requirements;
 /// <summary>
 /// Zone triggers name the game's old quest codes, and the game later rebuilt many quests under new ones: General Akilles'
 /// tower waits for "WC-ST03-C01-005", which is now Akilles' Deal (WC-CYCLOPS-MAIN-005). The server only has the new
-/// quests, so the boss's taunt on walking up to him (and the students it brings out) never played (Niduus 2026-10-31:
-/// "went to fight General Akilles and his Dialogue didn't pop up at all"). The same held for Lord Nightshade, Prince
-/// Gobleian, Galvanost's and Firecat Alley's towers and Rattlebones.
-/// A trigger's quest the server does not have stands for the quest of the same world that sends the wizard into this
-/// zone (a "go to" step here) and then has them defeat something: met from that "go to" step until the defeat is done.
-/// It only stands in for what happens on the way to the fight (taunts, onlookers coming out), never for what a defeat
-/// sets off: the Fire Globe Theater's "Prince NPC Trigger" brought out the old quest's Alicane Swiftarrow (WC-ST05-NPC04)
-/// at the battle circle once the boss was beaten, next to the new quest's own Alicane, and he stayed there after the
-/// new one left (Niduus 2026-11-01: "acting like he is supposed to be in sigil after i beat him but he is an NPC and he
-/// alrdy left after the quest"). The new quests bring out their own people after a fight.
+/// quests, so the boss's taunt on walking up to him (and the students it brings out) never played. The same held for Lord
+/// Nightshade, Prince Gobleian, Galvanost's and Firecat Alley's towers and Rattlebones. A trigger's quest the server does
+/// not have stands for the quest of the same world that sends the wizard into this zone (a "go to" step here) and then
+/// has them defeat something: met from that "go to" step until the defeat is done. It only stands in for what happens on
+/// the way to the fight (taunts, onlookers coming out), never for what a defeat sets off: the Fire Globe Theater's
+/// "Prince NPC Trigger" brought out the old quest's Alicane Swiftarrow (WC-ST05-NPC04) at the battle circle once the boss
+/// was beaten, next to the new quest's own Alicane, and he stayed there after the new one left. The new quests bring out
+/// their own people after a fight.
 /// </summary>
 internal static class RetiredQuestStandIn {
 
@@ -105,8 +103,7 @@ internal static class RetiredQuestStandIn {
     /// quest's lines: they are the boss's speech from before the game rebuilt the quest. The live game never plays them
     /// (its triggers wait for the old quest too), and the new quest gives the boss its own lines on the "go to" and
     /// defeat steps (QuestFixes). Bastilla Gravewynd greeted the wizard with the old "So, you are the one who has been
-    /// undoing my work! The Fire Elves were to remain cursed until Wizard City was in ruins!" (Niduus 2026-11-02:
-    /// "using the wrong Dialogue for her first time encounter dialogue. This is the speech from before the revamp").
+    /// undoing my work! The Fire Elves were to remain cursed until Wizard City was in ruins!".
     /// </summary>
     public static ResultList WithoutRetiredLines(ResultList results, RequirementList requirements) {
         if (results?.m_results is not { Count: > 0 } list

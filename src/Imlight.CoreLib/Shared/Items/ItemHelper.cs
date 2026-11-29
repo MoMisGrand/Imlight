@@ -110,9 +110,9 @@ internal static class ItemHelper {
 
     /// <summary>
     /// The sockets and jewels other players see on an item (its tooltip on another wizard, a gear vault): a copy of the
-    /// item's own socket state. Left out, the game shows the "Sockets" heading with nothing under it (Niduus, 2026-11-19:
-    /// "I can't see sockets, let alone socketed jewels" on True Form's amulet). An item with sockets and no state yet shows
-    /// them empty and unlocked, as they are here (sockets unlock for free). Null for an item with no sockets.
+    /// item's own socket state. Left out, the game shows the "Sockets" heading with nothing under it. An item with sockets
+    /// and no state yet shows them empty and unlocked, as they are here (sockets unlock for free). Null for an item with no
+    /// sockets.
     /// </summary>
     internal static PublicEquippedJewelInfo PublicJewelInfo(WizClientObjectItem item) {
         try {

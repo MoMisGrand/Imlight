@@ -74,8 +74,7 @@ internal class CombatDeck {
     private readonly HashSet<Spell> _extraCards = new(ReferenceEqualityComparer.Instance);
 
     // Takes this very card out of the list. List.Remove took the first equal one, so with two copies of a card in hand,
-    // playing one and drawing again took the other one too: a card packed several times showed up only once
-    // (Niduus, 2026-10-31, "happens a lot with prisms").
+    // playing one and drawing again took the other one too: a card packed several times showed up only once.
     private static bool RemoveSame(List<Spell> cards, Spell spell) {
         var index = cards.FindIndex(x => ReferenceEquals(x, spell));
         if (index < 0) {

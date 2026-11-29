@@ -124,9 +124,8 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
                 Filter = 2,
             };
         var sentTo = SendFilteredZoneMessage(msg, wizard.CharId, wizard.Zone);
-        // Ultimus hears typed chat near him too (Niduus, 2026-11-14: he is free to use text chat, and answers it).
-        // The TCO7 hear players the same way (their talk with each other is UltimusTco7's).
-        // The Quest Team hears it too (Niduus, 2026-11-15); both live with the bots (BotDoor).
+        // Ultimus hears typed chat near him too. The TCO7 hear players the same way (their talk with each other is
+        // UltimusTco7's). The Quest Team hears it too; both live with the bots (BotDoor).
         if (BotDoor.Side is { } bots && GetActiveGameObject() is { } speaker) {
             bots.HeardTyped(SessionActor.GetZoneActor(), speaker.m_location.X, speaker.m_location.Y, wizard, typed);
         }
@@ -484,8 +483,7 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
         TellUltimusWhisper(targetPlayer.CharacterId, sender, phraseId, text, typed: phraseId == 0 && !string.IsNullOrEmpty(text));
     }
 
-    // A player whispered to Ultimus: it may answer in Menu Chat, whispered back (Niduus, 2026-11-13: "Able to reply to
-    // Whispers via Menu Chat (in context)").
+    // A player whispered to Ultimus: it may answer in Menu Chat, whispered back.
     private static void TellUltimusWhisper(ulong targetCharId, Wizard sender, uint phraseId, string text, bool typed = false)
         => BotDoor.Side?.HeardWhisper(targetCharId, sender, phraseId, text, typed);
 
@@ -568,7 +566,7 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
 
         Logger.Information("[Group {Channel}] {Name}: {Message}",
             Logger.Args(message.TargetID, wizard.PlayerNameBehavior.GetWizardName(), text));
-        // Ultimus hears his group's chat, in battle too (Niduus, 2026-11-15: "acknowledge group members in battle talking").
+        // Ultimus hears his group's chat, in battle too.
         BotDoor.Side?.HeardGroup(wizard, text);
         SaveChatLog(text, GetActiveGameObject(), wizard);
     }
@@ -582,9 +580,9 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
         shown = null;
         asTyped = false;
         typed ??= string.Empty;
-        // Ultimus is free to use text chat (Niduus, 2026-11-14); his lines are the server's own words, not a player's, so his
-        // account's chat level does not turn them into Menu Chat. The whitelist still applies.
-        // The Quest Team's typed AI answers are the server's own words too (Niduus, 2026-11-15).
+        // Ultimus is free to use text chat; his lines are the server's own words, not a player's, so his account's chat level
+        // does not turn them into Menu Chat. The whitelist still applies. The Quest Team's typed AI answers are the server's
+        // own words too.
         var bot = BotDoor.Side?.IsRosterWizard(wizard.CharId) == true;
         var mode = bot ? ChatMode.Open : ChatFilter.CurrentChatMode(GetActiveAccount());
         var forOthers = ChatFilter.ForOthers(typed, mode, out var why);
@@ -602,7 +600,7 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
         }
         else if (bot) {
             // His lines are the server's own words: sent so the game shows them in full, never with words swapped for "..."
-            // by the game's own filter (Niduus, 2026-11-14: "Working on ... the Map ..." for "Off the Map").
+            // by the game's own filter.
             asTyped = true;
         }
         else if (ChatFilter.ShowsRedWords(typed, mode)) {
@@ -667,11 +665,11 @@ internal class ChatService(SessionActor sessionActor) : MessageService(sessionAc
         return sent;
     }
 
-    // A dot command, never shown to anyone else. Every player may use them (Niduus, 2026-10-28: players' own cheats by
-    // "phantom commands"); a player's line must have a letter after the dot, so "..." or ". lol" still is chat.
+    // A dot command, never shown to anyone else. Every player may use them; a player's line must have a letter after
+    // the dot, so "..." or ". lol" still is chat.
     /// <summary>
-    /// A muted staff member typing <c>.unmute</c> gets through the mute so they can lift their own (Niduus,
-    /// 2026-11-19). Players below the level that may use .unmute stay muted.
+    /// A muted staff member typing <c>.unmute</c> gets through the mute so they can lift their own. Players
+    /// below the level that may use.unmute stay muted.
     /// </summary>
     private static bool IsOwnUnmute(string text, Account account) {
         if (account is null || account.AuthLevel < AuthLevel.HallMonitor || !text.StartsWith(CommandPrefix)) {

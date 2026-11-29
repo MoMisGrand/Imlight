@@ -13,11 +13,11 @@ using System.Threading.Tasks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Ahziael's Claude connector (MCP, the Model Context Protocol; Niduus, 2026-11-24, built like Blood Moon's): Claude talks
-/// to it on this PC only (127.0.0.1), over MCP's "Streamable HTTP" (one JSON-RPC message POSTed to /mcp, one JSON answer
-/// back). Claude desktop reaches it through "Imlight.exe --mcp" (<see cref="ClaudeBridge"/>); Claude Code can use the
-/// address directly. Web pages are turned away (a browser always says which page it comes from), so only programs on this
-/// PC get in. Off until Server > Ahziael > Claude turns it on.
+/// Ahziael's Claude connector (MCP, the Model Context Protocol): Claude talks to it on this PC only (127.0.0.1), over
+/// MCP's "Streamable HTTP" (one JSON-RPC message POSTed to /mcp, one JSON answer back). Claude desktop reaches it through
+/// "Imlight.exe --mcp" (<see cref="ClaudeBridge"/>); Claude Code can use the address directly. Web pages are turned away
+/// (a browser always says which page it comes from), so only programs on this PC get in. Off until Server > Ahziael >
+/// Claude turns it on.
 /// </summary>
 internal sealed class ClaudeServer : IDisposable {
 

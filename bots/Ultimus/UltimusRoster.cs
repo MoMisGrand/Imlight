@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,10 +34,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's wizards (Niduus, 2026-11-12: "All Ultimus wizards are to be named Ultimus with it's class set as Balance").
-/// One for now, the solo quester; the list is kept so more can be added later (each is a "seat" in <see cref="Roles"/>).
-/// Each is on an account of its own (Ultimus-Balance, no password anyone knows), made at level 1 the way the character
-/// maker makes a wizard, then named Ultimus. It keeps its progress; Ahziael's Restart makes a new one.
+/// Ultimus's wizards. One for now, the solo quester; the list is kept so more can be added later (each is a "seat" in
+/// <see cref="Roles"/>). Each is on an account of its own (Ultimus-Balance, no password anyone knows), made at level 1
+/// the way the character maker makes a wizard, then named Ultimus. It keeps its progress; Ahziael's Restart makes a new
+/// one.
 /// </summary>
 internal static class UltimusRoster {
 

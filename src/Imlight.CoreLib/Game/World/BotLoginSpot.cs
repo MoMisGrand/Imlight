@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,9 @@ namespace Imlight.CoreLib.Game.World;
 /// login server, which never puts a wizard back inside an instance (GameTransitionService): it starts at the last spot
 /// outside. The bots attach by themselves and used to skip that rule, so after a server restart Ultimus came back in
 /// the middle of Big Ben in a brand new copy, on a floor whose way in was never taken and with the dungeon's quest
-/// reset to room 1 (Niduus, 2026-11-17: "wrong floor and was entered through the exit as a enterance").
-/// Now a bot logging in to a dungeon copy that still stands goes back into it (a short drop, the floors done stay
-/// done); when the copy is gone it starts outside, at the dungeon's door, and walks in by the real entrance.
+/// reset to room 1. Now a bot logging in to a dungeon copy that still stands goes back into it (a short drop, the
+/// floors done stay done); when the copy is gone it starts outside, at the dungeon's door, and walks in by the real
+/// entrance.
 /// </summary>
 internal static class BotLoginSpot {
     internal static (string Zone, string Location) For(Wizard wizard) {

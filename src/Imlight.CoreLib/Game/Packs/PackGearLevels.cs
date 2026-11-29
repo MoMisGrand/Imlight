@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,10 @@
  * PACK GEAR LEVELS
  * ========================================================================
  *
- * Pack gear comes in one version per 10 levels (Armor of the Silent Knight has 14: level 0, 10, ... 130), and the
+ * Pack gear comes in one version per 10 levels (Armor of the Silent Knight has 14: level 0, 10,... 130), and the
  * real game gives the version for the wizard's level. SpiralDB's pack lists hold one id per name, the level 0 one,
- * so every pack gave level 0 gear (Niduus, 2026-10-25). This swaps a piece for its version with the same name,
- * slot and school whose level is the highest at or under the wizard's.
+ * so every pack gave level 0 gear. This swaps a piece for its version with the same name, slot and school whose
+ * level is the highest at or under the wizard's.
  */
 
 using System;

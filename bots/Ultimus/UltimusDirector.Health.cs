@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,11 @@ using Imlight.CoreLib.WizardData;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Healing before anything else (Niduus, 2026-11-13: "Ultimus is rejoining battles when it has no health or low health.
-/// Have it prioritize healing before questing or let alone battling"). The game gives health back no other way than a
-/// player gets it: a potion; a health or mana wisp; or a potion bought at a potion shop (any world's PotionShopkeeper),
-/// walking to the one in the area or travelling to the nearest area of the world that has one. Hurt and with nothing to
-/// heal from, it still talks and travels (walking round creatures), but it does not start a fight; after a long wait with
-/// no way at all to heal it is written up pink and fights on, as it would otherwise never move again.
+/// Healing before anything else. The game gives health back no other way than a player gets it: a potion; a health or
+/// mana wisp; or a potion bought at a potion shop (any world's PotionShopkeeper), walking to the one in the area or
+/// travelling to the nearest area of the world that has one. Hurt and with nothing to heal from, it still talks and
+/// travels (walking round creatures), but it does not start a fight; after a long wait with no way at all to heal it is
+/// written up pink and fights on, as it would otherwise never move again.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -99,13 +98,12 @@ internal sealed partial class UltimusDirectorActor {
         if (PotionRun(leader)) {
             return true;
         }
-        // Potions are kept for right before a boss (Niduus, 2026-11-16: "he will always use them RIGHT BEFORE the boss fight
-        // ... conserve potions for when he needs it most"): the boss is next and he is not full, so he drinks now.
+        // Potions are kept for right before a boss: the boss is next and he is not full, so he drinks now.
         if (PotionBeforeBoss(leader, target)) {
             return true;
         }
 
-        // In a dungeon, under a quarter of his health before any fight, he drinks one, even his last (Niduus, 2026-11-21).
+        // In a dungeon, under a quarter of his health before any fight, he drinks one, even his last.
         if (PotionBeforeDungeonFight(leader, target)) {
             return true;
         }
@@ -154,7 +152,7 @@ internal sealed partial class UltimusDirectorActor {
         _lastProgress = DateTime.UtcNow;
 
         // 1. A potion: only right before a boss (above) or when he is close to falling; otherwise he saves it and heals the
-        // other ways (Niduus, 2026-11-16).
+        // other ways.
         var healthShare = stats.m_currentHitpoints / (double) maxHealth;
         if (stats.m_potionCharge >= 1 && healthShare < POTION_ONLY_BELOW) {
             if (CanClick("potion|heal")) {
@@ -169,8 +167,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // 1b. A healing radiance from his Cantrips tab, as players heal between fights: his best one he has the energy for,
-        // once its last one is used up (Niduus, 2026-11-15: "slowly heals outside battle like players do"). It heals over a
-        // minute while he goes on, so it does not hold him here.
+        // once its last one is used up. It heals over a minute while he goes on, so it does not hold him here.
         HealingCantrip(leader);
 
         // 2. A wisp in the area, one not among creatures.
@@ -181,20 +178,16 @@ internal sealed partial class UltimusDirectorActor {
             return true;
         }
 
-        // Niduus, 2026-11-14: "Ultimus should only wait for wisps if he's below 25% HP." Above it, with no potion and no wisp
-        // right here, he goes on: no trips for wisps or potions and no waiting. The exception is a fight he lost from going
-        // in hurt (his "full" remedy, UltimusDirector.Losses.cs).
+        // Above it, with no potion and no wisp right here, he goes on: no trips for wisps or potions and no waiting. The
+        // exception is a fight he lost from going in hurt (his "full" remedy, UltimusDirector.Losses.cs).
         var share = stats.m_currentHitpoints / (double) maxHealth;
         var huntBelow = UltimusPlaybook.Value("Quest.HuntHealBelow");
-        // A boss is never started at low health (Niduus, 2026-11-14: at 34% right after a battle he set off for Krokenkahmen):
-        // under half health, he heals first before a boss, whatever the 25% hunt rule says for ordinary steps.
-        // A creature that beat him twice or more is met like a boss, at his tough-foe health: after a bots update his own
-        // "full health first" remedy is forgotten, and he walked into Earth Elemental at 54% after three losses to it
-        // (2026-11-21 10:34; the game's map does not mark it as a boss).
-        // The door or exit whose step is that rival counts the same (it names the step): past it, in a dungeon, side trips
-        // are closed and he goes on at whatever health he walked in with. After a bots update cut his fifth Vasek Ashweaver fight he walked back into
-        // Vault 1933 at 41% ("I only go looking for wisps or potions under 25%, so I go on") and started it there (his log,
-        // 2026-11-22 01:40-01:44, "One Good Deed").
+        // A boss is never started at low health: under half health, he heals first before a boss, whatever the 25% hunt rule says for ordinary steps.
+        // A creature that beat him twice or more is met like a boss, at his tough-foe health: after a bots update his own "full health first" remedy
+        // is forgotten, and he walked into Earth Elemental at 54% after three losses to it (2026-11-21 10:34; the game's map does not mark it as a
+        // boss). The door or exit whose step is that rival counts the same (it names the step): past it, in a dungeon, side trips are closed and he
+        // goes on at whatever health he walked in with. After a bots update cut his fifth Vasek Ashweaver fight he walked back into Vault 1933 at 41%
+        // ("I only go looking for wisps or potions under 25%, so I go on") and started it there (his log, 2026-11-22 01:40-01:44, "One Good Deed").
         var rivalHere = (target?.Kind == UltimusPlanner.FIGHT && target.Template != 0
                          && UltimusFoes.Of((uint) Math.Min(target.Template, uint.MaxValue)) is { Lost: >= 2 }
                          || target?.Kind is UltimusPlanner.EXIT or UltimusPlanner.DOOR && UltimusFoes.RivalNamedIn(target.What) is not null)
@@ -216,8 +209,8 @@ internal sealed partial class UltimusDirectorActor {
             return false;
         }
 
-        // Niduus, 2026-11-14 ("he's not low??" at 875 of 1099): with nothing right here, the extra care is not worth a
-        // trip or a wait. He is over his normal ready health, so he goes on.
+        // ("he's not low??" at 875 of 1099): with nothing right here, the extra care is not worth a trip or a wait. He
+        // is over his normal ready health, so he goes on.
         if (onlyPrep && !rival && RemedyFor(target?.Key) != "full") {
             Think($"I'd like full health for this, but I have {stats.m_currentHitpoints * 100 / maxHealth}% and nothing to heal from right here, " +
                   "which is enough by my normal rule. I go on instead of travelling or waiting.", "prepgo|" + leader.Zone);
@@ -290,8 +283,7 @@ internal sealed partial class UltimusDirectorActor {
             "shop" => shop,
             _ => null,
         };
-        // Nothing in this world: the potion shop of Wizard City, however far (Niduus, 2026-11-14: "he should hunt for them
-        // and if he can't find any safely then he just goes to a potion vendor"). He marks his spot and Recalls back after.
+        // Nothing in this world: the potion shop of Wizard City, however far. He marks his spot and Recalls back after.
         if (pick is null && FarPotionShop(leader) is { } far) {
             pick = far;
             // The trip holds until his potions are full (PotionRun), not only while he reads as hurt: in Hametsu Village the
@@ -305,8 +297,7 @@ internal sealed partial class UltimusDirectorActor {
                 _potionRunUntil = DateTime.UtcNow.AddMinutes(15);
             }
         }
-        // No gold (or no bottles) for potions: the hub areas' wisps, this world's hub first, then Wizard City's (Niduus,
-        // 2026-11-16: "If he doesn't have gold, he searches the hub areas for wisps instead").
+        // No gold (or no bottles) for potions: the hub areas' wisps, this world's hub first, then Wizard City's.
         pick ??= HubWisps(leader, lowHealth, lowMana);
         if (pick is not null) {
             if (rivalHere && !onRivalTrip) {
@@ -387,10 +378,9 @@ internal sealed partial class UltimusDirectorActor {
     // _potionPrepFor of a far potion trip to heal (HealFirst), not before a dungeon.
     private const string HEAL_TRIP = "heal|far";
 
-    // Before walking into a dungeon, potions filled at a potion shop in this area or the next one, as a player stocks up
-    // before a dungeon (Niduus, 2026-11-15, after he went into The Vault of Ice at 35% with no potions). Once per dungeon door;
-    // PotionRun takes him there and stops when they are full.
-    // Below this share of health a potion is drunk even away from a boss: falling costs more than the potion.
+    // Before walking into a dungeon, potions filled at a potion shop in this area or the next one, as a player stocks up before
+    // a dungeon. Once per dungeon door; PotionRun takes him there and stops when they are full. Below this share of health a
+    // potion is drunk even away from a boss: falling costs more than the potion.
     private const double POTION_ONLY_BELOW = 0.25;
     // In a dungeon the last potion is drunk away from the boss only under this share: nearly down.
     private const double POTION_LAST_BELOW = 0.1;
@@ -442,7 +432,7 @@ internal sealed partial class UltimusDirectorActor {
     /// In a dungeon, a fight next and under a quarter of his health: he drinks a potion first, even the last one he kept for the
     /// boss. Going into a dungeon fight that low loses it, and a loss there means Dungeon Recall or a new copy, which costs far
     /// more than a potion (97 of 291 losses on 2026-11-20 came from going in hurt). Above a quarter his potions stay for the
-    /// boss. Niduus chose this on 2026-11-21 ("Yes, under a quarter").
+    /// boss. This on 2026-11-21 ("Yes, under a quarter").
     /// </summary>
     private bool PotionBeforeDungeonFight(UltimusMember.Status leader, UltimusPlanner.Target target) {
         if (target?.Kind != UltimusPlanner.FIGHT || !InDungeon(leader) || leader.Wizard?.GameStats is not { } stats
@@ -1044,8 +1034,7 @@ internal sealed partial class UltimusDirectorActor {
         var list = new List<(string Zone, int Hops, bool ViaHub)>();
         try {
             var world = from.Split('/')[0];
-            // The Commons button (allowed, Niduus 2026-11-14: "he is allowed to use the Commons, Home and mark buttons if
-            // convenient in timing and travel"): one press to this world's hub, then on from there.
+            // The Commons button (allowed): one press to this world's hub, then on from there.
             ZoneService.ResolveWorldHub(from, out var hub, out _);
             var hubHere = string.IsNullOrEmpty(hub) || OverlayQuestTracker.SameZone(hub, from);
             var candidates = SpiralDB.GetAllZoneData().Select(z => z?.ZoneName)
@@ -1053,7 +1042,7 @@ internal sealed partial class UltimusDirectorActor {
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             foreach (var zone in candidates) {
                 // Placed objects, and what the area's spawners put on its paths: Krokotopia's wisps all come on paths, so
-                // without these he found no wisps in the whole world and stood waiting at 18% health (Niduus's log, 2026-11-14).
+                // without these he found no wisps in the whole world and stood waiting at 18% health.
                 var info = QuestStepSpots.Zone(zone);
                 bool Has(ulong template) => CoreObjectFactory.GetCoreTemplate(template) is GameObjectTemplate t && !t.m_objectName.IsEmpty
                                             && has(t.m_objectName.ToString());

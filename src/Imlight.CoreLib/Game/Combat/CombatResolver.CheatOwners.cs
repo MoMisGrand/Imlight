@@ -1,6 +1,5 @@
 /*
- * Cheats that don't get in each other's way (Niduus, 2026-11-11: "these cheats are colliding when they are specified.
- * Look into this and fix future problems").
+ * Cheats that don't get in each other's way.
  *
  * What happened: every wizard played on the server's PC runs the same player cheat list. Walter's "put a 300% trap on
  * all allies but me" put a trap on Lena, and Lena's own "turn traps on me into shields" took it at once, so Walter's

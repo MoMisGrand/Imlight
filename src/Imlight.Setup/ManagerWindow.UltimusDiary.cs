@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Ultimus's daily diary (Niduus, 2026-11-14, approved): a plain summary of each of his days, read from his memory journal
-/// (journal.json in his folder, which the server writes as things happen): quests finished, worlds, levels, tough fights won
-/// and lost, players met, gear he put on and where he got stuck, then the day's moments with their times. Nothing in it is
-/// made up. Ahziael only reads the file.
+/// Ultimus's daily diary: a plain summary of each of his days, read from his memory journal (journal.json in his folder,
+/// which the server writes as things happen): quests finished, worlds, levels, tough fights won and lost, players met, gear
+/// he put on and where he got stuck, then the day's moments with their times. Nothing in it is made up. Ahziael only reads
+/// the file.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -102,7 +102,7 @@ internal sealed partial class ManagerWindow {
         var stuckPath = Path.Combine(Path.GetDirectoryName(journalPath) ?? "", "stuck-days.json");
         var stuck = StuckDays(stuckPath);
         var text = new StringBuilder();
-        // The weekly stuck report (Niduus, 2026-11-14): the 5 places he lost the most time over the last 7 days.
+        // The weekly stuck report: the 5 places he lost the most time over the last 7 days.
         if (StuckWeek(stuckPath) is { Count: > 0 } week) {
             text.AppendLine("This week, most stuck (the last 7 days):");
             for (var i = 0; i < week.Count; i++) {
@@ -118,7 +118,7 @@ internal sealed partial class ManagerWindow {
             var date = day.Key.ToString("dddd d MMMM yyyy", CultureInfo.InvariantCulture);
             text.AppendLine(label.Length > 0 ? $"{label}, {date}" : date);
             text.AppendLine(DiarySummary(moments));
-            // Where he lost the most time that day, with the fix he would suggest (Niduus, 2026-11-14).
+            // Where he lost the most time that day, with the fix he would suggest.
             if (stuck.TryGetValue(day.Key.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), out var most) && most.Count > 0) {
                 text.AppendLine("Most stuck:");
                 for (var i = 0; i < most.Count; i++) {

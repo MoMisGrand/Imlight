@@ -14,11 +14,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Progress > Monstrology (Niduus, 2026-11-12: "make a monstrology section in the exe where players can give themselves
-/// monstrology TC's of what they want, granted within game limits", and "make sure these gives work as commands like
-/// giving spells and gear does"). Lists the game's own Summon Monster and Expel Monster treasure cards
-/// (Spells/MonsterMagicTC in Root.wad) by monster, and gives the picked one with '.monstercard &lt;card id&gt; &lt;how many&gt;'.
-/// The server checks the card is a real Monstrology card and keeps the treasure card book's limit.
+/// Progress > Monstrology. Lists the game's own Summon Monster and Expel Monster treasure cards (Spells/MonsterMagicTC in
+/// Root.wad) by monster, and gives the picked one with '.monstercard &lt;card id&gt; &lt;how many&gt;'. The server checks the
+/// card is a real Monstrology card and keeps the treasure card book's limit.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

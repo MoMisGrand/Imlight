@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,12 +19,10 @@
  * INTERACT RESPEC
  * ========================================================================
  *
- * PURPOSE:
- * Gives Mr. Lincoln a "reset training points" option (the game's RespecOption), and only him (Niduus 2026-10-24). Picking it opens the game's reset window; TrainService takes its answer and TrainingReset does the reset.
+ * PURPOSE: Gives Mr. Lincoln a "reset training points" option (the game's RespecOption), and only him. Picking it opens the game's reset window; TrainService takes its answer and TrainingReset does the reset.
  *
- * NOTE:
- * Only Mr. Lincoln, while [Trainers] RespecAtTrainers is on (live). He is no trainer any more (Niduus 2026-10-25: his spell
- * list showed empty), so the reset is his only choice.
+ * NOTE: Only Mr. Lincoln, while [Trainers] RespecAtTrainers is on (live). He is no trainer any more, so the reset is his
+ * only choice.
  */
 
 using System.Collections.Generic;
@@ -57,8 +55,8 @@ internal sealed class InteractRespecComponent(ZoneEntity entity) : ZoneEntityCom
         "GUI_TrainingPointReset", "GUI_TrainingReset",
     ];
 
-    // The game's own line for the option. The client shows a blank button for a key it does not have (Niduus
-    // 2026-10-25), so this always ends on a line the game has.
+    // The game's own line for the option. The client shows a blank button for a key it does not have, so
+    // this always ends on a line the game has.
     private static readonly System.Lazy<string> s_displayKey = new(() => {
         var gui = Locale.Table("GUI");
         var respecKeys = gui is null ? [] : gui.Keys.Where(k => k.Contains("Respec", System.StringComparison.OrdinalIgnoreCase))

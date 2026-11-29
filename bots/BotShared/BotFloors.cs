@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,14 +31,12 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// A dungeon's floors, the way a player plays them (Niduus, 2026-11-16: "Ultimus is not respecting floors. In order to TP
-/// he has to complete the battles for that floor for the zone TP to unlock. This also has a puzzle in the dungeon ... he's
-/// not doing any of the battles at all is the issue"). Read from the area's own files, shared by Ultimus and the Quest Team:
-/// each room's battle circle (stepping on it starts the room's fight), each gate or door that opens later and what opens
-/// it (a creature beaten, a spot stepped on, a lever pulled once a puzzle is right), and each puzzle plate with the state
-/// it flips. <see cref="Next"/> gives the next floor duty near the wizard: the room's battle circle first, then the
-/// creatures, then the spots and the puzzle, never a skip. Big Ben: every room's circle brings out the floor's elite whose
-/// defeat opens the door by the teleporter up, and the plate room (Ice, Skull, Moon and Bird down) unlocks the lever.
+/// A dungeon's floors, the way a player plays them. Read from the area's own files, shared by Ultimus and the Quest Team:
+/// each room's battle circle (stepping on it starts the room's fight), each gate or door that opens later and what opens it
+/// (a creature beaten, a spot stepped on, a lever pulled once a puzzle is right), and each puzzle plate with the state it
+/// flips. <see cref="Next"/> gives the next floor duty near the wizard: the room's battle circle first, then the creatures,
+/// then the spots and the puzzle, never a skip. Big Ben: every room's circle brings out the floor's elite whose defeat opens
+/// the door by the teleporter up, and the plate room (Ice, Skull, Moon and Bird down) unlocks the lever.
 /// </summary>
 internal static class BotFloors {
 
@@ -792,7 +790,7 @@ internal static class BotFloors {
     /// The walk cut short of the first door still shut that it goes through, or the walk as it is. Our ground map is drawn
     /// with every door open (no door is in the area's walls), so a walk on it goes straight through a shut one; a player's
     /// game stops him at the door. Big Ben, 2026-11-17 04:00: Ultimus walked from room 1 through the shut Door42 and Door4
-    /// to room 3's elevator without a fight (Niduus: "he's just ignoring the fights").
+    /// to room 3's elevator without a fight.
     /// </summary>
     internal static List<(float X, float Y)> CutAtShutDoor(Book book, Func<string, string> stateOf, float x, float y, float z,
         List<(float X, float Y)> points, out Gate door) {
@@ -862,7 +860,7 @@ internal static class BotFloors {
     // The door is on his ground, or just this side of it is: our ground map is drawn with every door shut, so a door's own
     // spot (and the teleporter past it) can read as the next room's ground. Big Ben's fifteenth floor: Door31 opened after
     // Gear Spinner and Shrieker were beaten, but its spot read as the ground past it, so floor duty had nothing left and he
-    // walked toward Meowiarty's spot far away for an hour (Niduus, 2026-11-17: "why does he get stuck here?").
+    // walked toward Meowiarty's spot far away for an hour.
     private static bool OurSide(Live live, Gate g, float x, float y) {
         if (live?.SameGround is null || live.SameGround(g.X, g.Y)) {
             return true;
@@ -997,9 +995,8 @@ internal static class BotFloors {
             return null;
         }
 
-        // Only this floor's things (Niduus, 2026-11-16, Counterweight East: "He killed the boss, then decided to fight the
-        // mobs a floor down, then hit the lever. He should: Fight the mobs, Flip the lever, Ascend a floor/Fight the boss").
-        // The floors stand one over another, so a circle or lever right above or below is not this room's.
+        // Only this floor's things. The floors stand one over another, so a circle or lever right above or below is not this
+        // room's.
         bool Here(float oz) => OnFloor(z, oz);
 
         // A battle circle's volume can sit well under the floor it is on (Big Ben's first room: "InitiateCombat-Room1" at
@@ -1072,8 +1069,7 @@ internal static class BotFloors {
             }
         }
 
-        // Only a circle whose fight has started: before that its creatures are not out for a player (Niduus, 2026-11-16, Big
-        // Ben's twentieth floor: "didn't show mobs on my screen but Ultimus started the combat with them").
+        // Only a circle whose fight has started: before that its creatures are not out for a player.
         foreach (var circle in book.Circles.Where(c => Far(x, y, c.X, c.Y) <= ROOM && HereCircle(c) && (live?.FiresOf is null || live.FiresOf(c.Trigger) > 0))) {
             if (live?.FoesNear?.Invoke(circle.X, circle.Y) == true) {
                 return new Duty(FIGHT, circle.X, circle.Y, $"the creatures of the room's battle circle \"{circle.Volume}\"", "room|" + circle.Trigger,

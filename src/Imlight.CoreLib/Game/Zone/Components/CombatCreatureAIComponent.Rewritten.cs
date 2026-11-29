@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -738,8 +738,7 @@ internal sealed partial class CombatCreatureAIComponent {
                    && !(_mustSkipRepeatThisTurn && c.Id == _lastCastSpellId);
             var bigger = turn.Hand.Where(c => c.Hit && !turn.Castable.Contains(c) && c.Rank <= turn.Pips + 1 && Waitable(c))
                 .Select(c => (Card: c, Damage: RewrittenAI.Estimate(c, me, best.Target)))
-                // An X pip spell grows with the next round's pip: what it would hit for then (Niduus, 2026-11-19: "lack of
-                // logic for X pip spells").
+                // An X pip spell grows with the next round's pip: what it would hit for then.
                 .Concat(turn.Hand.Where(c => c.Hit && c.XPip && c.Spell is not null
                         && !(c.Natural && _naturalAttackCooldownLeft > 0))
                     .Select(c => (Card: c, Damage: RewrittenAI.Estimate(c, me, best.Target,

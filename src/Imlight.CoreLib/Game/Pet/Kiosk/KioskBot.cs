@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,11 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Pet;
 
 /// <summary>
-/// The Pet Hatching Kiosk as a mini server of its own, like the Bazaar bot (Niduus, 2026-11-21: "have it be a mini server
-/// like Bazaar, only it activates the wake-up for it once it's interacted with. Same settings and behavior as Bazaar").
-/// The game server starts it as a second copy of Imlight.Director with --kiosk when a player uses a kiosk. It keeps the
-/// pets put up at the kiosk (hatchmaking-listings.json) and answers the game server over 127.0.0.1 ([HatchKiosk] Port).
-/// Players, their pets and the hatching itself stay in the game server. It writes its own log (logs/kiosk-bot), which
-/// Ahziael shows, and stops by itself when the game server is gone or puts it to sleep.
+/// The Pet Hatching Kiosk as a mini server of its own, like the Bazaar bot. The game server starts it as a second copy of
+/// Imlight.Director with --kiosk when a player uses a kiosk. It keeps the pets put up at the kiosk
+/// (hatchmaking-listings.json) and answers the game server over 127.0.0.1 ([HatchKiosk] Port). Players, their pets and
+/// the hatching itself stay in the game server. It writes its own log (logs/kiosk-bot), which Ahziael shows, and stops by
+/// itself when the game server is gone or puts it to sleep.
 /// </summary>
 public static class KioskBot {
 

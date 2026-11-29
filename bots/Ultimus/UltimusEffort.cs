@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,11 +24,10 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// How well his own efforts went, the bad as much as the good (Niduus, 2026-11-16: "We need him to become more aware of
-/// his efforts, choosing to be fast and efficient instead of fleeing battles and losing dungeons ... We need his awareness
-/// to not only reflect the good he does, but the bad"). Each fight won (and how fast), each fight lost, each flee, each
-/// dungeon lost and each step he could not get past is kept for the day, written to logs/ultimus/effort.txt, and given to
-/// his stuck thinking and his lessons. A flee from a dungeon or instance is the worst mark: the whole run starts over.
+/// How well his own efforts went, the bad as much as the good. Each fight won (and how fast), each fight lost, each flee,
+/// each dungeon lost and each step he could not get past is kept for the day, written to logs/ultimus/effort.txt, and
+/// given to his stuck thinking and his lessons. A flee from a dungeon or instance is the worst mark: the whole run starts
+/// over.
 /// </summary>
 internal static class UltimusEffort {
 

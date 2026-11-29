@@ -547,7 +547,7 @@ internal sealed class InteractPersonaGoalComponent(ZoneEntity entity)
         }
 
         // Only go on to the next quest when this NPC has one for the wizard now. Asking the game to talk again with
-        // nothing to offer held the camera on the NPC (Niduus 2026-10-27, Muldoon gives his next quest only later).
+        // nothing to offer held the camera on the NPC.
         if (Entity.GetComponentOfType<InteractQuestOfferComponent>() is not { } offers || !offers.HasOfferFor(playerCharacter)) {
             return;
         }

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,11 +22,9 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's mood: how careful he plays (Niduus, 2026-11-14, "All" to: "after a death or many stuck spots, he plays
-/// carefully. On a winning streak, he plays faster"). Careful: he rests to full before every fight, heals sooner in
-/// battle and trusts only plans he is sure of. Bold: he rests less and heals a little later. What he did in the last hour
-/// sets it: a lost fight, being stuck again and again, or winning fight after fight. His playbook sets the numbers
-/// (Mood.*).
+/// Ultimus's mood: how careful he plays. Careful: he rests to full before every fight, heals sooner in battle and trusts
+/// only plans he is sure of. Bold: he rests less and heals a little later. What he did in the last hour sets it: a lost
+/// fight, being stuck again and again, or winning fight after fight. His playbook sets the numbers (Mood.*).
 /// </summary>
 internal static class UltimusMood {
 

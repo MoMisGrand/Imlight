@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -22,10 +22,8 @@ using Imlight.CoreLib.Game.Tools;
 
 namespace Imlight.CoreLib.Game.Ultimus;
 
-// Floors and heights (Niduus, 2026-11-15: "he doesn't seem to understand the layers. While the entrance he's looking for is
-// BELOW him, he doesn't quite know that"; "Have him able to read his own XYZ and the XYZ of zones and critical items needed to
-// complete his goals"). He reads his own X, Y and height and those of his step (an exit, a door, an NPC, a quest object),
-// knows when it is on another floor, walks by the stairs and ramps between, and says so in his tracker and log.
+// Floors and heights. He reads his own X, Y and height and those of his step (an exit, a door, an NPC, a quest object), knows
+// when it is on another floor, walks by the stairs and ramps between, and says so in his tracker and log.
 internal sealed partial class UltimusDirectorActor {
 
     // How much higher or lower a step must be to be on another floor (a deck, a balcony, a hall under it).

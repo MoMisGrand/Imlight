@@ -242,12 +242,11 @@ internal sealed class VolumeComponent(ZoneEntity entity) : ZoneEntityComponent(e
     }
 
     /*
-     * ZONE-ENTRY GOALS WITH A PLACE
-     * A waypoint goal can be marked both "on zone entry" and with a proximity tag. The game finishes it at the tagged
-     * place, not at the door: Dragonspyre's "Pick up the Spare" (DS-NEC2-C01-008) step 2 is set on entering the Crystal
-     * Storage but tagged with the volume round the storage on the top floor, and the server finished it on arrival
-     * (Niduus, 2026-11-25). Every such goal whose volume a zone has is remembered here, with where the volume is, so the
-     * quest service waits for the place (or finishes it at once when the wizard already stands in it).
+     * ZONE-ENTRY GOALS WITH A PLACE A waypoint goal can be marked both "on zone entry" and with a proximity tag. The
+     * game finishes it at the tagged place, not at the door: Dragonspyre's "Pick up the Spare" (DS-NEC2-C01-008) step 2
+     * is set on entering the Crystal Storage but tagged with the volume round the storage on the top floor, and the
+     * server finished it on arrival. Every such goal whose volume a zone has is remembered here, with where the volume
+     * is, so the quest service waits for the place (or finishes it at once when the wizard already stands in it).
      */
     private static readonly ConcurrentDictionary<(string Zone, string Quest, string Goal), List<(float X, float Y, float Z, float Radius)>>
         s_goalVolumes = new();

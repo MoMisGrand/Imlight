@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -40,8 +40,8 @@ namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
 /// Ultimus answers "How do I train Tower Shield?" and "Where do I get a Tower Shield treasure card / this hat / this
-/// jewel?" from the real game's data, the same lists Ahziael's Vendors &amp; Trainers, Items and Furniture searches show
-/// (Niduus, 2026-11-16: "He will answer what he finds in the game's VANILLA files. Never mentioning custom trainers").
+/// jewel?" from the real game's data, the same lists Ahziael's Vendors &amp; Trainers, Items and Furniture searches
+/// show.
 /// <list type="bullet">
 /// <item>Train: the real game's trainers (VanillaTrainers) and the quests that teach it, with where each stands, the level
 /// and spells it needs, and whether the asker can (school, level): when not, he still says how, and why they can't.</item>
@@ -377,7 +377,7 @@ internal static class UltimusLookup {
             return Card(known, subject);
         }
 
-        // "Get" a spell: train it, or a treasure card of it? Asked when both are possible (Niduus, 2026-11-16).
+        // "Get" a spell: train it, or a treasure card of it? Asked when both are possible.
         if (isSpell && isCard) {
             s_asked[askerId] = (subject, DateTime.UtcNow);
             var name = known.Spells[key].Name;
@@ -402,7 +402,7 @@ internal static class UltimusLookup {
     }
 
     // ---------------------------------------------------------------------
-    // Jewels in general (Niduus, 2026-11-19: "Give knowledge of how to access and obtain jewels, then how to use them")
+    // Jewels in general
     // ---------------------------------------------------------------------
 
     private static readonly Regex s_jewelWord = new(@"\b(jewels?|pins?|sockets?|socketing|socketed)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);

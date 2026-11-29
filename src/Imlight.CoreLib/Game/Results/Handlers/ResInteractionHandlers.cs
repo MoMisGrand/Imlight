@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -15,8 +15,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
- * Zone trigger and quest results that went unhandled (Niduus 2026-10-27: "make sure the server is accounting all
- * interactions, especially in puzzle quests").
+ * Zone trigger and quest results that went unhandled.
  */
 
 using System;

@@ -1,6 +1,5 @@
 /*
- * What cheats change on one fighter, for players and creatures alike (Niduus, 2026-10-26: "if possible, add it": hand
- * tricks, extra turns, pip gain and a school change; CombatResolver.CreativeCheats.cs has the Do steps that set these).
+ * What cheats change on one fighter, for players and creatures alike.
  *
  * Hand: the hand tricks wait for the fighter's next hand, as the server draws it (a wizard's at the start of the next
  * planning phase, so the game shows it then; a creature's when its AI picks its move, so it picks from it). Add puts a card
@@ -44,8 +43,8 @@ public partial class CombatDuelSubCircle {
 
     private int CheatRound => (int) (_duelActor?.Duel?.m_roundNum ?? 0);
 
-    // LockCircle (Niduus, 2026-10-27: "lock the moon slot or gem in battle"): up to which round (counted in) no one new
-    // takes this circle: no wizard or creature walking in, no minion summoned on it. 0: not locked.
+    // LockCircle: up to which round (counted in) no one new takes this circle: no wizard or creature walking in, no
+    // minion summoned on it. 0: not locked.
     internal int LockedUntil { get; set; }
 
     internal bool Locked => LockedUntil > 0 && CheatRound <= LockedUntil;

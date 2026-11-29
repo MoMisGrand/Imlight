@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,10 +25,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's emotes (Niduus, 2026-11-14, approved): a wave for a player who greets him, a cheer after a tough fight won, and
-/// a sit when he has nothing to do for a while, played from the emote wheel as a player plays them. The animation names
-/// are the ones real players' games send from their own emote wheels (learned as they use them, kept in
-/// emotes-seen.txt), or [Ultimus] EmoteWave, EmoteCheer, EmoteSit when set; until one is known a plain guess is tried.
+/// Ultimus's emotes: a wave for a player who greets him, a cheer after a tough fight won, and a sit when he has nothing to
+/// do for a while, played from the emote wheel as a player plays them. The animation names are the ones real players' games
+/// send from their own emote wheels (learned as they use them, kept in emotes-seen.txt), or [Ultimus] EmoteWave, EmoteCheer,
+/// EmoteSit when set; until one is known a plain guess is tried.
 /// </summary>
 internal static class UltimusEmotes {
 

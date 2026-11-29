@@ -8,10 +8,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// A wizard's XP bar as the game draws it (Niduus, 2026-11-13: "a live updating XP bar ... with CURR/MAX displayed.
-/// Animated as if in the real game"): a dark bar in a gold frame cut into ten parts, with round caps at both ends. When the
-/// XP goes up the fill slides along to the new amount; on a level up it fills to the end, empties and slides on from the
-/// start of the new level. The numbers in the middle count with the fill.
+/// A wizard's XP bar as the game draws it: a dark bar in a gold frame cut into ten parts, with round caps at both ends.
+/// When the XP goes up the fill slides along to the new amount; on a level up it fills to the end, empties and slides on
+/// from the start of the new level. The numbers in the middle count with the fill.
 /// </summary>
 internal sealed class XpBar : Border {
 

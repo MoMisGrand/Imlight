@@ -221,8 +221,8 @@ internal class GroupService(SessionActor sessionActor) : MessageService(sessionA
             return;
         }
 
-        // As on live, nobody teleports into a dungeon (or any other instance) to a group mate (Niduus, 2026-10-22), unless
-        // Game Rules > Teleport Rooms has that room Open; then they join the group mate's copy (Niduus, 2026-11-04).
+        // As on live, nobody teleports into a dungeon (or any other instance) to a group mate, unless Game Rules >
+        // Teleport Rooms has that room Open; then they join the group mate's copy.
         var copy = targetCharacter.Wizard.AttachedLotGid == 0 ? World.InstancedPlayers.CopyOf(targetCharId) : null;
         if (houseEntry is null && World.TeleportRooms.Refusal(copy?.ZonePath ?? target.CurrentZone, wizard.Zone) is not null) {
             RefuseGoTo("friend.busy.closed");

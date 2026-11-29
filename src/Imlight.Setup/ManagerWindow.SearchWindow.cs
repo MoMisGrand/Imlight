@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The search window (Niduus, 2026-11-09, mockup "Search 2": "a general search bar at the top of the UI so players can
-/// easily search for what they are looking for"). The search box at the top of every page (or Ctrl+K) opens it over the
-/// page: what to look in on the left with how many match, the results in the middle, and on the right a preview of the
-/// one picked with buttons that do the obvious thing. A setting can be changed right in the preview.
+/// The search window. The search box at the top of every page (or Ctrl+K) opens it over the page: what to look in on
+/// the left with how many match, the results in the middle, and on the right a preview of the one picked with buttons
+/// that do the obvious thing. A setting can be changed right in the preview.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -74,7 +73,7 @@ internal sealed partial class ManagerWindow {
         ("Quests", "Quest", "flag"),
         ("Spells", "Spell", "cards"),
         ("Items", "Item", "bag"),
-        // "Zones": the word players use; each one has Teleport, Lock and its rooms together (Niduus, 2026-11-19).
+        // "Zones": the word players use; each one has Teleport, Lock and its rooms together.
         ("Zones", Lookup.TELEPORT_AREA, "map"),
         ("Bundles", "Bundle", "gift"),
         ("Phrases", "Phrase", "quote"),
@@ -503,8 +502,7 @@ internal sealed partial class ManagerWindow {
         return new SearchHit(kind, icon, "Lookup", entry.Name, line, Open, () => {
             var buttons = new List<Button>();
             var extra = new List<Control>();
-            // A place: Teleport, Lock or Unlock and its rooms together (Niduus, 2026-11-19: he meant to lock a zone and
-            // teleported to it instead). Everything else about it is under them.
+            // A place: Teleport, Lock or Unlock and its rooms together. Everything else about it is under them.
             if (entry.Kind == Lookup.TELEPORT_AREA && !string.IsNullOrEmpty(entry.Zone)) {
                 extra.Add(ZoneActions(entry.Zone, entry.Name));
             }

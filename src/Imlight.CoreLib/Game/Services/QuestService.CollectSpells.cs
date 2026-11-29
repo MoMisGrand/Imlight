@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,16 +39,13 @@ using System.Text;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// Collect Spells (Niduus, 2026-10-29: "a 'Collect Spells' under Progress for that wizard to get all their quest, main,
-/// side and progress spells"). The Manager writes fast-forward/&lt;wizard id&gt;-spells.txt (which kinds to collect) and
-/// sends '.quest collectspells'. Spells already known are left alone, and each spell is only taught where the game
-/// would teach it: a quest's spell for the wizard's school, a trainer's spell their level, school and earlier spells
-/// allow and that costs no training points or gold (or, with "paid", the ones that cost training points while the wizard
-/// has them, paid as at the trainer). What it taught goes to fast-forward/&lt;wizard id&gt;-spells-result.txt, with
-/// "check": the spells in the book that no part of the real game gives, and the real game's spells still missing and why
-/// (Niduus, 2026-10-30: "some non-vanilla trained spells are in my book and when collecting spells, doesn't give me all
-/// the spells that I am missing from vanilla gameplay"). '.quest removespells' takes out the ones Ahziael lists in
-/// fast-forward/&lt;wizard id&gt;-spells-remove.txt.
+/// Collect Spells. The Manager writes fast-forward/&lt;wizard id&gt;-spells.txt (which kinds to collect) and sends
+/// '.quest collectspells'. Spells already known are left alone, and each spell is only taught where the game would teach
+/// it: a quest's spell for the wizard's school, a trainer's spell their level, school and earlier spells allow and that
+/// costs no training points or gold (or, with "paid", the ones that cost training points while the wizard has them, paid
+/// as at the trainer). What it taught goes to fast-forward/&lt;wizard id&gt;-spells-result.txt, with "check": the spells
+/// in the book that no part of the real game gives, and the real game's spells still missing and why. '.quest
+/// removespells' takes out the ones Ahziael lists in fast-forward/&lt;wizard id&gt;-spells-remove.txt.
 /// </summary>
 internal partial class QuestService {
 
@@ -315,9 +312,9 @@ internal partial class QuestService {
         return spent;
     }
 
-    // Niduus, 2026-11-01: Collect Spells left out cantrips, fishing, gardening and lore spells. "skills": every player
-    // cantrip, and the fishing, gardening and monster magic trainer spells the wizard's ranks allow (their gold is not
-    // taken: they are owed spells).
+    // Collect Spells left out cantrips, fishing, gardening and lore spells. "skills": every player cantrip, and the
+    // fishing, gardening and monster magic trainer spells the wizard's ranks allow (their gold is not taken: they are
+    // owed spells).
     private void CollectSkillSpells(Wizard wizard, List<(string Spell, string From)> taught) {
         foreach (var (id, _) in CantripFactory.PlayerCantrips()) {
             if (!wizard.SpellbookBehavior.HasSpell(id)

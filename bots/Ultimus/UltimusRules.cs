@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,11 +23,10 @@ using System.IO;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// An off switch and a "watch only" mode for every new rule (Niduus, 2026-11-15, the robustness round: fewer fix-and-release
-/// rounds). Each new behavior has a playbook line in the Rules section: 2 = on, 1 = watch only (he plays as before and
-/// only writes "I would have ..." in his Thoughts and in shadow-log.txt), 0 = off. A rule that turns out wrong is switched
-/// off in the playbook within seconds, no update needed; a risky new rule can ship in watch-only mode for a night first,
-/// and its "would have" lines show whether it is right before it is given control.
+/// An off switch and a "watch only" mode for every new rule. Each new behavior has a playbook line in the Rules section: 2 =
+/// on, 1 = watch only (he plays as before and only writes "I would have..." in his Thoughts and in shadow-log.txt), 0 = off.
+/// A rule that turns out wrong is switched off in the playbook within seconds, no update needed; a risky new rule can ship
+/// in watch-only mode for a night first, and its "would have" lines show whether it is right before it is given control.
 /// </summary>
 internal static class UltimusRules {
 

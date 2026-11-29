@@ -11,10 +11,9 @@ using Avalonia.Media;
 
 namespace Imlight.Setup;
 
-// "What Ultimus learned from the AI" on Ahziael's Ultimus AI Chat page (Niduus, 2026-11-15: "I want him to learn from his AI
-// answers so we can be more accurate in an offline setting"): the two switches ([Ultimus] AILearn, AILearnedChat) and the
-// learned answers in logs\ultimus\ai-learned.json, each with a Remove button. The server reads the file again when it
-// changes, so a removed answer is never said again.
+// "What Ultimus learned from the AI" on Ahziael's Ultimus AI Chat page: the two switches ([Ultimus] AILearn, AILearnedChat)
+// and the learned answers in logs\ultimus\ai-learned.json, each with a Remove button. The server reads the file again when
+// it changes, so a removed answer is never said again.
 internal sealed partial class ManagerWindow {
 
     private const string AI_LEARNED_FILE = "ai-learned.json";

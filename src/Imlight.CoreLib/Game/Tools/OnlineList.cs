@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,8 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Writes who is online to online-players.json next to the server, for the "Who's online" card on Ahziael's Home
-/// (Niduus, 2026-10-27) and the Overview tab (2026-11-09), and saves when each account was last online. Every 2 seconds it reads the players kept in memory (never the database, so logins are never
-/// held up) and writes the file only when the list changed.
+/// Writes who is online to online-players.json next to the server, for the "Who's online" card on Ahziael's Home and the Overview tab (2026-11-09), and saves when each account was last online.
+/// Every 2 seconds it reads the players kept in memory (never the database, so logins are never held up) and writes the file only when the list changed.
 /// </summary>
 internal static class OnlineList {
 
@@ -48,7 +47,7 @@ internal static class OnlineList {
     private static readonly Dictionary<ulong, DateTime> s_since = [];
     private static readonly Dictionary<ulong, (DateTime At, string Wizard, string Zone)> s_saved = [];
     // Accounts that play as Ultimus, the Quest Team or a Bot Player: they never count as people playing, so Ahziael's
-    // "restart when nobody is playing" is not held up by the bots (Niduus, 2026-11-16: hourly "Could not connect").
+    // "restart when nobody is playing" is not held up by the bots.
     private static readonly HashSet<ulong> s_botAccounts = [];
 
     /// <summary>Whether a wizard is one of the server's own bots (Ultimus, the Quest Team or a Bot Player).</summary>

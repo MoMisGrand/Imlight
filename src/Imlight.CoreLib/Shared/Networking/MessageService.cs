@@ -286,7 +286,7 @@ internal abstract class MessageService(SessionActor sessionActor) : ReceiveProto
         var response = AskOtherService<CHARACTER_103_PROTOCOL.MSG_CHARACTER>(msg);
 
         if (response?.Wizard is null) {
-            // Normal while a wizard is logging in or out (hundreds a day in Niduus's log, 2026-11-13): not worth a warning.
+            // Normal while a wizard is logging in or out: not worth a warning.
             Logger.Debug("{0} found no active wizard; skipping the cache.", Logger.Args(GetType().Name));
 
             return;
@@ -322,7 +322,7 @@ internal abstract class MessageService(SessionActor sessionActor) : ReceiveProto
             GlobalID = globalId
         };
         // Only the matching object answers, so an unknown id waits for the whole timeout. The session handles nothing
-        // else meanwhile: 20 s of ignored X presses on the hatchery sigils (Niduus, 2026-10-21).
+        // else meanwhile: 20 s of ignored X presses on the hatchery sigils.
         var response = AskOtherService<ZONE_102_PROTOCOL.MSG_QUERYZONEENTITYRSP>(msg, ZONE_OBJECT_QUERY_TIMEOUT);
         if (response is null) {
             return null;
@@ -427,8 +427,8 @@ internal abstract class MessageService(SessionActor sessionActor) : ReceiveProto
 
     /// <summary>
     /// Tells a player why they cannot teleport to a friend or group mate, in a box: "Your friend is busy right now."
-    /// and the reason (Niduus, 2026-10-26). The words are on the Manager's Announcements tab (group "Teleport to a
-    /// friend"). No MSG_GOTOPLAYERRESP with an error is sent: the game shows that as an empty box.
+    /// and the reason. The words are on the Manager's Announcements tab (group "Teleport to a friend"). No
+    /// MSG_GOTOPLAYERRESP with an error is sent: the game shows that as an empty box.
     /// </summary>
     /// <param name="reasonKey">The reason's line, such as "friend.busy.dungeon".</param>
     protected void RefuseGoTo(string reasonKey) {

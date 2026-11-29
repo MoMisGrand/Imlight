@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Players' tips, shared with the Quest Team (Niduus, 2026-11-14): what a player told Ultimus while he was stuck on a quest
-/// is kept here by quest, in logs/ultimus/player-tips.json, across restarts. The Quest Team reads it when it gets stuck on
-/// that quest or files an issue about it, so the tip is in front of Niduus wherever the quest goes wrong. Already scrubbed
-/// of private details before it gets here.
+/// Players' tips, shared with the Quest Team: what a player told Ultimus while he was stuck on a quest is kept here by
+/// quest, in logs/ultimus/player-tips.json, across restarts. The Quest Team reads it when it gets stuck on that quest or
+/// files an issue about it, so the tip is in front of Niduus wherever the quest goes wrong. Already scrubbed of private
+/// details before it gets here.
 /// </summary>
 internal static class UltimusTips {
 

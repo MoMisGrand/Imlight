@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -55,7 +55,6 @@ internal static class BackpackElixirs {
 
     // The game's Expand Backpack Elixir.
     private const string DefaultTemplates = "1431039";
-    // Niduus, 2026-11-04: "backpack elixir is giving +10 when it should be +50".
     private const int DefaultAmount = 50;
 
     /// <summary>

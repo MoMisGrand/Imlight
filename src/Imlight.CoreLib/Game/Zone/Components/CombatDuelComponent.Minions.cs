@@ -1,6 +1,5 @@
 /*
- * A wizard's minion leaving on purpose (Niduus, 2026-11-12: "dismiss button is not working. Also when attempting to cast
- * another minion to replace the player's existing, it just forces the player to pass instead of cast").
+ * A wizard's minion leaving on purpose.
  *
  * Dismiss   The game's Dismiss button on the wizard's own minion sends MSG_DISMISS_SUMMON (WizCombatMessages.xml,
  *           "Client requesting the server to dismiss a minion or henchmen from the combat"). The minion leaves the battle

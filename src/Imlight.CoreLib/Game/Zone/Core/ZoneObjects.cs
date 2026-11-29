@@ -1,5 +1,5 @@
 /*
- * Extra zone objects (Niduus, 2026-10-21), read from spiraldb-extra/ZoneObjects/*.json. The game files are never changed.
+ * Extra zone objects, read from spiraldb-extra/ZoneObjects/*.json. The game files are never changed.
  *
  * Each file names its zone ("Zone": "WizardCity/WC_Ravenwood"; the file is called after it with / as -, such as
  * WizardCity-WC_Ravenwood.json) and adds to that zone each time it loads, before the supervisors see it, so what it
@@ -46,7 +46,7 @@
  *               used for two trips). Without WhileOnGoal the quest counts once taken, even after it is done.
  *   ShowOnQuest  the zone's own objects only wizards who took a quest (or finished it) see: Tag (the object's zone
  *               tag) and Quest (the quest code). The Young Battledrake on the Academy's top floor waits for The Final
- *               Countdown (DS-ACAD-C01-005) as on live (Niduus, 2026-11-25).
+ *               Countdown (DS-ACAD-C01-005) as on live.
  *
  * Object and creature fields:
  *   Name        the object's zone tag. It must be unique in the file: the object's global id comes from the zone, the
@@ -73,26 +73,23 @@
  *               says how: Turns (the sides take turns, the PvP way, the default) or Together (both sides act at once).
  * Leave Sigil and CombatSigil out for any other object.
  *
- * Placements (Niduus, 2026-10-22: "if I have to turn it or move it, it works immediately and does NOT require another
- * prompt or server reset"): the Manager's Customs tab saves where an object stands to spiraldb-extra/Customs/
- * Placements.json, which updates never replace (they replace the files here). For a room (the zone, with @variant for a
- * variant's file) and an object name it holds X, Y, Z, Yaw, Pitch, Roll and Scale over the file's, a TemplateID to swap the object
- * (or, with a name the file does not have, to add one), and Removed to leave the object out.
+ * Placements: the Manager's Customs tab saves where an object stands to spiraldb-extra/Customs/ Placements.json, which updates
+ * never replace (they replace the files here). For a room (the zone, with @variant for a variant's file) and an object name it
+ * holds X, Y, Z, Yaw, Pitch, Roll and Scale over the file's, a TemplateID to swap the object (or, with a name the file does not
+ * have, to add one), and Removed to leave the object out.
  *
- * Vendors and trainers (Niduus, 2026-10-23): the Customs tab's own shopkeepers and trainers, in
- * spiraldb-extra/Customs/VendorsTrainers.json (CustomNpcs.cs), are added here as objects of their zone too, each named
- * by its zone tag (CustomNpc_<Id>). An NPC whose name, kind or lists changed goes and comes back as the new one.
+ * Vendors and trainers: the Customs tab's own shopkeepers and trainers, in spiraldb-extra/Customs/VendorsTrainers.json
+ * (CustomNpcs.cs), are added here as objects of their zone too, each named by its zone tag (CustomNpc_<Id>). An NPC
+ * whose name, kind or lists changed goes and comes back as the new one.
  *
- * Teleporter hubs (Niduus, 2026-10-25): the Customs tab's hub and street teleporters, in
- * spiraldb-extra/Customs/Teleporters.json (CustomTeleporters.cs), are added the same way, each named by its zone tag
- * (CustomTeleporter_<Id>_<pad>, with _Street for a street teleporter), and so are its portals, from Portals.json
- * (CustomTeleporter_Portal_<Id>).
+ * Teleporter hubs: the Customs tab's hub and street teleporters, in spiraldb-extra/Customs/Teleporters.json
+ * (CustomTeleporters.cs), are added the same way, each named by its zone tag (CustomTeleporter_<Id>_<pad>, with
+ * _Street for a street teleporter), and so are its portals, from Portals.json (CustomTeleporter_Portal_<Id>).
  *
  * All three are watched: a change is applied to every loaded copy of the zone at once. An object that moved or turned is
- * taken away from the players there and sent again at its new place (a sigil pad's radius goes with it); an added
- * object appears and a removed one goes. Encounters, exits, distinct spawners and spawn swaps count from their next
- * use, and battle circles (CombatSigil) and creatures at once (Niduus, 2026-10-23: a battle added in the Customs tab
- * counts at once too). Remove counts from the next time the zone loads.
+ * taken away from the players there and sent again at its new place (a sigil pad's radius goes with it); an added object
+ * appears and a removed one goes. Encounters, exits, distinct spawners and spawn swaps count from their next use, and
+ * battle circles (CombatSigil) and creatures at once. Remove counts from the next time the zone loads.
  */
 
 using System;
@@ -350,10 +347,10 @@ internal static class ZoneObjects {
     // A dungeon sigil pad's lit state (MinigameSigilStatesNew: Glowy plays the pad's "On" animation).
     internal const string SIGIL_LIT_STATE = "Glowy";
 
-    // The Advanced Mode look (Niduus, 2026-10-22: "Advance Mode" sigils): MinigameSigilStatesNew's Red plays the pad's
-    // "On_Red" animation (AnimationData/FX_BattleCircle_4X_New.xml, animation 2), the red glow the game shows when a
-    // team picks Advanced Mode at a dungeon sigil. The set only goes to Red from Glowy (Off goes to Red_02, the same
-    // red with debug on), so a pad is sent Glowy just before it (SigilStatePath).
+    // The Advanced Mode look: MinigameSigilStatesNew's Red plays the pad's "On_Red" animation
+    // (AnimationData/FX_BattleCircle_4X_New.xml, animation 2), the red glow the game shows when a team picks Advanced
+    // Mode at a dungeon sigil. The set only goes to Red from Glowy (Off goes to Red_02, the same red with debug on),
+    // so a pad is sent Glowy just before it (SigilStatePath).
     internal const string SIGIL_ADVANCED_STATE = "Red";
 
     /// <summary>

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,8 +29,7 @@ namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
 /// How school pips work, for every bot (Ultimus, the Calling of 7, the Kitharas, the Quest Team and the Bot Players), as
-/// the game does it (Niduus, 2026-11-22: "Have Ultimus know how School Pips work and how to change them in battle. This is
-/// also shared to everyone else"):
+/// the game does it:
 ///   - Some cards cost school pips: Celestial Intervention's treasure card costs 2 pips and an Ice pip. Only a school pip
 ///     of that school pays it ([Battle] AnySchoolPips lets any school's pay).
 ///   - School pips come from the Power Orb (Archmastery). A wizard has it from level 50, or earlier with Archmastery on gear,

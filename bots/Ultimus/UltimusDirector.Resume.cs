@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,11 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Picking up exactly where he was after a server restart (Niduus, 2026-11-14, "resume mid-step exactly after a restart").
-/// The quest he was on, the step he picked for it, the steps he set aside or parked, the spot he marked before a trip and
-/// the collect spots he already did are saved every 20 seconds to logs/ultimus/resume.json and read back when he logs in.
-/// His quests' own progress is the game's and is always kept; a dungeon he was in is closed by a restart, so he walks back
-/// in like a player. Older than 6 hours, or after Ahziael's Restart (a new Ultimus), the file is not used.
+/// Picking up exactly where he was after a server restart. The quest he was on, the step he picked for it, the steps he
+/// set aside or parked, the spot he marked before a trip and the collect spots he already did are saved every 20 seconds
+/// to logs/ultimus/resume.json and read back when he logs in. His quests' own progress is the game's and is always kept; a
+/// dungeon he was in is closed by a restart, so he walks back in like a player. Older than 6 hours, or after Ahziael's
+/// Restart (a new Ultimus), the file is not used.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -109,7 +109,7 @@ internal sealed partial class UltimusDirectorActor {
 
         var dropped = false;
         // A dungeon's own quest the story does not need is not picked up again when he holds a story quest: a restart left
-        // him in Counterweight East and he went on with "Metal Madness" instead of Big Ben (Niduus, 2026-11-16).
+        // him in Counterweight East and he went on with "Metal Madness" instead of Big Ben.
         if (state.Quest is { Length: > 0 } was && DungeonQuestIndex.IsDungeonQuest(was) && !BotShared.BotStory.NeededByStory(was)
             && (_team[0].Wizard.QuestBehavior?.CurrentQuestInstances?.Any(q => q is not null && !DungeonQuestIndex.IsDungeonQuest(q.QuestName)
                 && QuestTemplateCollection.GetQuestByName(q.QuestName) is { } t && QuestStory.IsStory(t)) ?? false)) {

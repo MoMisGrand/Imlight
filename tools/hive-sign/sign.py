@@ -1,12 +1,11 @@
-"""Signed Hive Mind file (Niduus, 2026-11-22: "All the bots MUST run off a signed Hive Mind file ... This isn't to be used on
-live realm, only on Ahziael").
+"""Signed Hive Mind file.
 
 Builds hive-mind.ahzhive from a folder laid out like the server's logs folder (bots/, ultimus/, ...): only the learned-brain
 files below go in. The file is a zip with:
   manifest.json  what it is, who made it, when, and the SHA-256 of every brain file
   signature.bin  an ECDSA P-256 / SHA-256 signature (DER) over the exact bytes of manifest.json
   brain/<path>   the brain files themselves, and brain/killswitch.txt
-The bots' kill switch (Niduus: "the killswitch goes to the bots repo") is killswitch.txt at the top of the source folder
+The bots' kill switch is killswitch.txt at the top of the source folder
 (at the top of Niduus/ahziael-bots with --repo). It is required: the bots only play when the signed file holds it and it
 says "on = false" (bots/BotShared/BotKillSwitch.cs).
 The bots check it with the public key built into them (bots/BotShared/BotHive.cs). The private key is Niduus's and is never
@@ -48,7 +47,7 @@ BRAIN = [
 
 
 KILLSWITCH = "killswitch.txt"
-# Ahziael's own bot switch (Niduus: "Make a separate one for that"), signed in when it is there (src/Imlight.Setup/AhziaelKillSwitch.cs).
+# Ahziael's own bot switch, signed in when it is there (src/Imlight.Setup/AhziaelKillSwitch.cs).
 AHZIAEL_SWITCH = "ahziael-killswitch.txt"
 
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,8 +28,8 @@ namespace Imlight.CoreLib.Game.Tools;
 /// The walk from the wizard to a quest step along the area's streets, for the route line on the Minimap (the Quest
 /// Tracker's picked quest). Found on the area's ground from above (<see cref="ZoneGround"/>, read only from the game's
 /// collision file): streets and grass are walked, water mostly gone around, walls never crossed, and no ledge, drop or
-/// sunken pool walked over (the ground's height between two cells; Niduus, 2026-11-12, the Vault of Ice's pool). When
-/// no walk is found that way, heights are let go; when none is found at all, the line goes straight.
+/// sunken pool walked over (the ground's height between two cells). When no walk is found that way, heights are let
+/// go; when none is found at all, the line goes straight.
 /// </summary>
 internal static class OverlayQuestPath {
 
@@ -41,8 +41,7 @@ internal static class OverlayQuestPath {
 
         /// <summary>
         /// The costs with the cells that show no floor counted as an unmarked floor (walls still walls): the last try of a
-        /// wizard's own walk when the floor the file shows leaves it no way at all (Niduus's log, 2026-11-13: Ultimus stood
-        /// on The Oasis's Spiral Door platform for over an hour; the stairs down show no floor in the file).
+        /// wizard's own walk when the floor the file shows leaves it no way at all.
         /// </summary>
         internal byte[] Loose { get; init; }
 
@@ -83,15 +82,15 @@ internal static class OverlayQuestPath {
 
     /// <summary>The points to walk through from (<paramref name="fromX"/>, <paramref name="fromY"/>) to the step, ending at the step; straight when unknown.</summary>
     /// <remarks>
-    /// <paramref name="body"/>: for a server-played wizard's own feet (the Quest Team, Ultimus), never through a wall
-    /// (Niduus, 2026-11-13: "bots visually to players go through walls"): with no way all the way, it walks as far as
-    /// the walls let it, and a step inside a wall ends on the nearest floor instead.
+    /// <paramref name="body"/>: for a server-played wizard's own feet (the Quest Team, Ultimus), never through a
+    /// wall: with no way all the way, it walks as far as the walls let it, and a step inside a wall ends on the
+    /// nearest floor instead.
     /// </remarks>
-    /// <param name="avoid">Creatures to keep away from (a wizard collecting quest objects goes around them, Niduus,
-    /// 2026-11-13: "avoid battles as much as possible"): ground near them costs as much as water, so the way bends round.</param>
+    /// <param name="avoid">Creatures to keep away from (a wizard collecting quest objects goes around them): ground near them
+    /// costs as much as water, so the way bends round.</param>
     /// <param name="fromZ">The wizard's own height, so the walk starts on the floor it stands on (a deck over a hall).</param>
-    /// <param name="toZ">The step's height, so the walk ends on the step's own floor, by the stairs or ramps between
-    /// (Niduus, 2026-11-15: the Grand Arena entrance was on the floor below Ultimus, and he did not know it).</param>
+    /// <param name="toZ">The step's height, so the walk ends on the step's own floor, by the stairs or ramps
+    /// between.</param>
     internal static List<(float X, float Y)> Walk(ulong charId, string zonePath, float fromX, float fromY, float toX, float toY, bool body = false,
         IReadOnlyList<(float X, float Y)> avoid = null, float fromZ = float.NaN, float toZ = float.NaN) {
         if (body) {
@@ -99,12 +98,9 @@ internal static class OverlayQuestPath {
             // finder's own, bent round the spots where wizards got stuck on this street.
             try {
                 // Only when it is a legal walk from where he stands now: a walk proven from "about here" can start on the
-                // other side of a counter or a wall, and walking it would be cut at the wall and leave him standing (Niduus's
-                // log, 2026-11-15: "I take that same way again", then stood 30 seconds at Scotland Yard's front desk on
-                // the way to the Roof lift). Then the way finder plans a fresh one.
-                // A proven walk is flat (no heights): where the step is on another floor it may end right under or over
-                // it (Niduus, 2026-11-15: in Big Ben's Counterweight East he took a walk that ended in the middle of the
-                // tower two floors under Sprockets). The way finder plans that one floor by floor instead.
+                // other side of a counter or a wall, and walking it would be cut at the wall and leave him standing. Then the
+                // way finder plans a fresh one. A proven walk is flat (no heights): where the step is on another floor it may
+                // end right under or over it. The way finder plans that one floor by floor instead.
                 var otherFloor = !float.IsNaN(fromZ) && !float.IsNaN(toZ) && MathF.Abs(toZ - fromZ) > FLOOR_GAP;
                 if (!otherFloor && RouteMemory.Proven(zonePath, fromX, fromY, toX, toY, avoid) is { Count: > 0 } proven) {
                     Legal(zonePath, fromX, fromY, proven, out var cut);
@@ -161,8 +157,8 @@ internal static class OverlayQuestPath {
             var goal = Cell(grid, toX, toY);
             // A step just past the edge of the area's floor map (a tomb's walk-in exit whose middle stands in the wall at
             // the end of the room: the Djeserit Family Tomb's in the Well of Spirits, 300 past the map's edge): the way goes
-            // to the map's edge nearest it, round the corners, not in a straight line that walls cut (Niduus, 2026-11-15:
-            // "he and Minimap are not scoping around corners"). The exit takes him on from there, as it does a player.
+            // to the map's edge nearest it, round the corners, not in a straight line that walls cut. The exit takes him on
+            // from there, as it does a player.
             var offMap = false;
             if (goal < 0 && start >= 0 && Edge(grid, toX, toY) is { } edge) {
                 (toX, toY) = edge;
@@ -184,8 +180,7 @@ internal static class OverlayQuestPath {
             }
 
             // A step standing in a wall cell (an NPC in an alcove, a door in its wall) opens onto the floor on the wizard's
-            // side, not the first floor cell found (that could be behind the wall, and the way then went all round it;
-            // Niduus, 2026-11-13: "This needs better intel, logic and behavior").
+            // side, not the first floor cell found (that could be behind the wall, and the way then went all round it).
             var from = Open(grid, start);
             var to = Open(grid, goal, IslandLabel(zonePath, grid, from));
             var cells = Search(grid, from, to, fromZ: fromZ, toZ: toZ);
@@ -212,13 +207,11 @@ internal static class OverlayQuestPath {
                 }
             }
 
-            // The step is on another floor and our floor map's way ends on a floor nowhere near the step's (it only knows
-            // the ground under a raised door, so the way ends right under it): the game's own walk map, from his floor to the
-            // step's, by its stairs (Niduus's log, 2026-11-17: the TCO7 stood at 202 under the Oasis's door to the Altar of
-            // Kings at 523 for over an hour; the walk map has the stairs up to it).
-            // Standing right under the step, the way is no way at all (his spot and the step's are the same square of the
-            // map): that is the same case, not "already there" (2026-11-17 03:40: the TCO7 stood at (-2, 7914) at 202 under
-            // Professor Winthrop at 496 for hours, 133 flags, and this climb never ran).
+            // The step is on another floor and our floor map's way ends on a floor nowhere near the step's (it only knows the
+            // ground under a raised door, so the way ends right under it): the game's own walk map, from his floor to the
+            // step's, by its stairs. Standing right under the step, the way is no way at all (his spot and the step's are the
+            // same square of the map): that is the same case, not "already there" (2026-11-17 03:40: the TCO7 stood at (-2,
+            // 7914) at 202 under Professor Winthrop at 496 for hours, 133 flags, and this climb never ran).
             if (body && !float.IsNaN(fromZ) && !float.IsNaN(toZ) && MathF.Abs(toZ - fromZ) > FLOOR_GAP
                 && (cells is not { Count: > 0 } || !OnFloorOf(heightGrid, cells[^1], toZ)
                     || MathF.Sqrt(((toX - fromX) * (toX - fromX)) + ((toY - fromY) * (toY - fromY))) < UNDER_STEP)
@@ -242,7 +235,7 @@ internal static class OverlayQuestPath {
             // Still no way on our own floor map: the game's own walk map of the area (zone.nav, the points and links the
             // game's creatures walk on) knows the way. Big Ben's Counterweight East: from the top ring at 4400 the way goes
             // round the west side to a ledge our coarse map sees as off the ground, down onto the bridge at 4200 and over it
-            // to Sprockets in the middle; our map found no way there in three tries (Niduus, 2026-11-15: "he's still unable").
+            // to Sprockets in the middle; our map found no way there in three tries.
             if (body && (cells is null || cells.Count == 0 || cells[^1] != to)
                 && Imlight.CoreLib.Game.Zone.Core.ZoneNav.Route(zonePath, new System.Numerics.Vector3(fromX, fromY, fromZ),
                     new System.Numerics.Vector3(toX, toY, toZ)) is { Count: > 1 } nav) {
@@ -262,11 +255,10 @@ internal static class OverlayQuestPath {
             }
 
             // Still no way, and a lift or moving floor of this area has moved (Big Ben's Counterweight East: four levers raise
-            // the counterweight to the top, and Sprockets stands on it in the middle, past the black the map shows round it;
-            // Niduus's log, 2026-11-15 v0.10.886): the black round the lift is walked as the floor it now is, walls still walls.
-            // Only from the lift's own floor: about as high as the step (the top ring of Counterweight East, 200 over the
-            // counterweight). From a floor under it the walk went straight into the middle of the tower, two floors under
-            // Sprockets (Niduus, 2026-11-15: "he's taking the wrong route to Sprockets"); from there he climbs first.
+            // the counterweight to the top, and Sprockets stands on it in the middle, past the black the map shows round it):
+            // the black round the lift is walked as the floor it now is, walls still walls. Only from the lift's own floor:
+            // about as high as the step (the top ring of Counterweight East, 200 over the counterweight). From a floor under it
+            // the walk went straight into the middle of the tower, two floors under Sprockets; from there he climbs first.
             var liftFloor = !float.IsNaN(fromZ) && !float.IsNaN(toZ) && MathF.Abs(toZ - fromZ) <= LIFT_STEP;
             if (body && liftFloor && (cells is null || cells.Count == 0 || cells[^1] != to) && Lifted(zonePath, grid) is { } liftGrid) {
                 var liftTo = Open(liftGrid, goal);
@@ -319,13 +311,10 @@ internal static class OverlayQuestPath {
     private static readonly ConcurrentDictionary<ulong, (string Zone, int From, int To, DateTime At, List<Spot> Spots)> s_routes = new();
 
     /// <summary>
-    /// The legal way from (<paramref name="fromX"/>, <paramref name="fromY"/>) to the step, the one a player can follow
-    /// exactly (Niduus, 2026-11-13: "I want the draws on the mini map to be of legal routes, that way not only can the
-    /// player follow it completely but the bots (QT and Ultimus) can learn off the data"): on floor only (never over the
-    /// Minimap's black, through a wall or off a ledge), and, when the step is on ground walls, water or a ledge cut off
-    /// (Triton Avenue's Kraken isle, its raised lawn), through the area's teleporters (<see cref="Ultimus.UltimusPads"/>:
-    /// the area's own files and the ones the bots found), as many as the way needs (UltimusPads.MOST_PADS). The Minimap's quest line, the Quest Team and
-    /// Ultimus all take their way from here.
+    /// The legal way from (<paramref name="fromX"/>, <paramref name="fromY"/>) to the step, the one a player can follow exactly: on floor only (never
+    /// over the Minimap's black, through a wall or off a ledge), and, when the step is on ground walls, water or a ledge cut off (Triton Avenue's Kraken
+    /// isle, its raised lawn), through the area's teleporters (<see cref="Ultimus.UltimusPads"/>: the area's own files and the ones the bots found), as
+    /// many as the way needs (UltimusPads.MOST_PADS). The Minimap's quest line, the Quest Team and Ultimus all take their way from here.
     /// </summary>
     /// <param name="avoid">Spots to keep away from (the street's creature walks, <see cref="RouteMobs.Avoid"/>).</param>
     /// <param name="fromZ">The wizard's height (the line starts on its own floor); <paramref name="toZ"/> the step's.</param>
@@ -360,8 +349,8 @@ internal static class OverlayQuestPath {
             }
 
             // The last walk, only when it is a real one: never a straight line over the Minimap's black, through a wall or
-            // off a ledge (Niduus, 2026-11-13: "it still draws through"). With no legal way, the line stops where the
-            // known way stops (at the wizard when there is none): the ring still shows the step.
+            // off a ledge. With no legal way, the line stops where the known way stops (at the wizard when there is none):
+            // the ring still shows the step.
             if (!Apart(zonePath, x, y, toX, toY)) {
                 var final = WalkCore(charId, zonePath, x, y, toX, toY, false, avoid, remember: false, taken.Count == 0 ? fromZ : float.NaN, toZ);
                 if (t_found) {
@@ -520,8 +509,7 @@ internal static class OverlayQuestPath {
                         continue;
                     }
 
-                    // A ledge too high to climb or drop parts islands too (Niduus, 2026-11-13: Ultimus stood at the edge
-                    // of the raised lawn by "To Lower Triton", the way down being that teleporter, not the cliff).
+                    // A ledge too high to climb or drop parts islands too.
                     var n = (ny * grid.Width) + nx;
                     if (labels[n] < 0 && grid.Cost[n] is not (BLOCKED or WATER_COST) && !grid.TooSteep(cell, n, len)) {
                         labels[n] = next;
@@ -621,10 +609,9 @@ internal static class OverlayQuestPath {
            && LiftsIn(zonePath) is { Count: > 0 } lifts && NearLift(lifts, Center(grid, cell), black[cell] ? LIFT_REACH : LIFT_SHAFT);
 
     /// <summary>
-    /// The map round two spots in plain characters, for a spot where no way was found (Niduus, 2026-11-15: Ultimus stood at
-    /// the top of Big Ben's Counterweight East and the map file is not in the cloud): '#' wall, ' ' no floor (the Minimap's
-    /// black), '=' floor about his height, 'v' floor lower, '^' floor higher, '~' water, 'L' black a moved lift makes walkable,
-    /// 'H' a wall in a moved lift's middle (walked as its side), 'U' him, 'X' the step. Each character is one cell. Empty when the area's ground is not known.
+    /// The map round two spots in plain characters, for a spot where no way was found: '#' wall, ' ' no floor (the Minimap's black), '=' floor about his
+    /// height, 'v' floor lower, '^' floor higher, '~' water, 'L' black a moved lift makes walkable, 'H' a wall in a moved lift's middle (walked as its side),
+    /// 'U' him, 'X' the step. Each character is one cell. Empty when the area's ground is not known.
     /// </summary>
     internal static string MapAround(string zonePath, float fromX, float fromY, float fromZ, float toX, float toY) {
         try {
@@ -702,9 +689,8 @@ internal static class OverlayQuestPath {
     }
 
     // Each cell's walking cost: streets and grass 1; a floor the file doesn't mark 20; water 25; walls never; and never where
-    // there is no floor at all, the black of the Minimap (Niduus, 2026-11-13: "the black zones are barrier ... Can we have
-    // Ultimus train off that intel so it knows where the valid zone walks are?"). Such void was costed as an unmarked
-    // floor, so a way could cut across it, off the edge of a raised lawn or into the gap behind a fence.
+    // there is no floor at all, the black of the Minimap. Such void was costed as an unmarked floor, so a way could cut
+    // across it, off the edge of a raised lawn or into the gap behind a fence.
     private static Grid Costs(ZoneGround.WalkGround ground) {
         var cost = new byte[ground.Kinds.Length];
         var loose = new byte[ground.Kinds.Length];
@@ -713,8 +699,7 @@ internal static class OverlayQuestPath {
             var noFloor = Void(ground, i) && !Between(ground, i);
             black[i] = noFloor;
             // The loose way (a stair or ramp the file shows no floor on) crosses only a narrow gap of the black, floor on both
-            // sides within a few cells, never open void (Niduus, 2026-11-14: "MAke sure he respects the world/games
-            // boundaries": he walked out of bounds in the Bazaar).
+            // sides within a few cells, never open void.
             loose[i] = noFloor && !NarrowGap(ground, i) ? BLOCKED : (byte) (ground.Kinds[i] switch {
                 ZoneGround.PATH or ZoneGround.GRASS => 1,
                 ZoneGround.WALL => BLOCKED,
@@ -737,8 +722,7 @@ internal static class OverlayQuestPath {
     // The game's own walk map (zone.nav: the points and links its creatures walk on) laid over ours: every square a link
     // runs over is floor, at the link's height where ours knows none. Our map is coarse (a square is about 120 across),
     // so a ledge, a bridge, a ring walk or a doorway narrower than a square with a rail or a wall beside it came out as a
-    // wall; Big Ben's Counterweight East lost the corner of its top ring that way, and the only way to Sprockets with it
-    // (Niduus, 2026-11-15: "look for cases where this could be similar in any capacity ... so he's better equipped").
+    // wall; Big Ben's Counterweight East lost the corner of its top ring that way, and the only way to Sprockets with it.
     // Links longer than a walk (a teleport's) are not walked (ZoneNav).
     private static Grid Carve(string zonePath, Grid grid) {
         try {
@@ -894,10 +878,10 @@ internal static class OverlayQuestPath {
     }
 
     /// <summary>
-    /// A walk kept on the legal ground (Niduus, 2026-11-14: bounds rule): each leg is checked along its length, and the walk
-    /// stops at the last spot on the floor before a leg goes over a wall or the black. The first few steps may start in a
-    /// wall cell (a wizard in a doorway, the grid is coarse) and the last spot may sit just inside a wall (a door, an NPC
-    /// behind a counter's edge). <paramref name="cut"/> is true when it was cut short.
+    /// A walk kept on the legal ground: each leg is checked along its length, and the walk stops at the last spot on the
+    /// floor before a leg goes over a wall or the black. The first few steps may start in a wall cell (a wizard in a
+    /// doorway, the grid is coarse) and the last spot may sit just inside a wall (a door, an NPC behind a counter's edge).
+    /// <paramref name="cut"/> is true when it was cut short.
     /// </summary>
     internal static List<(float X, float Y)> Legal(string zonePath, float fromX, float fromY, List<(float X, float Y)> points, out bool cut) {
         cut = false;
@@ -1126,10 +1110,10 @@ internal static class OverlayQuestPath {
     }
 
     // A* from start to goal over the costs, floor by floor: each cell is walked on one of its floors (a hall and the
-    // balcony over it are two places), and a step only goes on to a floor about as high as the one it stands on, so the
-    // way between floors is a stair or ramp the ground shows (Niduus, 2026-11-15: "he doesn't seem to understand the
-    // layers"). <paramref name="fromZ"/> picks the floor the wizard stands on and <paramref name="toZ"/> the floor the step
-    // is on (either floor when not known). Null when there is no way (with partial, the way to the cell it got nearest).
+    // balcony over it are two places), and a step only goes on to a floor about as high as the one it stands on, so the way
+    // between floors is a stair or ramp the ground shows. <paramref name="fromZ"/> picks the floor the wizard stands on and
+    // <paramref name="toZ"/> the floor the step is on (either floor when not known). Null when there is no way (with
+    // partial, the way to the cell it got nearest).
     private static List<int> Search(Grid grid, int start, int goal, bool partial = false, float fromZ = float.NaN, float toZ = float.NaN) {
         if (start == goal && (float.IsNaN(toZ) || !TwoFloors(grid, goal) || FloorNearest(grid, goal, toZ) == FloorNearest(grid, start, fromZ))) {
             return [goal];

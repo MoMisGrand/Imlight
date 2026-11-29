@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,8 @@
  * RECIPE CHANGES
  * ========================================================================
  *
- * PURPOSE:
- * The recipe changes made on the Manager's Recipes tab (Niduus, 2026-10-25: "add config/section for crafting recipes.
- * BEcause like in areas where a GOLD SKELETON KEY takes 400, I want to be able to lower to like 200"): how many of
- * each ingredient a recipe takes, its cooldown and its shop price, and [Crafting] IngredientMultiplier for every
- * recipe left as it is.
+ * PURPOSE: The recipe changes made on the Manager's Recipes tab: how many of each ingredient a recipe takes, its
+ * cooldown and its shop price, and [Crafting] IngredientMultiplier for every recipe left as it is.
  *
  * USAGE EXAMPLE:
  * spiraldb-extra/Customs/RecipeChanges.json:
@@ -61,7 +58,6 @@ internal static class RecipeChanges {
         public List<Extra> Extras { get; set; } = [];
         public int? Cooldown { get; set; }
         public int? GoldCost { get; set; }
-        // Niduus (2026-10-25): "add custom options for crafting recipes (In detail)".
         public uint? MakesId { get; set; }
         public int? MakesCount { get; set; }
         public int? LevelNeeded { get; set; }

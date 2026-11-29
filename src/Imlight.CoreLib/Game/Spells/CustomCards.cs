@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,12 +36,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Spells;
 
 /// <summary>
-/// Cards made in Blood Moon (Niduus, 2026-11-23: "create custom cards"). Each card lives in
-/// spiraldb-extra/Customs/CustomCards.json (read again when the file changes, no restart). The game can only draw cards
-/// it has in its own files, so a Blood Moon card is always shown as one of the game's cards (its "Shown as" card: that
-/// card's picture, name and cast animation), while the server casts it with the card's own pips, accuracy, school and
-/// effects. A card reaches battle as an item card of a Blood Moon gear piece (Game/Equipment/CustomGear.cs); the server
-/// marks each copy in the hand so it knows which card it really is.
+/// Cards made in Blood Moon. Each card lives in spiraldb-extra/Customs/CustomCards.json (read again when the file
+/// changes, no restart). The game can only draw cards it has in its own files, so a Blood Moon card is always shown as
+/// one of the game's cards (its "Shown as" card: that card's picture, name and cast animation), while the server casts
+/// it with the card's own pips, accuracy, school and effects. A card reaches battle as an item card of a Blood Moon
+/// gear piece (Game/Equipment/CustomGear.cs); the server marks each copy in the hand so it knows which card it really
+/// is.
 /// </summary>
 internal static class CustomCards {
 

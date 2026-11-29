@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -83,9 +83,8 @@ internal sealed class Recipe {
 }
 
 /// <summary>
-/// Every recipe of the game (Niduus, 2026-10-24: "make a recipe vendor and recipe browser in manager"), read from the
-/// recipe templates in Root.wad with the SpellBook's text and pictures: what each needs, what it makes, where it is
-/// crafted and how long it cools down.
+/// Every recipe of the game, read from the recipe templates in Root.wad with the SpellBook's text and pictures: what
+/// each needs, what it makes, where it is crafted and how long it cools down.
 /// </summary>
 internal sealed class RecipeBook {
 
@@ -285,8 +284,7 @@ internal sealed class RecipeBook {
 }
 
 /// <summary>
-/// One recipe changed on the Recipes tab (Niduus, 2026-10-25: "like in areas where a GOLD SKELETON KEY takes 400, I want
-/// to be able to lower to like 200"), an entry of spiraldb-extra/Customs/RecipeChanges.json, which the server's
+/// One recipe changed on the Recipes tab, an entry of spiraldb-extra/Customs/RecipeChanges.json, which the server's
 /// RecipeChanges.cs reads again whenever it changes. Amounts follow the recipe's ingredients in order; null keeps the
 /// game's.
 /// </summary>

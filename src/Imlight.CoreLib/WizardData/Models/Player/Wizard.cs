@@ -70,7 +70,7 @@ public class Wizard {
     public string ZoneDisplayName { get; set; }
     public string PreviousZone { get; set; }
     // Whether Zone is an instance (a dungeon, a tower, a house, an arena). A login never goes back into one: it
-    // starts at SafeZone, the last place outside any instance, like live does (Niduus, 2026-10-25).
+    // starts at SafeZone, the last place outside any instance, like live does.
     public bool ZoneIsInstance { get; set; }
     public string SafeZone { get; set; }
     public string SafeZoneDisplayName { get; set; }
@@ -109,8 +109,8 @@ public class Wizard {
 
     /// <summary>
     /// What each picked up vault, shed or poster in the backpack or the bank holds, by the global id of its item. A vault
-    /// keeps its contents wherever it goes (Niduus, 2026-10-23); placed, they are on the house's PlacedItem, in the attic
-    /// on the AtticItem. Changed under HouseDeeds.BackpackLock.
+    /// keeps its contents wherever it goes; placed, they are on the house's PlacedItem, in the attic on the AtticItem.
+    /// Changed under HouseDeeds.BackpackLock.
     /// </summary>
     public Dictionary<ulong, HouseVault> PackedVaults { get; set; } = [];
 
@@ -248,8 +248,8 @@ public class Wizard {
      * 12..13 uint16 List count
      * Serialized RadialMenuSlotInfo. Each slot entry in the list has 4 fields
      */
-    // The menus are binary; a ByteString is stored as UTF-8 text, which mangles bytes above 0x7F (Niduus, 2026-10-23: the
-    // emote wheel did not save). They are stored as base64 instead; the old mangled text is dropped.
+    // The menus are binary; a ByteString is stored as UTF-8 text, which mangles bytes above 0x7F. They are stored as
+    // base64 instead; the old mangled text is dropped.
     [JsonIgnore]
     public ByteString RadialMenuData { get => FromBase64(RadialMenu1Base64); set => RadialMenu1Base64 = ToBase64(value); }
     [JsonIgnore]
@@ -476,7 +476,7 @@ public class Wizard {
 
     /// <summary>
     /// The game's own Level Lock is on: the level and the XP bar stay where they were when it was locked, and XP earned
-    /// is banked (OverflowXp) until the wizard unlocks (Niduus, 2026-11-19).
+    /// is banked (OverflowXp) until the wizard unlocks.
     /// </summary>
     [JsonIgnore] public bool LevelLocked => MagicSchoolBehavior.LevelIsLocked != 0;
 
@@ -562,9 +562,9 @@ public class Wizard {
     }
 
     /// <summary>
-    /// Makes the level and the XP agree, so the XP bar is never past its end or before its start (Niduus, 2026-11-01:
-    /// "865 out of 670"). XP past the bar levels the wizard up; a wizard whose level was set by a command or an elixir
-    /// and whose XP is below the bar gets the XP that level starts at. Nothing is ever taken away.
+    /// Makes the level and the XP agree, so the XP bar is never past its end or before its start. XP past the bar
+    /// levels the wizard up; a wizard whose level was set by a command or an elixir and whose XP is below the bar gets
+    /// the XP that level starts at. Nothing is ever taken away.
     /// </summary>
     /// <returns>The level before and after.</returns>
     public (int Before, int After) MatchLevelToExperience() {
@@ -871,8 +871,8 @@ public class Wizard {
     }
 
     /// <summary>
-    /// Lowers the energy to the maximum when it is above it, such as after taking off gear that gave energy (Niduus,
-    /// 2026-10-23: energy always drops to the new maximum). Returns true when it was lowered.
+    /// Lowers the energy to the maximum when it is above it, such as after taking off gear that gave energy. Returns
+    /// true when it was lowered.
     /// </summary>
     public bool CapEnergyAtMax() {
         if (PetOwnerBehavior is null || PetOwnerBehavior.Energy <= GameStats.m_energyMax) {
@@ -913,10 +913,9 @@ public class Wizard {
     }
 
     /// <summary>
-    /// How many more items fit in the backpack, counted as the client counts them: worn gear takes a slot too
-    /// (Niduus, 2026-10-25: "backpack limit is not being respected"). Worn elixirs, teleport effects and victory
-    /// dances do not: counting them locked the backpack at 74/75. A new item that does not fit goes to the bank,
-    /// see ItemPlacement.
+    /// How many more items fit in the backpack, counted as the client counts them: worn gear takes a slot too.
+    /// Worn elixirs, teleport effects and victory dances do not: counting them locked the backpack at 74/75. A
+    /// new item that does not fit goes to the bank, see ItemPlacement.
     /// </summary>
     [JsonIgnore] public int BackpackFreeSlots
         => Math.Max(0, InventoryBehavior.FreeSlots - CountWornGear());
@@ -1125,7 +1124,7 @@ public class Wizard {
             return false;
         }
 
-        // A copy first, so the item can be given back (Niduus, 2026-10-28: items disappearing).
+        // A copy first, so the item can be given back.
         ItemHistory.Record(CharId, item, kind, reason, caller, file);
 
         // Persistent save.
@@ -1136,7 +1135,7 @@ public class Wizard {
 
     /// <summary>
     /// Removes several backpack items with one item-history save and one character save, so a big Sell More
-    /// answers right away (Niduus, 2026-10-28). Filled vaults and items not in the backpack are skipped.
+    /// answers right away. Filled vaults and items not in the backpack are skipped.
     /// </summary>
     /// <returns>The ids that were removed.</returns>
     public List<ulong> RemoveItemsFromInventory(IEnumerable<ulong> itemIds, string reason, ItemRecordKind kind = ItemRecordKind.Removed) {
@@ -1166,8 +1165,7 @@ public class Wizard {
 
     // Equipping and the deck window's card moves run on different services of the session. Copying a deck's spells into a
     // new deck sends the new deck's equip and then a card add for every spell at once: a card that came while the new deck
-    // was between the backpack and the deck slot found it in neither, and every copied card failed (Niduus, 2026-11-20:
-    // "copying spells to new deck doesn't work"). They now take turns.
+    // was between the backpack and the deck slot found it in neither, and every copied card failed. They now take turns.
     private readonly object _deckMoveLock = new();
 
     public bool InventoryToEquipmentTransfer(ulong itemId, out List<GameEffectBase> equipEffects, out List<GameEffectBase> unequipEffects) {
@@ -1279,7 +1277,7 @@ public class Wizard {
         }
 
         // Add the item to the inventory. It is already the wizard's, so a full backpack takes it past its limit: the
-        // limit used to drop it here, and the next save lost it for good (Niduus, 2026-10-28: items disappearing).
+        // limit used to drop it here, and the next save lost it for good.
         var invAddResult = InventoryBehavior.ReturnItem(item);
         if (!invAddResult) {
             Logger.Warning("Tried to add item with global id {0} to inventory, but it already exists. It stays worn.",
@@ -1527,7 +1525,7 @@ public class Wizard {
 
     /// <summary>
     /// Adds up to <paramref name="count"/> of one snack in a single step: the stack grows once and is saved once,
-    /// so a big Buy More answers right away instead of saving every copy (Niduus, 2026-10-28).
+    /// so a big Buy More answers right away instead of saving every copy.
     /// </summary>
     /// <returns>How many were added: fewer than asked when the stack fills up (999), 0 when nothing fit.</returns>
     public int AddSnacks(ulong snackTemplateId, int count, out ClientPetSnackItem snackObj) {
@@ -1763,7 +1761,7 @@ public class Wizard {
 
     /// <summary>
     /// Adds up to <paramref name="count"/> of one reagent in a single step: the stack grows once and is saved once,
-    /// so a big Buy More answers right away instead of saving every copy (Niduus, 2026-10-28).
+    /// so a big Buy More answers right away instead of saving every copy.
     /// </summary>
     /// <returns>How many were added: fewer than asked when the stack fills up (999), 0 when nothing fit.</returns>
     public int AddReagents(ulong reagentTemplateId, int count, out ClientReagentItem reagentObj) {
@@ -2264,8 +2262,8 @@ public class Wizard {
     public bool RemoveQuest(string questName) {
         var removeSuccess = QuestBehavior.RemoveQuest(questName);
         if (!removeSuccess) {
-            // Skipping the tutorial removes tutorial quests the wizard never had (6 lines per new wizard, Niduus's log
-            // 2026-11-14): only a quest the wizard holds and that still won't go is worth a warning.
+            // Skipping the tutorial removes tutorial quests the wizard never had (6 lines per new wizard): only a
+            // quest the wizard holds and that still won't go is worth a warning.
             if (HasQuest(questName)) {
                 Logger.Warning("Could not remove quest {0} for player {1}.", Logger.Args(questName, PlayerNameBehavior.GetWizardName()));
             }

@@ -147,7 +147,7 @@ internal class DynaModService(SessionActor sessionActor) : MessageService(sessio
             dynaModClientTag = placedTag;
         }
         // A mod that shows its object (m_bShowsObject) and names no state brings a quest-only object out; with no state
-        // it would read as a hide (Niduus 2026-10-25: quest objects shown at the wrong times).
+        // it would read as a hide.
         if (string.IsNullOrEmpty(dynaModState) && message.DynaMod.m_bShowsObject) {
             dynaModState = SHOW_STATE_NAME;
         }
@@ -179,7 +179,7 @@ internal class DynaModService(SessionActor sessionActor) : MessageService(sessio
         // A quest that opens a door or pops a bubble names only the state the object ends in. The object's state set says
         // what it plays on the way (Bubble_On_IDLE to Bubble_Off_END through Bubble_Xplod_PASS, Bartleby's mouth IdleUp to
         // IdleOpen through Opening): that goes first, and the end state once it has played (States/StateTransitions).
-        // Sending the end state alone made the object jump there with no animation (Niduus 2026-11-13).
+        // Sending the end state alone made the object jump there with no animation.
         var firstState = dynaModState;
         if (message.ContextActor is not null && !string.IsNullOrEmpty(dynaModState)
             && Imlight.CoreLib.Game.States.StateTransitions.TryFind(zoneName, dynaModClientTag, previousState, dynaModState,

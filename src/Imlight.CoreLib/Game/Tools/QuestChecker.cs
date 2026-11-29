@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,14 +36,13 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Checks every main quest against the game's own zone files, so only the quests that need a person are left to play
-/// (Niduus, 2026-10-27: "there is a LOT of quests to test ... I really don't want to quest all those 2k quests"). For
-/// each step it reads the step's zone: a "talk to" NPC must stand there, a "defeat" step's creatures must spawn there,
-/// a "go to" place must be one of the zone's areas, a "use" or "collect" object must be in it; and the quest's giver
-/// must stand somewhere. The Manager's Quest Testing tab asks for it (quest-check-request.txt beside the server) and
-/// shows quest-check.json from the ID lookup folder: quests that pass tick themselves. Nothing in the game changes.
-/// Side quests are checked too (Niduus, 2026-10-30: "ensure that all side quests are as programmed as intended"): they
-/// carry their title, world, giver and steps, since the Manager's built-in list only has the main story.
+/// Checks every main quest against the game's own zone files, so only the quests that need a person are left to play.
+/// For each step it reads the step's zone: a "talk to" NPC must stand there, a "defeat" step's creatures must spawn
+/// there, a "go to" place must be one of the zone's areas, a "use" or "collect" object must be in it; and the quest's
+/// giver must stand somewhere. The Manager's Quest Testing tab asks for it (quest-check-request.txt beside the server)
+/// and shows quest-check.json from the ID lookup folder: quests that pass tick themselves. Nothing in the game
+/// changes. Side quests are checked too: they carry their title, world, giver and steps, since the Manager's built-in
+/// list only has the main story.
 /// </summary>
 internal static class QuestChecker {
 

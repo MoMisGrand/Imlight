@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,10 +25,9 @@ using Imlight.CoreLib.Game.TeamUp;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.teamup` opens the Join a Team window anywhere (Niduus, 2026-10-24: "Team Up kiosk: join a team for a dungeon with
-/// one click"); the game places no Join A Team kiosk in its zones. `.teamup ask` (or `.teamup ask 2`) asks for a team
-/// at the dungeon sigil the player stands at, the same as the sigil window's Team Up! button. `.teamup list` says
-/// which teams are waiting.
+/// `.teamup` opens the Join a Team window anywhere; the game places no Join A Team kiosk in its zones. `.teamup ask`
+/// (or `.teamup ask 2`) asks for a team at the dungeon sigil the player stands at, the same as the sigil window's Team
+/// Up! button. `.teamup list` says which teams are waiting.
 /// </summary>
 internal class CommandTeamUpProtocol : CommandProtocol {
 

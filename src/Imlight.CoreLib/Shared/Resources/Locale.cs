@@ -159,15 +159,14 @@ internal class Locale : RootDirectoryResourceSingleton<Locale>, IMemoryStreamDis
     private static HashSet<string> s_newPhraseKeys = [];
     private static readonly object s_phraseLock = new();
 
-    /// <summary>The file that keeps every phrase's number, so a game update never moves them (Niduus, 2026-11-12).</summary>
+    /// <summary>The file that keeps every phrase's number, so a game update never moves them.</summary>
     internal const string PHRASE_NUMBERS_NAME = "phrase-numbers.txt";
 
     /// <summary>
     /// The game's short lines (100 letters or fewer, each text once), numbered for good: `.ca 1` shows the first, and
     /// the app's Phrases tab lists them with their numbers (phrases.csv). The numbers are kept in phrase-numbers.txt
     /// of the ID lookup folder, so a line keeps its number through game updates: lines an update adds get the next
-    /// numbers, and a line an update takes out leaves its number empty (Niduus, 2026-11-12: the Ahmarra update's new
-    /// lines moved the numbers of the old ones).
+    /// numbers, and a line an update takes out leaves its number empty.
     /// </summary>
     public static List<(string Key, string Text)> Phrases {
         get {
@@ -474,7 +473,7 @@ internal class Locale : RootDirectoryResourceSingleton<Locale>, IMemoryStreamDis
 
         var bar = key?.LastIndexOf('_') ?? -1;
         // The file names carry the locale folder, so the quest tables can sit with the others in s_data
-        // (v0.10.382 found none to check and left out nothing; Niduus 2026-10-25, Lady Oriel).
+        // (v0.10.382 found none to check and left out nothing).
         if (bar <= 0 || !key.StartsWith(s_qustFilePrefix, StringComparison.Ordinal)
             || !(s_questTables.TryGetValue(key[..bar], out var lines) || s_data.TryGetValue(key[..bar], out lines))) {
             return null;

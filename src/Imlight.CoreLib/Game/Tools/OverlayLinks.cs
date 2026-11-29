@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,8 +35,7 @@ using Imlight.RemoteAdmin;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// Overlay buttons that run a command or cheat for the wizard in their own game window (Niduus, 2026-11-11: "I want the
-/// cheat buttons and to link the cheats in the buttons but only for that client only"), with no username or password.
+/// Overlay buttons that run a command or cheat for the wizard in their own game window, with no username or password.
 ///
 /// Each game window's overlay is linked to one wizard on the overlay's own live connection (OverlayGate's link, op
 /// "cmd"). With one wizard playing from that PC and one game window, the link is made by itself. Otherwise the overlay

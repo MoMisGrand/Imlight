@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,7 +32,7 @@ namespace Imlight.CoreLib.Game.Effects;
 /// <summary>
 /// A wizard's speed (mount, speed gear) for the other players' games. Each game walks a player toward the spot their
 /// last move named at the speed it knows for them; told only base speed, a friend on a mount fell behind on the other
-/// screen and then jumped ahead (Niduus, 2026-10-26: players weren't fully in sync with movement).
+/// screen and then jumped ahead.
 /// </summary>
 internal static class SharedSpeed {
 

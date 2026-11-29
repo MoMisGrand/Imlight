@@ -328,9 +328,9 @@ internal static class BankRules {
     }
 
     /// <summary>
-    /// How the server counts a backpack, in one line (Niduus, 2026-10-28: "the 75 bug still occurring in backpacks").
-    /// The counted items are grouped by their first adjective (Hat, Pet, Housing...), so a count that differs from the
-    /// backpack window shows which kind of item the game counts another way.
+    /// How the server counts a backpack, in one line. The counted items are grouped by their first adjective (Hat,
+    /// Pet, Housing...), so a count that differs from the backpack window shows which kind of item the game counts
+    /// another way.
     /// </summary>
     /// <param name="wizard">The wizard in question.</param>
     internal static string BackpackReport(Wizard wizard) {

@@ -226,9 +226,9 @@ internal class WizardService(SessionActor sessionActor) : MessageService(session
     }
 
     /// <summary>
-    /// The game's own Level Lock button (Niduus, 2026-11-19: "the level locking feature not working"). The game sent
-    /// this and nothing answered it, so the lock never held. Unlock 0 locks: the level and XP stay where they are and
-    /// XP earned is banked. Unlock 1 gives all the banked XP, levelling the wizard up as far as it reaches.
+    /// The game's own Level Lock button. The game sent this and nothing answered it, so the lock never held. Unlock 0
+    /// locks: the level and XP stay where they are and XP earned is banked. Unlock 1 gives all the banked XP,
+    /// levelling the wizard up as far as it reaches.
     /// </summary>
     [MessageHandler(typeof(WIZARD3_56_PROTOCOL.MSG_LOCKLEVEL))]
     private void ReceiveLockLevel(WIZARD3_56_PROTOCOL.MSG_LOCKLEVEL message)
@@ -330,8 +330,7 @@ internal class WizardService(SessionActor sessionActor) : MessageService(session
     /// <summary>
     /// Tells the wizard's own game straight away that it reached <paramref name="level"/>, and the others in the zone.
     /// The level up used to go only through the zone, so a game that was between zones or just arriving never got it:
-    /// the server had the new level but the game kept the old one and showed the XP past the end of the bar
-    /// (Niduus, 2026-11-01: "865 out of 670").
+    /// the server had the new level but the game kept the old one and showed the XP past the end of the bar.
     /// </summary>
     private void SendLevelUp(int level) {
         var levelUpMessage = new WIZARD_12_PROTOCOL.MSG_LEVELUP {
@@ -376,7 +375,7 @@ internal class WizardService(SessionActor sessionActor) : MessageService(session
         _activeWizard.NoteWalkedTo(position, radians);
 
         // Saved every few seconds as well as at logout, so a crash or a stopped server still puts the wizard back
-        // where they stood and facing the same way (Niduus, 2026-10-23).
+        // where they stood and facing the same way.
         var now = DateTime.UtcNow;
         if (now - _lastLocationSave >= s_locationSaveEvery) {
             _lastLocationSave = now;

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form's jewels (Niduus, 2026-11-19: "Give him jewels that would be appropriate for his play style"): every socket of
-/// what he wears gets the best jewel or pin of its shape a player can get in the real game (BotJewels), scored as his gear
-/// is (BotGear, the Backup style: damage, pierce and resist first, with health and healing, as he hits, shields and heals).
-/// His pet's socket gets a jewel with one of his pet talents the pet does not have yet. A socket keeps its jewel unless a
-/// better one fits. Done when he is made ready, after he is dressed, so a new piece of gear gets its jewels too.
+/// True Form's jewels: every socket of what he wears gets the best jewel or pin of its shape a player can get in the real
+/// game (BotJewels), scored as his gear is (BotGear, the Backup style: damage, pierce and resist first, with health and
+/// healing, as he hits, shields and heals). His pet's socket gets a jewel with one of his pet talents the pet does not have
+/// yet. A socket keeps its jewel unless a better one fits. Done when he is made ready, after he is dressed, so a new piece
+/// of gear gets its jewels too.
 /// </summary>
 internal static class TrueFormJewels {
 
@@ -96,9 +96,7 @@ internal static class TrueFormJewels {
                         .Where(x => x.Score > 0).OrderByDescending(x => x.Score).ThenBy(x => x.Jewel.Id)
                         .FirstOrDefault(x => JewelSockets.CheckSocket(wizard, item, x.Jewel.Template, socket) is null);
                     // Nothing for this setup fits (a universal or glass setup's tear and square sockets, which only take
-                    // health or resist): the socket still gets the jewel that helps him most overall, never left open
-                    // (Niduus, 2026-11-20: "open sockets that can clearly have jewels in to help his build, needs to be
-                    // looked into").
+                    // health or resist): the socket still gets the jewel that helps him most overall, never left open.
                     if (best.Jewel is null && nowScore <= 0) {
                         best = jewels.Where(j => j.Shape == shape.Value)
                             .Select(j => (Jewel: j, Score: Score(j, shape.Value, pet, need, petTalents, school, style, fallback: true)))
@@ -163,10 +161,9 @@ internal static class TrueFormJewels {
             return fallback ? need.Fallback(jewel) : need.Score(jewel, shape);
         }
 
-        // Never a talent his pet has already, revealed or in his pool, by name or by what it gives (Niduus, 2026-11-19: a
-        // Pain-Giver jewel on a pet with Pain-Giver: "2 Pain-Givers don't work like that"; 2026-11-20: "Bot can NOT have
-        // jewel of pet talent that is already in pool and revealed"). A jewel talent that gives the same kind of stat for
-        // the same school as one of his talents (Spell-Defying +5 resist beside Spell-Proof +10 resist) counts as had too.
+        // Never a talent his pet has already, revealed or in his pool, by name or by what it gives. A jewel talent that
+        // gives the same kind of stat for the same school as one of his talents (Spell-Defying +5 resist beside
+        // Spell-Proof +10 resist) counts as had too.
         var ids = (pet?.m_expressedTalents ?? []).Concat(pet?.m_allTalents ?? []).ToHashSet();
         var has = ids.Select(id => PetData.GetTalent(id)?.m_talentName).Where(k => k is not null)
             .Select(k => BotPetTalentStats.Of(k)).Where(i => i is not null).ToList();
@@ -178,7 +175,7 @@ internal static class TrueFormJewels {
             }
 
             // A two-talent jewel (Lifesaver Jade: +4% outgoing and May Cast Pigsie) is out as a whole when either half repeats
-            // one of his talents (Niduus, 2026-11-20: "we really gotta make him spot the duo stat jewels next").
+            // one of his talents.
             if (ids.Contains(PetData.TalentId(key)) || has.Any(h => SameTalent(h, info))) {
                 return 0;
             }

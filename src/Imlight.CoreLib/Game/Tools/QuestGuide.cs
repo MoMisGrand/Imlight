@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,11 +35,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The files behind the Quests tab of ImlightManager (Niduus, 2026-10-24: "Include quest checks into manager, allowing
-/// me to see which ones I need to do and button to execute commands to start the quest. Another to tp to the exact zone
-/// it's given"). quest-guide.txt in the ID lookup folder lists every quest in the order it can be played, with the
-/// quests it needs and the zone of the NPC who gives it; quest-progress/&lt;wizard id&gt;.txt says which quests each wizard
-/// has done and has now. Nothing is added to the game: both only read what the server already has.
+/// The files behind the Quests tab of ImlightManager. quest-guide.txt in the ID lookup folder lists every quest in the
+/// order it can be played, with the quests it needs and the zone of the NPC who gives it; quest-progress/&lt;wizard
+/// id&gt;.txt says which quests each wizard has done and has now. Nothing is added to the game: both only read what the
+/// server already has.
 /// </summary>
 internal static class QuestGuide {
 
@@ -55,11 +54,11 @@ internal static class QuestGuide {
     /// <summary>
     /// Writes the quest list. One quest per line, tab separated: code, title, level, "main" or "side", the codes of the
     /// quests it needs (comma separated), the giver's name, the giver's zone, and where that zone came from: "npc" (a
-    /// step of some quest talks to the giver there), "step" (the giver's zone is not known, so its first step's zone)
-    /// or "auto" (it starts by itself when the quest before it is done). Then, for the Quests tab's filters (Niduus,
-    /// 2026-10-25: "add to manager quests ... searches"): how many steps it has, the kinds of its steps (defeat, collect,
-    /// talk, go to...), the steps' words, the drop tables that reward it, its marks (repeatable, hidden, outdated, pet,
-    /// crafting check) and its activity (Crafting, Fishing, Gardening, Pet, Spell or none).
+    /// step of some quest talks to the giver there), "step" (the giver's zone is not known, so its first step's zone) or
+    /// "auto" (it starts by itself when the quest before it is done). Then, for the Quests tab's filters: how many steps
+    /// it has, the kinds of its steps (defeat, collect, talk, go to...), the steps' words, the drop tables that reward
+    /// it, its marks (repeatable, hidden, outdated, pet, crafting check) and its activity (Crafting, Fishing, Gardening,
+    /// Pet, Spell or none).
     /// </summary>
     internal static void WriteList(string folder) {
         s_folder = folder;
@@ -177,9 +176,9 @@ internal static class QuestGuide {
     internal const string XP_NAME = "quest-xp.txt";
 
     /// <summary>
-    /// Writes quest-xp.txt for the Manager's Fast Forward tab (Niduus, 2026-10-29: "I don't want to bunker up XP"): first
-    /// "level", the XP each level needs (level 1 first), then each quest's code and the XP all its reward tables give (its
-    /// steps' and its own, as the quests are now), so the tab can say which level a plan ends on, as the server will.
+    /// Writes quest-xp.txt for the Manager's Fast Forward tab: first "level", the XP each level needs (level 1 first),
+    /// then each quest's code and the XP all its reward tables give (its steps' and its own, as the quests are now), so
+    /// the tab can say which level a plan ends on, as the server will.
     /// </summary>
     private static void WriteXp(string folder, List<QuestTemplate> quests) {
         try {
@@ -324,9 +323,8 @@ internal static class QuestGuide {
     private sealed record DialogFile(List<QuestLines> Quests);
 
     /// <summary>
-    /// Writes quest-dialog.json beside the quest details: for every quest, the spells it teaches and every line its
-    /// NPCs say, step by step, in English (Niduus, 2026-10-28: "a lot of side quests are missing dialog outright ... I
-    /// don't know if I got sent down a spell rabbit hole or not. Can you make this viewable in Ahziael for spell quests").
+    /// Writes quest-dialog.json beside the quest details: for every quest, the spells it teaches and every line its NPCs
+    /// say, step by step, in English.
     /// </summary>
     private static void WriteDialog(string folder) {
         try {
@@ -564,8 +562,8 @@ internal static class QuestGuide {
     private static bool IsMain(string name) => name.Contains("MAIN", StringComparison.OrdinalIgnoreCase);
 
     private static string TitleOf(QuestTemplate quest) {
-        string key = quest.m_questTitle;
-        var title = string.IsNullOrEmpty(key) ? "" : Locale.GetEnglishName(key);
+        // A game quest names a text key; a quest rebuilt from the game's files or a quest site may carry its title as words.
+        var title = English(quest.m_questTitle);
 
         return string.IsNullOrEmpty(title) ? (string) quest.m_questName : title;
     }
@@ -592,7 +590,9 @@ internal static class QuestGuide {
         }
     }
 
-    // Each quest after the ones it needs; among quests that are free at the same time, by code, so a world's story keeps together.
+    // Each quest after the ones it needs. A quest that a finished one opens comes right after it, so a story line keeps
+    // together; picking every free quest by code put quests that need nothing written
+    // down (Take a Walk on the Nightside, Dog Gone Doug) ahead of the start of their world's story.
     private static List<QuestTemplate> PlayOrder(List<QuestTemplate> quests, Dictionary<string, List<string>> needs) {
         var waiting = needs.ToDictionary(p => p.Key, p => p.Value.Count, StringComparer.OrdinalIgnoreCase);
         var unlocks = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
@@ -607,18 +607,48 @@ internal static class QuestGuide {
         }
 
         var byName = quests.ToDictionary(q => (string) q.m_questName, StringComparer.OrdinalIgnoreCase);
-        var ready = new SortedSet<string>(waiting.Where(p => p.Value == 0).Select(p => p.Key), StringComparer.OrdinalIgnoreCase);
+        // Quests that need nothing start by world in story order, main story first, then by code: picking them by code
+        // alone started Wizard City's list with quests a later world's story leads into (MooShu, Bad Blood).
+        var ready = new SortedSet<string>(waiting.Where(p => p.Value == 0).Select(p => p.Key), Comparer<string>.Create((a, b) => {
+            var byWorld = StoryWorldRank(a).CompareTo(StoryWorldRank(b));
+            if (byWorld != 0) {
+                return byWorld;
+            }
+
+            var byMain = IsMain(b).CompareTo(IsMain(a));
+
+            return byMain != 0 ? byMain : StringComparer.OrdinalIgnoreCase.Compare(a, b);
+        }));
         var order = new List<QuestTemplate>(quests.Count);
         var placed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        while (ready.Count > 0) {
-            var next = ready.Min;
-            ready.Remove(next);
-            placed.Add(next);
+        // Quests just opened, followed first: the last one pushed is taken next.
+        var opened = new Stack<string>();
+        while (opened.Count > 0 || ready.Count > 0) {
+            string next;
+            if (opened.Count > 0) {
+                next = opened.Pop();
+            }
+            else {
+                next = ready.Min;
+                ready.Remove(next);
+            }
+
+            if (!placed.Add(next)) {
+                continue;
+            }
+
             order.Add(byName[next]);
+            var nowFree = new List<string>();
             foreach (var later in unlocks.GetValueOrDefault(next) ?? []) {
                 if (--waiting[later] == 0) {
-                    ready.Add(later);
+                    nowFree.Add(later);
                 }
+            }
+
+            // Side quests it opens come before the story goes on (they belong to the same place and level), then the
+            // story; pushed in reverse, so the lowest code of each comes out first.
+            foreach (var later in nowFree.OrderBy(n => IsMain(n)).ThenBy(n => n, StringComparer.OrdinalIgnoreCase).Reverse()) {
+                opened.Push(later);
             }
         }
 
@@ -626,6 +656,18 @@ internal static class QuestGuide {
         order.AddRange(quests.Where(q => !placed.Contains(q.m_questName)).OrderBy(q => (string) q.m_questName, StringComparer.OrdinalIgnoreCase));
 
         return order;
+    }
+
+    // The worlds in story order, by the start of their quest codes.
+    private static readonly string[] s_storyWorlds =
+        ["WC", "KT", "MB", "MS", "DS", "CL", "ZF", "AV", "AZ", "KR", "PL", "MR", "EM", "KM", "LM", "NV", "WR", "DM", "AH"];
+
+    private static int StoryWorldRank(string code) {
+        var dash = (code ?? "").IndexOf('-');
+        var prefix = dash > 0 ? code[..dash] : code ?? "";
+        var index = Array.FindIndex(s_storyWorlds, w => w.Equals(prefix, StringComparison.OrdinalIgnoreCase));
+
+        return index < 0 ? s_storyWorlds.Length : index;
     }
 
     private static string PersonaKey(string name) {

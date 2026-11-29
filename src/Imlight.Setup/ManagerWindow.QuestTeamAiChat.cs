@@ -8,13 +8,12 @@ using Imlight.CoreLib.Game.Ultimus;
 
 namespace Imlight.Setup;
 
-// "Quest Team AI chat" on Ahziael's Ultimus AI Chat page (Niduus, 2026-11-15: "Allow for QT to have AI chats like Ultimus
-// with each member able to be different models or an option to unify them into one model for responses"): the switch
-// ([QuestTeam] AIChat), one AI for all ([QuestTeam] AIOneModel, AIProvider, AIModel) or one per wizard (AIProviderIce,
-// AIModelIce and so on), and a key box for any online service. Keys go only in Config\ultimus-ai-keys.json, like Ultimus's.
+// "Quest Team AI chat" on Ahziael's Ultimus AI Chat page: the switch ([QuestTeam] AIChat), one AI for all ([QuestTeam]
+// AIOneModel, AIProvider, AIModel) or one per wizard (AIProviderIce, AIModelIce and so on), and a key box for any online
+// service. Keys go only in Config\ultimus-ai-keys.json, like Ultimus's.
 internal sealed partial class ManagerWindow {
 
-    // The team's names are locked (Niduus, 2026-11-14).
+    // The team's names are locked.
     private static readonly (string Role, string Name)[] s_qtAiMembers = [("Ice", "Freya"), ("Death", "Anubis"), ("Life", "Terra"), ("Storm", "Chaac")];
 
     private readonly ToggleSwitch _qtAiOne = new() { OnContent = "One AI", OffContent = "Each their own" };

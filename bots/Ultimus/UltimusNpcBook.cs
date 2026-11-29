@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,10 +34,10 @@ using Imlight.CoreLib.WizardData;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The NPC location book (Niduus, 2026-11-14, approved): the exact spot (area, x, y, z) of every NPC the main story's quests
-/// name, as givers or as people to talk to, from the game's own zone files. Ultimus looks a person up here first, as a
-/// player who knows the story knows where they stand, instead of searching every area in the background. Written to
-/// logs/ultimus/npc-book.json (read again at each server start, built again after 3 days). Read-only.
+/// The NPC location book: the exact spot (area, x, y, z) of every NPC the main story's quests name, as givers or as people
+/// to talk to, from the game's own zone files. Ultimus looks a person up here first, as a player who knows the story knows
+/// where they stand, instead of searching every area in the background. Written to logs/ultimus/npc-book.json (read again at
+/// each server start, built again after 3 days). Read-only.
 /// </summary>
 internal static class UltimusNpcBook {
 
@@ -107,9 +107,9 @@ internal static class UltimusNpcBook {
     }
 
     /// <summary>
-    /// For an AI answer (Niduus, 2026-11-15: "only accurate data"): where the game's own zone files place the people a chat
-    /// line names, as plain fact lines, so "where is Watson?" is answered from the files and not from the model's memory.
-    /// Up to two people and four areas each; "" when the line names no one or the book is not read yet.
+    /// For an AI answer: where the game's own zone files place the people a chat line names, as plain fact lines, so "where
+    /// is Watson?" is answered from the files and not from the model's memory. Up to two people and four areas each; ""
+    /// when the line names no one or the book is not read yet.
     /// </summary>
     internal static string PlaceFacts(string text, string fromZone = "") {
         if (!Ready || string.IsNullOrWhiteSpace(text)) {

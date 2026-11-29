@@ -78,11 +78,11 @@ internal sealed partial class CombatCreatureAIComponent(ZoneEntity entity) : Zon
     private static float s_avoidRepeatChance => ConfigurationManager.GetValue("Combat.AvoidRepeatChance", 0.75f);
     // [Combat] MaxSameSpellInARow: the most rounds in a row a creature casts the same spell (0 = no cap). At the cap the
     // spell is left out even when nothing else can be cast, so a creature whose deck is one card (the Darkmoor
-    // Draconians) passes that round instead of casting it a third time (Niduus, 2026-10-27).
+    // Draconians) passes that round instead of casting it a third time.
     private static int s_maxSameSpellInARow => ConfigurationManager.GetValue("Combat.MaxSameSpellInARow", 2);
-    // [Combat] NaturalAttackCooldown: rounds an enemy creature must wait after its natural attack (a spell named "NA ..." or
+    // [Combat] NaturalAttackCooldown: rounds an enemy creature must wait after its natural attack (a spell named "NA..." or
     // "Natural Attack") before it can swing again (0 = no cooldown). Natural attack spam came back with the Rewritten AI,
-    // which never used NaturalAttackChance (Niduus, 2026-11-19: "Have Enemies gain a 1 round cool down on Natural Attacks").
+    // which never used NaturalAttackChance.
     private static int s_naturalAttackCooldown => Math.Max(0, ConfigurationManager.GetValue("Combat.NaturalAttackCooldown", 1));
     private readonly int _damagedAggroIncrease   = ConfigurationManager.Settings["Combat.DamagedAggroIncrease"].AsInt();
     private readonly int _healingAggroIncrease   = ConfigurationManager.Settings["Combat.HealingAggroIncrease"].AsInt();
@@ -804,7 +804,7 @@ internal sealed partial class CombatCreatureAIComponent(ZoneEntity entity) : Zon
     /// <summary>
     /// A "select your targets" spell (Qismah's Curse, the Fusion spells, the tier B AoEs): the monster picks whom it hits,
     /// as a wizard clicks them (MultiPicks.ForMonster), and sends them as a wizard's game does, one bit for each circle. It
-    /// hit every enemy before (Niduus, 2026-10-26).
+    /// hit every enemy before.
     /// </summary>
     private COMBAT_106_PROTOCOL.MSG_ACTORCOMBATMOVE WithPicks(COMBAT_106_PROTOCOL.MSG_ACTORCOMBATMOVE move) {
         if (move.MoveType != (byte) CombatMoveType.Attack

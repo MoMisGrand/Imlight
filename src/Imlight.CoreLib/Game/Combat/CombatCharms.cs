@@ -129,9 +129,8 @@ internal static class CombatCharms {
     /// Keeps the first of each spell's modifiers. One with no spell id (from before ids were kept) counts as its own. An
     /// enchanted card counts apart from the plain card (as in the game): a Sharpened Balanceblade and a Balanceblade both
     /// count on one hit, two Balanceblades or two Sharpened ones do not. A treasure card and an item card each count apart
-    /// from the same card from the deck, as in the game (Niduus, 2026-11-21: "normal blades can stack with TC ones, traps
-    /// too"; "A Sharpen Blade Bladestorm DOES stack with non-Enchant and Treasure Card versions. Item cards too stack!"): a
-    /// Hex from the deck, a Hex treasure card and a Sharpened Hex all count on one hit.
+    /// from the same card from the deck, as in the game: a Hex from the deck, a Hex treasure card and a Sharpened Hex all
+    /// count on one hit.
     /// </summary>
     internal static List<SpellEffect> OnePerSpell(IEnumerable<SpellEffect> effects) {
         var seen = new HashSet<(uint Spell, uint Enchantment, int Source)>();

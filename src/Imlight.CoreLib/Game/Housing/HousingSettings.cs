@@ -29,8 +29,8 @@
  * - DeedZoneTimeoutSeconds: how long to wait for the client to confirm that a house zone archive is ready.
  * - StarterDeeds: the templates every character is given on the first Home click, as a comma-separated list.
  * - AtticLimit: how many items an attic holds.
- * - CastleSpace: how many castles a character has space for, sent as the character's m_maximumNumberOfIslands. It was
- *   never sent (so 0) while equipping a castle did nothing in the game (Niduus, 2026-10-22).
+ * CastleSpace: how many castles a character has space for, sent as the character's m_maximumNumberOfIslands. It was
+ *   never sent (so 0) while equipping a castle did nothing in the game.
  *
  * TODO:
  * - Check with a capture whether the game reads m_maximumNumberOfIslands before it equips a castle.

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,10 @@ namespace Imlight.CoreLib.Game.Bank;
  * BOT BACKPACK
  * ========================================================================
  *
- * PURPOSE:
- * Every bot the server plays gets a bigger backpack (Niduus, 2026-11-21: "give all bots 500 backpack space"):
- * Ultimus, the TCO7, the Quest Team, the Kitharas Family, True Form, the questing street bots and the Bot Players,
- * and any new bot later, since they are all found the same way (OnlineList.IsBotWizard: a seat's wizard, a Quest
- * Team wizard, or a Bot Players character id). The size is [Character] BotBackpack (500), read live; a player's
- * backpack is not touched.
+ * PURPOSE: Every bot the server plays gets a bigger backpack: Ultimus, the TCO7, the Quest Team, the Kitharas
+ * Family, True Form, the questing street bots and the Bot Players, and any new bot later, since they are all found
+ * the same way (OnlineList.IsBotWizard: a seat's wizard, a Quest Team wizard, or a Bot Players character id). The
+ * size is [Character] BotBackpack (500), read live; a player's backpack is not touched.
  *
  * A wizard once seen as a bot keeps the bot size for the rest of the server run, so the backpack does not shrink for
  * the few seconds a bot update swaps the bots' code.

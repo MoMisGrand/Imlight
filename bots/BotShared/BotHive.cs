@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,12 +29,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The signed Hive Mind file (Niduus, 2026-11-22: "All the bots MUST run off a signed Hive Mind file ... Without the Hive Mind
-/// file, anyones bots are as good as fresh noob bots ... This isn't to be used on live realm, only on Ahziael").
-/// Server\bots\hive-mind.ahzhive is made by tools/hive-sign/sign.py: a zip with manifest.json (what it is, who made it,
-/// when, the SHA-256 of every brain file), signature.bin (ECDSA P-256 / SHA-256 over manifest.json, made with Niduus's private
-/// key, which is in no repository) and brain/&lt;file&gt;. This class checks it with Niduus's public key below.
-/// Stage 1 (now): the bots check the file at start and say what they found in the server log and in
+/// The signed Hive Mind file. Server\bots\hive-mind.ahzhive is made by tools/hive-sign/sign.py: a zip with manifest.json (what
+/// it is, who made it, when, the SHA-256 of every brain file), signature.bin (ECDSA P-256 / SHA-256 over manifest.json, made
+/// with Niduus's private key, which is in no repository) and brain/&lt;file&gt;. This class checks it with Niduus's public key
+/// below. Stage 1 (now): the bots check the file at start and say what they found in the server log and in
 /// logs/bots/hive-mind-check.txt; nothing about how they play changes yet.
 /// </summary>
 internal static class BotHive {

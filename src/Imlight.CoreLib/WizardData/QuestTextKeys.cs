@@ -1,8 +1,8 @@
 /*
- * Our own quests in spiraldb-extra (Celestia onward, made from Wizard404, Niduus 2026-10-24) are written with the
- * game's English text: the quest title, what each NPC says, the step titles, places and "defeat X" names. The game
- * shows a quest's words by the key of its own line (WizQst1ED97_00000002), so at boot each English line is swapped for
- * the key of the game line that says the same thing. A line the game does not have is kept as it is.
+ * Our own quests in spiraldb-extra (Celestia onward, made from Wizard404) are written with the game's English text:
+ * the quest title, what each NPC says, the step titles, places and "defeat X" names. The game shows a quest's words by
+ * the key of its own line (WizQst1ED97_00000002), so at boot each English line is swapped for the key of the game line
+ * that says the same thing. A line the game does not have is kept as it is.
  */
 
 using System;
@@ -178,8 +178,8 @@ public static partial class QuestTextKeys {
     /// <summary>
     /// The captured quests still hold pages the game has since taken out (Lady Oriel's "Who could it be now?" has
     /// three: a line of hers and the two mount lessons of Gamma's that the free one-day broom went with). The game
-    /// has no text for them, so their page showed an empty bar between Back and More (Niduus 2026-10-25). Such a page
-    /// is left out, unless it sets something off (a dialog event or action) or it is all the dialog has.
+    /// has no text for them, so their page showed an empty bar between Back and More. Such a page is left out, unless
+    /// it sets something off (a dialog event or action) or it is all the dialog has.
     /// </summary>
     private static void DropLinesTheGameLacks(IReadOnlyList<QuestTemplate> quests) {
         int dropped = 0;
@@ -223,11 +223,11 @@ public static partial class QuestTextKeys {
 
     /// <summary>
     /// The quest book shows where a step is by a line that says "World|Place", mostly a key of the game's place table
-    /// (ZoneLocName_00000002 is "Grizzleheim|Savarstaad Pass"); any other line shows as
-    /// "ERROR: unknown zone. ERROR: unknown world." (Press Pass, Niduus 2026-10-24). Each step of our own quests gets
-    /// the place of its world with the same name, else the place of its zone's name (CL_Z01i1_Survey_Camp is
-    /// Survey Camp), else the place other steps in the same zone use, else in the same area of the world (an inside
-    /// of CL_Z05 takes the place of CL_Z05), else the place the world's steps use most.
+    /// (ZoneLocName_00000002 is "Grizzleheim|Savarstaad Pass"); any other line shows as "ERROR: unknown zone. ERROR:
+    /// unknown world." (Press Pass). Each step of our own quests gets the place of its world with the same name, else
+    /// the place of its zone's name (CL_Z01i1_Survey_Camp is Survey Camp), else the place other steps in the same
+    /// zone use, else in the same area of the world (an inside of CL_Z05 takes the place of CL_Z05), else the place
+    /// the world's steps use most.
     /// </summary>
     private static void ResolvePlaces(IReadOnlyList<QuestTemplate> quests) {
         var places = Locale.Table(PLACE_TABLE);
@@ -312,9 +312,8 @@ public static partial class QuestTextKeys {
     }
 
     /// <summary>
-    /// Whatever is still a key the game's text files lack shows as that key, letters and all
-    /// (WizQst9D0EA_00000009 under Explore in Tall Enough to Meet the Sun, Niduus 2026-10-28; Wizard404 has the same
-    /// key, so the game itself dropped the line). A step's thing to find takes its place's name (Explore Xibalba), a
+    /// Whatever is still a key the game's text files lack shows as that key, letters and all (WizQst9D0EA_00000009 under
+    /// Explore in Tall Enough to Meet the Sun). A step's thing to find takes its place's name (Explore Xibalba), a
     /// speaker's name goes (the line is named for its persona), and a page of talk the game no longer has goes; when a
     /// whole dialog is gone, the first page says the giver's last instructions instead (an Underway the quest book shows).
     /// </summary>

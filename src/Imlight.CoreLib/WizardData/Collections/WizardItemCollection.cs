@@ -127,7 +127,7 @@ public static class WizardItemCollection {
             return false;
         }
 
-        // A copy first, so the item can be given back (Niduus, 2026-10-28: items disappearing).
+        // A copy first, so the item can be given back.
         if (record) {
             ItemHistory.Record(associatedItem.m_characterId.Full, associatedItem, kind, reason, caller, file);
         }
@@ -182,7 +182,7 @@ public static class WizardItemCollection {
             return false;
         }
 
-        // A copy first, so the item can be given back (Niduus, 2026-10-28: items disappearing).
+        // A copy first, so the item can be given back.
         if (record) {
             ItemHistory.Record(charId, associatedItem, kind, reason, caller, file);
         }

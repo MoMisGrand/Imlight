@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using System.Text;
 namespace Imlight.CoreLib.Game.World;
 
 /// <summary>
-/// A zone with the name players know it by (Niduus, 2026-11-04: "locations in the UI with display name and code name,
-/// with .tp able to read either"). Code is the game's zone path (WizardCity/WC_Streets/WC_Unicorn), Name the place's
-/// name (Unicorn Way), Type S world area / D instance / T starting area, Flags r retired / d test zone of the game's
-/// makers (spiraldb-extra/Zones/zone-details.json, from Wizard404).
+/// A zone with the name players know it by. Code is the game's zone path (WizardCity/WC_Streets/WC_Unicorn), Name the
+/// place's name (Unicorn Way), Type S world area / D instance / T starting area, Flags r retired / d test zone of the
+/// game's makers (spiraldb-extra/Zones/zone-details.json, from Wizard404).
 /// </summary>
 internal sealed record ZoneName(string Code, string Name, string Type = "", string Flags = "") {
 

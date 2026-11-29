@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,10 +24,10 @@ using Avalonia.Controls;
 namespace Imlight.Setup;
 
 /// <summary>
-/// A tab's cards (Niduus, 2026-11-19: "lots of empty space in the EXE and not using them up"). In a window of the usual size
-/// the cards stand one under the other as before. Once the window is wide enough for two cards side by side, they go in two
-/// columns: the first card left, the second right, the third left under the first, and so on, so a card never jumps to the
-/// other side when one above it is folded shut. Every page starts at the left edge, under the bar that says where you are.
+/// A tab's cards. In a window of the usual size the cards stand one under the other as before. Once the window is wide
+/// enough for two cards side by side, they go in two columns: the first card left, the second right, the third left under
+/// the first, and so on, so a card never jumps to the other side when one above it is folded shut. Every page starts at the
+/// left edge, under the bar that says where you are.
 /// </summary>
 internal sealed class CardColumns : Panel {
 

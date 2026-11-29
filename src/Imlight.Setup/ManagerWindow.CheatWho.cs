@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,19 +28,18 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Who gets a player cheat, picked in one box (Niduus, 2026-11-19: "Allow for Server owners to make cheats for individual
-/// players, this way, the host doesn't have to be in the same fight to proc said cheats"). The server could already give
-/// a cheat to any wizard on any PC through the "who gets it" If blocks (PlayerCheats.cs); this box writes those blocks
-/// for the owner: only the wizard on this PC, every wizard, picked wizards, or every wizard of picked accounts. Picked
-/// wizards (or accounts) are one If block each in one OR group, so the cheat is each one's own, in any battle, with the
-/// owner nowhere near. A cheat whose blocks say something else (NOT, a school, a friend...) shows as "set by the If
-/// blocks", and its blocks are left as they are until another choice is picked. The list page can show the cheats of one
-/// wizard only ("Show cheats for"); a new cheat made then is for that wizard.
+/// Who gets a player cheat, picked in one box. The server could already give a cheat to any wizard on any PC through the
+/// "who gets it" If blocks (PlayerCheats.cs); this box writes those blocks for the owner: only the wizard on this PC,
+/// every wizard, picked wizards, or every wizard of picked accounts. Picked wizards (or accounts) are one If block each
+/// in one OR group, so the cheat is each one's own, in any battle, with the owner nowhere near. A cheat whose blocks say
+/// something else (NOT, a school, a friend...) shows as "set by the If blocks", and its blocks are left as they are until
+/// another choice is picked. The list page can show the cheats of one wizard only ("Show cheats for"); a new cheat made
+/// then is for that wizard.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
-    // Mixed (Niduus, 2026-11-19: "move, link and/or copy cheats to an existing wizard/account"): a cheat linked to wizards,
-    // accounts and the wizard on this PC at once; its picks are "w:<wizard id>", "a:<account>" and "pc".
+    // Mixed: a cheat linked to wizards, accounts and the wizard on this PC at once; its picks are "w:<wizard id>",
+    // "a:<account>" and "pc".
     private enum CheatWhoMode { ThisPc, Everyone, Wizards, Accounts, Custom, Mixed }
 
     // The "who gets it" Ifs the box writes and reads. The others (friend, group, rank...) make it Custom.

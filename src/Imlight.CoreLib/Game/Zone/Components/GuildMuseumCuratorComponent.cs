@@ -12,11 +12,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// The Guild Museum's curators (Niduus, 2026-10-24): every exhibit stand of a gallery, its Curator's Podium and its
-/// curator NPC carry a GuildMuseumCuratorBehavior naming their gallery and exhibit ("Podium" and "Gallery" for the
-/// whole gallery). Pressing X opens the game's Museum Curator window (MSG_REQUESTMUSEUMCURATOR) with the wizard's
-/// essence for those artifacts, and the same is written in chat ([GuildMuseum] ChatLines) in case the window does not
-/// show it. See Game/GuildMuseum.
+/// The Guild Museum's curators: every exhibit stand of a gallery, its Curator's Podium and its curator NPC carry a
+/// GuildMuseumCuratorBehavior naming their gallery and exhibit ("Podium" and "Gallery" for the whole gallery).
+/// Pressing X opens the game's Museum Curator window (MSG_REQUESTMUSEUMCURATOR) with the wizard's essence for those
+/// artifacts, and the same is written in chat ([GuildMuseum] ChatLines) in case the window does not show it. See
+/// Game/GuildMuseum.
 /// </summary>
 internal sealed class GuildMuseumCuratorComponent(ZoneEntity entity) : ZoneEntityComponent(entity), IServiceComponent, IComponentFactory {
 

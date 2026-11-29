@@ -1,6 +1,6 @@
 /*
- * Vendors and trainers of the app's Customs tab (Niduus, 2026-10-23: "Think we can implement custom Vendors/Trainer in
- * the Custom section?"), read from spiraldb-extra/Customs/VendorsTrainers.json. The game files are never changed.
+ * Vendors and trainers of the app's Customs tab, read from spiraldb-extra/Customs/VendorsTrainers.json. The game files
+ * are never changed.
  *
  * The file is a list. Each entry is one NPC:
  *   Id          its number (1, 2, 3...). It gives the NPC's zone tag (CustomNpc_<Id>) and so its global id.
@@ -10,10 +10,9 @@
  *               quests are not used, and a creature does not start battles.
  *   Zone, X, Y, Z, Yaw  where it stands (the Yaw in radians, as the position tool writes it).
  *   Window      a vendor's shop window, the one the game's own shop keepers of that kind open (HouseVendors.
- *               ShopWindow; Niduus, 2026-10-23: "Vendor's are not using proper UI"): Automatic (the kind most of
- *               the items are: furniture, mounts, snacks, reagents, jewels, recipes or equipment; the combined shop
- *               when no kind is more than half), Equipment, Furniture, Mount, Snack, Reagent, Jewel, Recipe or
- *               Combined.
+ *               ShopWindow): Automatic (the kind most of the items are: furniture, mounts, snacks, reagents,
+ *               jewels, recipes or equipment; the combined shop when no kind is more than half), Equipment,
+ *               Furniture, Mount, Snack, Reagent, Jewel, Recipe or Combined.
  *   Items       a vendor's items: ID (the item template) and Price (gold, 1 if left out).
  *   TreasureCards  a vendor's treasure cards: ID (the spell template) and Price (gold). A vendor with any also
  *               opens the game's treasure card shop, as the game's treasure card sellers do.

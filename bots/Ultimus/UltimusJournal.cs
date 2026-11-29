@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Ultimus's memory journal (Niduus, 2026-11-14: "Do you think he remembers? We should probably allow him to have memories to
-/// note down"): the notable moments of his play, written down as they happen (a quest done, a world started or finished, a
-/// level, a tough fight won or lost, a player met, a step that would not work), kept in logs/ultimus/journal.json across
-/// restarts, and read back for his opinions and for "do you remember...?". Nothing in it is made up: every entry is
+/// Ultimus's memory journal: the notable moments of his play, written down as they happen (a quest done, a world started or
+/// finished, a level, a tough fight won or lost, a player met, a step that would not work), kept in logs/ultimus/journal.json
+/// across restarts, and read back for his opinions and for "do you remember...?". Nothing in it is made up: every entry is
 /// something that happened to him.
 /// </summary>
 internal static class UltimusJournal {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,11 +29,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Runs a player guided him through (Niduus, 2026-11-16: "Did you use any of the data accumulated when I dragged him
-/// through by his hair?"). While Ultimus goes along with a group mate in a dungeon, the way they walk is written down:
-/// each spot on it, and each teleporter that moved them on. Alone in that dungeon later, when the map shows no way on to
-/// his step, he follows that run forward from where he stands, as a player retraces the way a friend showed them.
-/// Kept in guided-runs.json (Ultimus's folder), the latest run of each area; every dungeon with a guided run uses it.
+/// Runs a player guided him through. While Ultimus goes along with a group mate in a dungeon, the way they walk is
+/// written down: each spot on it, and each teleporter that moved them on. Alone in that dungeon later, when the map
+/// shows no way on to his step, he follows that run forward from where he stands, as a player retraces the way a friend
+/// showed them. Kept in guided-runs.json (Ultimus's folder), the latest run of each area; every dungeon with a guided
+/// run uses it.
 /// </summary>
 internal static class UltimusGuided {
 
@@ -275,9 +275,9 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// With a group mate in a dungeon: the way is written down as a guided run. The group mate's own steps, not his: a
-    /// player who takes the wheel walks the true way, and Ultimus trails a little behind it and cuts corners (Niduus,
-    /// 2026-11-17: "I want to take the wheel so badly and have him follow me"). While the mate is in a battle nothing is
-    /// written (they stand on the circle). Written by Ultimus himself; every seat (TCO7 too) follows it.
+    /// player who takes the wheel walks the true way, and Ultimus trails a little behind it and cuts corners. While the
+    /// mate is in a battle nothing is written (they stand on the circle). Written by Ultimus himself; every seat (TCO7
+    /// too) follows it.
     /// </summary>
     private void RecordGuided(UltimusMember.Status leader, UltimusPlanner.Target target) {
         if (!UltimusSeat.Current.IsUltimus) {

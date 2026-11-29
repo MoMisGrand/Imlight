@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Server > Logs > "Ahziael's crashes and refusals" (Niduus, 2026-11-12: "provide Ahziael logs section that log when the
-/// program crashes or refuses"): every time Ahziael crashed, a tab could not open, something failed, Ahziael said no
-/// (the red line at the bottom), or the server stopped by itself, newest first, with the full details a click away.
-/// It fills in by itself while it is open.
+/// Server > Logs > "Ahziael's crashes and refusals": every time Ahziael crashed, a tab could not open, something failed,
+/// Ahziael said no (the red line at the bottom), or the server stopped by itself, newest first, with the full details a
+/// click away. It fills in by itself while it is open.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

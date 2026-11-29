@@ -368,8 +368,8 @@ public static class AccountCollection {
     }
 
     /// <summary>
-    /// Saves when an account logged in, so Ahziael's Accounts tab shows it (Niduus, 2026-11-09: every account said
-    /// "Never"; the login time was only kept in memory). Runs off the login path and never throws.
+    /// Saves when an account logged in, so Ahziael's Accounts tab shows it. Runs off the login path and never
+    /// throws.
     /// </summary>
     internal static void RecordLogin(ulong accountId, DateTime time) {
         System.Threading.Tasks.Task.Run(() => {

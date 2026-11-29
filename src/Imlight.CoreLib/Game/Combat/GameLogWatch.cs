@@ -1,6 +1,5 @@
 /*
- * Waiting for the game to finish a round's animations (Niduus, 2026-10-26: "Animation timing is still becoming a huge
- * issue. Sometimes turns just immediately rush").
+ * Waiting for the game to finish a round's animations.
  *
  * The game never tells the server it has played a round; the server waits its own estimate of the round's animations.
  * The game works each round out itself and plays steps the estimate does not count (a charm going on each ally, a
@@ -14,10 +13,9 @@
  *   or after a cut naming another spell starts that spell (a cheat's cast follows the one before with no end line).
  *   Announcements, hanging effects and animations mean a spell is playing. Natural attacks often end with no end line.
  * The round is played when its last spell has begun, ended with an end line and the log stayed quiet 2 s. Once the
- * server's estimate has run out, also when the last spell's own time has passed with the log quiet 6 s.
- * (v0.10.433 also took 3 s of quiet with the spell's time passed as the end: a natural attack's swing has such a quiet,
- * and round 6 of Niduus's Malistaire fight at 15:25:46 cut it short.)
- * Tuning (Niduus, 2026-10-26 evening: "combat animations needs a bit of tuning"):
+ * server's estimate has run out, also when the last spell's own time has passed with the log quiet 6 s. (v0.10.433 also
+ * took 3 s of quiet with the spell's time passed as the end: a natural attack's swing has such a quiet, and round 6 of
+ * Niduus's Malistaire fight at 15:25:46 cut it short.) Tuning:
  * - Most of the game's step lines also carry its own clock to the hundredth ("Showing actor ALL. at 19001.40"), while
  *   the line's time is whole seconds. Matching the two clocks dates the end line to a tenth of a second, so the round
  *   ends 1.5 s after it (the whole-second times waited 2 to 3 s).

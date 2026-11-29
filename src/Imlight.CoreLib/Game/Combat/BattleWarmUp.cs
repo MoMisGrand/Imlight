@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,9 +26,7 @@ namespace Imlight.CoreLib.Game.Combat;
 
 /// <summary>
 /// Reads what the first battle after a server start needs (the boss cheat files, the spell lookups, the spell fusion recipes) on a low-priority
-/// thread soon after the start. Read by the first battle itself, it took 6 to 9 seconds, and running into a monster
-/// did nothing all that time (Niduus, 2026-10-28: "a duel should happen when running close near a mob and/or into
-/// them. Sometimes, this is not the case").
+/// thread soon after the start. Read by the first battle itself, it took 6 to 9 seconds, and running into a monster did nothing all that time.
 /// </summary>
 public static class BattleWarmUp {
 

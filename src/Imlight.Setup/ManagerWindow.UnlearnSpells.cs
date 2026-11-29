@@ -11,8 +11,7 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Progress > Unlearn Spells (Niduus, 2026-10-31: "make a UI that allows for players to UNLEARN spells that are on their
-/// wizard"). Sends '.unlearn list' to the picked wizard; the server writes their spellbook to
+/// Progress > Unlearn Spells. Sends '.unlearn list' to the picked wizard; the server writes their spellbook to
 /// fast-forward/&lt;wizard id&gt;-spellbook.txt (each spell with its school and the training points unlearning it gives
 /// back), listed here with ticks. "Unlearn the ticked spells" writes &lt;wizard id&gt;-unlearn-pick.txt and sends
 /// '.unlearn picked yes'; the server (SpellUnlearn) takes them out of the spellbook and decks, gives the points back and

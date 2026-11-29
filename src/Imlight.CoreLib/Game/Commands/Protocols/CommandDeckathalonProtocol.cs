@@ -8,9 +8,8 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// The Deckathalon's chat commands (Game/Events/Deckathalon.cs): `.leaderboard` and `.credits`. The `.deckathalon`
-/// command is vaulted (Niduus, 2026-10-27: "unable to give/spawn decks via command or program because of conflict with
-/// `.deck` and `.deckathalon`. Vault `.deckathalon`"): its `.deck` alias took the gear `.deck` command. Its code stays
-/// here, unregistered; climbs start at the tower portals of the Duel Arena.
+/// command is vaulted: its `.deck` alias took the gear `.deck` command. Its code stays here, unregistered; climbs
+/// start at the tower portals of the Duel Arena.
 /// </summary>
 internal class CommandDeckathalonProtocol : CommandProtocol {
 
@@ -83,8 +82,8 @@ internal class CommandDeckathalonProtocol : CommandProtocol {
     }
 
     /// <summary>
-    /// `.credits` shows your Deckathalon credits, `.credits 10` gives you 10 more and `.credits -5` takes 5 away
-    /// (Niduus, 2026-10-25: "add a .credits commands so I can give myself credits").
+    /// `.credits` shows your Deckathalon credits, `.credits 10` gives you 10 more and `.credits -5` takes 5
+    /// away.
     /// </summary>
     [Command("credits")]
     [Alias("credit")]
@@ -128,8 +127,7 @@ internal class CommandDeckathalonProtocol : CommandProtocol {
     /// <summary>
     /// Opens the game's own leaderboard window (ClassProjectsLeaderboard.gui) for the Deckathalon that is on. The game's
     /// Deckathalon templates have m_leaderboardSize 0, so the event window shows no Leaderboard button (0x1403d8160); the
-    /// client opens the window whenever MSG_CLASSPROJECTREQUESTLEADERBOARD arrives (0x1403dfc00), so the server sends it
-    /// (Niduus, 2026-10-25: "Where do I see the leaderboards though").
+    /// client opens the window whenever MSG_CLASSPROJECTREQUESTLEADERBOARD arrives (0x1403dfc00), so the server sends it.
     /// </summary>
     private void OpenLeaderboard(string school) {
         var current = Deckathalon.CurrentEvent;

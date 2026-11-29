@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,15 +19,13 @@
  * DECKATHALON SHOP CARDS
  * ========================================================================
  *
- * PURPOSE:
- * The sought-after treasure cards of the Deckathalon that is on (Niduus, 2026-10-25: "while a Deckathalon is going on,
- * he sells the more sought after TC's players would want in his shop for ONLY that class"):
+ * PURPOSE: The sought-after treasure cards of the Deckathalon that is on:
  *   - Harold Argleston adds them to his own treasure cards while it is on;
  *   - a custom vendor whose shop window is "Deckathalon" (the "Deckathalon TC NPC" preset) sells only them.
- * [Deckathalon] ShopCards turns it on or off. ShopCardsAll (Niduus, 2026-10-26: "Instead of select Fire TC's, just do all
- * of them for the Fire Deckathalon") sells every treasure card of the school; turned off, <School>ShopCards lists each
- * school's cards by name. All are read each time a shop opens, so a change in the app's Settings tab counts at once.
- * ShopCardsRival sells the cards of the school's rival (Fire tower: Ice cards). Each card costs its own gold price.
+ * [Deckathalon] ShopCards turns it on or off. ShopCardsAll sells every treasure card of the school; turned off,
+ * <School>ShopCards lists each school's cards by name. All are read each time a shop opens, so a change in the app's
+ * Settings tab counts at once. ShopCardsRival sells the cards of the school's rival (Fire tower: Ice cards). Each card
+ * costs its own gold price.
  *
  * Created by: Claude
  * Version: KALI 1.0
@@ -103,9 +101,9 @@ internal static class DeckathalonShopCards {
         => Enabled && Deckathalon.CurrentEvent is { } running ? ForSchool(SoldSchoolOf(running.School)) : [];
 
     /// <summary>
-    /// The school whose cards a Deckathalon sells ([Deckathalon] ShopCardsRival, Niduus 2026-10-27: "I want it to be of
-    /// the opposite school. So since it's fire rn, ICE TC's"): its rival, as the game's own tower shops do (the Fire tower
-    /// sells Ice recipes, Storm sells Myth, Death sells Life); Balance sells Balance, as the game's Balance tower does.
+    /// The school whose cards a Deckathalon sells ([Deckathalon] ShopCardsRival): its rival, as the game's own tower shops
+    /// do (the Fire tower sells Ice recipes, Storm sells Myth, Death sells Life); Balance sells Balance, as the game's
+    /// Balance tower does.
     /// </summary>
     internal static string SoldSchoolOf(string school)
         => !ConfigurationManager.GetValue("Deckathalon.ShopCardsRival", true) ? school : school?.ToLowerInvariant() switch {

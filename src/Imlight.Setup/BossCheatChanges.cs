@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -38,7 +38,7 @@ internal enum CheatFieldType {
     // An aura's stats, picked one by one ("resist 20, accuracy 15"), shown while its kind is Aura.
     AuraStats,
     // A wizard (an account, then one of its wizards: "Account", "Wizard" its character id, "Name"), and an account, from the
-    // server's wizard-list.json (Niduus, 2026-10-28).
+    // server's wizard-list.json.
     Wizard, Account,
 }
 
@@ -50,9 +50,7 @@ internal sealed record CheatField(string Key, CheatFieldType Type, JsonNode? Def
 /// A kind of cheat block: a When (what sets the cheat off), an If (only when) or a Do (what it does), with the words of
 /// its sentence ("Cast {Spell} on {Target}": each {Key} is one of its Fields) and what it does in plain words.
 /// </summary>
-/// Scope: "both" (the boss and custom editors and Player cheats alike: Niduus, 2026-10-23, "ALL CHEATS are to be
-/// compatible for PLAYERS and CREATURES"), or "alias": an old block that is the same as another, kept to read old files
-/// and never offered.
+/// Scope: "both", or "alias": an old block that is the same as another, kept to read old files and never offered.
 internal sealed record CheatSpec(string Id, BlockKind Kind, string Icon, string Palette, string Help, string Sentence, CheatField[] Fields,
                                  Func<CheatBlock, string> Summary, string Scope = "both") {
 
@@ -112,9 +110,8 @@ internal sealed class CheatBlock {
     }
 
     /// <summary>
-    /// A block read from a cheat file: the boxes the file leaves out take the value the server reads for them ("",
-    /// 0, false, none), not the box's first value for a new block (Niduus, 2026-10-26: "sometimes saving cheats modifies
-    /// the cheat": a Heal or Pips with no Target was saved "on itself", an Immune with no School as Fire).
+    /// A block read from a cheat file: the boxes the file leaves out take the value the server reads for them ("", 0,
+    /// false, none), not the box's first value for a new block.
     /// </summary>
     internal static CheatBlock FromFile(CheatSpec spec, JsonObject values) {
         var block = New(spec, values);
@@ -157,8 +154,8 @@ internal sealed class CheatBlock {
 }
 
 /// <summary>
-/// One cheat as the app shows it: a When block, its If blocks and its Do blocks (Niduus, 2026-10-22: Scratch-like
-/// blocks). Index is its place in the boss's cheat file, -1 for one added in the app; Game is that file's cheat.
+/// One cheat as the app shows it: a When block, its If blocks and its Do blocks. Index is its place in the boss's
+/// cheat file, -1 for one added in the app; Game is that file's cheat.
 /// </summary>
 internal sealed class CheatRule {
 
@@ -171,7 +168,7 @@ internal sealed class CheatRule {
     internal string Notes { get; set; } = "";
 
     // Player cheats only (PlayerCheatFile): the name players type in `.cheat on` / `.cheat off`, whether players may switch
-    // it for themselves, and whether it starts off until they do (Niduus, 2026-10-28).
+    // it for themselves, and whether it starts off until they do.
     internal string Name { get; set; } = "";
     internal bool PlayersSwitch { get; set; }
     internal bool PlayersStartOff { get; set; }
@@ -238,7 +235,7 @@ internal sealed class CheatRule {
             json["Percent"] = 0;
         }
 
-        // The conditions (Niduus, 2026-10-26): one entry each, with every value the block holds.
+        // The conditions: one entry each, with every value the block holds.
         var conditions = new JsonArray();
         foreach (var block in Ifs.Where(b => b.On && CheatSpecs.IsCondition(b.Spec))) {
             var entry = new JsonObject { ["If"] = CheatSpecs.ConditionOf(block) };
@@ -288,7 +285,7 @@ internal sealed class CheatRule {
                 action[key] = value?.DeepClone();
             }
 
-            // Dispel-proof is gone (Niduus, 2026-10-23): a cast can be dispelled, and the "if dispelled" block retries it.
+            // Dispel-proof is gone: a cast can be dispelled, and the "if dispelled" block retries it.
             if (block.Spec == "D.Cast") {
                 action["DispelImmune"] = false;
             }
@@ -422,7 +419,7 @@ internal sealed class CheatRule {
             If("I.Creature", new JsonObject { ["CreatureWho"] = Text("CreatureWho"), ["Creature"] = Number("Creature"), ["NotCreature"] = Flag("NotCreature") });
         }
 
-        // The gauntlets' Ifs (Niduus, 2026-10-24).
+        // The gauntlets' Ifs.
         if (Text("HasKind").Length > 0 || Text("HasSpell").Length > 0 || Text("HasTag").Length > 0 || Flag("HasNot")) {
             If("I.Has", new JsonObject {
                 ["HasWho"] = Text("HasWho").Length > 0 ? Text("HasWho") : "Caster", ["HasCount"] = Number("HasCount"), ["HasKind"] = Text("HasKind"),
@@ -446,7 +443,7 @@ internal sealed class CheatRule {
             If("I.MultiTarget");
         }
 
-        // Closer to the real bosses (Niduus, 2026-10-25).
+        // Closer to the real bosses.
         if (Text("SpellEffectSchool").Length > 0) {
             If("I.SpellEffectSchool", new JsonObject { ["SpellEffectSchool"] = Text("SpellEffectSchool") });
         }
@@ -581,8 +578,7 @@ internal sealed class CheatRule {
                 values.Remove("DispelImmune");
             }
 
-            // An aura made with "add an effect of your own size" is now the aura block (Niduus, 2026-10-26: "Make them their
-            // own blocks instead"); its amount was its damage.
+            // An aura made with "add an effect of your own size" is now the aura block; its amount was its damage.
             if (spec == "D.AddCharm" && BossChanges.FindIn(values, "Kind") is JsonValue kind && kind.ToString().Equals("Aura", StringComparison.OrdinalIgnoreCase)) {
                 spec = "D.Aura";
                 var stats = BossChanges.FindIn(values, "AuraStats") is JsonValue st ? st.ToString() : "";
@@ -641,8 +637,8 @@ internal sealed class BossCheatList {
     internal int Lost { get; private set; }
 
     /// <summary>
-    /// Only its own cheats: the cheat file is left out, as the server's OnlyThese does (Niduus, 2026-10-29: a shared
-    /// custom fight brings every cheat of its own). Kept when the cheats are saved again.
+    /// Only its own cheats: the cheat file is left out, as the server's OnlyThese does. Kept when the cheats are
+    /// saved again.
     /// </summary>
     internal bool OnlyThese { get; private set; }
 
@@ -756,10 +752,9 @@ internal sealed class BossCheatList {
 }
 
 /// <summary>
-/// Player cheats (Niduus, 2026-10-22: "add PLAYER cheats for the local player to do"): spiraldb-extra/PlayerCheats.json,
-/// which the server reads (PlayerCheats.cs) for the wizard played on the server's own PC, or for the wizards a cheat's
-/// "who gets it" If blocks pick (Niduus, 2026-10-28: "put them on other people"). Every cheat in it is the
-/// player's own, so each is "added" (Index -1).
+/// Player cheats: spiraldb-extra/PlayerCheats.json, which the server reads (PlayerCheats.cs) for the wizard played on
+/// the server's own PC, or for the wizards a cheat's "who gets it" If blocks pick. Every cheat in it is the player's
+/// own, so each is "added" (Index -1).
 /// </summary>
 internal static class PlayerCheatFile {
 
@@ -879,8 +874,7 @@ internal sealed class CheatLines {
 
     /// <summary>Game lines holding all the words, for the line picker.</summary>
     internal List<(int Number, string Text)> Search(string words, int max) {
-        // An empty search lists the lines too (Niduus, 2026-10-25: "have them all generate search results if left empty"),
-        // and words match as every search box reads them (SearchText).
+        // An empty search lists the lines too, and words match as every search box reads them (SearchText).
         return [.. _phrases.Where(p => SearchText.Matches(p.Text, words) || p.Number.ToString(System.Globalization.CultureInfo.InvariantCulture) == words.Trim())
             .Take(max).Select(p => (p.Number, p.Text))];
     }
@@ -891,9 +885,8 @@ internal sealed class CheatLines {
 internal sealed record CheatExample(string File, string Name, string Notes, List<JsonObject> Cheats);
 
 /// <summary>
-/// The examples to copy (Niduus, 2026-10-26: "I really want people to look at the system and be like 'WOW! You can legit
-/// do anything'"): cheat files in spiraldb-extra/CheatExamples, on no creature (the server never reads that folder), that
-/// the cheat editor copies into a boss's or the player's cheats.
+/// The examples to copy: cheat files in spiraldb-extra/CheatExamples, on no creature (the server never reads that
+/// folder), that the cheat editor copies into a boss's or the player's cheats.
 /// </summary>
 internal static class CheatExamples {
 

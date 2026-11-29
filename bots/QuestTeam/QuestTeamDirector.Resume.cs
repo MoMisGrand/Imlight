@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,12 +28,11 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// The team picks up where it left off after a server restart or being turned off and on (Niduus, 2026-11-15: "give the QT
-/// resume-where-it-left-off memory", as Ultimus has). Every 20 seconds what they are in the middle of goes to
-/// logs/quest-team/resume.json: the quest and step, how long each story quest has taken so far, the alarms and losses on each
-/// step, a break or a clear-around after ten alarms, and the collect spots each of them already did. Their quests' own
-/// progress is the game's and is always kept. Read back once all four are in the game; older than 6 hours, or after
-/// Ahziael's Restart (four new wizards), it is not used.
+/// The team picks up where it left off after a server restart or being turned off and on. Every 20 seconds what they are in
+/// the middle of goes to logs/quest-team/resume.json: the quest and step, how long each story quest has taken so far, the
+/// alarms and losses on each step, a break or a clear-around after ten alarms, and the collect spots each of them already
+/// did. Their quests' own progress is the game's and is always kept. Read back once all four are in the game; older than 6
+/// hours, or after Ahziael's Restart (four new wizards), it is not used.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 

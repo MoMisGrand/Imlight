@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Boss cheat twins (Niduus, 2026-10-31: "expand more on cheats based on established factors").
+Boss cheat twins.
 
 The game gives each creature a combat trigger file (its cheats live on the real servers, but the file name is known).
 Creatures that share a trigger file cheat the same way: hoard-pack and Battle Rift copies at other levels, the same

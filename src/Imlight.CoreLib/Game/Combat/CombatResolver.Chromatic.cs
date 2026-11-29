@@ -1,8 +1,6 @@
 /*
- * Chromatic schools (Niduus, 2026-10-27: "Chromatic SELF (Meaning gain a blade of that targets school) Chromatic ENEMY
- * (Give a weakness on that enemy specifically for their school) And so on. GET EXPANSIVE. COVER ALL CORNERS OF
- * APPLICAITON"). A Do block's School (AddCharm of every kind and the globals, Aura, Boost, Immune, ChangeSchool) can be a
- * Chromatic one, picked when the block runs from the fighters, for players and creatures alike:
+ * Chromatic schools. A Do block's School (AddCharm of every kind and the globals, Aura, Boost, Immune, ChangeSchool) can
+ * be a Chromatic one, picked when the block runs from the fighters, for players and creatures alike:
  *   Chromatic          each target's own school; the block goes once for each target (ALL PLAYERS: each wizard their own).
  *   ChromaticRival     the rival of each target's school (Fire and Ice, Storm and Myth, Life and Death; a school with no
  *                      rival keeps its own), once for each target.

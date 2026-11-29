@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -24,9 +24,8 @@ namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
 /// The watchdog's pause (no step done for hours: paused.txt starting "Watchdog:") clears itself when a new update is
-/// installed, as the update may be the fix (Niduus, 2026-11-15, yes to "when an update installs, his safety pause could
-/// clear itself"; Ultimus stood paused from 9:26 AM through the 1:16 PM update that fixed what stopped him). The pause
-/// says which build wrote it; a different build running now resumes the bot. Pausing by hand in Ahziael is never cleared.
+/// installed, as the update may be the fix. The pause says which build wrote it; a different build running now resumes
+/// the bot. Pausing by hand in Ahziael is never cleared.
 /// </summary>
 internal static class WatchdogPause {
 
@@ -65,8 +64,7 @@ internal static class WatchdogPause {
 
     /// <summary>
     /// Whether the pause file there is the watchdog's own stop, not Ahziael's Pause button: the status then says so, so a
-    /// bot the watchdog stopped is never shown as paused by hand (Niduus, 2026-11-19: six of the Calling of 7 showed
-    /// "paused (Ahziael's Pause button)" while he had not touched them; the watchdog had stopped them).
+    /// bot the watchdog stopped is never shown as paused by hand.
     /// </summary>
     internal static bool ByWatchdog(string folder, string pauseFile) {
         try {

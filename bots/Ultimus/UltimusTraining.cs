@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -42,8 +42,7 @@ internal static class UltimusTraining {
 
     /// <summary>
     /// What this wizard can learn right now, own school first: at the trainers of the area it stands in (any trainer the
-    /// team can reach, Niduus, 2026-11-12: "able to visit other trainers that are accessible and learn spells that are
-    /// accessible at their level and if they have a training point"), then at the Ravenwood trainers.
+    /// team can reach), then at the Ravenwood trainers.
     /// </summary>
     internal static List<Lesson> Learnable(UltimusMember.Status member) {
         var lessons = new List<Lesson>();
@@ -113,9 +112,8 @@ internal static class UltimusTraining {
     /// to the one it stands in (Wizard City always), from the NPC location book. Only Ravenwood's square and the area he
     /// stood in were looked at before, but most school teachers stand inside their school houses (Moolinda Wu in
     /// WC_SchoolLife, Lydia Greyrose in WC_SchoolFrost, Dworgyn in WC_SchoolDeath) and the Balance ones in Krokotopia
-    /// (Alhazred, Niles): in two days Ultimus never once trained a spell from them, kept 10 training points, wanted Satyr
-    /// 570 times, and at level 37 still lacked Power Play, Spectral Blast, Tri Blade, Spirit Blade and the Balance traps
-    /// (Niduus, 2026-11-21: "Ultimus seems to had forgot to train spells that he deems are required").
+    /// (Alhazred, Niles): in two days Ultimus never once trained a spell from them, kept 10 training points, wanted Satyr 570
+    /// times, and at level 37 still lacked Power Play, Spectral Blast, Tri Blade, Spirit Blade and the Balance traps.
     /// </summary>
     internal static List<string> TrainerZones(string fromZone) {
         var reach = Math.Max(1, MainWorlds.Number(fromZone));

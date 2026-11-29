@@ -5,7 +5,7 @@
  * way to the Spiral Door) opens on the dialog event "WC-MAIN-C01-010_OpenMouth", which sets two looks on the wizard
  * (the mouth open, its invisible wall gone). A wizard who never heard that line (a bot, a skipped or rebuilt quest, a
  * level given by command) kept a shut mouth and a wall in front of it forever, though the door's own teleport lets
- * them through (Niduus 2026-11-19, a player's report: "why is bartleby closed i'm 190").
+ * them through.
  *
  * When a wizard enters such a zone and the door's own teleport trigger would let them through, but the door's look is
  * not on them yet, the opening event is sent for them, as the dialog would have. The game files are not changed.

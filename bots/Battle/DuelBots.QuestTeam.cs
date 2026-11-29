@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -72,10 +72,8 @@ internal sealed partial class DuelBots {
     private static readonly string[] s_questTeamOrder = ["Ice", "Life", "Death", "Storm"];
 
     /// <summary>
-    /// Why the Quest Team's formation is broken in this battle, or null when it holds (Niduus, 2026-11-12: "1st: Ice, 2nd:
-    /// Life, 3rd: Death, 4th: Storm. They will never break this formation, if they do, they are punished by fleeing").
-    /// Broken when anyone else (a player or a bot, not a minion) stands on their side, or a team wizard is not on its own
-    /// circle of the four.
+    /// Why the Quest Team's formation is broken in this battle, or null when it holds. Broken when anyone else (a player
+    /// or a bot, not a minion) stands on their side, or a team wizard is not on its own circle of the four.
     /// </summary>
     private string QuestTeamFormationBroken() {
         var team = D.SubCircles.Where(c => c is { Occupied: true } && QuestTeamRole(c) is not null).ToList();
@@ -140,7 +138,7 @@ internal sealed partial class DuelBots {
 
     // The first rounds, while their side's creatures' circles are not full and more of what they came for is near.
     private bool QuestTeamHoldsForMobs() {
-        // Two rounds at most (Niduus, 2026-11-13: it passed again and again while creatures only walked by, piling up pips).
+        // Two rounds at most.
         if (D.Duel.m_roundNum > 2 || !QuestTeamDirector.MobsComing) {
             return false;
         }
@@ -238,8 +236,7 @@ internal sealed partial class DuelBots {
                 choice = new(QuestTeamTactics.Move.Pass, 0, -1, "could not decide");
             }
 
-            // More of the creatures they came for may still walk in: no hit yet, so the battle is not won before they join
-            // (Niduus, 2026-11-12: "QT will wait for mobs to join the battle as much as possible to get all the mobs they desire").
+            // More of the creatures they came for may still walk in: no hit yet, so the battle is not won before they join.
             if (choice.Move == QuestTeamTactics.Move.Cast && QuestTeamHoldsForMobs()
                 && member.GetSpellFromLastHand((byte) choice.Card) is { } card && RewrittenAI.Read(card) is { Hit: true }) {
                 // Not idle while it waits: a blade or a trap for the hit to come, else a pass.
@@ -256,7 +253,7 @@ internal sealed partial class DuelBots {
 
             _questTeamPicks[member.SlotIndex] = pick;
             QuestTeamLink.Note(role, $"round {D.Duel.m_roundNum}: {choice.Why}");
-            // What the overlay's Quest Team Spectator shows of this round (read only; Niduus, 2026-11-15).
+            // What the overlay's Quest Team Spectator shows of this round (read only).
             Game.Ultimus.UltimusSpectate.NoteRound(role, D.Duel.m_duelID.Full, D.Duel.m_roundNum, member, circles, choice.Move == QuestTeamTactics.Move.Cast,
                 choice.Card, choice.Target, choice.Why, [.. moves.Where(m => m.Type == CombatMoveType.Discard).Select(m => m.Why)]);
             moves.Add(choice.Move == QuestTeamTactics.Move.Cast ? BotBattle.Move.Cast(choice.Card, choice.Target, choice.Why) : BotBattle.Move.Pass(choice.Why));

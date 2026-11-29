@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Zoom's own mind file (Niduus, 2026-11-22: "his goal is to mark down broken quests and/or broken steps in quests. These are
-/// to be of his own mind file for data collection"): logs/zoom/zoom-mind.json, with a readable copy in zoom-mind.txt. It
-/// holds every broken quest step he found (a step that never finished), every broken quest (the next main quest never
-/// came after one he finished), and every main quest he got through. It is his alone: nothing else writes it, and nothing
-/// in it goes into what Ultimus and the teams learn from.
+/// Zoom's own mind file: logs/zoom/zoom-mind.json, with a readable copy in zoom-mind.txt. It holds every broken quest step he
+/// found (a step that never finished), every broken quest (the next main quest never came after one he finished), and every
+/// main quest he got through. It is his alone: nothing else writes it, and nothing in it goes into what Ultimus and the teams
+/// learn from.
 /// </summary>
 internal static class ZoomBook {
 

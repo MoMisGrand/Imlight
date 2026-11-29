@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,10 +29,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// A server-played wizard's sheet for Ahziael (Niduus, 2026-11-13: "pages ... to view their gear, stats and their current
-/// deck and quest"), shared by the Quest Team and Ultimus. It adds these keys to a status member: "school", "mana",
-/// "stats" (lines like "Damage: 12%"), "deckCards" (lines like "Frost Beetle x4"), "deckSize". Ahziael's WizardSheet shows
-/// them, with "gear", "questNow", "stepNow", "questList" and "spells" when the status has them.
+/// A server-played wizard's sheet for Ahziael, shared by the Quest Team and Ultimus. It adds these keys to a status
+/// member: "school", "mana", "stats" (lines like "Damage: 12%"), "deckCards" (lines like "Frost Beetle x4"), "deckSize".
+/// Ahziael's WizardSheet shows them, with "gear", "questNow", "stepNow", "questList" and "spells" when the status has
+/// them.
 /// </summary>
 internal static class BotSheet {
 
@@ -43,12 +43,12 @@ internal static class BotSheet {
         member["school"] = school ?? "";
         member["mana"] = stats is null ? "" : $"{stats.m_currentMana}/{stats.m_baseMana + stats.m_bonusMana}";
         member["stats"] = new JsonArray([.. Lines(wizard, school).Select(l => (JsonNode) l)]);
-        // The same with the game's icons for Ahziael (Niduus, 2026-11-13: "Use the in-game icons to present those stats"),
-        // and each slot's item for the gear list with the slot's icon ("it would have the hat icon then say the hat's name").
+        // The same with the game's icons for Ahziael, and each slot's item for the gear list with the slot's icon ("it would
+        // have the hat icon then say the hat's name").
         member["statRows"] = StatRows(wizard, school);
         member["gearRows"] = GearRows(wizard);
-        // The deck as the game's deck window sorts it (Niduus, 2026-11-13: "Include Item and Treasure cards as in the deck
-        // per those classifications"): its spells, the item cards its gear gives, and its treasure cards, as a battle deals them.
+        // The deck as the game's deck window sorts it: its spells, the item cards its gear gives, and its treasure cards, as a
+        // battle deals them.
         var (spells, items, treasure) = DeckParts(wizard);
         member["deckCards"] = Cards(spells);
         member["deckSize"] = spells.Sum(c => c.Count);
@@ -57,13 +57,12 @@ internal static class BotSheet {
         member["treasureCards"] = Cards(treasure);
         member["treasureCount"] = treasure.Sum(c => c.Count);
 
-        // The same as pictures for Ahziael, laid out like the game's deck window (Niduus, 2026-11-13: "I want the deck UI to
-        // be similar to how it is in game"): each card with its count, and every item card with whether it is turned off.
+        // The same as pictures for Ahziael, laid out like the game's deck window: each card with its count, and every item
+        // card with whether it is turned off.
         member["deckGrid"] = Grid(spells);
         member["deckMax"] = wizard?.SpellbookBehavior?.MaxSpells ?? 0;
         member["treasureGrid"] = Grid(treasure);
-        // Every treasure card it owns, in its deck or not, with how many of each (Niduus, 2026-11-19: "not able to see Treasure
-        // Card stock of the bots along with the number of that treasure card"): the deck's treasure cards above are only the
+        // Every treasure card it owns, in its deck or not, with how many of each: the deck's treasure cards above are only the
         // ones it put in its deck.
         var stock = TreasureStock(wizard);
         member["treasureStock"] = Cards(stock);
@@ -75,9 +74,8 @@ internal static class BotSheet {
         member["xp"] = xpNow;
         member["xpMax"] = xpMax;
         member["questBook"] = BotQuestBook.Book(wizard, (string) (member["questNow"] as JsonValue) ?? "");
-        // The trained spells as the game's spellbook shows them (Niduus, 2026-11-13: "Include a Trained Spell Section next to
-        // this"): the cards it can put in a deck, by school then rank, each with how many are in the deck now; then the rest
-        // (fishing, gardening, utility spells) by name.
+        // The trained spells as the game's spellbook shows them: the cards it can put in a deck, by school then rank, each
+        // with how many are in the deck now; then the rest (fishing, gardening, utility spells) by name.
         var inDeck = spells.GroupBy(c => c.Id).ToDictionary(g => g.Key, g => g.Sum(c => c.Count));
         var learned = (wizard?.SpellbookBehavior?.LearnedSpellTemplateIds ?? []).Select(i => (uint) i).Distinct().ToList();
         var cardsOf = learned.Select(id => (Id: id, Template: Imlight.CoreLib.Shared.Resources.CoreObjectFactory.GetCoreTemplate(id)
@@ -106,9 +104,9 @@ internal static class BotSheet {
             ["id"] = c.Id, ["school"] = SchoolOf(c.Id), ["off"] = c.Off,
         })]);
 
-        // What each card above looks like, for Hellhound's pictures (Niduus, 2026-11-22: "Clicking on a bot shows it's stats
-        // and deck ... WITH PICTURES!"): name, school, pips, the art and frame files in the game's .wad files. Hellhound reads
-        // the pictures from the game files on the PC; the gear rows get each piece's icon file the same way.
+        // What each card above looks like, for Hellhound's pictures: name, school, pips, the art and frame files in the
+        // game's.wad files. Hellhound reads the pictures from the game files on the PC; the gear rows get each piece's icon
+        // file the same way.
         var ids = new List<uint>();
         foreach (var grid in new[] { "deckGrid", "treasureGrid", "treasureStockGrid", "spellGrid", "itemGrid", "otherGrid" }) {
             foreach (var entry in (member[grid] as JsonArray ?? []).OfType<JsonObject>()) {
@@ -303,8 +301,7 @@ internal static class BotSheet {
             var row = new JsonObject {
                 ["slot"] = name, ["id"] = id, ["name"] = shown ?? "", ["level"] = piece?.Level ?? 0,
             };
-            // Each socket's jewel under its piece, and the pet's talents under the pet (Niduus, 2026-11-20: "we should put sub
-            // areas for the Pin/Jewel icons and pet for Talents.... Make it more in detail and nicer").
+            // Each socket's jewel under its piece, and the pet's talents under the pet.
             try {
                 if (item is not null && JewelRows(item) is { Count: > 0 } jewels) {
                     row["jewels"] = jewels;
@@ -493,12 +490,11 @@ internal static class BotSheet {
         static float At(List<float> list, string name)
             => list is not null && MagicSchools.GetMagicSchool(name) is { } s && s.m_schoolIndex < list.Count ? list[(int) s.m_schoolIndex] : 0f;
         static string Pct(float fraction) => $"{Math.Round(fraction * 100f)}%";
-        // Only stats of 1 or more show (Niduus, 2026-11-13: "display stats that are only 1 or greater"); health and mana always.
+        // Only stats of 1 or more show; health and mana always.
         static bool Shown(string value)
             => value.Contains('/') || (double.TryParse(value.TrimEnd('%'), System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out var number) && number >= 1);
-        // Each worn piece's stats, read once, for "where does this stat come from" (Niduus, 2026-11-14: "when hovering over a
-        // stat, it will show what items are giving to that stat").
+        // Each worn piece's stats, read once, for "where does this stat come from".
         var worn = s_slots.Select(x => wizard.EquipmentBehavior?.GetItemInSlot(x.Slot))
             .Where(i => i is not null)
             .Select(i => BotGear.Read((uint) Math.Min((ulong) i.m_templateID, uint.MaxValue)))
@@ -565,8 +561,7 @@ internal static class BotSheet {
         Row($"{stats.m_archmasteryBase:0}", "RATING", "Archmastery rating", "", "archmastery");
         Kind("StunResist");
         Row(Pct(stats.m_stunResistancePercent), "", "Stun resistance", "", "stunresist");
-        // Resist: one "Universal resist" line, then a school line only for resist that school has on top of it (Niduus,
-        // 2026-11-19: "if I have 10 universal resist, it says that. If I have 4 fire, it shows separately").
+        // Resist: one "Universal resist" line, then a school line only for resist that school has on top of it.
         Kind("ReduceDamage");
         exactNow = true;
         Row(Pct(stats.m_dmgReducePercentAll), "", "Universal resist", "", "resist");

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,8 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game;
 
 /// <summary>
-/// Loads the bots and swaps them for a newer build without a server restart (Niduus, 2026-11-19: "have them soft reset only
-/// themselves"). The bots run in a box of their own (a collectible load context) that is thrown away at a swap.
+/// Loads the bots and swaps them for a newer build without a server restart. The bots run in a box of their own (a
+/// collectible load context) that is thrown away at a swap.
 /// <para>
 /// The server's bots folder: Imlight.Bots.dll is the bots built with the server ("built in"); updates\bots-v12\ holds a
 /// published bot update (source\ as downloaded, Imlight.Bots.dll as built here, built-for.txt, update.json); active.txt
@@ -77,8 +77,8 @@ public static class BotLoader {
     }
 
     /// <summary>
-    /// Ahziael's own kill switch for the bots (Niduus, 2026-11-22, src/Imlight.Setup/AhziaelKillSwitch.cs): when Ahziael
-    /// started this server with it on, no bots are loaded at all. Mini servers inherit the setting from the game server.
+    /// Ahziael's own kill switch for the bots: when Ahziael started this server with it on, no bots are loaded at all.
+    /// Mini servers inherit the setting from the game server.
     /// </summary>
     public static bool AhziaelSwitchedBotsOff() => Environment.GetEnvironmentVariable("IMLIGHT_AHZIAEL_BOTS_OFF") == "1";
 
@@ -125,8 +125,8 @@ public static class BotLoader {
     }
 
     /// <summary>
-    /// Old bot updates are deleted (Niduus, 2026-11-22: "clear up some space on my PC"; 116+ folders of about 8 MB piled up):
-    /// the one running, the one picked, every newer one and the 3 newest stay. A folder still in use is skipped.
+    /// Old bot updates are deleted: the one running, the one picked, every newer one and the 3 newest stay. A folder still in
+    /// use is skipped.
     /// </summary>
     internal static void PruneUpdates() {
         try {

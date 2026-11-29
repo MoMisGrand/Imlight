@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,11 +27,11 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Bots > Zoom (Niduus, 2026-11-22: "Panel in the EXE, same as the other contenders in the exact same way"): Zoom, the Story
-/// quest scout, gets the page every contender has: Ultimus's own page with its Overview, Issues and Logs, showing Zoom (his
-/// folder logs\zoom, his settings [Zoom], empty = Ultimus's), exactly as a TCO7 or Kitharas Family member's page
-/// (ManagerWindow.Tco7.cs). His second tab, "Zoom's mind", shows his own mind file: the broken quests and broken quest steps
-/// he found ahead of Ultimus and the teams, and the quests he scouted (logs\zoom\zoom-mind.txt, read every few seconds).
+/// Bots > Zoom: Zoom, the Story quest scout, gets the page every contender has: Ultimus's own page with its Overview, Issues
+/// and Logs, showing Zoom (his folder logs\zoom, his settings [Zoom], empty = Ultimus's), exactly as a TCO7 or Kitharas
+/// Family member's page (ManagerWindow.Tco7.cs). His second tab, "Zoom's mind", shows his own mind file: the broken quests
+/// and broken quest steps he found ahead of Ultimus and the teams, and the quests he scouted (logs\zoom\zoom-mind.txt, read
+/// every few seconds).
 /// </summary>
 internal sealed partial class ManagerWindow {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,20 +28,19 @@ using Imlight.CoreLib.Shared.Behaviors;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// One wizard that Ultimus's whole brain plays (a "seat"). Ultimus is the first seat and the head of everything (Niduus,
-/// 2026-11-16: "Ultimus will be our head Universal base for everything. Anything he does, everything under him is expected to
-/// do the same, if not better"). The Calling of 7 (TCO7) are seven more seats, one per school, each its own Ultimus: the same
-/// Director, the same member, the same battle picks, the same mini server, only with their own name, school, folder and
-/// settings. Every seat reads and adds to Ultimus's knowledge of the world (his maps, teleporters, stuck solutions, quest
-/// tree, creatures; <see cref="UltimusWire.SharedFolder"/>), and keeps its own diary, effort, status and issues in its own
-/// folder (Ultimus: logs/ultimus; TCO7: logs/tco7/&lt;name&gt;), laid out exactly as his so Ahziael shows each one the same way.
+/// One wizard that Ultimus's whole brain plays (a "seat"). Ultimus is the first seat and the head of everything. The Calling of
+/// 7 (TCO7) are seven more seats, one per school, each its own Ultimus: the same Director, the same member, the same battle
+/// picks, the same mini server, only with their own name, school, folder and settings. Every seat reads and adds to Ultimus's
+/// knowledge of the world (his maps, teleporters, stuck solutions, quest tree, creatures; <see
+/// cref="UltimusWire.SharedFolder"/>), and keeps its own diary, effort, status and issues in its own folder (Ultimus:
+/// logs/ultimus; TCO7: logs/tco7/&lt;name&gt;), laid out exactly as his so Ahziael shows each one the same way.
 ///
 /// Which seat the code works for is <see cref="Current"/>: the seat's Director and member actors set it for every message
 /// they handle, and a battle sets it for the wizard whose turn it is. Anything not inside one is Ultimus.
 /// </summary>
 internal sealed class UltimusSeat {
 
-    /// <summary>The title every TCO7 member wears (Niduus, 2026-11-16: "All the same titles \"Essential\""): the Essential badge.</summary>
+    /// <summary>The title every TCO7 member wears: the Essential badge.</summary>
     internal const string TCO7_TITLE = "Essential";
 
     /// <summary>Where the TCO7 members keep their folders, inside the server's logs folder.</summary>
@@ -50,7 +49,7 @@ internal sealed class UltimusSeat {
     /// <summary>Ultimus himself: the first seat, the head of the rest.</summary>
     internal static readonly UltimusSeat Ultimus = new("Ultimus", "Ultimus", "Balance", UltimusWire.FOLDER, "Ultimus-Balance", 0);
 
-    /// <summary>The Calling of 7, one per school (Niduus, 2026-11-16), in this order.</summary>
+    /// <summary>The Calling of 7, one per school, in this order.</summary>
     internal static readonly UltimusSeat[] Tco7 = [
         new("Tulkar", "Tulkar", "Ice", TCO7_FOLDER + "/tulkar", "TCO7-Tulkar", 1),
         new("Cyndr", "Cyndr", "Fire", TCO7_FOLDER + "/cyndr", "TCO7-Cyndr", 2),
@@ -65,10 +64,10 @@ internal sealed class UltimusSeat {
     internal const string TRUE_FORM_FOLDER = "logs/trueform";
 
     /// <summary>
-    /// True Form (Niduus, 2026-11-19): the helper bot whose real name is Ahziael, called "True Form" so he is never mixed up
-    /// with the Ahziael app. A max level Myth wizard with every spell, who waits at his spot in The Commons and comes along
-    /// with any player who calls him (bots/TrueForm). His in-game name is "True Form of Kitharas" (Niduus, 2026-11-19, after
-    /// his first test; it was Ahziael) and his title is True Form. The account keeps its first name.
+    /// True Form: the helper bot whose real name is Ahziael, called "True Form" so he is never mixed up with the Ahziael
+    /// app. A max level Myth wizard with every spell, who waits at his spot in The Commons and comes along with any player
+    /// who calls him (bots/TrueForm). His in-game name is "True Form of Kitharas" and his title is True Form. The account
+    /// keeps its first name.
     /// </summary>
     internal static readonly UltimusSeat TrueForm = new("TrueForm", "True Form of Kitharas", "Myth", TRUE_FORM_FOLDER, "TrueForm-Ahziael", 8);
 
@@ -76,12 +75,10 @@ internal sealed class UltimusSeat {
     internal const string ZOOM_FOLDER = "logs/zoom";
 
     /// <summary>
-    /// Zoom, the Story quest scout (Niduus, 2026-11-22: "Replicating True Form, we need to make another bot: Zoom ... to
-    /// teleport complete tasks in the Story Main quests. This way he can get ahead of broken quests before Ultimus and TCO7
-    /// hit Arc 2"). Made as True Form is (the top level, the best gear, every spell), he plays Ultimus's questing brain on
-    /// the main story, reading what Ultimus and the Hive mind know, but he may teleport to each step and one-shot whatever he
-    /// fights (UltimusDirector.Zoom.cs, bots/Zoom). Broken quests and broken steps go into his own mind file
-    /// (logs/zoom/zoom-mind.json); he never finishes anything by command. He shows in Friendly Players like every bot.
+    /// Zoom, the Story quest scout. Made as True Form is (the top level, the best gear, every spell), he plays Ultimus's
+    /// questing brain on the main story, reading what Ultimus and the Hive mind know, but he may teleport to each step and
+    /// one-shot whatever he fights (UltimusDirector.Zoom.cs, bots/Zoom). Broken quests and broken steps go into his own mind
+    /// file (logs/zoom/zoom-mind.json); he never finishes anything by command. He shows in Friendly Players like every bot.
     /// His runs are no player's runs: none of his fights, times or walks go into what Ultimus and the teams learn from.
     /// </summary>
     internal static readonly UltimusSeat Zoom = new("Zoom", "Zoom", "Storm", ZOOM_FOLDER, "Zoom-Scout", 9);
@@ -90,11 +87,10 @@ internal sealed class UltimusSeat {
     internal const string SAVITAR_FOLDER = "logs/savitar";
 
     /// <summary>
-    /// Savitar, the second quest scout (Niduus, 2026-11-22: "Create a new bot: Savitar. This bot will quest ahead of Ultimus to
-    /// do exactly what zoom does until Zoom catches up. Savitar is to be fire"). Made and played exactly as Zoom is (bots/Zoom),
-    /// a Fire wizard, but he starts where Ultimus is in the story (his quests copied from Ultimus's once), so he scouts what
-    /// Ultimus meets next while Zoom is still far behind. When Zoom reaches the main quest Savitar is on, Savitar stands
-    /// parked (logs/savitar/handoff.txt). His own mind file and hive are in logs/savitar.
+    /// Savitar, the second quest scout. Made and played exactly as Zoom is (bots/Zoom), a Fire wizard, but he starts where
+    /// Ultimus is in the story (his quests copied from Ultimus's once), so he scouts what Ultimus meets next while Zoom is still
+    /// far behind. When Zoom reaches the main quest Savitar is on, Savitar stands parked (logs/savitar/handoff.txt). His own
+    /// mind file and hive are in logs/savitar.
     /// </summary>
     internal static readonly UltimusSeat Savitar = new("Savitar", "Savitar", "Fire", SAVITAR_FOLDER, "Savitar-Scout", 10);
 
@@ -114,11 +110,10 @@ internal sealed class UltimusSeat {
     internal const int KITHARAS_DEFAULT_COUNT = 5;
 
     /// <summary>
-    /// The Kitharas Family (Niduus, 2026-11-20: "New Bots: All function the same with the same purpose as TCO7", random
-    /// classes): twenty more seats of Ultimus's brain, each exactly as a TCO7 member. They read everything Ultimus and the Hive
-    /// mind know, talk with each other, team up when two are on the same quest or quest alone, and think for themselves. Their
-    /// schools were drawn at random once (2026-11-20) and stay with them. The short name is what a player says to call one
-    /// ("Moon, heal me"), since "Kitharas" alone would call all twenty.
+    /// The Kitharas Family: twenty more seats of Ultimus's brain, each exactly as a TCO7 member. They read everything Ultimus
+    /// and the Hive mind know, talk with each other, team up when two are on the same quest or quest alone, and think for
+    /// themselves. Their schools were drawn at random once (2026-11-20) and stay with them. The short name is what a player
+    /// says to call one ("Moon, heal me"), since "Kitharas" alone would call all twenty.
     /// </summary>
     internal static readonly UltimusSeat[] Kitharas = [
         Family("KitharasMoon", "Kitharas Moon", "Moon", "Ice", 1),
@@ -258,9 +253,9 @@ internal sealed class UltimusSeat {
     /// </summary>
     internal bool Enabled => IsUltimus
         ? ConfigurationManager.GetValue("Ultimus.Enabled", false)
-        // True Form: [TrueForm] Enabled, on unless turned off (Niduus asked for him to stand at his spot; live).
+        // True Form: [TrueForm] Enabled, on unless turned off.
         : IsTrueForm ? ConfigurationManager.GetValue("TrueForm.Enabled", true)
-        // Zoom: [Zoom] Enabled, on unless turned off (Niduus asked for him to run ahead of the others; live).
+        // Zoom: [Zoom] Enabled, on unless turned off.
         : IsZoom ? ConfigurationManager.GetValue("Zoom.Enabled", true)
         // Savitar: [Savitar] Enabled, on unless turned off.
         : IsSavitar ? ConfigurationManager.GetValue("Savitar.Enabled", true)

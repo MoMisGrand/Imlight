@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,8 +31,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The overlay's Quest Tracker (Niduus, 2026-11-12: "It will show all your quest in catagory in the UI. Story, Main and
-/// Side quests"). Each game window's tracker asks every couple of seconds (op "quests" on the overlay link,
+/// The overlay's Quest Tracker. Each game window's tracker asks every couple of seconds (op "quests" on the overlay
+/// link,
 /// <see cref="OverlayLinks.QuestsAsync"/>); the wizard's own session answers with every quest held now, its kind (story,
 /// main or side, <see cref="QuestStory"/>), its world and its steps now with where they are. Picking a quest in the tracker
 /// draws its way on the Minimap (<see cref="OverlayQuestRoute"/>). Only reads; nothing is changed.
@@ -142,8 +142,7 @@ internal static class OverlayQuestTracker {
     /// The area a step names only by its place ("Go to MooShu,Tree of Life"), when the quest file gives no area code: the
     /// one area of that world players know by that name, an outdoor one before the rooms and dungeon copies that share it
     /// (Tree of Life: the Ancient Tree, not its four dungeon copies). Empty when the name is not one area's alone, so a
-    /// guess is never made (Niduus: accurate "as humanly possible, NO EXCEPTIONS"). 33 of MooShu's story steps had no area
-    /// before (his readiness check, 2026-11-16).
+    /// guess is never made. 33 of MooShu's story steps had no area before (his readiness check, 2026-11-16).
     /// </summary>
     internal static string PlaceZone(GoalTemplate goal) {
         try {
@@ -229,11 +228,10 @@ internal static class OverlayQuestTracker {
     private static readonly System.Text.RegularExpressions.Regex s_token = new(@"\$GOAL_([A-Z0-9_]+)\$");
 
     /// <summary>
-    /// A step as the game itself words it in its quest helper and quest book (Niduus, 2026-11-14: "Make sure quest tracker
-    /// is accurate to real game quests description"): the game's own line for the step's kind, filled with the same
-    /// words the server sends the game for it (the step's title, the person's name in the game's name format, what to
-    /// defeat, collect or use), and the game's "N of M" count when the step needs more than one. Our own wording
-    /// (<see cref="StepTitle"/>) only when the game's has nothing to show.
+    /// A step as the game itself words it in its quest helper and quest book: the game's own line for the step's kind,
+    /// filled with the same words the server sends the game for it (the step's title, the person's name in the game's name
+    /// format, what to defeat, collect or use), and the game's "N of M" count when the step needs more than one. Our own
+    /// wording (<see cref="StepTitle"/>) only when the game's has nothing to show.
     /// </summary>
     internal static string GameStepText(GoalTemplate goal, GoalInstance progress = null) {
         try {

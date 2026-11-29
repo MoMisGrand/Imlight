@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -200,9 +200,8 @@ internal sealed class DropDraft {
 }
 
 /// <summary>
-/// Drop tables of one's own (Niduus, 2026-10-22: "Include custom drop tables, including XP and Gold counts"): made, changed
-/// and copied in the editor's Drops section, saved to spiraldb-extra/DropTables, where the server reads them from the
-/// next battle on (DropTableFiles).
+/// Drop tables of one's own: made, changed and copied in the editor's Drops section, saved to spiraldb-extra/DropTables,
+/// where the server reads them from the next battle on (DropTableFiles).
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -324,8 +323,8 @@ internal sealed partial class ManagerWindow {
         _dropEditorHost.Child = null;
     }
 
-    // The drop table editor, made friendlier (Niduus, 2026-10-26: "Make custom drop tables UI more friendly"): plain
-    // steps, number boxes with arrows, a picker with filters, lines that move up and down, and a preview of what a win gives.
+    // The drop table editor, made friendlier: plain steps, number boxes with arrows, a picker with filters, lines that move
+    // up and down, and a preview of what a win gives.
     private Control DropEditor(DropDraft draft) {
         var name = new TextBox { Text = draft.Name, Width = 360, Watermark = "Such as Malistaire-Unbroken-Gear" };
         var description = new TextBox { Text = draft.Description, Width = 360, Watermark = "A note for you" };
@@ -546,8 +545,8 @@ internal sealed partial class ManagerWindow {
             })));
         }
 
-        // Who drops it (Niduus, 2026-10-30: "become transparent about drop tables about from which mob/boss"); a copy
-        // says who drops the table it was copied from, which keeps dropping that one until you swap it.
+        // Who drops it; a copy says who drops the table it was copied from, which keeps dropping that one until you
+        // swap it.
         var usersOf = AllDropUsers().TryGetValue(draft.File is null ? draft.CopiedFrom : draft.OldName, out var dropping) ? dropping : null;
         var droppedBy = new TextBlock {
             Text = draft.File is null && draft.CopiedFrom.Length == 0 ? "Nothing drops it yet: save it, then Use it on a creature."

@@ -85,10 +85,10 @@ public partial class CombatDuelSubCircle {
     private static bool s_schoolPips => ConfigurationManager.GetValue("Battle.SchoolPips", true);
     private static bool s_moonPowerPipsDouble => ConfigurationManager.GetValue("Battle.MoonPowerPipsDouble", true);
 
-    // TEST (Niduus, 2026-11-12: "small school icon is missing from the name plate"): the Ahmarra game fills the plate's
-    // School corner from the participant's m_primaryMagicSchoolID, only when m_pvp is off (or a game option is on), yet
-    // it stays empty for everyone. Bit 1 sends m_pvp the other way, bit 2 also sends m_savedPrimaryMagicSchoolID, to
-    // see which the game wants. Read at each battle, so a change works at the next battle.
+    // TEST: the Ahmarra game fills the plate's School corner from the participant's m_primaryMagicSchoolID, only when
+    // m_pvp is off (or a game option is on), yet it stays empty for everyone. Bit 1 sends m_pvp the other way, bit 2
+    // also sends m_savedPrimaryMagicSchoolID, to see which the game wants. Read at each battle, so a change works at
+    // the next battle.
     private static int s_plateSchoolTest => ConfigurationManager.GetValue("Battle.PlateSchoolTest", 0);
 
     private void ApplyPlateSchoolTest() {
@@ -859,8 +859,7 @@ public partial class CombatDuelSubCircle {
     }
 
     // Only the seven schools have school pips and a Power Orb icon. Anything else (0, an old deck value, a school the game
-    // has no orb for) left the orb blank and no school pip ever came (Niduus, 2026-11-19: "school pips not working in this
-    // fight", the orb by Orion's name had no school icon).
+    // has no orb for) left the orb blank and no school pip ever came.
     private static bool IsOrbSchool(uint school) => school != 0 && Archmastery.Schools.Contains((MagicSchool) school);
 
     // The wizard's own school for the orb: the battle stats', else the stats' school, else the wizard's.
@@ -1309,7 +1308,7 @@ public partial class CombatDuelSubCircle {
             MagicSchool.Death   => ParticipantGameStats.m_deathMastery   > 0,
             MagicSchool.Balance => ParticipantGameStats.m_balanceMastery > 0,
             // Power pips count as 2 for Moon spells (polymorphs and the rest) for every wizard and creature, whatever
-            // their school (Niduus, 2026-11-04). Live: [Battle] MoonPowerPipsDouble.
+            // their school. Live: [Battle] MoonPowerPipsDouble.
             MagicSchool.Moon    => s_moonPowerPipsDouble,
             _ => false,
         };
@@ -1334,8 +1333,7 @@ public partial class CombatDuelSubCircle {
         }
 
         // A spell school with no stat entry ("All", "None", an empty name, or a list shorter than the schools) has no
-        // school stat. This threw before and took the whole round with it (a PvP duel's planning phase in Niduus's log,
-        // 2026-10-21: "List must have a count equal to the max magic school index"), so no spell of that round cast.
+        // school stat. This threw before and took the whole round with it, so no spell of that round cast.
         if (MagicSchools.GetMagicSchool(StatSchool(magicSchool)) is not { } school) {
             return default;
         }
@@ -1363,7 +1361,7 @@ public partial class CombatDuelSubCircle {
 
         // School pips left after the spell's own school pip cost pay for its rank too: one of the spell's school as a
         // power pip, any other as a normal pip. Full pips turn power pips into school pips each round, so without this
-        // a wizard ended up unable to cast while the game still offered the cards (Niduus, 2026-10-23).
+        // a wizard ended up unable to cast while the game still offered the cards.
         var (ownSchool, otherSchools) = SpareSchoolPips(spell);
         totalPips += (isMastered ? ownSchool * 2 : ownSchool) + otherSchools;
 
@@ -1401,10 +1399,9 @@ public partial class CombatDuelSubCircle {
     /// <summary>
     /// A hand as the game should get it. Where the server counts power pips as 2 for a card and the game does not
     /// (Moon spells with [Battle] MoonPowerPipsDouble, cheat masteries), the game greyed the card out although the
-    /// wizard could cast it (Niduus, 2026-11-12: Shift Dread Paladin, 3 pips, with 1 pip + 1 power pip). The game
-    /// checks a card against its m_pipCost, so such a card goes to the game with the pip cost the game can see the
-    /// wizard paying. The card face keeps its own number (the game draws that from the template), and the server
-    /// still charges the real cost. The server's own hand is not changed.
+    /// wizard could cast it. The game checks a card against its m_pipCost, so such a card goes to the game with
+    /// the pip cost the game can see the wizard paying. The card face keeps its own number (the game draws that
+    /// from the template), and the server still charges the real cost. The server's own hand is not changed.
     /// </summary>
     internal Hand ForGame(Hand hand) {
         if (hand?.m_spellList is not { Count: > 0 } list || !IsHumanPlayer || CombatParticipant?.m_pipCount is null) {
@@ -1432,9 +1429,8 @@ public partial class CombatDuelSubCircle {
 
         // What the game surely counts without mastery: every pip 1 and power pips 1. School pips are left out: the game
         // does not count another school's pips toward a Shadow, Moon, Sun or Star spell, so a Death wizard who took Shadow
-        // with 6 power pips and a Death school pip was shown Efreet Shadow Xerxes (8 pips) at 7 and it stayed grey
-        // (Niduus, 2026-11-19: "am shadow and full pips, still can't cast"). Showing a lower cost is safe: the server has
-        // checked the real cost above (HasPipsForSpell) and charges it.
+        // with 6 power pips and a Death school pip was shown Efreet Shadow Xerxes (8 pips) at 7 and it stayed grey.
+        // Showing a lower cost is safe: the server has checked the real cost above (HasPipsForSpell) and charges it.
         var pips = CombatParticipant.m_pipCount;
         var gameCounts = pips.m_genericPips + pips.m_powerPips;
         if (gameCounts >= cost.m_spellRank) {
@@ -1621,8 +1617,8 @@ public partial class CombatDuelSubCircle {
     private bool HasManaForSpell(Spell spell)
         => _wizard is null || UnlimitedMana || ParticipantGameStats.m_currentMana >= (spell.m_pipCost?.m_spellRank ?? 0);
 
-    // [Battle] FullPipConversion (on by default, Niduus 2026-10-23): a wizard with any Pip Conversion for a spell's
-    // school always gets the conversion. Off, the chance is the rating times the game's first-tier scalar (0.00205,
+    // [Battle] FullPipConversion (on by default): a wizard with any Pip Conversion for a spell's school always gets
+    // the conversion. Off, the chance is the rating times the game's first-tier scalar (0.00205,
     // WizStatisticEffectConfig), with no diminishing returns: 100 rating is about 20%, 500 or more is 100%.
     private static bool s_fullPipConversion => ConfigurationManager.GetValue("Battle.FullPipConversion", true);
     private const float DEFAULT_PIP_CONVERSION_SCALAR = 0.00205f;
@@ -1679,10 +1675,10 @@ public partial class CombatDuelSubCircle {
         var isMastered = HasSchoolMastery((uint) school);
         var pipCount = CombatParticipant.m_pipCount;
 
-        // Normal pips go first, like the game: a 1 pip card costs a normal pip, never a power pip, while there is one
-        // (Niduus, 2026-10-28). A mastered card pays 2 at a time with power pips (and school pips of its school), and
-        // its odd last pip with a normal pip. Every step pays something or stops, so the loop always ends. (It used to
-        // stop below 14, so a 14 pip X spell, like Tempest with 7 power pips, cost nothing at all.)
+        // Normal pips go first, like the game: a 1 pip card costs a normal pip, never a power pip, while there is one.
+        // A mastered card pays 2 at a time with power pips (and school pips of its school), and its odd last pip with
+        // a normal pip. Every step pays something or stops, so the loop always ends. (It used to stop below 14, so a
+        // 14 pip X spell, like Tempest with 7 power pips, cost nothing at all.)
         while (spellRank > 0) {
             var ownSchoolPips = SchoolPips(pipCount, school) ?? 0;
             var otherSchool = s_pipSchools.Where(other => other != school && (SchoolPips(pipCount, other) ?? 0) > 0)
@@ -2053,8 +2049,7 @@ public partial class CombatDuelSubCircle {
             // Minions are creatures on the player team; m_isPlayer stays false.
             m_teamID = (int) OccupiedTeam,
             // A creature's original team is its own side. It was 0 (the players' team), and a wizard who came into the
-            // zone after the battle began read those creatures as teammates: blades and shields could pick them
-            // (Niduus, 2026-11-04: "why can I blade them?").
+            // zone after the battle began read those creatures as teammates: blades and shields could pick them.
             m_originalTeam = (int) OccupiedTeam,
             m_isMinion = asMinion,
             m_maxHandSize = PLAYER_HAND_SIZE,
@@ -2124,9 +2119,9 @@ public partial class CombatDuelSubCircle {
         });
     }
 
-    // The circles of the creature side show Dagger, Key, Gem and Spiral (1 to 4), the others Sun, Eye, Star and Moon
-    // (9 to 12), whoever stands on them. The player circles are slots 4 to 7: SlotIndex + 9 was 13 to 16, which the
-    // game has no symbol for, so a wizard's card showed the shadow icon instead of their circle's (Niduus, 2026-10-25).
+    // The circles of the creature side show Dagger, Key, Gem and Spiral (1 to 4), the others Sun, Eye, Star and Moon (9
+    // to 12), whoever stands on them. The player circles are slots 4 to 7: SlotIndex + 9 was 13 to 16, which the game
+    // has no symbol for, so a wizard's card showed the shadow icon instead of their circle's.
     private DynamicSigilSymbol DynamicSymbol
         => (DynamicSigilSymbol) ((SlotType == CombatSlotType.Creature ? 1 : 9) + SlotIndex % 4);
 
@@ -2177,8 +2172,8 @@ public partial class CombatDuelSubCircle {
         var stats = ResolverGameStats;
         var powerPipChance = 100 * (stats.m_powerPipBase + stats.m_powerPipBonusPercentAll);
 
-        // The roll is 0 to 99, so "below" the chance: with "at or below", 0% still gave a power pip 1 time in 100
-        // (Niduus, 2026-10-28: a level 7 wizard at 0% got power pips).
+        // The roll is 0 to 99, so "below" the chance: with "at or below", 0% still gave a power pip 1 time in
+        // 100.
         return powerPipChance > 0 && Random.Shared.Next(0, 100) < powerPipChance;
     }
 

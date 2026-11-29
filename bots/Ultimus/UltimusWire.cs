@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -47,8 +47,7 @@ internal sealed class UltimusRequest {
     public string Expected { get; set; }
     public List<string> Seen { get; set; }
     // "issue": the debug facts (quest code, step code, goal type, zone, spot, NPC/creature template, last server text...),
-    // one "Name: value" per line, so a quest can be debugged from the report alone (Niduus, 2026-11-12: "so you can also
-    // run quest debugs from that Quester").
+    // one "Name: value" per line, so a quest can be debugged from the report alone.
     public List<string> Debug { get; set; }
     // "issue": the step's code (goal name).
     public string Step { get; set; }
@@ -82,7 +81,7 @@ internal static class UltimusWire {
     // Ahziael's "Pause and explain": the server pauses Ultimus and writes his whole plan to explain.txt.
     internal const string EXPLAIN_FILE = "explain-request.txt";
 
-    /// <summary>Ahziael's "Back to story" (the guardrails, Niduus 2026-11-14): side trips dropped, a fresh plan toward the story.</summary>
+    /// <summary>Ahziael's "Back to story" (the guardrails): side trips dropped, a fresh plan toward the story.</summary>
     internal const string BACK_TO_STORY_FILE = "back-to-story-request.txt";
     // One plain-text debug report per issue (debug/issue-0001.txt), made to be read by a person or handed to Claude.
     internal const string DEBUG_FOLDER = "debug";
@@ -95,7 +94,7 @@ internal static class UltimusWire {
     /// <summary>
     /// Ultimus's own folder, where the knowledge of the world every seat reads and adds to is kept (his maps, teleporters,
     /// doors, stuck solutions, quest tree, creatures, step memory): one book for all, so the TCO7 learn from everything he did
-    /// and he from them (Niduus, 2026-11-16: "link to Ultimus, meaning read EVERYTHING he's done thus far").
+    /// and he from them.
     /// </summary>
     internal static string SharedFolder => UltimusSeat.Ultimus.Folder;
 
@@ -112,24 +111,24 @@ internal static class UltimusWire {
     internal static int LossesBeforeIssue => System.Math.Clamp(UltimusSeat.Current.Setting("LossesBeforeIssue", 3), 1, 20);
 
     /// <summary>How many minutes without any progress before Ultimus counts as stuck.</summary>
-    /// <summary>Whether Ultimus joins a real player's battle when the creature it needs is in it (Niduus: "Ultimus will join players if it's convenient for quests").</summary>
+    /// <summary>Whether Ultimus joins a real player's battle when the creature it needs is in it.</summary>
     internal static bool JoinPlayers => UltimusSeat.Current.Setting("JoinPlayers", true);
 
     /// <summary>
-    /// Party mode (Niduus, 2026-11-14, approved): Ultimus takes a real player's group invitation and goes along with them
-    /// (teleports to them as a group mate does, joins their battles, does the quest steps they both have) until the group
-    /// ends; then back to his story. Off: every invitation is turned down, as before.
+    /// Party mode: Ultimus takes a real player's group invitation and goes along with them (teleports to them as a group
+    /// mate does, joins their battles, does the quest steps they both have) until the group ends; then back to his story.
+    /// Off: every invitation is turned down, as before.
     /// </summary>
     internal static bool PartyMode => UltimusSeat.Current.IsScout
         // The scouts (Zoom, Savitar) go alone: no groups unless [Zoom] / [Savitar] PartyMode is turned on.
         ? ConfigurationManager.GetValue(UltimusSeat.Current.Section + ".PartyMode", false)
         : UltimusSeat.Current.Setting("PartyMode", true);
 
-    /// <summary>Emotes (Niduus, 2026-11-14, approved): he waves at players who greet him, cheers after a tough win, sits when idle.</summary>
+    /// <summary>Emotes: he waves at players who greet him, cheers after a tough win, sits when idle.</summary>
     internal static bool Emotes => UltimusSeat.Current.Setting("Emotes", true);
 
-    // 8 was the old default; his logs (2026-11-13/14) showed the long stucks were the ones that waited this long to act,
-    // so 8 (never changed by hand) now means the new default of 5 (Niduus, 2026-11-15: "speed up his ability to fix problems").
+    // 8 was the old default; his logs (2026-11-13/14) showed the long stucks were the ones that waited this long to act, so 8
+    // (never changed by hand) now means the new default of 5.
     internal static int StuckMinutes => System.Math.Clamp(UltimusSeat.Current.Setting("StuckMinutes", 5) is var m && m == 8 ? 5 : m, 2, 120);
 
     private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.General);

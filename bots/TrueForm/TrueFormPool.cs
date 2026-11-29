@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,9 +34,7 @@ using Card = Imlight.CoreLib.Game.Combat.RewrittenAI.Card;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form's spells (Niduus, 2026-11-19: "This bot will have every spell in the game ... Relying more on Vanilla spells unless
-/// specially requested", "is to never have duplicate spells, so pick every spell in the data base that is more inclined to be
-/// used. With this, he is also to get Treasure Cards as well", "include Spellement upgrades at max").
+/// True Form's spells.
 ///
 /// Every battle spell a wizard can get in the real game, once each: the trainers' spells, the spells quests teach, and the
 /// treasure cards. A spell with several versions (trained and treasure card, or the tiers of a spell upgraded with
@@ -46,8 +44,8 @@ namespace Imlight.CoreLib.Game.Ultimus;
 ///
 /// Each family keeps the level a wizard can first have it (the trainer's level, the quest's, or the card's own level), so a
 /// group's head of level 30 gets True Form's spells of level 30 and under. Dev spells (the Dev trainer tomes' list) come only
-/// while he is grouped with a player, and never one that one-shots (Niduus: "just no dev spell one shots like Minotaur of
-/// 999999999 damage"): an instant kill, a hit of a share of max health, or damage far over any real spell's.
+/// while he is grouped with a player, and never one that one-shots: an instant kill, a hit of a share of max health, or
+/// damage far over any real spell's.
 /// </summary>
 internal static class TrueFormPool {
 
@@ -78,8 +76,8 @@ internal static class TrueFormPool {
     internal static int DevOneShots { get; private set; }
 
     /// <summary>
-    /// The dev spells that one-shot (left out of True Form's hands): Zoom, the quest scout, may use them (Niduus, 2026-11-22:
-    /// "able to one shot all enemies as much as he sees fit"). Empty while still reading.
+    /// The dev spells that one-shot (left out of True Form's hands): Zoom, the quest scout, may use them. Empty while still
+    /// reading.
     /// </summary>
     internal static List<Entry> DevOneShotList => s_devOneShots;
 
@@ -96,8 +94,7 @@ internal static class TrueFormPool {
             if (Interlocked.Exchange(ref s_building, 1) == 0) {
                 _ = Task.Run(() => {
                     // The list kept from last time first, so he is ready at once (reading every spell takes about five
-                    // minutes, and after each bot update a school switch waited that long: Niduus, 2026-11-22, "he takes
-                    // a long time"); then read again, which replaces it.
+                    // minutes); then read again, which replaces it.
                     LoadSaved();
                     try {
                         Build();
@@ -368,8 +365,7 @@ internal static class TrueFormPool {
                 : template.m_levelRestriction > 0 ? template.m_levelRestriction
                 : -1;
             // A real spell: one the trainers or quests teach, a treasure card, or a tier of an upgradable spell. A level
-            // restriction alone is no sign: monster and boss versions carry one too (Niduus, 2026-11-19: a Scald of
-            // 100000 Fire damage over 100 rounds was in his deck, "Cards like this are a nono").
+            // restriction alone is no sign: monster and boss versions carry one too.
             if (!isDev && !tc && tier.Group < 0 && !trained.ContainsKey(id) && !quested.ContainsKey(id)) {
                 rejected.Add(id);
                 continue;

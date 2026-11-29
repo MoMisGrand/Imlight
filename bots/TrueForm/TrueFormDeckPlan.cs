@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,7 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form's deck as his commander builds it, every detail kept (Niduus, 2026-11-20: "I want him to listen to every detail
-/// including adding spells, specific ones too. Not just 'Add blades' but 'Add Deathblade'"; "in his healing section, he has
-/// spells that do damage or summon minions when I hadn't say to include them"; "Only accepting one response over another").
+/// True Form's deck as his commander builds it, every detail kept.
 /// <list type="bullet">
 /// <item>Only: "heals and blades only", "only pack heals, blades and shields": nothing else goes in.</item>
 /// <item>Never: "no damage spells", "no minions", "remove globals": kinds left out.</item>
@@ -317,8 +315,7 @@ internal static class TrueFormDeckPlan {
             return true;
         }
 
-        // An empty deck to fill himself (Niduus, 2026-11-20: "remove all spells in your deck and only put ones that I say to"):
-        // nothing goes in but the spells named from now on.
+        // An empty deck to fill himself: nothing goes in but the spells named from now on.
         var emptied = new[] {
             Regex.Match(whole, @"\b(remove|clear|empty|wipe|take out|delete|get rid of|throw out)\s+(all|every|everything|each)\b(\s+(of\s+)?(the\s+)?(spells?|cards?|in|from|out))*(\s+(your|ur|the|his)\s+deck)?(\s|$)(?!.*\b(that|which|but|except|other)\b)"),
             Regex.Match(whole, @"\b(empty|clear|wipe|blank)\s+(out\s+)?(your|ur|the|his)?\s*deck\b|\bdeck\s+(empty|blank|clear)\b"),
@@ -395,7 +392,7 @@ internal static class TrueFormDeckPlan {
                     item = own[(ownAdd.Index + ownAdd.Length)..].Trim();
                 }
 
-                // "them", "those", "these": the spells he or you just named (Niduus, 2026-11-20: "remove them from your deck").
+                // "them", "those", "these": the spells he or you just named.
                 if (Regex.IsMatch(" " + item + " ", @"^\s*(them|those|these|those ones|these ones|those spells|these spells|those cards|these cards|that one|it|all of them|all of those)\b")) {
                     List<(uint Id, string Shown)> recent;
                     lock (s_lock) {

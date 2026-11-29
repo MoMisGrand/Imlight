@@ -270,8 +270,7 @@ internal sealed class SocketListener : ReceiveActor, IDisposable {
 
     /// <summary>
     /// Lets go the copies of a "where can I get this item" question that the game sends in a burst when its button is
-    /// clicked fast (Niduus, 2026-11-13: each click sent one copy more than the last, hundreds a second, and the flood
-    /// guard closed his session). They are not counted against the rate limit; the first of each burst is answered.
+    /// clicked fast. They are not counted against the rate limit; the first of each burst is answered.
     /// </summary>
     private IReadOnlyList<IMessage> WithoutRepeats(IReadOnlyList<IMessage> packets) {
         if (!packets.Any(packet => packet is WIZARD2_53_PROTOCOL.MSG_GETITEMINFO)) {
@@ -348,8 +347,7 @@ internal sealed class SocketListener : ReceiveActor, IDisposable {
         => packet is GAME_5_PROTOCOL.MSG_CLIENTMOVE
             or GAME_5_PROTOCOL.MSG_CLIENTMOVESTATE
             or GAME_5_PROTOCOL.MSG_JUMP
-            // A new wizard who skips the tutorial gets a burst of these from the game (Niduus's log, 2026-11-14: 164 cards
-            // added to the deck and 2 tutorial steps were dropped, so the new wizard's deck and tutorial came out wrong).
+            // A new wizard who skips the tutorial gets a burst of these from the game.
             or WIZARD_12_PROTOCOL.MSG_ADDSPELLTODECK
             or GAME_5_PROTOCOL.MSG_SERVERTUTORIALCOMMAND;
 

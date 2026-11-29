@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,9 @@
  * DECKATHALON
  * ========================================================================
  *
- * PURPOSE:
- * The Deckathalon (Niduus, 2026-10-24: "Events need to be looked into like the Deckathalon stuff"): a tower of 30 floors,
- * one battle on each, fought with treasure cards only and without the stats of gear, pets and jewels (the deck's own
- * stats count). Each school has its own tower, with a professor on floor 30. The app's Events card (GameEvents) says
- * which school's Deckathalon is on; `.deckathalon` climbs it.
+ * PURPOSE: The Deckathalon: a tower of 30 floors, one battle on each, fought with treasure cards only and without the
+ * stats of gear, pets and jewels (the deck's own stats count). Each school has its own tower, with a professor on floor
+ * 30. The app's Events card (GameEvents) says which school's Deckathalon is on; `.deckathalon` climbs it.
  *
  * USAGE EXAMPLE:
  * Deckathalon.TryStart(session, wizard, school, out var reply);   // .deckathalon
@@ -94,13 +92,11 @@ internal static class Deckathalon {
     private static bool s_alwaysOpen => ConfigurationManager.GetValue("Deckathalon.AlwaysOpen", false);
     private static bool s_starterPack => ConfigurationManager.GetValue("Deckathalon.StarterPack", true);
     // Only the floor's portal takes a wizard on, as in the game: there is no timed move up, whatever an older
-    // NextFloorSeconds setting says (Niduus, 2026-10-25: "ME WALKING TO THE TRIGGER IS WHAT SHOAULD TELEPORT ME AND
-    // ONLY THEN").
+    // NextFloorSeconds setting says.
     private static int s_floors => Math.Clamp(ConfigurationManager.GetValue("Deckathalon.Floors", TOP_FLOOR), 1, TOP_FLOOR);
 
-    // Credits (Niduus, 2026-10-25: "Deckathalon starts with a claim of 3 credits every 24 hours (Config this) and you can
-    // stash them during THAT event. Each entry is a credit"). Credits belong to one event and are kept until it ends.
-    // Read each time, so a change in the Manager's Settings applies without a server restart.
+    // Credits. Credits belong to one event and are kept until it ends. Read each time, so a change in the Manager's
+    // Settings applies without a server restart.
     private static int s_claimCredits => Math.Max(0, ConfigurationManager.GetValue("Deckathalon.ClaimCredits", 3));
     private static double s_claimHours => Math.Max(0, ConfigurationManager.GetValue("Deckathalon.ClaimHours", 24.0));
     private static int s_entryCredits => Math.Max(0, ConfigurationManager.GetValue("Deckathalon.EntryCredits", 1));
@@ -572,8 +568,7 @@ internal static class Deckathalon {
     /// <summary>
     /// A treasure card used in battle: 10 points of the climb in the tower, and while a Deckathalon is on, a point of the
     /// event anywhere, as the game's event counts them (TreasureTower_01_<School>: CPT_CastTreasureCard, 1 point, 20 a
-    /// day). Each point shows the game's "+1" event toast (Niduus, 2026-10-25: "not getting the +1 to event
-    /// notification for using a treasure card", "points not tracking").
+    /// day). Each point shows the game's "+1" event toast.
     /// </summary>
     internal static void CardUsed(Wizard wizard, IActorRef client) {
         if (!Enabled || wizard is null) {

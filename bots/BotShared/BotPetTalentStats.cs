@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,7 @@ namespace Imlight.CoreLib.Game.BotShared;
 /// <summary>
 /// Every pet talent a real pet can have, with what it really gives a wizard at 260 pet stats (the game's talent effects:
 /// damage, resist, pierce, accuracy, healing, health...), so talents are picked by what they do, not by their shown name.
-/// Shown names are not to be trusted for it (Niduus, 2026-11-19: his Life pet showed Myth damage talents after a pick by
-/// name; "still bugged not picking right talents").
+/// Shown names are not to be trusted for it.
 /// </summary>
 internal static class BotPetTalentStats {
 
@@ -99,8 +98,7 @@ internal static class BotPetTalentStats {
     /// <summary>How much a talent is worth for a school (or "" for every school only) and style.</summary>
     /// <remarks>
     /// Accuracy already at its top from his gear: a school's accuracy is worth nothing more, an every-school one still
-    /// counts (Niduus, 2026-11-19: "try to have the bot go for universal accuracy"); power pips already at 100%: pip
-    /// talents count for nothing.
+    /// counts; power pips already at 100%: pip talents count for nothing.
     /// </remarks>
     internal static double Score(Info talent, string school, BotStyle style, bool accuracyFull = false, bool pipsFull = false) {
         if (talent is null) {

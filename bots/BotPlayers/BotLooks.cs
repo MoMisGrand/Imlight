@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,8 @@ using Imlight.CoreLib.Game.World;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// What a bot looks like (Niduus, 2026-11-12: "random looks", "random badges that are easy to unlock"): its own face,
-/// hair and colors from the character maker's lists, and the title of a badge a wizard of its level has most likely
-/// earned: one of the worlds it has been through, or an early monster badge.
+/// What a bot looks like: its own face, hair and colors from the character maker's lists, and the title of a badge a
+/// wizard of its level has most likely earned: one of the worlds it has been through, or an early monster badge.
 /// </summary>
 internal static class BotLooks {
 

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,10 +19,8 @@
  * ZONE COLLISION
  * ========================================================================
  *
- * PURPOSE:
- * The solid boxes and cylinders of a zone (walls, fountains, lamp posts), from collision.bcd in the zone's .wad, read
- * only. A teleport checks its landing spot against them so the wizard never lands inside one (Niduus 2026-11-02:
- * Firecat Alley's teleporters put him in a wall and in the Wormguts Tower fountain).
+ * PURPOSE: The solid boxes and cylinders of a zone (walls, fountains, lamp posts), from collision.bcd in the
+ * zone's.wad, read only. A teleport checks its landing spot against them so the wizard never lands inside one.
  *
  * The file: u32 shape count; per shape u32 type, u32 category, u32 collide flags; a mesh (type 6) then has u32 point
  * count, u32 face count, the points (3 floats) and faces (3 u32 + 3 floats); then every shape has its name (u32
@@ -152,9 +150,7 @@ internal static class ZoneCollision {
                 }
 
                 case ShapeType.Cylinder or ShapeType.Tube: {
-                    // Length first, then radius, in the game's files (Niduus 2026-11-12, the Headmistress's house: its
-                    // pillars are 318 long and 55 wide; read the other way round they were 318-wide discs no taller
-                    // than a step, so a teleport could land inside a pillar).
+                    // Length first, then radius, in the game's files.
                     var length = F() * scale;
                     var radius = F() * scale;
                     solids.Add(new Solid(ShapeType.Cylinder, middle, row0, row1, row2, new Vector3(radius, radius, length / 2f)));

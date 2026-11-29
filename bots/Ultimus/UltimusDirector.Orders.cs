@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,9 +29,9 @@ namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
 /// His group leader's orders, heard in chat (UltimusOrders reads the line). Only the leader of the group he is in is listened
-/// to (Niduus, 2026-11-15); anyone else hears who is. Out of battle he stays, follows, comes to them or leaves the group;
-/// battle orders wait for his next pick (CombatDuelComponent.UltimusOrders.cs). A line his own reading can't place is put to
-/// the AI (online) or to the wordings it learned before (offline), which only ever pick one order from a fixed list.
+/// to; anyone else hears who is. Out of battle he stays, follows, comes to them or leaves the group; battle orders wait for
+/// his next pick (CombatDuelComponent.UltimusOrders.cs). A line his own reading can't place is put to the AI (online) or to
+/// the wordings it learned before (offline), which only ever pick one order from a fixed list.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -238,8 +238,8 @@ internal sealed partial class UltimusDirectorActor {
                         string.Join("; ", orders.Select(o => $"{o.Kind}{(o.Card.Length > 0 ? " " + o.Card : "")}{(o.Target.Length > 0 ? " on " + o.Target : "")}")));
         Think($"{heard.SpeakerName}, my group leader, told me: \"{UltimusText.Short(heard.Text, 80)}\". {line}.", "order|" + heard.Text);
         // In battle only a short "Okay!", once a round at most (the battle says the rest when it acts); out of battle, the whole line.
-        // In battle a short yes that says what he understood ("Okay, I'll blade you!"), so a misread order shows at once
-        // (Niduus, 2026-11-19: bots should "better identify them and their meaning"); one line a round at most.
+        // In battle a short yes that says what he understood ("Okay, I'll blade you!"), so a misread order shows at once; one line a
+        // round at most.
         if (fighting) {
             var yes = line.Length == 0 ? "" : "Okay, " + UltimusText.Short(line.StartsWith("I ") || line.StartsWith("I'") ? line : char.ToLowerInvariant(line[0]) + line[1..], 70) + "!";
             if (yes.Length > 0 && UltimusOrders.MaySayThisRound(yes)) {
@@ -304,8 +304,7 @@ internal sealed partial class UltimusDirectorActor {
 
     /// <summary>
     /// A card he can cast named at the start of a part, without "cast" ("Legion Shield us", "dragonblade me"): its name and
-    /// what follows (Niduus, 2026-11-19: "Legion Shield us" set True Form to defend instead of casting it). His deck, or
-    /// for True Form every spell he can be dealt.
+    /// what follows. His deck, or for True Form every spell he can be dealt.
     /// </summary>
     private (string Card, string After)? CardSaid(UltimusMember.Status me, string part) {
         var words = (part ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);

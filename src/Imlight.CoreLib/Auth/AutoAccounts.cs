@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,7 +28,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Auth;
 
 /// <summary>
-/// [Login Server] CreateAccountOnLogin (Niduus, 2026-10-27): logging in with a username that has no account makes it.
+/// [Login Server] CreateAccountOnLogin: logging in with a username that has no account makes it.
 /// </summary>
 /// <remarks>
 /// The game sends a hash of the password salted with the session, never the password, so the server cannot learn

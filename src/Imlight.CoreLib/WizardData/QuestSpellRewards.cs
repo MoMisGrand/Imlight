@@ -2,13 +2,13 @@
  * Many quests of the real game teach a spell when they are done: the school spells of Grim Tales or Walpurgisnacht,
  * Ra for Balance wizards, Plow and Revive in Growing Pains. Our quests rebuilt from Wizard404 (and some captured
  * ones) lack those results, so nobody learned the spell. spiraldb-extra/QuestSpellRewards.json lists them; at boot
- * each one is added to that quest's completion results (Niduus 2026-10-27).
+ * each one is added to that quest's completion results.
  *
  * Some quests teach the spell part way through: King Artorius after talking to the King in Letters of Light, Scion
  * after the Root Guardian in Finally Growing Into It. "goal" names that step; the spell is taught when the step is
- * done and is also kept on the completion, so wizards who already finished the quest get it from the catch-up
- * rewards (learning a known spell does nothing). "badge" instead of "spell" gives a badge at the end, for quests
- * whose badge (Initiate Shadowmancer, Scion of Bartleby, Order of the Fang) no result handed out (Niduus 2026-11-02).
+ * done and is also kept on the completion, so wizards who already finished the quest get it from the catch-up rewards
+ * (learning a known spell does nothing). "badge" instead of "spell" gives a badge at the end, for quests whose badge
+ * (Initiate Shadowmancer, Scion of Bartleby, Order of the Fang) no result handed out.
  */
 
 using System;

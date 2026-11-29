@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,10 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Every main-world area checked once per server run for spots like Big Ben's Counterweight East (Niduus, 2026-11-15:
-/// "look for cases where this could be similar in any capacity (better or worse) then give it to Ultimus so he's better
-/// equipped later"): where our rough floor map lost a ledge, a bridge, a ring walk or a doorway that the game's own walk
-/// map has, and how many floors each area stacks. The way finder already puts those spots right as it reads an area
-/// (OverlayQuestPath.Carve); this lists them in logs/ultimus/maps/_where-our-map-was-wrong.txt, worst first, and lays
-/// out each such area in the maps folder.
+/// Every main-world area checked once per server run for spots like Big Ben's Counterweight East: where our rough floor
+/// map lost a ledge, a bridge, a ring walk or a doorway that the game's own walk map has, and how many floors each area
+/// stacks. The way finder already puts those spots right as it reads an area (OverlayQuestPath.Carve); this lists them
+/// in logs/ultimus/maps/_where-our-map-was-wrong.txt, worst first, and lays out each such area in the maps folder.
 /// </summary>
 internal static class UltimusMapCheck {
 

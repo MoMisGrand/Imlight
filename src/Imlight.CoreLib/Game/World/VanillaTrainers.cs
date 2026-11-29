@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -56,7 +56,7 @@ internal static class VanillaTrainers {
 
     /// <summary>
     /// [Trainers] VanillaTrainersSkipQuests: quests a spell needs count as done, for wizards who levelled without the
-    /// story (Niduus, 2026-10-29: Walter Blanco, a level 180 Death wizard, could not train Scarecrow). Applies live.
+    /// story. Applies live.
     /// </summary>
     internal static bool SkipQuests => ConfigurationManager.GetValue("Trainers.VanillaTrainersSkipQuests", true);
 

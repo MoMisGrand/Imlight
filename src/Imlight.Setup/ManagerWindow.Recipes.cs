@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Recipes tab (Niduus, 2026-10-24: "make a recipe vendor and recipe browser in manager"): every recipe of the
-/// game, searchable and filtered by crafting station and school. Clicking one shows what it needs, what it makes, where
-/// it is crafted and its cooldown, with buttons that teach it to the wizard playing here, and that put it (or every
-/// recipe shown) in a recipe vendor of the Customs tab.
+/// The Recipes tab: every recipe of the game, searchable and filtered by crafting station and school. Clicking one
+/// shows what it needs, what it makes, where it is crafted and its cooldown, with buttons that teach it to the wizard
+/// playing here, and that put it (or every recipe shown) in a recipe vendor of the Customs tab.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -52,7 +51,7 @@ internal sealed partial class ManagerWindow {
     private readonly ComboBox _recipeSchool = new() { MinWidth = 140 };
     private readonly CheckBox _recipeNoStation = new() { Content = "Recipes of no crafting station" };
     private readonly CheckBox _recipeChangedOnly = new() { Content = "Only recipes I changed" };
-    // Niduus, 2026-10-25: every detail of a recipe to filter by, like the Gear tab's filters.
+    // every detail of a recipe to filter by, like the Gear tab's filters.
     private static readonly string[] s_recipeMakes = [ANY_FILTER, "Treasure card", "Gear", "Other item", "Nothing"];
     private static readonly string[] s_recipeSorts = [
         "Best match", "Name", "Cooldown (short first)", "Cooldown (long first)", "Gold cost (low first)", "Gold cost (high first)",
@@ -284,7 +283,7 @@ internal sealed partial class ManagerWindow {
         _recipesShown = [.. book.Recipes.Where(r =>
                 (r.Id == id || words.All(r.Haystack.Contains))
                 // The game's other recipes (spellements, idols, jewel trades) are no station's; they show when asked for.
-                // A search finds them too (Niduus, 2026-10-25: the Fortune Coin Gold Skeleton Key is no station's).
+                // A search finds them too.
                 && (noStation || changedOnly || words.Length > 0 || r.Stations.Count > 0 || r.Id == id)
                 && (!changedOnly || _recipeChanged.Contains(r.Id))
                 && (station == ALL_STATIONS || r.Stations.Contains(station))
@@ -447,8 +446,8 @@ internal sealed partial class ManagerWindow {
             _recipeDetails.Children.Add(Sub("Nothing."));
         }
 
-        // Niduus (2026-10-25): "add config/section for crafting recipes". Each amount, the cooldown and the price can be
-        // changed here; empty keeps the game's (RecipeChanges.json, read by the server at once).
+        // Each amount, the cooldown and the price can be changed here; empty keeps the game's (RecipeChanges.json, read
+        // by the server at once).
         var change = SafeRecipeChanges().FirstOrDefault(c => c.Id == recipe.Id) ?? new RecipeChange { Id = recipe.Id };
         var amountBoxes = new List<(RecipeIngredient Ingredient, TextBox Box, TextBox Swap)>();
         foreach (var ingredient in recipe.Ingredients) {

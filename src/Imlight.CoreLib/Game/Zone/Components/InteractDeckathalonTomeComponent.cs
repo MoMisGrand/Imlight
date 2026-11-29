@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -21,11 +21,10 @@
  * INTERACT DECKATHALON TOME COMPONENT
  * ========================================================================
  *
- * PURPOSE:
- * The Deckathalon Tome (WC-HUB-NPC15_A and _B, the book on a pedestal) as in the live game (Niduus, 2026-10-25:
- * "Deckathalon Tome has legacy behavior. Correct it"): pressing X on it plays its pages, the dialogue its template
- * lists (_A: five pages with the arena camera and the FTUE-Deckathalon01..04 windows, _B: one page), instead of
- * teaching spells. As a house trainer (the trainer hall's tomes) it keeps teaching (InteractTrainerComponent).
+ * PURPOSE: The Deckathalon Tome (WC-HUB-NPC15_A and _B, the book on a pedestal) as in the live game: pressing X on
+ * it plays its pages, the dialogue its template lists (_A: five pages with the arena camera and the
+ * FTUE-Deckathalon01..04 windows, _B: one page), instead of teaching spells. As a house trainer (the trainer
+ * hall's tomes) it keeps teaching (InteractTrainerComponent).
  *
  * NOTE:
  * The template's interact option is a class the server does not know, so its dialogue is not read with the template.

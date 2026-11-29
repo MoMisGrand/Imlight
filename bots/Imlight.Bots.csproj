@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    The bots: Ultimus, the TCO7, the Quest Team, the Bot Players and their shared brain (Niduus, 2026-11-19: "make the
-    bots more update-able ... so we don't have to push an update out for Ahziael each time the bots need updating").
+    The bots: Ultimus, the TCO7, the Quest Team, the Bot Players and their shared brain.
     This assembly is never referenced by the server. The server loads it on its own (Imlight.Director/BotLoader.cs) into
     a box it can throw away, and talks to it only through the doorway in Imlight.CoreLib/Game/BotDoor. A bot update
     published from this folder (bots-release.yml) is built by the running server itself and swapped in without a restart.

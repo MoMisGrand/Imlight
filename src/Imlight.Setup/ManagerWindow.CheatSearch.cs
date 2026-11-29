@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,9 @@ using Imlight.CoreLib.Game.Combat;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The searches of the cheat editor's pickers and the Bosses tab (Niduus, 2026-10-25: "Expand on existing cheats and
-/// search methods"): creatures by world, zone (their game file) and cheats; bosses whose cheats use a block, a spell or
-/// a word; spells by school, kind of card and pip cost, typed partly or with a slip. The words are in CheatSearch.
+/// The searches of the cheat editor's pickers and the Bosses tab: creatures by world, zone (their game file) and
+/// cheats; bosses whose cheats use a block, a spell or a word; spells by school, kind of card and pip cost, typed
+/// partly or with a slip. The words are in CheatSearch.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -201,8 +201,7 @@ internal sealed partial class ManagerWindow {
         var cost = CheatSearch.PipRange(query.Filter("pips") is { Length: > 0 } typedPips ? typedPips : pips);
         var words = query.Words;
         bool SchoolOk(string s) => school.Length == 0 || school.Equals(s, StringComparison.OrdinalIgnoreCase);
-        // A template ID typed whole ("857718733") is that spell and no other, whatever the boxes say (Niduus, 2026-10-26:
-        // "Do blocks accept spell ID's?").
+        // A template ID typed whole ("857718733") is that spell and no other, whatever the boxes say.
         if (SpellNameFamily.IsSpellId(words, out var typedId)) {
             if (_spellBook?.Spells.FirstOrDefault(c => c.Id == typedId) is { } card) {
                 return [(new BossSpell(card.Id, card.Name, card.School), $"{card.School}  ·  {card.Type}  ·  {card.Cost}  ·  ID {card.Id}")];
@@ -217,7 +216,7 @@ internal sealed partial class ManagerWindow {
             var cards = book.Spells.Where(c => SchoolOk(c.School) && CheatSearch.CostFits(cost, c.Pips, c.XPips)
                                                && (kind.Length == 0 || SpellNameFamily.CategoryMatches(kind, KindsOf(c))
                                                    || kind.Equals(c.Type, StringComparison.OrdinalIgnoreCase)))
-                // A template ID typed whole finds its card first (Niduus, 2026-10-26: "can't add spells to custom boss/mobs deck").
+                // A template ID typed whole finds its card first.
                 .Select(c => (Card: c, Score: words.Length == 0 ? 1
                     : c.Id.ToString(CultureInfo.InvariantCulture) == words.Trim() ? int.MaxValue
                     : Math.Max(CheatSearch.NameScore(c.Name, words), CheatSearch.NameScore(c.Code, words))))

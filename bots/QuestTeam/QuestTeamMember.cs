@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -68,8 +68,8 @@ internal sealed class QuestTeamMember : ReceiveActor, IWithTimers {
     internal sealed record WhisperMenuChat(uint PhraseId, ulong CharId);
 
     /// <summary>
-    /// A typed line, said nearby or whispered back (Niduus, 2026-11-15: the Quest Team's AI chat, like Ultimus's). A line the
-    /// chat whitelist would hide, or one with a private detail in it, is not sent at all.
+    /// A typed line, said nearby or whispered back. A line the chat whitelist would hide, or one with a private detail in it,
+    /// is not sent at all.
     /// </summary>
     internal sealed record SayText(string Text);
     internal sealed record WhisperText(string Text, ulong CharId);
@@ -290,7 +290,7 @@ internal sealed class QuestTeamMember : ReceiveActor, IWithTimers {
 
             Send(new GAME_5_PROTOCOL.MSG_PARTYREQUESTDECLINE { SourceCharacterID = _member.CharId, PartyID = m.PartyID });
         });
-        // Only Ultimus can be befriended (Niduus, 2026-11-13): a friend request sent to the Quest Team is turned down.
+        // Only Ultimus can be befriended: a friend request sent to the Quest Team is turned down.
         Receive<GAME_5_PROTOCOL.MSG_BUDDYREQUESTADD>(m => {
             if (m.Remove == 0 && m.ListOwnerGID != _member.CharId) {
                 Send(new GAME_5_PROTOCOL.MSG_BUDDYREQUESTDENY { ListOwnerGID = m.ListOwnerGID, EntryGID = _member.CharId });
@@ -392,8 +392,8 @@ internal sealed class QuestTeamMember : ReceiveActor, IWithTimers {
             string quest = m.QuestName;
             // Only the story the whole team follows; a side quest or another world's quest is left (so nobody gets ahead).
             var template = QuestTemplateCollection.GetQuestByName(quest);
-            // Niduus, 2026-11-13: a main quest is taken even when it is not the story (the game may not let it be left),
-            // then ignored unless the story needs it.
+            // A main quest is taken even when it is not the story (the game may not let it be left), then ignored unless
+            // the story needs it.
             if (template is null || !BotStory.Takes(template) || !QuestTeamPlanner.IsMainStoryWorld(template)) {
                 Note($"is offered {QuestTeamText.Title(quest)}; leaves it (not the team's story)");
                 Send(new QUEST_MESSAGES_52_PROTOCOL.MSG_DECLINEQUEST { QuestName = quest });
@@ -559,8 +559,7 @@ internal sealed class QuestTeamMember : ReceiveActor, IWithTimers {
         Timers.StartPeriodicTimer(TICK, new Tick(), TimeSpan.FromSeconds(TICK_SECONDS));
 
         // A moment after arriving, before the first step: the area's walls, ground and paths are read first, as a player's
-        // game loads them behind the loading screen (Niduus, 2026-11-13: "take a moment after each zone transfer for those
-        // collisions to be recognized"). The Director gives no orders until it is "playing".
+        // game loads them behind the loading screen. The Director gives no orders until it is "playing".
         View.State = "arriving";
         var self = Self;
         var zone = View.Zone;

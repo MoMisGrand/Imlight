@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,8 +25,8 @@ using Avalonia.Media;
 namespace Imlight.Setup.Blocks;
 
 /// <summary>
-/// A section of an editor page (Niduus, 2026-10-22: "organized sections of what and each, using their icons"): a card
-/// with a coloured icon tile, a title and a line on what it is for, which folds shut when its header is clicked.
+/// A section of an editor page: a card with a coloured icon tile, a title and a line on what it is for, which folds
+/// shut when its header is clicked.
 /// </summary>
 internal sealed class Section : Border {
 

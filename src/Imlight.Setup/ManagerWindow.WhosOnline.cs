@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,9 +31,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Home's "Who's online" card (Niduus, 2026-10-27): each player's account, the wizard they are on and where they are.
-/// The server writes online-players.json when the list changes (OnlineList); the card reads it with the 2-second
-/// status check, only when the file changed.
+/// Home's "Who's online" card: each player's account, the wizard they are on and where they are. The server writes
+/// online-players.json when the list changes (OnlineList); the card reads it with the 2-second status check, only
+/// when the file changed.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

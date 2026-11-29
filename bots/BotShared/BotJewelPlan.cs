@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,11 +28,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Jewels for a questing wizard, got and used as a player does (Niduus, 2026-11-21: "since he's level 15+, he can now use
-/// jewels as well", while he asked Ultimus for the most damage he can pump out). The open sockets of the gear he wears (not
-/// his pet's) are filled with jewels from his backpack, the best for his school and style first (BotJewelPicker, the same
-/// measure True Form's jewels use); a socket that none of his jewels fits is shopped for: a jewel a shop sells that he can
-/// pay for. He sockets it himself (the game's socket request), so the jewel leaves his backpack as a player's does.
+/// Jewels for a questing wizard, got and used as a player does. The open sockets of the gear he wears (not his pet's) are
+/// filled with jewels from his backpack, the best for his school and style first (BotJewelPicker, the same measure True
+/// Form's jewels use); a socket that none of his jewels fits is shopped for: a jewel a shop sells that he can pay for. He
+/// sockets it himself (the game's socket request), so the jewel leaves his backpack as a player's does.
 /// </summary>
 internal static class BotJewelPlan {
 

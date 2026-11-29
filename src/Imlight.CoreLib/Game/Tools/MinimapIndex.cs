@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ using Imlight.CoreLib.Shared.Resources;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// What the overlay's minimap can show in each running zone (Niduus, 2026-11-12: "mini map that is very detailed ...
-/// Icons of where mobs are or boss locations as well with Sigils and so on"): every creature, boss, NPC, sigil, door and
-/// chest, noted when its entity loads and dropped when it stops. Positions are read live from the objects, so a walking
-/// mob moves on the map. Read by <see cref="OverlayMinimap"/>; nothing here changes the game.
+/// What the overlay's minimap can show in each running zone: every creature, boss, NPC, sigil, door and chest, noted
+/// when its entity loads and dropped when it stops. Positions are read live from the objects, so a walking mob moves on
+/// the map. Read by <see cref="OverlayMinimap"/>; nothing here changes the game.
 /// </summary>
 internal static class MinimapIndex {
 
@@ -46,7 +45,7 @@ internal static class MinimapIndex {
     // Health and mana wisps: for a server-played wizard that needs to heal, and on the overlay's map.
     internal const string WISP_HEALTH = "wisp-health";
     internal const string WISP_MANA = "wisp-mana";
-    // A battle circle: on the map only while a battle runs on it (Niduus, 2026-11-19: "minimap lacking detail").
+    // A battle circle: on the map only while a battle runs on it.
     internal const string BATTLE = "battle";
 
     /// <summary>One thing on the map: what kind it is, its name, and the live object whose spot it shows.</summary>
@@ -66,7 +65,7 @@ internal static class MinimapIndex {
 
         /// <summary>
         /// What an NPC does for players (shop, trainer, potions, bank, Bazaar...), empty for anyone else: so the minimap
-        /// can show where each shop and trainer is (Niduus, 2026-11-19: "minimap lacking detail").
+        /// can show where each shop and trainer is.
         /// </summary>
         internal string Job { get; init; } = "";
 

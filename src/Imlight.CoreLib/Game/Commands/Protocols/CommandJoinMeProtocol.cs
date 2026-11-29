@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,14 +27,12 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.joinme Gobbler` (Niduus, 2026-10-20): in battle, a creature joins on the enemy side. A number at the end adds
-/// that many, while the enemy side has room.
-/// Some bosses share one name across worlds; <see cref="s_versions"/> picks the one Niduus means (2026-10-21:
-/// `.joinme Malistaire the Undying` is the Castle Darkmoor boss, `.joinme Malistaire the Undying Azteca` the Azteca one).
-/// A custom of the app's Customs tab (Customs.cs) comes in by its number after the creature it is based on (Niduus,
-/// 2026-10-22): `.joinme Malistaire the Undying 1` or `.joinme 1336035 1` (or `... custom 1`). A number that is no
-/// custom still adds that many, as before; `x2` at the end always does (`.joinme Gobbler x2`,
-/// `.joinme Malistaire the Undying 1 x2`).
+/// `.joinme Gobbler`: in battle, a creature joins on the enemy side. A number at the end adds that many, while the enemy
+/// side has room. Some bosses share one name across worlds; <see cref="s_versions"/> picks the one Niduus means
+/// (2026-10-21: `.joinme Malistaire the Undying` is the Castle Darkmoor boss, `.joinme Malistaire the Undying Azteca` the
+/// Azteca one). A custom of the app's Customs tab (Customs.cs) comes in by its number after the creature it is based on:
+/// `.joinme Malistaire the Undying 1` or `.joinme 1336035 1` (or `... Custom 1`). A number that is no custom still adds
+/// that many, as before; `x2` at the end always does (`.joinme Gobbler x2`, `.joinme Malistaire the Undying 1 x2`).
 /// </summary>
 internal class CommandJoinMeProtocol : CommandProtocol {
 

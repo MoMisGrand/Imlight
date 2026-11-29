@@ -186,8 +186,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     /// <summary>
     /// A wizard's health globe (the orb at the bottom left) at a moment of the round's animations. The game only moves
     /// the globe on a health message, so it showed the health from the start of the round until the next round's
-    /// combat health (Niduus, 2026-10-22: his friend's globe caught up only on the next turn). The duel sends each one
-    /// as MSG_UPDATEHEALTH when its step of the round has played.
+    /// combat health. The duel sends each one as MSG_UPDATEHEALTH when its step of the round has played.
     /// </summary>
     internal readonly record struct HealthBeat(float Seconds, CombatDuelSubCircle Circle, int Health);
 
@@ -243,8 +242,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     }
 
     /// <summary>
-    /// .cast none: a wizard's spell actions (not their pet's) skip the casting animation. (A school's animation can't
-    /// be shown: the game draws the casting sign from its own copy of the spell, Niduus's log 2026-10-20.)
+    /// Cast none: a wizard's spell actions (not their pet's) skip the casting animation. (A school's animation can't
+    /// be shown: the game draws the casting sign from its own copy of the spell)
     /// </summary>
     private void ApplyCastLooks(CombatActionListObj combatActionList) {
         foreach (var action in combatActionList.m_actionList) {
@@ -264,7 +263,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         }
     }
 
-    // .ca (Niduus, 2026-10-20): lines shown like a boss's cheat, in the "Gained Power Pip" spot, as the round plays.
+    // Ca: lines shown like a boss's cheat, in the "Gained Power Pip" spot, as the round plays.
     private readonly List<(string Text, int Slot)> _announcements = [];
 
     /// <param name="text">The locale key to show.</param>
@@ -272,9 +271,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     internal void AddAnnouncement(string text, int slot) => _announcements.Add((text, slot));
 
     /// <summary>
-    /// Shows the waiting .ca lines before the round's first spell. The game plays an action carrying a message
-    /// (CombatAction.m_stringKeyMessage, the text boss cheats show) as an announcement and does not cast its spell
-    /// (Niduus's log, 2026-10-20: his Minor Blessing never cast), so each line goes on its own copy of that action.
+    /// Shows the waiting.ca lines before the round's first spell. The game plays an action carrying a message
+    /// (CombatAction.m_stringKeyMessage, the text boss cheats show) as an announcement and does not cast its spell,
+    /// so each line goes on its own copy of that action.
     /// </summary>
     /// <returns>The seconds the lines add to the round.</returns>
     private float ShowAnnouncements(CombatActionListObj combatActionList) {
@@ -283,8 +282,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
             return 0;
         }
 
-        // The text shows over the action's caster, so each copy is cast by whoever typed .ca; it showed over the
-        // enemy whose spell came first (Niduus, 2026-10-20). Their own spell is the copy when they have one.
+        // The text shows over the action's caster, so each copy is cast by whoever typed.ca; it showed over the
+        // enemy whose spell came first. Their own spell is the copy when they have one.
         var spellAction = combatActionList.m_actionList[index];
         var lines = _announcements.Select(a => (combatActionList.m_actionList
                 .FirstOrDefault(x => x.m_spell is not null && x.m_spellCaster == a.Slot) ?? spellAction) with {
@@ -492,9 +491,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         var firstTeam = _duel.m_firstTeamToAct;
         cinematicTime += BossCheatsAtRoundStart(combatActionList, cinematicTime);
         NoteHealthBeat(cinematicTime);
-        // .cf (Niduus, 2026-10-22; was .c1 f / .c2 f): the queue casts before anyone's turn, then the round goes on.
-        // It goes after the round's starting cheats (Niduus, 2026-10-26: ".cf se all pwn" in round 1 defeated
-        // Malistaire before his battle start cheat gave him his afterlife, so he never came back for his second phase).
+        // Cf: the queue casts before anyone's turn, then the round goes on. It goes after the round's starting cheats.
         cinematicTime += CastEveryonesDelayed('f', combatActionList, cinematicTime);
         // A boss those casts defeated comes back if an afterlife waits on it, and its defeat and health cheats answer.
         ProcessAfterlives();
@@ -508,7 +505,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         // A raid's sigil spells cast on its battles (CombatResolver.Raids.cs).
         cinematicTime += RaidSigilSpells(combatActionList, cinematicTime);
         // A turn order cheat at the start of the round (When the battle starts: we go first) counts this round, as no
-        // one has moved yet (Niduus, 2026-10-22: it only counted from the second round).
+        // one has moved yet.
         if (_duel.m_firstTeamToAct != firstTeam) {
             SortQueuedActions();
         }
@@ -563,9 +560,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         NoteHealthBeat(cinematicTime);
         // .cl (was .c1 l / .c2 l): the queue casts after everyone's turn, then the round ends.
         cinematicTime += CastEveryonesDelayed('l', combatActionList, cinematicTime);
-        // Malistaire went invisible (Niduus, 2026-10-22): a participant defeated by a round-end cheat or a last (.cl)
-        // cast was never given its afterlife, so the round's end took him out of the battle (MSG_COMBATDEATH and
-        // MSG_COMBATREMOVE) while the game, which works out the afterlife itself, still had him standing there.
+        // Malistaire went invisible: a participant defeated by a round-end cheat or a last (.cl) cast was never given
+        // its afterlife, so the round's end took him out of the battle (MSG_COMBATDEATH and MSG_COMBATREMOVE) while
+        // the game, which works out the afterlife itself, still had him standing there.
         ProcessAfterlives();
         NoteHealthBeat(cinematicTime);
 
@@ -593,8 +590,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
 
     /// <summary>
     /// This round's pet May Cast cards per owner. The game casts only cards it finds in the caster's hand (it skipped
-    /// every other way: "does not spell in hand"; a pet item card in hand played with the pet's animation, Niduus's
-    /// log 2026-10-20), so the duel sends the owner a hand holding them before the round's actions.
+    /// every other way: "does not spell in hand"), so the duel sends the owner a hand holding them before the round's
+    /// actions.
     /// </summary>
     internal readonly Dictionary<CombatDuelSubCircle, List<Spell>> PetCastCards = [];
 
@@ -612,7 +609,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         var cinematicTime = step();
 
         try {
-            // A May Cast can set off more May Casts, the pet's own or another pet's (Niduus, 2026-10-20), up to
+            // A May Cast can set off more May Casts, the pet's own or another pet's, up to
             // [PetCasting] MaxChain links; MaxPerRound still caps each pet.
             for (var link = 0; link <= PetMayCasts.MaxChain; link++) {
                 // The pet casts about to be added are the next link's step.
@@ -657,7 +654,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         var passed = new HashSet<CombatTeam>();
         for (var i = before; i < combatActionList.m_actionList.Count; i++) {
             var done = combatActionList.m_actionList[i];
-            // Passing counts too (Niduus, 2026-10-20).
+            // Passing counts too.
             if (done.m_spell is null
                     && _subCircles.FirstOrDefault(c => c.Occupied && c.SlotIndex == done.m_spellCaster) is { } passer) {
                 passed.Add(passer.OccupiedTeam);
@@ -668,7 +665,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
                 cast.Add(caster.OccupiedTeam);
 
                 // A damage or heal spell landing on a teammate counts even when the server's health did not move:
-                // gear can take all of a hit's damage here while the game still shows it (Niduus's log, 2026-10-20).
+                // gear can take all of a hit's damage here while the game still shows it.
                 var effects = (CoreObjectFactory.GetCoreTemplate(done.m_spell.m_templateID) as SpellTemplate)?.m_effects ?? [];
                 var damages = effects.Any(e => e is not null && s_damageEffects.Contains(e.m_effectType));
                 var heals = effects.Any(e => e is not null && s_healEffects.Contains(e.m_effectType));
@@ -702,7 +699,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
             return 0;
         }
 
-        // A won or lost battle ends without more May Casts, which only made its end wait (Niduus, 2026-10-20).
+        // A won or lost battle ends without more May Casts, which only made its end wait.
         if (BattleDecided()) {
             return 0;
         }
@@ -757,8 +754,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
 
     private float CastPetSpell(CombatDuelSubCircle owner, PetMayCasts.MayCast mayCast, string reason,
                                CombatActionListObj combatActionList, float cinematicTimeSoFar) {
-        // As the pet's item card only with [PetCasting] AsItemCard (Niduus, 2026-10-20, wanted that look): flagged so,
-        // the game still skipped the cast ("does not spell in hand").
+        // As the pet's item card only with [PetCasting] AsItemCard: flagged so, the game still skipped the cast ("does
+        // not spell in hand").
         var test = PetMayCasts.TestMode is not null;
         var normal = test && PetMayCasts.TestNormalCard ? PetMayCasts.NormalCard(mayCast) : null;
         var card = normal is not null ? SpellFactory.GetSpell(normal) : SpellFactory.GetSpell(mayCast.SpellTemplateId);
@@ -796,8 +793,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         var full = HandleSuccessfulAction(action, combatActionList, alreadyPaid: true);
         var cinematicTime = FastAnimationTiming ? full : Math.Min(full, PetMayCasts.CastSeconds);
         ShowInHand(owner, spell, template, combatActionList, before);
-        // Sent as a plain cast, like the .db/.nb free casts the game plays. Flagged forced, as an item card or as the
-        // pet's, the game skipped it ("does not spell in hand"; Niduus's logs, 2026-10-20). The flags stay as tests.
+        // Sent as a plain cast, like the.db/.nb free casts the game plays. Flagged forced, as an item card or as the
+        // pet's, the game skipped it ("does not spell in hand"). The flags stay as tests.
         for (var i = before; i < combatActionList.m_actionList.Count; i++) {
             combatActionList.m_actionList[i].m_forceSpell = test ? PetMayCasts.TestForced : PetMayCasts.ForceSpell;
             if (test ? PetMayCasts.TestPetFlags : PetMayCasts.ShowAsPetCast) {
@@ -877,7 +874,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         return AddFreeDelayedCast(caster, spellTemplateId, atStart, out _, target, skipCast, when, enchant);
     }
 
-    // .c1 e (Niduus, 2026-10-20): the first of these enchantments that changes the spell goes on it.
+    // C1 e: the first of these enchantments that changes the spell goes on it.
     private static readonly string[] s_autoEnchants = Imlight.Common.ConfigurationManager
         .GetValue("Battle.AutoEnchants", "Epic; Primordial; Sharpened Blade; Potent Trap; Potent Ward - Amulet; Aegis; Indemnity")
         .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -893,8 +890,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
             return 0;
         }
 
-        // Player cheats' picked enchantments (Niduus, 2026-10-22: "if enchant, allow select(s)"): each one that changes
-        // the spell goes on, in order, so several can stack. The card shows the first.
+        // Player cheats' picked enchantments: each one that changes the spell goes on, in order, so several can stack.
+        // The card shows the first.
         var picked = enchant ? (enchants ?? []).Where(name => !string.IsNullOrWhiteSpace(name)).ToList() : [];
         foreach (var name in picked) {
             var enchantSpell = SpellFactory.Exists(name) ? SpellFactory.GetSpell(name) : null;
@@ -979,9 +976,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     /// the first one standing; for anything else, the caster.
     /// </summary>
     private CombatDuelSubCircle PickFreeTarget(CombatDuelSubCircle caster, SpellTemplate template, string code) {
-        // me is the caster. pN is whoever stands on circle N of the caster's side and eN on circle N of the other
-        // side, in the game's order (Niduus, 2026-10-22: p1 was the caster, so his friend on circle 1 was never hit).
-        // An empty circle casts nothing: the command already told the caster who stands where.
+        // Me is the caster. pN is whoever stands on circle N of the caster's side and eN on circle N of the other
+        // side, in the game's order. An empty circle casts nothing: the command already told the caster who stands
+        // where.
         if (code == "me") {
             return caster;
         }
@@ -1021,7 +1018,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
             }
 
             var action = delayed.Action;
-            // "all" (Niduus, 2026-10-20): a single-target spell casts once on each enemy (or each teammate).
+            // "all": a single-target spell casts once on each enemy (or each teammate).
             var targets = delayed.Free && delayed.Target == "all"
                 ? AllFreeTargets(caster, action.SpellTemplate)
                 : [delayed.Free ? PickFreeTarget(caster, action.SpellTemplate, delayed.Target) : action.SelectedTarget];
@@ -1076,7 +1073,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
                         before += lines.Count;
                         lines.Clear();
                     }
-                    // .c1s/.c2s (Niduus, 2026-10-20): the game is told not to show the cast, so the wait is shorter.
+                    // C1s/.c2s: the game is told not to show the cast, so the wait is shorter.
                     if (delayed.SkipCast) {
                         for (var i = before; i < combatActionList.m_actionList.Count; i++) {
                             combatActionList.m_actionList[i].m_showCast = false;
@@ -1086,9 +1083,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
                     }
 
                     cinematicTime += time;
-                    // A command's free cast is in no hand, so the game skipped it when a card had been played (Niduus's
-                    // log, 2026-10-20) while the next round still waited for it.
-                    // A side lookalike (SideLookalikeOf) is the card the game is told was cast, so that one goes in the hand.
+                    // A command's free cast is in no hand, so the game skipped it when a card had been played while the next
+                    // round still waited for it. A side lookalike (SideLookalikeOf) is the card the game is told was cast, so
+                    // that one goes in the hand.
                     if (delayed.Free) {
                         var shownCard = cast.ShownTemplateId == 0 ? null
                             : combatActionList.m_actionList.Skip(before)
@@ -1209,9 +1206,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
 
         var effects = AllEffects(spell).ToList();
         // A spell only on the caster (a blade, shield, aura or global on yourself) needs no target, but the game still
-        // sends one, often circle 0. Once the first enemy was defeated such spells were lost as "target is dead"
-        // (Niduus, 2026-10-31: "killing target in first slot makes self targeting spells not work"). They go on the caster.
-        // A cheat that casts a self spell onto someone else (SelfOnTarget) is left alone.
+        // sends one, often circle 0. Once the first enemy was defeated such spells were lost as "target is dead". They go
+        // on the caster. A cheat that casts a self spell onto someone else (SelfOnTarget) is left alone.
         if (!action.SelfOnTarget && action.SpellCaster is { } caster && effects.Count > 0
             && effects.All(e => s_onCasterOnly.Contains(e.m_effectTarget))) {
             Logger.Information("Duel {0} | Slot {1} | {2} goes on the caster: slot {3} the game sent is gone.",
@@ -1251,11 +1247,11 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     }
 
     /// <summary>
-    /// A spell for one teammate (a shield, blade, heal or ward aimed at kFriendlySingle or kFriendlySingleNotMe) only
-    /// goes on the caster's own side. The server used to land it on whatever circle the game sent, so a friend could
-    /// shield an enemy (Niduus, 2026-11-03: "Friend was able to shield enemies"). Aimed at someone on the other side,
-    /// it goes on the caster instead, or on the first teammate standing for a "not me" spell; with no one fitting the
-    /// caster passes. A beguiled caster is left to AimMindAffected, and a spell that also aims at one enemy is left alone.
+    /// A spell for one teammate (a shield, blade, heal or ward aimed at kFriendlySingle or kFriendlySingleNotMe) only goes
+    /// on the caster's own side. The server used to land it on whatever circle the game sent, so a friend could shield an
+    /// enemy. Aimed at someone on the other side, it goes on the caster instead, or on the first teammate standing for a
+    /// "not me" spell; with no one fitting the caster passes. A beguiled caster is left to AimMindAffected, and a spell
+    /// that also aims at one enemy is left alone.
     /// </summary>
     private void KeepFriendlySpellOnOwnSide(QueuedCombatAction action) {
         if (action?.SelectedTarget is not { } target || action.Spell is null || action.SpellCaster is not { } caster
@@ -1335,10 +1331,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
     ];
 
     // A spell that may go on a defeated teammate: a revive, or a heal aimed at one teammate, which brings them back as
-    // in the real game (Niduus, 2026-10-26: "Healing spells revive a downed wizard in Vanilla"). It was skipped as
-    // "target is dead". The heal may sit inside a wrapper: Dryad and the other X-pip heals keep theirs in a
-    // VariableSpellEffect, which the old check never opened, so they were still lost on a downed teammate (Niduus,
-    // 2026-11-13: "can't heal dead team mates, thus reviving them").
+    // in the real game. It was skipped as "target is dead". The heal may sit inside a wrapper: Dryad and the other
+    // X-pip heals keep theirs in a VariableSpellEffect, which the old check never opened, so they were still lost on a
+    // downed teammate.
     internal static bool CanGoOnFallen(SpellTemplate template)
         => IsRevive(template) || Hits(template?.m_effects).Any(e => s_heals.Contains(e.m_effectType)
             && e.m_effectTarget is kEffectTarget.kFriendlySingle or kEffectTarget.kFriendlySingleNotMe);
@@ -1418,7 +1413,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
                 var played = InitializeCombatAction(action);
                 played.m_targetSubcircleList.Add(action.SelectedTarget.SlotIndex);
                 // Marks this as the delay itself. With no flag the game cast the card's spell now and again when the
-                // delay ran out (two Tower Shields); with m_delayedEnchanted it cast it now. (Niduus, 2026-10-19)
+                // delay ran out (two Tower Shields); with m_delayedEnchanted it cast it now.
                 played.m_delayed = true;
                 DoSpellCastConsequences(action.SpellCaster, played);
                 combatActionList.m_actionList.Add(played);
@@ -1521,8 +1516,7 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         }
 
         // Not worth casting: the action goes out as a pass (m_spell is null), so the game plays a pass, not the spell.
-        // The round used to wait the whole spell anyway (Niduus's log 2026-10-22: 67.7 s for 24.4 s of animations, and
-        // 52.6 s for 38.4 s, each with one "not worth casting").
+        // The round used to wait the whole spell anyway.
         if (!spellWorthCasting) {
             return SPELL_PASS_TIME;
         }
@@ -1628,9 +1622,8 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
 
     /// <summary>
     /// A creature's (or a minion's) card aimed at an enemy never goes on its own side: an attack, trap, weakness or stun
-    /// it picked for itself or a teammate goes on an enemy instead (Niduus, 2026-11-12: "Kraken just hit himself with a
-    /// storm beetle"). A card that can also go on a friend is left alone, and so is a wizard's pick (a beguiled or
-    /// confused creature is aimed later, when the spells are cast).
+    /// it picked for itself or a teammate goes on an enemy instead. A card that can also go on a friend is left alone,
+    /// and so is a wizard's pick (a beguiled or confused creature is aimed later, when the spells are cast).
     /// </summary>
     private CombatDuelSubCircle KeepCreatureAttackOnEnemies(CombatDuelSubCircle caster, CombatDuelSubCircle target, SpellTemplate spell) {
         if (caster is null || caster.IsHumanPlayer || spell is null || target is null || target.OccupiedTeam != caster.OccupiedTeam
@@ -1723,9 +1716,9 @@ public partial class CombatResolver(Duel duel, CombatDuelSubCircle[] actorSubCir
         m_confusedTarget = action.Confused,
     };
 
-    // [Battle] PlayerCastsUseNormalAnimation (Niduus, 2026-10-22, "Swap where possible"): a wizard casting a boss's or
-    // monster's copy of a spell (the Emulate globals and the like) sees the animation of the player spell that does the
-    // same thing, without the boss's own part first. Copies with no such player spell keep their animation.
+    // [Battle] PlayerCastsUseNormalAnimation: a wizard casting a boss's or monster's copy of a spell (the Emulate
+    // globals and the like) sees the animation of the player spell that does the same thing, without the boss's own
+    // part first. Copies with no such player spell keep their animation.
     private static bool s_playerCastsUseNormalAnimation => Imlight.Common.ConfigurationManager.GetValue("Battle.PlayerCastsUseNormalAnimation", true);
 
     private static readonly Lazy<Dictionary<uint, uint>> s_lookalikes = new(BuildLookalikes);

@@ -136,7 +136,7 @@ internal static class CombatActionResolver {
         cast.DamageEffectCount = topEffects.Count(e => CombatEnchantments.Leaves([e]).Any(l => IsFlatAdjusted(l.m_effectType)));
 
         // One crit roll per cast, checked against each target as its damage or heal lands (CombatCriticals.cs). Only
-        // an enemy can block it: a teammate's crit heal is never blocked (Niduus, 2026-10-28, a hard rule).
+        // an enemy can block it: a teammate's crit heal is never blocked.
         var spellSchool = action.Spell is null ? null : MagicSchools.GetMagicSchool(action.Spell.m_magicSchoolID)?.m_schoolName;
         var crits = spellSchool is not null && action.SpellCaster is not null
             ? new CombatCriticals.CastCrits(action.SpellCaster, spellSchool)
@@ -144,8 +144,7 @@ internal static class CombatActionResolver {
         var outerCrits = CombatEffectApplicator.Crits;
         CombatEffectApplicator.Crits = crits;
 
-        // One stun resist roll per cast, the server's and the game's (Niduus, 2026-10-23: a friend at 100% Stun
-        // Resistance resisted every stun on the server but the game still showed him stunned).
+        // One stun resist roll per cast, the server's and the game's.
         combatAction.m_stunResistRoll = (byte) Random.Shared.Next(0, 100);
         CombatEffectApplicator.StunResistRoll = combatAction.m_stunResistRoll;
 
@@ -198,8 +197,8 @@ internal static class CombatActionResolver {
         CheckForPolarCombatActionTargets(ref combatAction, action.SpellTemplate);
 
         // A global still needs a target in the action: with none the game cast it and then dropped it ("Could not find a
-        // valid target for Paradox Life Global - Rematch", Niduus's log 2026-10-22; the server said "hits targets []"),
-        // so the bubble never showed and the game's battlefield had no global. It goes on the caster, as a self spell.
+        // valid target for Paradox Life Global - Rematch"), so the bubble never showed and the game's battlefield had no
+        // global. It goes on the caster, as a self spell.
         if (cast.Global && combatAction.m_targetSubcircleList is { Count: 0 } && action.SpellCaster is not null) {
             combatAction.m_targetSubcircleList.Add(action.SpellCaster.SlotIndex);
             Logger.Debug("Spell {0} ({1}) is a global: the action targets the caster's slot {2}.",
@@ -426,7 +425,7 @@ internal static class CombatActionResolver {
         }
 
         // A global (a bubble) has no targets: it goes on the battlefield. It used to stop at the empty target list
-        // below, so the card was thrown away as "not worth casting" (Paul's Death Rampage, Niduus, 2026-10-22).
+        // below, so the card was thrown away as "not worth casting" (Paul's Death Rampage).
         if (chosenEffect.m_effectTarget == kEffectTarget.kGlobal) {
             cast.Worth = true;
             cast.Global = true;
@@ -562,7 +561,7 @@ internal static class CombatActionResolver {
 
         // All pips, school pips too, capped at the spell's top tier (a minion stops at 4). Worth what DeductPips
         // takes for them: a power pip or a school pip of the spell's school is 2 when mastered, any other school
-        // pip is 1. Tempest left school pips out, so they were never spent and piled up (Niduus, 2026-11-04).
+        // pip is 1. Tempest left school pips out, so they were never spent and piled up.
         var isSpellMastered = caster.HasSchoolMastery(spell.m_magicSchoolID);
         var totalPips = (int) pipCount.m_genericPips;
         totalPips += isSpellMastered ? pipCount.m_powerPips * 2 : pipCount.m_powerPips;
@@ -573,7 +572,7 @@ internal static class CombatActionResolver {
 
     // [Combat] XPipMinPips: the fewest pips a creature (and the Rewritten AI) puts into an X pip spell when it has another
     // attack it could cast instead, unless the spell's top tier is lower. An X pip spell cast with 1 or 2 pips is its
-    // weakest; creatures threw Tempest and Judgement away at 1 pip (Niduus, 2026-11-19: "lack of logic for X pip spells").
+    // weakest; creatures threw Tempest and Judgement away at 1 pip.
     internal static int XPipMinPips => Math.Clamp(Imlight.Common.ConfigurationManager.GetValue("Combat.XPipMinPips", 4), 0, 14);
 
     /// <summary>The lowest pip tier (m_pipNum above 0) an X-pip spell has; 1 when it lists none.</summary>
@@ -630,12 +629,11 @@ internal static class CombatActionResolver {
     }
 
     private static void CheckForPolarCombatActionTargets(ref CombatAction combatAction, SpellTemplate spellTemplate) {
-        // Spells that target both the caster and target(s) should be treated as targeting the target(s) only.
-        // If the caster is left as a target, they will receive the benefit/curse from the spell twice.
-        // The self part can sit inside a wrapper: Scorching Scimitars hits the picked enemies and puts its heal over
-        // time on the caster from inside a TargetCountSpellEffect. Only the top effects were looked at, so the caster
-        // stayed in the list and the game played the blades striking the caster too (Niduus, 2026-11-11: "just casted
-        // scimitar and I WAS HIT").
+        // Spells that target both the caster and target(s) should be treated as targeting the target(s) only. If the
+        // caster is left as a target, they will receive the benefit/curse from the spell twice. The self part can sit
+        // inside a wrapper: Scorching Scimitars hits the picked enemies and puts its heal over time on the caster
+        // from inside a TargetCountSpellEffect. Only the top effects were looked at, so the caster stayed in the list
+        // and the game played the blades striking the caster too.
         var casterIndex = combatAction.m_spellCaster;
         if (combatAction.m_targetSubcircleList.Count > 1
             && MultiPicks.All(spellTemplate.m_effects).Any(x => x.m_effectTarget == kEffectTarget.kSelf)) {
@@ -733,9 +731,7 @@ internal static class CombatActionResolver {
             case kEffectTarget.kInvalidTarget:
                 targets = [s_selfGoesOn ?? caster];
                 break;
-            // A whole-team spell leaves out the defeated (Niduus, 2026-10-22: Malistaire's Roar still listed Paul after he
-            // was downed, and the game played its hit on him, so he stood up again on his circle while his nameplate
-            // said DEFEATED). Only an afterlife (a revive) goes on a defeated teammate.
+            // A whole-team spell leaves out the defeated. Only an afterlife (a revive) goes on a defeated teammate.
             case kEffectTarget.kFriendlyTeam:
             case kEffectTarget.kFriendlyTeamAllAtOnce:
                 targets = [.. _activeSubCircles.Where(x => x.OccupiedTeam == caster.FightsFor

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,10 +25,9 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A step set aside stays set aside (Niduus, 2026-11-16, "all" to the pitch "make set aside real": he said he set the
-/// Big Ben step aside, then walked straight back to it within a minute, as it was the only step open). While it waits and no
-/// other story step is open, he does something useful: the free creatures of the area first (a room's fights are part of
-/// the play), else he rests out of the way for a few minutes, and only then goes back to it. No unstick moves meanwhile.
+/// A step set aside stays set aside. While it waits and no other story step is open, he does something useful: the free
+/// creatures of the area first (a room's fights are part of the play), else he rests out of the way for a few minutes, and
+/// only then goes back to it. No unstick moves meanwhile.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -77,8 +76,8 @@ internal sealed partial class UltimusDirectorActor {
         if (target?.Key is not { Length: > 0 } key || key.StartsWith("floor|", StringComparison.Ordinal) || key.StartsWith("aside|", StringComparison.Ordinal)
             || !UltimusPlanner.IsSetAside(key, out var until)) {
             // Another move of the same step (its look-up, its spawn spot) keeps the rest's clock running; only a new step
-            // ends it. The two took turns every half second in Krokotopia (2026-11-21, "De-Cipher the Ahnics"), so the rest
-            // started over each time, its note came 7 times a minute and the 5 minutes never ran out.
+            // ends it. The two took turns every half second in Krokotopia, so the rest started over each time, its note
+            // came 7 times a minute and the 5 minutes never ran out.
             if (_asideRest is { } was && was.Key != AsideStep(target)) {
                 _asideRest = null;
             }
@@ -87,7 +86,7 @@ internal sealed partial class UltimusDirectorActor {
         }
 
         // 1. A free creature in the area: a fight is play, and often what the area wants anyway. On the streets only one his
-        // quests name (Niduus, 2026-11-19: "only fight mobs named after the targets of his quests").
+        // quests name.
         var streets = leader.Wizard?.ZoneIsInstance != true;
         var foe = MinimapIndex.In(leader.ZoneActor)
             .Where(m => m.Kind == MinimapIndex.MOB && DudCreatures.Fightable(m.Object.m_globalID.Full)

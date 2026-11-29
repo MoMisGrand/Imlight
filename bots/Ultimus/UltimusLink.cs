@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -292,16 +292,16 @@ public static class UltimusLink {
         }
     }
 
-    // How an Ultimus log line is coloured in Ahziael (Niduus, 2026-11-12, same as the Quest Team's): no tag is white
-    // (normal), MINOR yellow (does not hold the quest back), NOTABLE orange (could stop a quest finishing), CRITICAL red
-    // (stops or stopped the story, fix now), COMMAND cyan (something Ahziael did for it, with the reason), ABNORMAL pink
-    // (something abnormal it noticed: "Ultimus and QT are to report in PINK abnormal behavior they've notice").
+    // How an Ultimus log line is coloured in Ahziael: no tag is white (normal), MINOR yellow (does not hold the quest
+    // back), NOTABLE orange (could stop a quest finishing), CRITICAL red (stops or stopped the story, fix now), COMMAND
+    // cyan (something Ahziael did for it, with the reason), ABNORMAL pink (something abnormal it noticed: "Ultimus and
+    // QT are to report in PINK abnormal behavior they've notice").
     internal const string MINOR = "MINOR";
     internal const string NOTABLE = "NOTABLE";
     internal const string CRITICAL = "CRITICAL";
     internal const string COMMAND = "COMMAND";
     internal const string ABNORMAL = "ABNORMAL";
-    // Ultimus thinking out loud (brown in Ahziael's Ultimus Thoughts; Niduus, 2026-11-13).
+    // Ultimus thinking out loud (brown in Ahziael's Ultimus Thoughts).
     internal const string THOUGHT = "THOUGHT";
 
     /// <summary>Tells the brain what Ultimus did, for its log, without waiting.</summary>
@@ -415,7 +415,7 @@ public static class UltimusLink {
 
     /// <summary>A mistake Ultimus made and the lesson it takes from it, kept in learned.jsonl.</summary>
     internal static void Learned(string kind, string quest, string step, string world, string mistake, string lesson) {
-        // Tagged with who he played with, so solo data and team data never mix (Niduus, 2026-11-14).
+        // Tagged with who he played with, so solo data and team data never mix.
         var party = BotShared.BotKnowledge.PartyOf(UltimusSeat.Current.Key);
         Note(UltimusRoster.NAME, $"LEARNED ({party}): {mistake} Next time: {lesson}", MINOR);
         Send(new UltimusRequest { Op = "learned", Kind = kind, Quest = quest, Step = step, World = world, Text = $"[{party}] {mistake}", Expected = lesson });

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -29,8 +29,8 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Server > Ahziael > Backups (Niduus, 2026-11-12: "Implement features that preserve a servers custom data to avoid a
-/// total wipe"): the backups in Documents\Ahziael backups, a Back up now button, and Restore beside each one.
+/// Server > Ahziael > Backups: the backups in Documents\Ahziael backups, a Back up now button, and Restore beside
+/// each one.
 /// </summary>
 internal sealed partial class ManagerWindow {
 

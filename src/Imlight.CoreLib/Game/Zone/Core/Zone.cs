@@ -892,7 +892,7 @@ public partial class Zone : ReceiveProtocolDispatcher, IWithTimers {
         }
 
         // Everyone in the instance, in this room or another of the dungeon's rooms, is brought to the same quests and
-        // steps (Niduus, 2026-11-04: "everyone is to be on the same step at all times").
+        // steps.
         if (first && message.Kind != InstanceQuestClaimKind.GoalStart) {
             var changed = new ZONE_102_PROTOCOL.MSG_ZONEBROADCAST {
                 Messages = [new ZONE_102_PROTOCOL.MSG_INSTANCEQUESTSCHANGED()],
@@ -1004,7 +1004,7 @@ public partial class Zone : ReceiveProtocolDispatcher, IWithTimers {
             actualLocation = parsedLoc;
 
             // A spot given by x, y, z (TP buttons, teleports to a wizard, going back after a battle) is checked so the
-            // wizard never lands inside a wall, a pillar or furniture (Niduus 2026-11-12, see SafeLanding).
+            // wizard never lands inside a wall, a pillar or furniture.
             if (SafeLanding.Enabled) {
                 var wanted = new System.Numerics.Vector3(parsedLoc.X, parsedLoc.Y, parsedLoc.Z);
                 var landing = SafeLanding.Check(ZonePath, wanted);
@@ -1097,8 +1097,7 @@ public partial class Zone : ReceiveProtocolDispatcher, IWithTimers {
     // A wizard was sent here and has not been added yet (between the transfer and the game's attach). The empty-room
     // timer of the last visit could fire in that gap and close the room under them: Idunn walked out of the Robe Shop
     // and straight back in, the 5-second timer of her leaving fired 65 ms after her attach, and she stood in a closed
-    // room for 18 minutes where no exit worked and her friends saw her offline (Niduus, 2026-11-17: "one of TCO7 is
-    // offline?").
+    // room for 18 minutes where no exit worked and her friends saw her offline.
     private const int ARRIVING_SECONDS = 20;
     private DateTime _arrivingUntil = DateTime.MinValue;
 
@@ -1163,10 +1162,10 @@ public partial class Zone : ReceiveProtocolDispatcher, IWithTimers {
         }
 
         // [Instance] KeepRoomsWhileInside: a room of a dungeon stays as it is while anyone is still in another room of the
-        // same copy. The Emperor's Retreat was thrown away the moment a wizard walked into one of its towers, so the
-        // lever the tower boss's quest step unlocks was unlocked in nothing, and the fresh Retreat they came back to had
-        // it locked for good (Niduus, 2026-11-13: "not performing correct checks thus soft locking it"). Bosses beaten
-        // in a tower came back too. Once everyone has left the whole dungeon, the usual reset below applies.
+        // same copy. The Emperor's Retreat was thrown away the moment a wizard walked into one of its towers, so the lever
+        // the tower boss's quest step unlocks was unlocked in nothing, and the fresh Retreat they came back to had it
+        // locked for good. Bosses beaten in a tower came back too. Once everyone has left the whole dungeon, the usual
+        // reset below applies.
         if (!message.Force && ConfigurationManager.GetValue("Instance.KeepRoomsWhileInside", true)
             && World.DungeonRecall.AnyoneInside(ContainerOwnerId)) {
             if (!_heldForOtherRooms) {

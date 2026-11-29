@@ -10,9 +10,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.loyalty` for Majid's Loyalty Store (Niduus, 2026-10-25; Game/Loyalty/LoyaltyStore.cs): what he sells now and how
-/// long for, your Loyalty Tokens, and claiming this rotation's tokens. The server's testers can set an account's
-/// tokens (`.loyalty tokens 50`).
+/// `.loyalty` for Majid's Loyalty Store: what he sells now and how long for, your Loyalty Tokens, and claiming this
+/// rotation's tokens. The server's testers can set an account's tokens (`.loyalty tokens 50`).
 /// </summary>
 internal class CommandLoyaltyProtocol : CommandProtocol {
 

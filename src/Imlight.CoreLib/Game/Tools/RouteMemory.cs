@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,12 +26,11 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The ways that worked, and the spots where a wizard got stuck (Niduus, 2026-11-13: "adapt to new paths to get to his
-/// quest goal. Marking down working paths for data collection and longevity. Also learning"). Ultimus and the Quest Team
-/// write down each walk that got them to their step (the street, where from, where to, the spots walked) and each spot
-/// they were stuck at. The shared way finder (<see cref="OverlayQuestPath.Walk"/>) then takes a proven walk when one fits,
-/// and bends round the stuck spots, for Ultimus, the Quest Team and the Bot Players alike. Kept in
-/// logs/routes/learned-routes.json, so it survives restarts and updates.
+/// The ways that worked, and the spots where a wizard got stuck. Ultimus and the Quest Team write down each walk that got
+/// them to their step (the street, where from, where to, the spots walked) and each spot they were stuck at. The shared
+/// way finder (<see cref="OverlayQuestPath.Walk"/>) then takes a proven walk when one fits, and bends round the stuck
+/// spots, for Ultimus, the Quest Team and the Bot Players alike. Kept in logs/routes/learned-routes.json, so it survives
+/// restarts and updates.
 /// </summary>
 internal static class RouteMemory {
 
@@ -119,9 +118,8 @@ internal static class RouteMemory {
             }
 
             if (!s_trails.TryGetValue(charId, out var trail) || !string.Equals(trail.Zone, zonePath, StringComparison.OrdinalIgnoreCase)) {
-                // Left the area by the way out it was walking to: that walk got there, so it is written down like any other
-                // (Niduus, 2026-11-15: "our boy doesn't seem to remember his successful path"; the walk into the Djeserit
-                // Family Tomb ended in the tomb, never "at" its exit, so it was never kept).
+                // Left the area by the way out it was walking to: that walk got there, so it is written down like any
+                // other.
                 if (trail is { ToExit: true } && !float.IsNaN(trail.ToX) && trail.Points.Count > 0
                     && Far(trail.Points[^1].X, trail.Points[^1].Y, trail.ToX, trail.ToY) <= EXIT_NEAR) {
                     Keep(trail.Zone, trail.Points, trail.ToX, trail.ToY, trail.Who);
@@ -241,8 +239,7 @@ internal static class RouteMemory {
             spot.Times++;
             spot.Last = DateTime.UtcNow;
             // Only the known walks to where it was headed count as failed: a walk that worked to another place, which only
-            // passes by here, stays proven (Niduus, 2026-11-15: a stuck spot by the Djeserit corner must not wipe out the
-            // walk round it that worked).
+            // passes by here, stays proven.
             var headed = trail is not null && !float.IsNaN(trail.ToX) && string.Equals(trail.Zone, zonePath, StringComparison.OrdinalIgnoreCase);
             foreach (var leg in street.Legs.Where(l => headed && Far(l.ToX, l.ToY, trail.ToX, trail.ToY) <= TO_NEAR
                                                        && l.Points.Any(p => Far(p[0], p[1], x, y) <= STUCK_NEAR))) {
@@ -276,8 +273,8 @@ internal static class RouteMemory {
 
             var leg = street.Legs
                 .Where(l => l.Worked > l.Failed * 2 && Far(l.ToX, l.ToY, toX, toY) <= TO_NEAR && OnLeg(l, fromX, fromY))
-                // Not one that passes a creature or a creature path (Niduus, 2026-11-15: no shortcut through mob paths):
-                // the whole line between its spots is checked, not only the spots.
+                // Not one that passes a creature or a creature path: the whole line between its spots is checked, not
+                // only the spots.
                 .Where(l => avoid is null || !Passes(l.Points, avoid, 200))
                 // The shortest of the walks that work (a shortcut one bot found is every bot's), then the most proven.
                 .OrderBy(l => Length(l.Points.Select(p => (p[0], p[1])).ToList()))
@@ -412,10 +409,9 @@ internal static class RouteMemory {
             Logger.Debug("Route memory: {0} could not be read: {1}", Logger.Args(FILE, ex.Message));
         }
 
-        // The walks Ultimus proved, shipped with Imlight (spiraldb-extra/Routes/proven-routes.json; Niduus, 2026-11-15: "I also
-        // want his correct route implemented for future Ultimus clones, Bots and QT"). Every wizard the server plays walks
-        // by this one book (OverlayQuestPath.Walk), so a fresh install starts with them; a walk the server learned itself
-        // at the same spots is kept instead.
+        // The walks Ultimus proved, shipped with Imlight (spiraldb-extra/Routes/proven-routes.json). Every wizard the server
+        // plays walks by this one book (OverlayQuestPath.Walk), so a fresh install starts with them; a walk the server learned
+        // itself at the same spots is kept instead.
         try {
             var shipped = Path.Combine(WizardData.SpiralDB.ExtraPath, "Routes", SHIPPED_FILE);
             if (File.Exists(shipped) && JsonSerializer.Deserialize<Dictionary<string, Street>>(File.ReadAllText(shipped)) is { } known) {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,10 +32,10 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab's vendors and trainers (Niduus, 2026-10-23: "Think we can implement custom Vendors/Trainer in the
-/// Custom section?"): an NPC of your own where your wizard stands, with any NPC or creature's look, that sells your
-/// items for gold or teaches your spells for training points. Saved in spiraldb-extra/Customs/VendorsTrainers.json;
-/// the server puts them in the game at once, as it does the duel circles.
+/// The Customs tab's vendors and trainers: an NPC of your own where your wizard stands, with any NPC or creature's
+/// look, that sells your items for gold or teaches your spells for training points. Saved in
+/// spiraldb-extra/Customs/VendorsTrainers.json; the server puts them in the game at once, as it does the duel
+/// circles.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -74,8 +74,7 @@ internal sealed partial class ManagerWindow {
         }
     }
 
-    // Niduus (2026-10-23): "make Presets for Trainers and Vendors". A preset fills a new one; it is then edited and
-    // moved like any other.
+    // A preset fills a new one; it is then edited and moved like any other.
     private Control PresetRow() {
         _npcPresets.SelectionChanged += (_, _) => _npcPresetHelp.Text =
             _npcPresets.SelectedIndex is var i and >= 0 && i < _npcPresetList.Count ? _npcPresetList[i].Help : "";
@@ -341,9 +340,9 @@ internal sealed partial class ManagerWindow {
     }
 
     // The items or spells of the NPC: each with its name, ID, price and Remove; then a search and an ID box to add one.
-    // Niduus (2026-10-24: "Pack gauntlets not using right UI"): a vendor made with Add a vendor here starts empty, and a
-    // vendor made from a preset keeps the list it had then (Bundle Gauntlets kept the 8 Pack Gauntlets). This gives an
-    // open vendor or trainer a preset's list, window and name; Save puts it in the game.
+    // A vendor made with Add a vendor here starts empty, and a vendor made from a preset keeps the list it had then
+    // (Bundle Gauntlets kept the 8 Pack Gauntlets). This gives an open vendor or trainer a preset's list, window and
+    // name; Save puts it in the game.
     private Control? PresetFill(CustomNpc npc) {
         var presets = _npcPresetList.Where(p => p.IsTrainer == npc.IsTrainer).ToList();
         if (presets.Count == 0) {
@@ -513,7 +512,7 @@ internal sealed partial class ManagerWindow {
         var flyout = new Flyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
         void Fill() {
             results.Children.Clear();
-            // An empty box lists them too (Niduus, 2026-10-25: "have them all generate search results if left empty").
+            // An empty box lists them too.
             var query = (box.Text ?? "").Trim();
             var rows = search(query);
             if (rows.Count == 0) {

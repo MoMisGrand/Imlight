@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -95,8 +95,8 @@ internal class CraftingService(SessionActor sessionActor) : MessageService(sessi
             result = new CraftResult(CraftError.NothingMade, "Crafting failed on the server; the log says why.");
         }
 
-        // The client shows a failed craft's error number as an Info box, and it has no text for the server's numbers
-        // (Niduus, 2026-10-24: "Info is blank"). So a failed craft is only said in the chat window, unless
+        // The client shows a failed craft's error number as an Info box, and it has no text for the server's
+        // numbers. So a failed craft is only said in the chat window, unless
         // [Crafting] AnswerFailedCrafts asks for the old answer (if the window ever waits forever after a failed craft).
         if (result.Error == CraftError.None || Crafting.Crafting.AnswerFailedCrafts) {
             SendToSocket(new WIZARD_12_PROTOCOL.MSG_USERECIPE {

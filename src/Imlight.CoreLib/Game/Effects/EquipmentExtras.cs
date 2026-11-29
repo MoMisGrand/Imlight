@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -177,7 +177,7 @@ internal static class EquipmentExtras {
                     wizard.AppliedPetEffects.Add((name, effect));
 
                     // Also listed as an effect of the pet's slot, like gear's: the stats page adds up those effects,
-                    // so without it a talent showed only in the hover text, not as a number (Niduus, 2026-10-19).
+                    // so without it a talent showed only in the hover text, not as a number.
                     var shown = effect with {
                         m_itemSlotID = ItemHelper.GetItemSlotHash(template),
                         m_internalID = wizard.NextEffectId(),
@@ -207,7 +207,7 @@ internal static class EquipmentExtras {
 
                                 // Also listed as an effect of the item's slot, like the pet's talents: the stats page
                                 // adds up those effects, so a jewel's flat resist showed only in the hover text, not
-                                // in the row under the schools (Niduus, 2026-10-19).
+                                // in the row under the schools.
                                 if (GameEffectFactory.CreateEffectFromInfo(info, ItemHelper.GetItemSlotHash(template)) is { } shown) {
                                     shown.m_internalID = wizard.NextEffectId();
                                     wizard.GameEffects.Add(shown);

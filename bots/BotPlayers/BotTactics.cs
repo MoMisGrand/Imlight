@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,8 +30,8 @@ using Imlight.CoreLib.Game.BotShared;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// How a bot plays its turn (Niduus, 2026-11-12), read with the Rewritten AI's tools (RewrittenAI.cs). It looks at the
-/// cards the real players on its side have picked this round and plays around them:
+/// How a bot plays its turn, read with the Rewritten AI's tools (RewrittenAI.cs). It looks at the cards the real
+/// players on its side have picked this round and plays around them:
 /// 1. A teammate in danger gets a heal, real players first.
 /// 2. An enemy it can finish off, it finishes, unless a player's hit already does.
 /// 3. It helps a player's hit: a blade on the player, or a trap on the player's target only when that turns the hit into

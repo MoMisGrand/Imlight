@@ -124,7 +124,7 @@ internal static class LocalWadCache {
         // The LiteDB stream is file IO and very slow, so the archive is read into memory, but only its list of files
         // and its data files: the models, pictures and sounds only the game draws stay in the cache file and are read
         // from there in the rare case they are asked for (SlimWadStream). Reading an area's archive whole kept 50 times
-        // what the server uses, and Root.wad sat in a 512 MB buffer (Niduus, 2026-11-15: the server at 9.4 GB).
+        // what the server uses, and Root.wad sat in a 512 MB buffer.
         SlimWadStream slim;
         lock (s_fileLock) {
             using var db = OpenDatabase();

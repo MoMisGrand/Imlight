@@ -2,8 +2,8 @@
  * SEAMSTRESS OVERFLOW
  *
  * An unstitch turns one item into two. When the backpack has no room for the second one (the appearance item, or the
- * look pet), it goes to the bank like a drop does (ItemPlacement), so a full backpack does not stop an unstitch
- * (Niduus, 2026-10-27: unstitching never worked). Only when the bank is off or full too is the unstitch refused.
+ * look pet), it goes to the bank like a drop does (ItemPlacement), so a full backpack does not stop an unstitch.
+ * Only when the bank is off or full too is the unstitch refused.
  */
 
 using Akka.Actor;

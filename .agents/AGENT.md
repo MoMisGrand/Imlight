@@ -64,12 +64,14 @@ disagree, **the tree wins**: update this file, don't churn the code.
 ## 6. File headers: every .cs file gets the full template
 
 Every existing `.cs` file in `src/` opens with the AGPL banner plus the section
-block. New files must reproduce it exactly:
+block. New files must reproduce it exactly. New files are Niduus's and carry the
+Niduus line. Files that came from Revive101 keep Revive101's line; never
+change it:
 
 ```
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by

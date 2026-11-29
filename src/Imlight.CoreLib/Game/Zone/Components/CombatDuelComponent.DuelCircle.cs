@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -40,14 +40,14 @@ using Imlight.CoreLib.WizardData.Models.World;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// Duel circles (Niduus, 2026-10-23: "we need duel circles enabled in houses"): a house's own PvP circle, and a PvP
-/// battle circle (PvPSigil8Actor2Sides) added in the Customs tab. A wizard who steps on goes straight into the battle,
-/// as with a monster ("enter it like they would a battle"): the first on team A (blue), the next on team B (red), and
-/// so on. The first one starts a [PvP] DuelCircleWait (15 s) countdown; the rounds begin when it ends or the circle is
-/// full, or the duel is called off when one side is still empty. The duel takes turns (the PvP way) or lets both
-/// sides act at once: the Customs tab's Combat for an added circle, [PvP] HouseDuelTakesTurns for a house's own. It
-/// ends like a battle, not a PvP arena match: everyone stays where they are, with their health back as before. A
-/// wizard who fought on the circle steps off before it counts them again.
+/// Duel circles: a house's own PvP circle, and a PvP battle circle (PvPSigil8Actor2Sides) added in the Customs tab. A
+/// wizard who steps on goes straight into the battle, as with a monster ("enter it like they would a battle"): the
+/// first on team A (blue), the next on team B (red), and so on. The first one starts a [PvP] DuelCircleWait (15 s)
+/// countdown; the rounds begin when it ends or the circle is full, or the duel is called off when one side is still
+/// empty. The duel takes turns (the PvP way) or lets both sides act at once: the Customs tab's Combat for an added
+/// circle, [PvP] HouseDuelTakesTurns for a house's own. It ends like a battle, not a PvP arena match: everyone stays
+/// where they are, with their health back as before. A wizard who fought on the circle steps off before it counts them
+/// again.
 /// </summary>
 internal sealed partial class CombatDuelComponent {
 
@@ -124,8 +124,8 @@ internal sealed partial class CombatDuelComponent {
             _circleJoining.Remove(charId);
         }
 
-        // Whoever steps on is given a side in turn, wherever they stand (Niduus, 2026-10-23): the first to team A
-        // (blue), the next to team B (red), and so on, until the circle is full or the countdown ends.
+        // Whoever steps on is given a side in turn, wherever they stand: the first to team A (blue), the next to
+        // team B (red), and so on, until the circle is full or the countdown ends.
         var blue = CircleSideCount(CombatTeam.Player);
         var red = CircleSideCount(CombatTeam.Monster);
         if (blue >= MAX_PER_SIDE && red >= MAX_PER_SIDE) {
@@ -254,8 +254,8 @@ internal sealed partial class CombatDuelComponent {
         StartCircleRoundsIfFull();
     }
 
-    // The wait shows as the countdown in the middle of the screen that a dungeon sigil shows (Niduus, 2026-10-23: "the
-    // same count down in the center that are on Sigils"). The battle's planning timer sent here showed nothing.
+    // The wait shows as the countdown in the middle of the screen that a dungeon sigil shows. The battle's planning
+    // timer sent here showed nothing.
     private void ShowCircleCountdown() {
         if (_duelCountdown <= 0) {
             return;
@@ -271,9 +271,9 @@ internal sealed partial class CombatDuelComponent {
     private void EndCircleCountdown()
         => ShowToCircleAndZone(new WIZARD_12_PROTOCOL.MSG_MINIGAMETIMEREND { SigilGID = SigilId });
 
-    // Everyone in the zone sees the countdown, not only the wizards on the circle (Niduus, 2026-10-23). The wizards on
-    // it get theirs directly: a copy through the zone could reach them after the battle began, and in v0.10.191 that
-    // kept the battle from ever showing.
+    // Everyone in the zone sees the countdown, not only the wizards on the circle. The wizards on it get theirs
+    // directly: a copy through the zone could reach them after the battle began, and in v0.10.191 that kept the battle
+    // from ever showing.
     private void ShowToCircleAndZone(IMessage message) {
         var onCircle = SubCircles.Where(c => c is { Occupied: true, IsAiCreature: false } && c.ParticipantActor is not null)
             .Select(c => c.ParticipantActor).ToArray();
@@ -383,7 +383,7 @@ internal sealed partial class CombatDuelComponent {
     }
 
     // The circle's duel is over (won, or called off): everyone leaves the battle where they stand, as after a battle
-    // with monsters, not a PvP arena match (that left the spellbook hidden, Niduus 2026-10-23).
+    // with monsters, not a PvP arena match (that left the spellbook hidden).
     private void CloseCircleDuel(int winningTeam) {
         Timers.Cancel(DUEL_CIRCLE_TIMER_KEY);
         if (winningTeam >= 0) {

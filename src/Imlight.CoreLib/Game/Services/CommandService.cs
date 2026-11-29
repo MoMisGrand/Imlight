@@ -351,9 +351,9 @@ internal class CommandService(SessionActor sessionActor) : MessageService(sessio
         using var seatScope = BotDoor.Side?.UseSeatOf(wizard.CharId);
         try {
             var map = Tools.OverlayMinimap.Build(wizard, zone, message.Reach);
-            // His quest's way, drawn like the player's Quest Tracker line (the shared route finder).
-            // A Quest Team wizard (the Quest Team Spectator): the team's quest, drawn the same way.
-            // A quest picked on Ahziael's Ultimus or Quest Team page (Niduus, 2026-11-15): its way instead, when the wizard holds it.
+            // His quest's way, drawn like the player's Quest Tracker line (the shared route finder). A Quest Team wizard (the Quest
+            // Team Spectator): the team's quest, drawn the same way. A quest picked on Ahziael's Ultimus or Quest Team page: its way
+            // instead, when the wizard holds it.
             var picked = false;
             if (BotDoor.Side?.SpectateRoute(wizard, zone, message.Quest, message.RouteQuest, message.Team, out picked) is { } route) {
                 map["route"] = route;

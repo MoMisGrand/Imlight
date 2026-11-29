@@ -75,7 +75,7 @@ internal class CantripService(SessionActor sessionActor) : MessageService(sessio
         => Akka.Actor.Props.Create(() => new CantripService(parentActor));
 
     // [Cantrips] UnlockAll (live): every wizard has the Cantrips tab at the top cantrip level and knows every cantrip,
-    // without the game's unlock quest (Niduus, 2026-10-27: "We might need cantrips as well. For now, unlock by default").
+    // without the game's unlock quest.
     internal static bool UnlockAll => ConfigurationManager.GetValue("Cantrips.UnlockAll", true);
 
     // Sneak (CSE_NoAggro): monsters do not start a battle with the wizard until this time.
@@ -153,7 +153,7 @@ internal class CantripService(SessionActor sessionActor) : MessageService(sessio
         }
 
         // Healing, mana and healing-and-mana radiances heal over time outside battle, as players use them between
-        // fights (Niduus, 2026-11-15: "slowly heals outside battle like players do").
+        // fights.
         if (cantrip.m_cantripsSpellEffect is CantripsSpellEffect.CSE_Beneficial && Radiance.Of(cantrip) is { } radiance) {
             if (wizard.IsInDuel || !CastCantrip(message.SpellTemplateID)) {
                 return;
@@ -352,8 +352,8 @@ internal class CantripService(SessionActor sessionActor) : MessageService(sessio
         var wizard = GetActiveWizard();
         MaybeBackflip(wizard);
         if (wizard.Account.AuthLevel >= AuthLevel.QualityAssurance) {
-            // Fill to the full energy with gear and pets (Niduus: Refill gave the level's base energy, not the max). The game
-            // adds the gear itself, so its max is sent without it, as the energy ticks do.
+            // Fill to the full energy with gear and pets. The game adds the gear itself, so its max is sent without it, as
+            // the energy ticks do.
             var fullEnergy = wizard.GameStats.m_energyMax;
             var clientMaxEnergy = wizard.GameStats.GetClientTypeAlternative().m_energyMax;
 

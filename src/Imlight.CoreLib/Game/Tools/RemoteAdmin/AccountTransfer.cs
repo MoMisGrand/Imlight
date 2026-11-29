@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -34,12 +34,10 @@ using System.Threading.Tasks;
 namespace Imlight.RemoteAdmin;
 
 /// <summary>
-/// A whole player account in one file, to move it from one Imlight server to another (Niduus, 2026-10-31: "Allow for
-/// players using the Ahziael application whilst in another server, to copy their player data for easy transfer from one
-/// to another"). The file holds the account and every document of the player database that belongs to it or to its
-/// characters: the wizards, their items, bank, pets, snacks, reagents, quests, houses and attics. The same file builds
-/// into the server (a player downloads their own account over Remote Admin) and into Ahziael (the host imports it), so
-/// the two always agree.
+/// A whole player account in one file, to move it from one Imlight server to another. The file holds the account and
+/// every document of the player database that belongs to it or to its characters: the wizards, their items, bank, pets,
+/// snacks, reagents, quests, houses and attics. The same file builds into the server (a player downloads their own
+/// account over Remote Admin) and into Ahziael (the host imports it), so the two always agree.
 ///
 /// Importing never touches anything already on the server: the account, its characters and every item, pet and house
 /// get new numbers and new documents, and the account comes in as a plain player whatever rank it had.

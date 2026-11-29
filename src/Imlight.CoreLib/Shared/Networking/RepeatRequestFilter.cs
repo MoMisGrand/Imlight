@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -25,13 +25,12 @@
  * USAGE EXAMPLE:
  * if (filter.IsRepeat(message.ItemID, DateTime.UtcNow)) { continue; }
  *
- * NOTE:
- * Niduus, 2026-11-13 (v0.10.848): spam-clicking "Find where to get this item" disconnected him, then put him back.
- * His server log shows why: every click made the game send one more copy of the question than the click before
- * (1, 2, 3 ... 160 copies of item 1553369 a click, a millisecond apart), and the copies stayed after he reconnected.
- * Over 600 a second emptied the rate limit for 10 s, and the flood guard closed the session (SocketListener). The
- * game's own window is like that; the server cannot change it, so it answers the first copy of a burst and lets the
- * rest go without counting them against the rate limit. One answer reaches every copy of the window.
+ * NOTE: (v0.10.848): spam-clicking "Find where to get this item" disconnected him, then put him back. His server log
+ * shows why: every click made the game send one more copy of the question than the click before (1, 2, 3... 160
+ * copies of item 1553369 a click, a millisecond apart), and the copies stayed after he reconnected. Over 600 a
+ * second emptied the rate limit for 10 s, and the flood guard closed the session (SocketListener). The game's own
+ * window is like that; the server cannot change it, so it answers the first copy of a burst and lets the rest go
+ * without counting them against the rate limit. One answer reaches every copy of the window.
  *
  * Created by: Claude
  * Version: KALI 1.0

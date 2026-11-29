@@ -69,7 +69,7 @@ public class PetFactory : RootDirectoryResourceSingleton<PetFactory>, IMemoryStr
     /// <summary>
     /// Builds a hatched pet with a random name, the way the game names a new pet. Every way of getting a pet (shops,
     /// the Crown Shop, packs, drops, commands) comes through here; before, only hatched eggs got a name, so the others
-    /// all showed the first name in the tables (Niduus, 2026-10-25).
+    /// all showed the first name in the tables.
     /// </summary>
     public static WizClientObjectItem CreateHatchedPet(ulong ownerId, uint templateId) {
         var pet = CreatePet(ownerId, templateId, preHatch: true);

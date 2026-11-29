@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,10 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Spell Quests tab on the Quests page (Niduus, 2026-10-28: "a lot of side quests are missing dialog outright. It's
-/// so bad that I don't know if I got sent down a spell rabbit hole or not. Can you make this viewable in Ahziael for spell
-/// quests"): every chain of side quests that ends in a spell, quest by quest in the order they are played, with who
-/// gives each one, its steps, every line its NPCs say, the spell, and which quest and step the picked wizard is on.
-/// The server writes the lines and spells (quest-dialog.json in the ID lookup folder) next to quest-details.json, and
-/// each wizard's held steps in quest-progress/&lt;id&gt;.txt.
+/// The Spell Quests tab on the Quests page: every chain of side quests that ends in a spell, quest by quest in the order
+/// they are played, with who gives each one, its steps, every line its NPCs say, the spell, and which quest and step the
+/// picked wizard is on. The server writes the lines and spells (quest-dialog.json in the ID lookup folder) next to
+/// quest-details.json, and each wizard's held steps in quest-progress/&lt;id&gt;.txt.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -406,7 +404,7 @@ internal sealed partial class ManagerWindow {
               $"{_sqChains.Count(c => ChainStateOf(c, out _) == SqState.Done):N0} finished."
             : " Pick a wizard to see where they are.";
         if (_sqWizard.SelectedItem is QuestWizard) {
-            // The question this tab answers (Niduus, 2026-10-28): does a side quest I was handed lead to a spell?
+            // The question this tab answers: does a side quest I was handed lead to a spell?
             var chained = _sqChains.SelectMany(c => c.Variants.SelectMany(v => v)).Select(q => q.Code).ToHashSet(StringComparer.OrdinalIgnoreCase);
             var held = _sqNow.Where(c => _qeByCode.TryGetValue(c, out var q) && !q.Main).ToList();
             if (held.Count > 0) {
@@ -493,9 +491,7 @@ internal sealed partial class ManagerWindow {
 
     /// <summary>
     /// A quest step as a highlighted button: click it to land right where the step happens (.tpstep: where the game's
-    /// quest arrow points, else where its NPC stands), even when the quests or doors before it are not done (Niduus,
-    /// 2026-10-28: "a highlight around certain text that will be used as a button. This button will TP me to EXACTLY the
-    /// place I need to TP to").
+    /// quest arrow points, else where its NPC stands), even when the quests or doors before it are not done.
     /// </summary>
     private Button StepButton(string code, int step, string text, bool here, Func<string, string, Task> run) {
         var brush = here ? GOOD : QuestAccent();

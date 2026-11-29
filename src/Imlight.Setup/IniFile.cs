@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -126,18 +126,15 @@ internal static class IniFile {
     /// value the person picked stays.
     /// </summary>
     private static readonly (string Section, string Key, string Old, string New)[] s_changedDefaults = [
-        // Niduus, 2026-10-25: "Default should be 80 btw for cap without elixir".
         ("Character", "MaxInventoryItems", "75", "80"),
-        // Niduus, 2026-10-27 ("globals should display like this"): sent in the turn order since v0.10.451, a global's told
-        // size shows (the bubble was missing as an interrupt, not for its size), so the own number is back on.
+        // ("globals should display like this"): sent in the turn order since v0.10.451, a global's told size shows (the
+        // bubble was missing as an interrupt, not for its size), so the own number is back on.
         ("BossCheats", "ShowOwnValueGlobals", "false", "true"),
-        // Niduus, 2026-10-27: "Set all # to max amount so that way, buy more can actually buy more".
         ("Bazaar", "StartStock", "100", "999"),
-        // Niduus, 2026-10-27 ("bazaar no stocked"): the whole Bazaar in 6 parts showed nothing; each tab gets its own items.
+        // ("bazaar no stocked"): the whole Bazaar in 6 parts showed nothing; each tab gets its own items.
         ("Bazaar", "SendEverything", "true", "false"),
-        // Niduus, 2026-10-27 ("Willcasts crash the game"): the pet card sent as a Spell crashed the game.
+        // ("Willcasts crash the game"): the pet card sent as a Spell crashed the game.
         ("Pets", "WillCastCardData", "Spell", "Power"),
-        // Niduus, 2026-11-04: "backpack elixir is giving +10 when it should be +50".
         ("Character", "ExpandBackpackElixirAmount", "10", "50"),
     ];
 

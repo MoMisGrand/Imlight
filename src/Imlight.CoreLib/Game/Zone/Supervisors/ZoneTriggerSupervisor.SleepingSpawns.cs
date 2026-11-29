@@ -5,8 +5,7 @@
  * (the step's own "spawn" result). Krokotopia's Throne Room of Fire is one: "Spawn point 6" (Krokenkahmen, "Into the
  * Map Room") starts off, and no trigger of the room ever turns it on. When the step started somewhere else (the quest
  * is taken in the Altar of Kings), or the room was a new copy made after the step started, its spawn result went to
- * another room and Krokenkahmen never came: Ultimus waited at his spot for 15 minutes (Niduus, 2026-11-14, and it
- * hits players the same way).
+ * another room and Krokenkahmen never came: Ultimus waited at his spot for 15 minutes.
  *
  * When a wizard enters a room, or a "defeat" step of theirs starts while they are in it, this looks for spawners of
  * the room that start switched off, that no trigger of the room ever switches on, and whose creature counts for one

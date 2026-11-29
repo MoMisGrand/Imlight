@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -36,15 +36,14 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The What's New window (Niduus, 2026-10-25: "Add a What's New pop up when the launcher opens for the first time after
-/// an update"). Each release's notes on GitHub list what changed under a "What's new" heading (the release workflow
-/// writes it from the merged changes); the window shows every version since the one last seen on this PC.
+/// The What's New window. Each release's notes on GitHub list what changed under a "What's new" heading (the release
+/// workflow writes it from the merged changes); the window shows every version since the one last seen on this PC.
 /// </summary>
 internal sealed partial class ManagerWindow {
 
     // The version whose notes were last shown, next to the app.
     private const string WHATS_NEW_SEEN = "whats-new-seen.txt";
-    // There when the pop-up is turned off (Niduus, 2026-10-25: "add option to disable What's New").
+    // There when the pop-up is turned off.
     private const string WHATS_NEW_OFF = "whats-new-popup-off.txt";
     // Every release's notes, kept on this PC so the What's New page opens at once.
     private const string NOTES_CACHE = "whats-new-notes.json";

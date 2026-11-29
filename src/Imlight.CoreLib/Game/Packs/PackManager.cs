@@ -56,7 +56,7 @@ public static class PackManager {
     /// Opens a booster pack, grants the drops to the player, and sends the client confirmation.
     /// </summary>
     /// <returns>False, with nothing given, when the backpack and the bank together have no room for what the pack
-    /// rolled (Niduus, 2026-10-25: "packs can't be open that would overflood the bank").</returns>
+    /// rolled.</returns>
     public static bool OpenPack(IActorRef sessionActorRef, Wizard wizard, ulong packTemplateId) {
         if (CoreObjectFactory.GetCoreTemplate(packTemplateId) is not BoosterPackTemplate boosterTemplate) {
             Logger.Warning("Template {0} is not a BoosterPackTemplate.", Logger.Args(packTemplateId));

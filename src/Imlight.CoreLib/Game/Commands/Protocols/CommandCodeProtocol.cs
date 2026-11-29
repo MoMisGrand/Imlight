@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,9 @@ namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
 /// `.code HYPER` redeems a code (the Manager's Codes card makes them). The server never opens the game's promo code
-/// window (Niduus, 2026-10-24: "Completely remove Promo Code UI usage on the server"), so chat is the only way to
-/// redeem. `.code watch` logs what the game sends for 2 minutes. Administrators can also make and change codes in chat
-/// (Niduus, 2026-11-04, chat commands for Ahziael's features), writing codes.json as the Codes card does:
-/// `.code make SUMMER gold 5000 item Hyper Elixir x2 uses 1 for 7d`, `.code list`, `.code off SUMMER`, `.code on SUMMER`,
-/// `.code remove SUMMER`.
+/// window, so chat is the only way to redeem. `.code watch` logs what the game sends for 2 minutes. Administrators can
+/// also make and change codes in chat, writing codes.json as the Codes card does: `.code make SUMMER gold 5000 item Hyper
+/// Elixir x2 uses 1 for 7d`, `.code list`, `.code off SUMMER`, `.code on SUMMER`, `.code remove SUMMER`.
 /// </summary>
 internal class CommandCodeProtocol : CommandProtocol {
 
@@ -53,7 +51,7 @@ internal class CommandCodeProtocol : CommandProtocol {
 
         var words = text.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
         if (words[0].Equals("watch", StringComparison.OrdinalIgnoreCase)) {
-            // For finding what a button sends (Niduus, 2026-10-23).
+            // For finding what a button sends.
             if (!AuthorityRequester.RequestAuthority(AuthLevel.QualityAssurance, Context.Account, "Command code watch")) {
                 InformSenderClient("You do not have permission to use this command.");
 

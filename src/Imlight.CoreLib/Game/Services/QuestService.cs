@@ -87,7 +87,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     }
 
     private static readonly TimeSpan PENDING_GOAL_DIALOG_TIMEOUT = TimeSpan.FromMinutes(2);
-    // The game shows the next quest's offer right after the last dialog closes; 1.5 s (twice over) read as lag (Niduus, 2026-10-25).
+    // The game shows the next quest's offer right after the last dialog closes; 1.5 s (twice over) read as lag.
     private static readonly TimeSpan PERSONA_TRANSITION_DELAY = TimeSpan.FromMilliseconds(100);
 
     private readonly List<QuestTemplate> _cachedQuestOffers = [];
@@ -375,7 +375,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
 
     // Picking a quest to follow in the quest book: the client moves the star, the goal text and the arrow itself and
     // only tells us. Anything sent back (its goals in v0.10.284, the whole quest in v0.10.292) made the client drop
-    // the goal text and arrow, even when the quest picked was the one already followed (Niduus, 2026-10-25).
+    // the goal text and arrow, even when the quest picked was the one already followed.
     [MessageHandler(typeof(WIZARD2_53_PROTOCOL.MSG_SWITCHACTIVEQUEST))]
     private void ReceiveSwitchActiveQuest(WIZARD2_53_PROTOCOL.MSG_SWITCHACTIVEQUEST message) {
         Logger.Debug("Quest book: {0} follows quest {1}, goal {2}.",
@@ -385,8 +385,8 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     // The quest book's dialog history asks for a quest's dialog by the hash of its name. The game keeps its own copy
     // of every line it was shown (Data\GameData\DialogCache\<wizard>\<quest hash>.quest) and replaces that copy with
     // our answer, keeping only lines marked m_meetsRequirements. The quest files leave that mark off, so every answer
-    // wiped the history to empty rows (Niduus, 2026-11-13: "dialog history wiped again"). We answer with every line
-    // the wizard has been told for the quest so far, each marked, which also refills a history that was wiped.
+    // wiped the history to empty rows. We answer with every line the wizard has been told for the quest so far, each
+    // marked, which also refills a history that was wiped.
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_REQUESTQUESTDIALOG))]
     private void ReceiveRequestQuestDialog(WIZARD_12_PROTOCOL.MSG_REQUESTQUESTDIALOG message) {
         var wizard = GetActiveWizard();
@@ -1080,7 +1080,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
                 GoToStuckStep(wizard);
                 return;
             // A server-run wizard (Ultimus) that stepping aside did not free goes back to where its area starts: it stood on the
-            // Kraken isle, which only a teleporter leaves, for hours (Niduus, 2026-11-13: "he's not actively moving or questing").
+            // Kraken isle, which only a teleporter leaves, for hours.
             case "botrecall":
                 Logger.Information("Bot recall: {0} goes back to where {1} starts.", Logger.Args(wizard.CharId, wizard.Zone));
                 SessionActor.ActorRef.Tell(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
@@ -1092,11 +1092,9 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
                     OwnerCharId = wizard.CharId,
                 });
                 return;
-            // A server-run wizard (Ultimus) stuck where nothing else freed it: sent to the area of its step, as .stuck go does,
-            // without .stuck's resets (Niduus, 2026-11-13: it stood at The Oasis's start for hours).
-            // A server-run wizard (Ultimus) that stands in a walk-through exit and walked every part of it, and the game never
-            // took it on: Ahziael takes it through to the area the exit leads to (Niduus, 2026-11-14: "He is on point, though
-            // not zone transfering").
+            // A server-run wizard (Ultimus) stuck where nothing else freed it: sent to the area of its step, as.stuck go does,
+            // without.stuck's resets. A server-run wizard (Ultimus) that stands in a walk-through exit and walked every part of
+            // it, and the game never took it on: Ahziael takes it through to the area the exit leads to.
             case "botzone":
                 if (questName.Length == 0) {
                     return;
@@ -1618,8 +1616,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         }
 
         // Force-granting a quest the wizard already finished starts it over: its old "Complete" mark would make the
-        // next load (any zone change) drop the new copy as done (Niduus, 2026-10-27: "test quests are not sticking
-        // during zone transfers").
+        // next load (any zone change) drop the new copy as done.
         var again = force && wizard.HasCompletedQuest(template.m_questName);
         if (again) {
             QuestSafety.RememberRewardsBeforeReset(wizard, template.m_questName);
@@ -1831,7 +1828,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     /// <summary>
     /// A quest's own DynaMod list (m_dynaMods): objects it shows in another state (Vestri Hall's sigil "Glowy") or hides
     /// while the quest is active. They are added when it starts; on completion the ones that do not outlast the quest
-    /// (m_existBeyondQuest) are removed. Niduus, 2026-10-24: the server never read this list.
+    /// (m_existBeyondQuest) are removed. The server never read this list.
     /// </summary>
     private static ResultList QuestDynaModResults(QuestTemplate qTemplate, bool starting) {
         var results = new List<Result>();
@@ -1901,7 +1898,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             QuestInfo = "", // ?
             // The game's quest helper only learns a quest from a SENDQUEST marked new, and keeps it across zone
             // changes; marked new it also shows a "New Quest" popup, so only a quest the helper lacks is marked
-            // (every zone change showed one per quest, Niduus 2026-10-25).
+            // (every zone change showed one per quest).
             New = HelperKnowsQuest(qInstance.ID) ? (byte) 0 : (byte) 1,
             QuestMadlibs = madLibData,
             GoalData = "",
@@ -2198,7 +2195,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         var exactSpots = QuestSpotGoals.SpotsFor(questTemplate, goalTemplate, wizard.Zone);
         // A zone-entry goal with a place (its proximity tag names a volume in this zone) finishes at that place, as in
         // the game: the volume finishes it when the wizard walks in. Crystal Storage's "grab the crystal" step finished
-        // on reaching the top floor (VolumeComponent, Niduus 2026-11-25). Already standing in it finishes it now.
+        // on reaching the top floor (VolumeComponent). Already standing in it finishes it now.
         if (!string.IsNullOrEmpty(waypointGoal.m_proximityTag)) {
             var playerObject = GetActiveGameObject();
             if (playerObject is not null
@@ -2622,7 +2619,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     }
 
     // Our own quests that have no NPC to offer them (Wizard404 named none) carry this tag and start by themselves as
-    // soon as the quest before them is done (Niduus, 2026-10-24).
+    // soon as the quest before them is done.
     private const string AUTO_START_TAG = "ImlightAutoStart";
     // A class, not a value tuple: every session reads it on a thread of its own.
     private static Tuple<int, List<QuestTemplate>> s_autoStartQuests = Tuple.Create(-1, (List<QuestTemplate>) null);
@@ -3243,9 +3240,9 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     // A quest that needs the player in a zone to start is only a dungeon's quest when that zone is a dungeon copy.
     // Some start in an open zone and send the player elsewhere: River Temple (Cliffside Palace, MooShu) has its first
     // fight, the Gate Key, inside a pagoda that is a copy of its own. Taking such a quest away on the way in wiped it,
-    // and walking back out gave it fresh from the first step, so the player beat the Gate Key over and over (Niduus,
-    // 2026-11-03). Such a quest stays while the player is where one of its steps happens, and one got in an open zone
-    // stays wherever the player goes, as in the real game.
+    // and walking back out gave it fresh from the first step, so the player beat the Gate Key over and over. Such a
+    // quest stays while the player is where one of its steps happens, and one got in an open zone stays wherever the
+    // player goes, as in the real game.
     private static bool KeepsZoneQuestHere(Wizard wizard, string questName, IReadOnlyCollection<string> here) {
         if (wizard.HasQuestRegistryValue(questName, OPEN_ZONE_ENTRY)) {
             return true;
@@ -3460,8 +3457,8 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         => SyncWithInstance(GetActiveWizard());
 
     // Brings the player to the instance's dungeon quests as they are now: quests someone got are given, steps someone
-    // did are done, and quests the instance finished are finished, so everyone inside is on the same step at all times
-    // (Niduus, 2026-11-04). Players in another room of the dungeon are brought along too.
+    // did are done, and quests the instance finished are finished, so everyone inside is on the same step at all
+    // times. Players in another room of the dungeon are brought along too.
     private void SyncWithInstance(Wizard wizard) {
         if (wizard?.QuestBehavior is null) {
             return;

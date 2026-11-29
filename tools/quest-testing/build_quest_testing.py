@@ -3,8 +3,7 @@ Builds src/Imlight.Setup/Assets/quest-testing.json.gz, the Manager's Quest Testi
 
 Every main story quest in the order it is played (the Quest Tree's Spiral Tracker order), joined with the server's own
 quests, and for each one what may be wrong with it on this server (why it is flagged), what to do to test it and what
-should happen. Niduus, 2026-10-27: "Update my quest testing section in Ahziael for ALL Main quest that may have issues
-to test with descriptions of why they were flagged, what's the expected outcome. Make it from Point A to B".
+should happen.
 
     python3 tools/quest-testing/build_quest_testing.py <id-lookup folder> <spiraldb folder> <Quest reward fixes.md> <out .json.gz>
 

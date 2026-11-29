@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,12 +35,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Spells;
 
 /// <summary>
-/// Unlearn dev/boss spells (Niduus, 2026-10-29: "add an 'Unlearn dev/boss' spells button to spells. This way, people can
-/// test spells while also remaining legit to their desired characters"). Takes every boss spell (Merle Ambrose's list)
-/// and dev spell (the Dev trainer tomes' list: a Test folder, or named Dev, Debug, GM or Admin) out of a wizard's
-/// spellbook and decks, and gives back the training points trained-spells.json says they cost. Spells any game trainer
-/// teaches are never taken. `.unlearnboss` lists them, `.unlearnboss yes` does it; Ahziael's Spells page sends the
-/// second and shows fast-forward/&lt;wizard id&gt;-unlearn-result.txt.
+/// Unlearn dev/boss spells. Takes every boss spell (Merle Ambrose's list) and dev spell (the Dev trainer tomes' list: a
+/// Test folder, or named Dev, Debug, GM or Admin) out of a wizard's spellbook and decks, and gives back the training
+/// points trained-spells.json says they cost. Spells any game trainer teaches are never taken. `.unlearnboss` lists
+/// them, `.unlearnboss yes` does it; Ahziael's Spells page sends the second and shows fast-forward/&lt;wizard
+/// id&gt;-unlearn-result.txt.
 /// </summary>
 internal static class BossDevSpells {
 

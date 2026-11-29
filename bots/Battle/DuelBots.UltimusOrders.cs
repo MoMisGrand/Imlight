@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -148,7 +148,7 @@ internal sealed partial class DuelBots {
             var what = order.Card.Length > 0 ? order.Card : order.Kind is UltimusOrders.Kind.Attack or UltimusOrders.Kind.Focus ? "hit" : order.Kind.ToString().ToLowerInvariant();
             if (card is null) {
                 // A named card still in his deck waits for him to draw it (three rounds at most), as a player's would; he says so
-                // once (Niduus, 2026-11-16: he said he'd use Hex and never cast it, with no word why).
+                // once.
                 if (order.Card.Length > 0 && InDeck(member, order.Card) is { } inDeck) {
                     UltimusLink.Note(UltimusRoster.NAME, $"round {D.Duel.m_roundNum}: {inDeck} ({pending.ByName}'s order) is in his deck but not in his hand yet: waits to draw it (round {pending.Rounds} of 3).");
                     if (!pending.ToldNoPips) {
@@ -224,7 +224,7 @@ internal sealed partial class DuelBots {
         }
 
         // Told to play defensive: a heal when anyone of his side is low, else a shield on himself every other round, before
-        // his own hit (Niduus, 2026-11-16: "Play defensive" got an "Okay!" and nothing changed).
+        // his own hit.
         if (UltimusOrders.Defensive && Defend(member, hand, allies, own) is { } safe) {
             return safe;
         }
@@ -327,8 +327,8 @@ internal sealed partial class DuelBots {
 
     /// <summary>
     /// The best card of the order's kind for whom it is meant: a blade, heal or shield that can go on a teammate when it is for
-    /// someone else (Niduus, 2026-11-19: "blade me" got Amplify, which only works on himself, and nothing was cast), one for
-    /// the whole team for "us", and a hit-all for "kill them all". Castable first; else any, so the battle can say why not.
+    /// someone else, one for the whole team for "us", and a hit-all for "kill them all". Castable first; else any, so the
+    /// battle can say why not.
     /// </summary>
     private static InHand BestFor(List<InHand> hand, UltimusOrders.Order order, CombatDuelSubCircle member, ulong by, List<CombatDuelSubCircle> allies,
                                   bool strict = false) {

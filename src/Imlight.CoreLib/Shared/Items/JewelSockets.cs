@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -65,10 +65,9 @@ internal static class JewelSockets {
     internal static bool IsJewel(WizItemTemplate template) => GetShape(template) is not null;
 
     /// <summary>
-    /// Whether a jewel is No Shatter, so taking it out returns it instead of destroying it. The No Shatter jewels
-    /// (the Blackhawk and AM pet jewels: Stuff of Legends Peridot, Lifesaver Jade...) are the jewels marked No Sell,
-    /// and carry an extra behavior (DeletedBehavior, or a second PetJewelBehavior on Lifesaver Jade) (Niduus, 2026-10-20).
-    /// Pins are all No Shatter (Niduus, 2026-10-29: "Pins are marked no shatter").
+    /// Whether a jewel is No Shatter, so taking it out returns it instead of destroying it. The No Shatter jewels (the
+    /// Blackhawk and AM pet jewels: Stuff of Legends Peridot, Lifesaver Jade...) are the jewels marked No Sell, and carry
+    /// an extra behavior (DeletedBehavior, or a second PetJewelBehavior on Lifesaver Jade). Pins are all No Shatter.
     /// </summary>
     internal static bool IsNoShatter(WizItemTemplate template) {
         if (template is null) {

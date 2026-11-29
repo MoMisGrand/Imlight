@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Card = Imlight.CoreLib.Game.Combat.RewrittenAI.Card;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Decks and discards for the server's own wizards, the Quest Team and Bot Players (Niduus, 2026-11-12: "Allow for discard
-/// cards in battle and to adjust decks on the fly to prepare for the next fight needed"). A deck is built from the spells
-/// the wizard knows, in the mix its job wants (a hitter mostly hits, a healer mostly heals), and changed before a fight
-/// for what is coming: more heals and shields for a boss, hits on everyone for a crowd, shields of the enemy's school and
+/// Decks and discards for the server's own wizards, the Quest Team and Bot Players. A deck is built from the spells the
+/// wizard knows, in the mix its job wants (a hitter mostly hits, a healer mostly heals), and changed before a fight for
+/// what is coming: more heals and shields for a boss, hits on everyone for a crowd, shields of the enemy's school and
 /// fewer hits of the school the enemy resists. In a battle it throws away the cards it will not use, as players do, to
 /// make room for better ones next round.
 /// </summary>
@@ -67,9 +66,7 @@ internal static class BotCards {
         internal bool BringsHelp { get; init; }
 
         /// <summary>
-        /// A boss met alone, its cheats bringing no help: no hit on every enemy in the deck (Niduus, 2026-11-21: "In solo
-        /// boss fights like this (Unless later the solo boss cheats in minions) he shouldn't be packing Sandstorm"; he took
-        /// Sandstorm x5 and Gearhead Destroyer x5 against the Sea Lord because many of his other fights had 2+ enemies).
+        /// A boss met alone, its cheats bringing no help: no hit on every enemy in the deck.
         /// </summary>
         internal bool LoneBoss => Boss && !BringsHelp && Enemies <= 1;
 
@@ -85,8 +82,7 @@ internal static class BotCards {
 
         /// <summary>
         /// The share of a solo wizard's main deck that goes to hits, learned from its own fights (UltimusDeckMix); 0 = the
-        /// starting share. Niduus, 2026-11-21: "weed out his deck so he's got primarily hits in main with support along with
-        /// support in TC's. Have him learn".
+        /// starting share.
         /// </summary>
         internal double MainHits { get; init; }
 
@@ -137,8 +133,7 @@ internal static class BotCards {
         }
 
         var situation = new Situation((string) npc.m_schoolOfFocus ?? "", npc.IsBoss(), 0);
-        // Its boss playbook (its cheat file): the kinds of cards it punishes go in the deck less (Niduus, 2026-11-16: decks
-        // per boss from its known cheats).
+        // Its boss playbook (its cheat file): the kinds of cards it punishes go in the deck less.
         var plan = BotBossPlaybook.For(creatureTemplate);
         situation = situation with { BringsHelp = plan.BringsHelp };
         return plan.Punished.Count == 0 ? situation : situation with { Punished = plan.Punished, CheaterName = plan.Name };
@@ -147,9 +142,9 @@ internal static class BotCards {
     private enum Kind { Hit, Heal, Shield, Blade, Trap, Other }
 
     // ---------------------------------------------------------------------
-    // How big its fights are (Niduus, 2026-11-15: "he's fighting 2+ mobs and doesn't have sandstorm in deck. Improve AoE
-    // packing"): a player who keeps meeting two or three enemies at once packs a hit on all of them, before they see the
-    // next group. Each wizard's last fights are counted, and the deck follows what it actually meets in the areas it is in.
+    // How big its fights are: a player who keeps meeting two or three enemies at once packs a hit on all of them, before
+    // they see the next group. Each wizard's last fights are counted, and the deck follows what it actually meets in the
+    // areas it is in.
     // ---------------------------------------------------------------------
 
     private const int FIGHTS_REMEMBERED = 12;
@@ -200,8 +195,8 @@ internal static class BotCards {
     internal static Situation WithCrowd(Situation situation, ulong wizard)
         => (situation ?? Situation.Unknown) with { CrowdShare = CrowdShare(wizard) };
 
-    // A solo wizard's main deck: mostly hits, a little support (Niduus, 2026-11-21); the rest of its support rides in its
-    // treasure cards (UltimusDirector.CardPlan.cs). The hit share moves with its own results (UltimusDeckMix), never past these.
+    // A solo wizard's main deck: mostly hits, a little support; the rest of its support rides in its treasure cards
+    // (UltimusDirector.CardPlan.cs). The hit share moves with its own results (UltimusDeckMix), never past these.
     internal const double SOLO_HITS = 0.6, SOLO_HITS_MIN = 0.5, SOLO_HITS_MAX = 0.75;
 
     // The share of the deck each kind of card gets, by job.
@@ -231,8 +226,7 @@ internal static class BotCards {
         }
 
         // A rival, a creature that beat this wizard at least as often as it lost to him (UltimusFoes, by its exact template):
-        // the deck stands up longer, as a player brings more shields and heals to a fight they keep losing (Niduus,
-        // 2026-11-16, "all" to the pitch: Clockwork Warrior won 3 of 5, Desert Golem 5 of 17).
+        // the deck stands up longer, as a player brings more shields and heals to a fight they keep losing.
         if (situation.Rival && situation.LongFights) {
             shares[Kind.Hit] += 0.05;
             shares[Kind.Blade] += 0.05;
@@ -255,17 +249,16 @@ internal static class BotCards {
         return (shares[Kind.Hit], shares[Kind.Heal] + shares[Kind.Shield]);
     }
 
-    // A solo wizard (Ultimus and the TCO7): hits first in every fight, as Niduus asked (2026-11-21: "primarily hits in main
-    // with support along with support in TC's"). Its rival deck against the Sea Lord had 12 hits in 30 cards (boss and rival
-    // each took a tenth of the hits for shields and heals) and it lost 12 fights out of 13. A boss or a rival now moves a
-    // little support from shields to heals, but the hits keep their share; a rival that outlasts him gets more.
+    // A solo wizard (Ultimus and the TCO7): hits first in every fight. Its rival deck against the Sea Lord had 12 hits in 30
+    // cards (boss and rival each took a tenth of the hits for shields and heals) and it lost 12 fights out of 13. A boss or
+    // a rival now moves a little support from shields to heals, but the hits keep their share; a rival that outlasts him
+    // gets more.
     private static Dictionary<Kind, double> SoloShares(Situation situation) {
         var hit = Math.Clamp(situation.MainHits > 0 ? situation.MainHits : SOLO_HITS, SOLO_HITS_MIN, SOLO_HITS_MAX);
         var support = 1 - hit;
         var shares = new Dictionary<Kind, double> {
             // The rest mostly blades and traps to stack for one big hit, then heals for when it is time to survive, and few
-            // shields (Niduus, 2026-11-21: "look for the most maximum damage possible if he knows he can pump it out,
-            // choosing survivability afterwards or when it's time to be a survivalist ... Like he has Spirit Armor in his deck").
+            // shields.
             [Kind.Hit] = hit, [Kind.Blade] = support * 0.30, [Kind.Trap] = support * 0.25, [Kind.Heal] = support * 0.30,
             [Kind.Shield] = support * 0.15, [Kind.Other] = 0,
         };
@@ -330,14 +323,13 @@ internal static class BotCards {
     }
 
     /// <summary>
-    /// A card that is in the game's files but that no player can get by vanilla means (Niduus, 2026-11-14: "while Balance
-    /// Prism is a thing in the files, it's not accessible via Vanilla means"): the bots never plan around it.
+    /// A card that is in the game's files but that no player can get by vanilla means: the bots never plan around it.
     /// </summary>
     internal static bool NotVanilla(Card card) => card?.Shown?.Contains("Balance Prism", StringComparison.OrdinalIgnoreCase) == true;
 
     /// <summary>
     /// A spell the developers made for testing (the Dev trainer's list: a Test folder, or named Dev, Debug, GM or Admin).
-    /// The server's wizards never put one in a deck (Niduus, 2026-11-12: "any Dev gear and spells").
+    /// The server's wizards never put one in a deck.
     /// </summary>
     internal static bool IsDevSpell(uint spellId) {
         try {
@@ -350,10 +342,9 @@ internal static class BotCards {
 
     /// <summary>
     /// The deck a wizard wants for a fight: spell to copies, from the spells it knows. A compact deck, as a good player
-    /// builds it (Niduus, 2026-11-13: "Ultimus is spamming his deck ... compress his deck efficiently instead of spamming
-    /// it with spells all willy nilly"): about 16 cards (more for a boss or a crowd), never the whole deck just because it
-    /// holds more; the main hits get the most copies, a shield or charm only a copy or two, shields only for schools the
-    /// enemies can hit with, and nothing in just to fill space. Never more than its deck holds or allows of a spell.
+    /// builds it: about 16 cards (more for a boss or a crowd), never the whole deck just because it holds more; the main
+    /// hits get the most copies, a shield or charm only a copy or two, shields only for schools the enemies can hit with,
+    /// and nothing in just to fill space. Never more than its deck holds or allows of a spell.
     /// </summary>
     internal static Dictionary<uint, int> Plan(IEnumerable<uint> known, string school, BotStyle style, Situation situation,
                                               int maxSpells, int schoolMaxCopies, int otherMaxCopies) {
@@ -527,8 +518,8 @@ internal static class BotCards {
     /// <summary>
     /// Why a wizard turns an item card (one its gear gives) off, or null to keep it on. A player turns them off by clicking
     /// them in the deck window (a red X); the server's wizards do the same for the ones they never play, so those do not
-    /// fill their hand (Niduus, 2026-11-13: "They're also able to disable item cards"): enchantments and pick cards (their
-    /// battle plans skip them), cards they cannot read, developers' cards, and a hitter's plain heals and shields.
+    /// fill their hand: enchantments and pick cards (their battle plans skip them), cards they cannot read, developers'
+    /// cards, and a hitter's plain heals and shields.
     /// </summary>
     internal static string ItemCardOff(uint spellId, BotStyle style) {
         if (CoreObjectFactory.GetCoreTemplate(spellId) is not SpellTemplate template) {

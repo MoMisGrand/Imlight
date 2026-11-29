@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -39,14 +39,12 @@ using System.Text;
 namespace Imlight.CoreLib.Game.Services;
 
 /// <summary>
-/// Fast Forward (Niduus, 2026-10-29: "if I want to be level 10, it does all the main quests for me to get to level 10. If
-/// I want to complete wizard city, it will complete all wizard city quests for me (Choice of Side or main) with rewards
-/// ... I don't want to bunker up XP"). The Manager's Fast Forward tab writes a plan, fast-forward/&lt;wizard id&gt;.txt
-/// beside the server, and sends '.quest fastforward'. The quests of the plan are finished here in order, the way a
-/// player would finish them: every step's and the quest's own results run (progress flags, spells, badges) and each
-/// quest gives its own rewards, so the XP is only what those quests give. A level target stops before the first quest
-/// once the wizard would have that level. Nothing is shown for each quest (no dialogs, no loot windows); a summary is
-/// said in chat at the end and written to fast-forward/&lt;wizard id&gt;-result.txt for the Manager.
+/// Fast Forward. The Manager's Fast Forward tab writes a plan, fast-forward/&lt;wizard id&gt;.txt beside the server, and
+/// sends '.quest fastforward'. The quests of the plan are finished here in order, the way a player would finish them:
+/// every step's and the quest's own results run (progress flags, spells, badges) and each quest gives its own rewards, so
+/// the XP is only what those quests give. A level target stops before the first quest once the wizard would have that
+/// level. Nothing is shown for each quest (no dialogs, no loot windows); a summary is said in chat at the end and written
+/// to fast-forward/&lt;wizard id&gt;-result.txt for the Manager.
 /// </summary>
 internal partial class QuestService {
 
@@ -136,6 +134,16 @@ internal partial class QuestService {
                 }
 
                 var why = FastForwardQuest(wizard, template, plan, run, 0);
+                if (why is not null && why.StartsWith(FF_LEVEL_ONLY, StringComparison.Ordinal)) {
+                    why = why[FF_LEVEL_ONLY.Length..];
+                    // A story quest that only needs a higher level (Dog Gone Doug, level 15, after quests that reach
+                    // about 12) is left for later instead of ending the run; quests that need it stop there as usual.
+                    if (main) {
+                        run.Skipped.Add((template.m_questName, why));
+                        continue;
+                    }
+                }
+
                 if (why is not null) {
                     if (main && why != FF_NOT_YOURS) {
                         // The story can't go on past a main quest that can't be done.
@@ -215,6 +223,8 @@ internal partial class QuestService {
         => QuestTemplateCollection.GetQuestByName(code) is { } quest ? QuestTitleOf(quest) : code;
 
     private const string FF_NOT_YOURS = "for another school or wizard";
+    // Marks a quest that could not be finished only because of the level the run had reached.
+    private const string FF_LEVEL_ONLY = "\u0001level:";
 
     /// <summary>
     /// Finishes one quest as if played, first the quests it needs that are not done yet. Returns null when it is done,
@@ -244,7 +254,10 @@ internal partial class QuestService {
             }
 
             if (!FastForwardMeets(template.m_requirements, context, plan.PassLevels, run.Level)) {
-                return WhyNotMet(template.m_requirements, run.Level, wizard);
+                var why = WhyNotMet(template.m_requirements, run.Level, wizard);
+
+                // Only the level is missing: noted, so the run can go on past it (FF_LEVEL_ONLY).
+                return FastForwardMeets(template.m_requirements, context, true, run.Level) ? FF_LEVEL_ONLY + why : why;
             }
         }
 

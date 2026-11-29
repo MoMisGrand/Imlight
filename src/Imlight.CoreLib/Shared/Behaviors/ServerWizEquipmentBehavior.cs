@@ -47,7 +47,7 @@ public class ServerWizEquipmentBehavior : IClientBehaviorProvider<ClientWizEquip
 
     /// <summary>
     /// How many Victory Dances a wizard wears at once; the game shows five dance slots, and one of them is picked at
-    /// random for each won battle (packet capture given to Niduus, 2026-10-22).
+    /// random for each won battle.
     /// </summary>
     public const int MaxVictoryDances = 5;
 

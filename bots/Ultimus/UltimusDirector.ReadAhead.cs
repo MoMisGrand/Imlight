@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,11 +30,11 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// The read-ahead before each world (Niduus, 2026-11-14, "read-ahead check before each world"): when he starts a world's
-/// story, the server's quest checker (the one on the Quest Testing tab, which reads the game's own zone files) is read for
-/// that world's story quests, and every story step it says the server can't do yet is filed on the Ultimus Issues page
-/// before he gets there, marked READ-AHEAD. He still plays every step as a player would; nothing is skipped. A check older
-/// than a day, or none at all, is run again in the background first.
+/// The read-ahead before each world: when he starts a world's story, the server's quest checker (the one on the Quest
+/// Testing tab, which reads the game's own zone files) is read for that world's story quests, and every story step it says
+/// the server can't do yet is filed on the Ultimus Issues page before he gets there, marked READ-AHEAD. He still plays
+/// every step as a player would; nothing is skipped. A check older than a day, or none at all, is run again in the
+/// background first.
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 
@@ -60,7 +60,7 @@ internal sealed partial class UltimusDirectorActor {
     private readonly HashSet<string> _gatesAheadSaid = new(StringComparer.OrdinalIgnoreCase);
 
     // The ways in this world that open only with a quest step (the game's door needs, BotGates), said once per world, so he
-    // knows ahead which quest opens which way (Niduus, 2026-11-15: future-proof for later worlds).
+    // knows ahead which quest opens which way.
     private void GatesAhead(string world) {
         if (string.IsNullOrEmpty(world) || _gatesAheadSaid.Contains(world)) {
             return;
@@ -78,7 +78,7 @@ internal sealed partial class UltimusDirectorActor {
         }
     }
 
-    // Ahziael's "Run read-ahead now" (Niduus, 2026-11-14): every story world at once, from a quest check run fresh for it.
+    // Ahziael's "Run read-ahead now": every story world at once, from a quest check run fresh for it.
     internal const string READ_AHEAD_REQUEST = "read-ahead-request.txt";
     private const string ALL_WORLDS = "*";
     private DateTime _readAheadFreshAfter = DateTime.MinValue;
@@ -245,9 +245,9 @@ internal sealed partial class UltimusDirectorActor {
 
     // The world's story quests (and quests the story needs) the check says have a problem, story order kept.
     /// <summary>
-    /// The puzzle steps of a world's story quests not done yet (Niduus, 2026-11-15: "flag puzzle steps in read-ahead"), in
-    /// plain words ("The Right Combination: things to use in the right order, solved before"), also written to
-    /// puzzles-ahead.txt in <paramref name="folder"/>. "" when there are none.
+    /// The puzzle steps of a world's story quests not done yet, in plain words ("The Right Combination: things to use in
+    /// the right order, solved before"), also written to puzzles-ahead.txt in <paramref name="folder"/>. "" when there are
+    /// none.
     /// </summary>
     internal static string PuzzlesAhead(string world, Func<string, bool> notDone, string folder) {
         try {

@@ -1,6 +1,5 @@
 /*
- * Minions' own cheats and the battle's end (Niduus, 2026-10-29: "expand more on blocks again"). Each works in a player's
- * cheats and a creature's alike.
+ * Minions' own cheats and the battle's end. Each works in a player's cheats and a creature's alike.
  *
  *   GiveCheat   Target (MyMinions: its minions) gets one of its cheats (Cheat: 1 is the first in its list) for the rest of
  *               the battle, as if that cheat were in the target's own list: a minion that heals its summoner when hit, a

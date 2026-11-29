@@ -1,6 +1,7 @@
 /*
  * Imlight
  * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -292,6 +293,11 @@ public static class CrownShopHandler {
                 .Concat(s_versioned.Select(group => s_items[group.ForLevel(level).TemplateId]))
                 .ToList();
 
+            // The Manager's own listed items the shop doesn't sell are added; hidden items are left out.
+            var added = CrownShopConfig.Listed().Where(id => !s_items.ContainsKey(id)).Select(Find).Where(item => item is not null);
+            spiral = [.. spiral.Where(Shown)];
+            extras = [.. extras.Concat(added).Where(Shown)];
+
             var featured = FeaturedFor(level, [.. spiral, .. extras]);
             spiral = [.. featured, .. spiral.Select(Effective)];
             extras = [.. extras.Select(Effective)];
@@ -363,35 +369,52 @@ public static class CrownShopHandler {
 
     public static List<CrownShopItem> GetCrownShopItems() => s_items.Values.ToList();
 
-    /// <summary>An item the shop sells, at its sale price when the Manager put it on sale.</summary>
+    /// <summary>An item the shop sells, at the Manager's price or sale price; a hidden item can't be bought.</summary>
     public static bool TryGetCrownShopItem(ulong id, out CrownShopItem item) {
-        item = Find(id) is { } found ? Effective(found) : null;
+        item = !CrownShopConfig.IsHidden(id) && Find(id) is { } found ? Effective(found) : null;
 
         return item is not null;
     }
 
-    // A shop item, or for an item the Manager features or puts on sale that the shop doesn't list, one made from its
-    // template's own crowns and gold price.
+    private static bool Shown(CrownShopItem item) => !CrownShopConfig.IsHidden(item.m_itemTemplateId);
+
+    // A shop item, or for an item the Manager lists, features or puts on sale that the shop doesn't sell, one made from
+    // its template's own crowns and gold price. One that would cost nothing even at the Manager's price isn't sold.
     private static CrownShopItem Find(ulong id) {
         if (s_items.TryGetValue(id, out var item)) {
             return item;
         }
 
-        if ((CrownShopConfig.Featured.Contains(id) || CrownShopConfig.SaleOn(id) is not null)
+        var own = CrownShopConfig.ItemOn(id);
+        if ((own is not null || CrownShopConfig.Featured.Contains(id) || CrownShopConfig.SaleOn(id) is not null)
             && CoreObjectFactory.GetCoreTemplate(id) is ItemTemplate template) {
-            return s_madeForSettings.GetOrAdd(id, _ => ToShopItem(new CrownShopGameItems.Entry {
+            var made = s_madeForSettings.GetOrAdd(id, _ => ToShopItem(new CrownShopGameItems.Entry {
                 TemplateId = id,
                 Category = 19,
                 CrownsCost = (int) template.m_creditsCost,
                 GoldCost = (int) template.m_baseCost
             }));
+
+            return made.m_crownsCost + made.m_goldCost + (own?.Crowns ?? 0) + (own?.Gold ?? 0) > 0 ? made : null;
         }
 
         return null;
     }
 
-    // The item at its sale price: the sale's crowns and gold, the normal price crossed out and the SALE sticker.
+    // The item at the Manager's own price (for good, no sticker), then at its sale price: the sale's crowns and gold,
+    // the price before the sale crossed out and the SALE sticker.
     private static CrownShopItem Effective(CrownShopItem item) {
+        if (CrownShopConfig.ItemOn(item.m_itemTemplateId) is { } own && (own.Crowns > 0 || own.Gold > 0)) {
+            var priced = Copy(item);
+            if (own.Crowns > 0) {
+                priced.m_crownsCost = own.Crowns;
+            }
+            if (own.Gold > 0) {
+                priced.m_goldCost = own.Gold;
+            }
+            item = priced;
+        }
+
         if (CrownShopConfig.SaleOn(item.m_itemTemplateId) is not { } sale) {
             return item;
         }
@@ -418,7 +441,7 @@ public static class CrownShopHandler {
         foreach (var id in CrownShopConfig.Featured) {
             var group = s_versioned.FirstOrDefault(g => g.Versions.Any(v => v.TemplateId == id));
             var chosen = group is null ? id : group.ForLevel(level).TemplateId;
-            if (Find(chosen) is not { } item || result.Any(r => r.m_itemTemplateId == chosen)) {
+            if (CrownShopConfig.IsHidden(chosen) || Find(chosen) is not { } item || result.Any(r => r.m_itemTemplateId == chosen)) {
                 continue;
             }
 

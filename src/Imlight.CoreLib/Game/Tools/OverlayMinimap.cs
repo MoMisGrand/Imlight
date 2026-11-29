@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -35,12 +35,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Tools;
 
 /// <summary>
-/// The overlay's minimap (Niduus, 2026-11-12: "mini map that is very detailed. Showing main quest objectives, Side
-/// Quest zones, objectives and so on. Icons of where mobs are or boss locations as well with Sigils and so on"). Each
-/// game window's overlay asks about once a second (op "map" on the overlay link, <see cref="OverlayLinks.MapAsync"/>);
-/// the wizard's own session answers with where the wizard stands and faces, and what is around: creatures and bosses
-/// (<see cref="MinimapIndex"/>), NPCs, sigils, doors, chests and other wizards. Quests are not tracked here; that is
-/// for a separate add-on. Only what the game already shows the player; nothing is changed.
+/// The overlay's minimap. Each game window's overlay asks about once a second (op "map" on the overlay link, <see
+/// cref="OverlayLinks.MapAsync"/>); the wizard's own session answers with where the wizard stands and faces, and what
+/// is around: creatures and bosses (<see cref="MinimapIndex"/>), NPCs, sigils, doors, chests and other wizards. Quests
+/// are not tracked here; that is for a separate add-on. Only what the game already shows the player; nothing is
+/// changed.
 /// </summary>
 internal static class OverlayMinimap {
 
@@ -94,8 +93,8 @@ internal static class OverlayMinimap {
             }
 
             var mark = new JsonObject { ["k"] = kind, ["x"] = Round(x), ["y"] = Round(y) };
-            // How far above (or below) the wizard it is, so the overlay can show what is on another floor (Niduus,
-            // 2026-11-19: "minimap lacking detail"). Only sent when it is off the wizard's own level.
+            // How far above (or below) the wizard it is, so the overlay can show what is on another floor. Only
+            // sent when it is off the wizard's own level.
             if (float.IsFinite(z) && MathF.Abs(z - here.Z) >= FLOOR_SEND) {
                 mark["h"] = Round(z - here.Z);
             }
@@ -112,8 +111,7 @@ internal static class OverlayMinimap {
                 mark["l"] = level;
             }
 
-            // Which thing it is, so the overlay can glide it from where it was (Niduus, 2026-11-12: "choppy live
-            // updates of mobs. I want them smooth").
+            // Which thing it is, so the overlay can glide it from where it was.
             if (id != 0) {
                 mark["i"] = id.ToString(CultureInfo.InvariantCulture);
             }
@@ -121,8 +119,7 @@ internal static class OverlayMinimap {
             marks.Add((mark, far, rank));
         }
 
-        // No quests here: quest tracking will be its own add-on (Niduus, 2026-11-12: "Do not track quests. That will be
-        // a different plugin").
+        // No quests here: quest tracking will be its own add-on.
         var creatures = Creatures;
         foreach (var mark in live) {
             // Only what this wizard's game shows: no NPC held back for a quest, hidden by a dynamod or turned off.
@@ -170,11 +167,10 @@ internal static class OverlayMinimap {
     private const int MAX_SPAWNS = 60;
 
     /// <summary>
-    /// Each street's mob areas near the wizard (Niduus, 2026-11-13: "highlights of where mob spawns are on the street and
-    /// where they end"; his drawing: one line round a street's whole group of mobs): for each group its outline (o, loops
-    /// of x, y pairs, filled even-odd: the edge a mob can pull a wizard from), the walks of its creatures (w: each p, x, y pairs, and how it is
-    /// walked), who spawns there (the names of the creatures walking it now first, so a custom or a randomized creature
-    /// shows its own name), their levels, how many at once, and whether one is a boss.
+    /// Each street's mob areas near the wizard: for each group its outline (o, loops of x, y pairs, filled even-odd: the edge a mob can pull a
+    /// wizard from), the walks of its creatures (w: each p, x, y pairs, and how it is walked), who spawns there (the names of the creatures
+    /// walking it now first, so a custom or a randomized creature shows its own name), their levels, how many at once, and whether one is a
+    /// boss.
     /// </summary>
     private static JsonArray Spawns(IActorRef zone, List<MinimapIndex.Mark> live, float x, float y, float range) {
         var spawns = new JsonArray();
@@ -258,7 +254,7 @@ internal static class OverlayMinimap {
     private static float Far(float x1, float y1, float x2, float y2) => MathF.Sqrt(((x2 - x1) * (x2 - x1)) + ((y2 - y1) * (y2 - y1)));
 
     // A number this map was built with: stored as a whole number or not, so read as either (a (float) cast of a whole
-    // number throws, and that hung up every overlay asking for a map: Niduus, 2026-11-12, "Waiting for the map...").
+    // number throws).
     private static float Number(JsonNode node, float fallback) {
         if (node is not JsonValue value) {
             return fallback;

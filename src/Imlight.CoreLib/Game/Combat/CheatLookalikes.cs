@@ -35,8 +35,8 @@ internal static class CheatLookalikes {
         ["shield fire"] = [new("Fire Shield", "Fire")], ["shield ice"] = [new("Snow Shield", "Ice")], ["shield storm"] = [new("Storm Shield", "Storm")],
         ["shield myth"] = [new("Myth Shield", "Myth")], ["shield life"] = [new("Life Shield", "Life")], ["shield death"] = [new("Death Shield", "Death")],
         ["shield shadow"] = [new("Shadow Shield", "Shadow")], ["shield"] = [new("Tower Shield", "All")],
-        // Balance only (Niduus, 2026-10-26: "Universal blade and BALANCE blade where it's actually only for BALANCE"):
-        // Balanceblade, Hex and the like work for every school, so a Balance one casts the game's Balance-only one.
+        // Balance only: Balanceblade, Hex and the like work for every school, so a Balance one casts the game's
+        // Balance-only one.
         ["blade balance"] = [new("Balanceblade - Balance - Nerys", "Balance")], ["trap balance"] = [new("Attenuate - Balance", "Balance")],
         ["shield balance"] = [new("Single Balance Shield - 80", "Balance")],
         ["weakness"] = [new("Weakness", "All")],

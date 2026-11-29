@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -30,10 +30,9 @@ using CombatResolver = Imlight.CoreLib.Game.Combat.CombatResolver;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Boss playbooks (Niduus, 2026-11-16: "before a boss fight, he reads its cheats from the game data and plans around them, for
-/// example not blading into a trap"). A creature's cheats are read from the very file the server runs them from (BossCheats,
-/// with the Bosses tab's changes laid over it), so the plan is built on what will really happen in that fight, never on a
-/// guess. Each cheat becomes one plain rule:
+/// Boss playbooks. A creature's cheats are read from the very file the server runs them from (BossCheats, with the Bosses
+/// tab's changes laid over it), so the plan is built on what will really happen in that fight, never on a guess. Each cheat
+/// becomes one plain rule:
 /// <list type="bullet">
 /// <item>an answer: something a player does (a blade, a heal, a hit on it, a pass...) that it punishes, and how;</item>
 /// <item>a timed move: a free spell at the start or end of certain rounds (a trap every 3 rounds, a hit on round 5);</item>

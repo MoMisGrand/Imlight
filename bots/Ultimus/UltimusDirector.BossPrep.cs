@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,12 +27,11 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// Before a boss (Niduus, 2026-11-16, "All right now": deck and gear per boss from its known cheats and schools, and a boss
-/// playbook read from the game data). When his next fight is a creature with cheats, he reads them first (BotBossPlaybook,
-/// from the cheat file the server runs), says his plan in his thoughts, makes his deck for it (fewer of the cards it
-/// punishes: BotCards.Situation.Punished) and, against a boss whose free moves hit hard, puts on his "Support" gear set
-/// (resist and health) piece by piece as a player swaps gear in the backpack. After the fight his usual questing gear comes
-/// back by itself (KeepGearAndDecks).
+/// Before a boss. When his next fight is a creature with cheats, he reads them first (BotBossPlaybook, from the cheat file
+/// the server runs), says his plan in his thoughts, makes his deck for it (fewer of the cards it punishes:
+/// BotCards.Situation.Punished) and, against a boss whose free moves hit hard, puts on his "Support" gear set (resist and
+/// health) piece by piece as a player swaps gear in the backpack. After the fight his usual questing gear comes back by
+/// itself (KeepGearAndDecks).
 /// </summary>
 internal sealed partial class UltimusDirectorActor {
 

@@ -1,6 +1,6 @@
-# Build check (Niduus, 2026-11-15: fewer fix-and-release rounds). Every pull request into quality-assurance, and every
-# push to it, is compiled before anyone ships it. Until now nothing was built until release day, so a break could sit
-# on quality-assurance unseen (#1153, and the Quest Team AI chat page fixed in #1176).
+# Build check. Every pull request into quality-assurance, and every push to it, is compiled before anyone ships it.
+# Until now nothing was built until release day, so a break could sit on quality-assurance unseen (#1153, and the
+# Quest Team AI chat page fixed in #1176).
 #
 # Always: Ahziael (Imlight.Setup) and the launcher, with the newest type dump in data/typedump (Imcodec no longer
 # ships one of its own since its 2026-10-27 update).

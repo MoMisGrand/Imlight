@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -251,8 +251,8 @@ internal sealed class GameFiles(string installFolder) {
     }
 
     // ---------------------------------------------------------------------
-    // Shop research (Niduus, 2026-10-19): every NPC shop opens the robe shop window, so this collects the
-    // game's shop window layouts and the shop NPCs into one zip on the desktop to send.
+    // Shop research: every NPC shop opens the robe shop window, so this collects the game's shop window
+    // layouts and the shop NPCs into one zip on the desktop to send.
     // ---------------------------------------------------------------------
 
     private const int RESEARCH_MAX_FILES = 600;

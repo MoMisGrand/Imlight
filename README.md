@@ -27,6 +27,18 @@
 
 ---
 
+> [!CAUTION]
+> **Please read before using Ahziael**
+>
+> Ahziael is a fan project for learning and fun. It is not made by, linked to, or supported by the original game's developer or publisher.
+>
+> Ahziael works hard to leave the original game's files unchanged and to block connections to the official live servers, but no tool can cover every case. By using Ahziael, you accept these risks:
+> - Niduus, the contributors and the team are not responsible for anything that happens to your game files, or for any action the official game's staff may take against your account.
+> - No support is given for problems caused by such actions.
+> - We take no responsibility for anything outside this project and its Discord.
+>
+> **Use Ahziael at your own risk.**
+
 **Ahziael** sets up and runs a private server for a classic wizard adventure game, right on your own PC. Press **Play** and the game opens on your server, not the official one.
 
 It's built on [Imlight](https://github.com/Revive101/Imlight), the open source server by the Revive101 team, and adds thousands of quests, the game systems Imlight was still missing, new game modes, and an app that does all the technical work for you.
@@ -35,7 +47,6 @@ It's built on [Imlight](https://github.com/Revive101/Imlight), the open source s
 - **Private servers only.** It refuses to connect to the official game.
 - **Nothing to set up by hand.** No code, no command line, no config files.
 
-<sub>A fan project for learning and fun. Not made by, linked to, or supported by the original game's developer or publisher.</sub>
 
 ## Get started
 

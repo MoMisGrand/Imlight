@@ -1,13 +1,11 @@
-# Publish bot update (Niduus, 2026-11-19): "Make the bots more update-able ... so we don't have to push an update out for
-# Ahziael for each time the bots needs to be updated." He picked "Only when I publish bots": merged bot fixes wait on
-# quality-assurance until this is run, the same as Ahziael's own releases wait for "go".
+# Publish bot update: merged bot fixes wait on quality-assurance until this is run, the same as Ahziael's own releases
+# wait for "go".
 #
 # It publishes the repository's bots folder as release bots-v<next number> with bots-update.zip attached. Every
 # running server looks for one every 10 minutes ([Bots] LiveUpdates), builds it itself and swaps its bots without a restart
 # (src/Imlight.CoreLib/Game/BotDoor). The release is never marked "latest", so Ahziael's and the launcher's own update
 # checks never take it for an app update, and its notes (bots/bot-notes) stay out of Ahziael's patch notes.
 #
-# Niduus, 2026-11-19 (later): "I want [bot] updates to be dynamic and no longer require Ahziael to be updated for them".
 # So it also runs by itself whenever bot code is merged into quality-assurance: every merged bot fix goes out as a bot
 # update within minutes, with no Ahziael update. A bot fix made in the same pull request as a change to the server's own
 # code is marked needsServer: servers built before that change keep their bots until their next full update.
@@ -15,10 +13,9 @@
 # It can still be run by hand from GitHub: Actions > Publish bot update > Run workflow (branch quality-assurance).
 name: Publish bot update
 
-# Niduus, 2026-11-20: "for now on, have all bot issues go forward with the update that happens every 15 minutes of the hour
-# unless critically needed". So merging bot code no longer publishes by itself: merged bot fixes wait on quality-assurance and
-# the 15-minute bot watch runs this once for all of them (or at once for a critical fix). Fewer updates also means the bots
-# log out and back in less often.
+# So merging bot code no longer publishes by itself: merged bot fixes wait on quality-assurance and the 15-minute bot watch
+# runs this once for all of them (or at once for a critical fix). Fewer updates also means the bots log out and back in less
+# often.
 on:
   workflow_dispatch:
     inputs:

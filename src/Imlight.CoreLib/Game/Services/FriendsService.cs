@@ -651,8 +651,8 @@ internal partial class FriendsService(SessionActor sessionActor) : MessageServic
             .Result;
 
         if (queryResult?.Wizard is not null) {
-            // The friend's own Settings > Privacy > "Allow Friend Teleports" (Niduus, 2026-11-13: "it ignores the
-            // settings sometimes"): it was saved but never checked. Read from their live wizard, so a change counts at once.
+            // The friend's own Settings > Privacy > "Allow Friend Teleports": it was saved but never checked. Read from
+            // their live wizard, so a change counts at once.
             if (queryResult.Wizard.PrivacyOptions?.AllowFriendTeleport == 0) {
                 Logger.Information("Player {0} cannot go to character ID {1}: that wizard does not allow friend teleports.",
                     Logger.Args(wizard.PlayerNameBehavior.GetWizardName(), targetID));
@@ -692,8 +692,8 @@ internal partial class FriendsService(SessionActor sessionActor) : MessageServic
                     Logger.Args(wizard.CharId, targetID, houseEntry.LotGid, houseEntry.Zone, houseEntry.OwnerCharId));
             }
 
-            // As on live, nobody teleports into a dungeon (or any other instance) to a friend (Niduus, 2026-10-22), unless
-            // Game Rules > Teleport Rooms has that room Open; then they join the friend's copy (Niduus, 2026-11-04).
+            // As on live, nobody teleports into a dungeon (or any other instance) to a friend, unless Game Rules >
+            // Teleport Rooms has that room Open; then they join the friend's copy.
             var copy = queryResult.Wizard.AttachedLotGid == 0 ? World.InstancedPlayers.CopyOf(targetID) : null;
             if (houseEntry is null && World.TeleportRooms.Refusal(copy?.ZonePath ?? onlinePlayer.CurrentZone, wizard.Zone) is not null) {
                 RefuseGoTo("friend.busy.closed");
@@ -709,9 +709,8 @@ internal partial class FriendsService(SessionActor sessionActor) : MessageServic
                 return;
             }
 
-            // No question of the server's own here (Niduus, 2026-11-13: "Clicking TP to friend asks twice. Should ask
-            // once. If I double click on a friends name in the friends list, it should TP me to them"): the game asks
-            // by itself when the teleport button is used, and a double-click on the name goes at once.
+            // No question of the server's own here: the game asks by itself when the teleport button is used, and a
+            // double-click on the name goes at once.
             if (copy is { } open) {
                 Logger.Information("Player {0} joins character ID {1} in {2} (copy of {3}): Teleport Rooms has it open.",
                     Logger.Args(wizard.CharId, targetID, open.ZonePath, open.OwnerCharId));
@@ -958,10 +957,10 @@ internal partial class FriendsService(SessionActor sessionActor) : MessageServic
     }
 
     /// <summary>
-    /// Where a friend is, as the friends list shows it (Niduus, 2026-11-14: "include the zone they are in and mark if
-    /// Dungeon or Instance", "in () though"): the zone's name, then "(Dungeon)" when they are in an instance with battles
-    /// or "(Instance)" in one without, such as "Black Sun Pyramid Lower Chamber (Dungeon)". The game's own "Do you want to
-    /// go to your friend?" box is in the game files and stays as it is. Before this the location was always left empty.
+    /// Where a friend is, as the friends list shows it: the zone's name, then "(Dungeon)" when they are in an instance
+    /// with battles or "(Instance)" in one without, such as "Black Sun Pyramid Lower Chamber (Dungeon)". The game's own
+    /// "Do you want to go to your friend?" box is in the game files and stays as it is. Before this the location was
+    /// always left empty.
     /// </summary>
     private static string FriendZoneText(ulong charId, Imlight.CoreLib.WizardData.Models.Misc.OnlinePlayer player) {
         var zone = player?.CurrentZone;

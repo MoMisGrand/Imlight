@@ -329,10 +329,8 @@ internal partial class QuestService {
     }
 
     /// <summary>
-    /// .stuck go: a door that sends the wizard to the wrong place must never leave them stuck (Niduus 2026-11-09: the first
-    /// Marleybone quest sent a tester to the everyday Royal Museum instead of the quest's, and only giving the quest again
-    /// got them out). Takes the wizard to the zone of the step they are on: a main quest first, else the newest quest whose
-    /// step is in another zone.
+    /// Stuck go: a door that sends the wizard to the wrong place must never leave them stuck. Takes the wizard to the zone
+    /// of the step they are on: a main quest first, else the newest quest whose step is in another zone.
     /// </summary>
     private void GoToStuckStep(Wizard wizard) {
         var here = wizard.Zone ?? "";

@@ -13,10 +13,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Zone.Components;
 
 /// <summary>
-/// The daily reward wisps of the guild grounds (Beta, Sparr, Theena, Flip; Niduus, 2026-10-25). They stand where the
-/// game's island Daily Reward chests unlock, and give what those chests give: once every 20 hours (the chest's
-/// ResTimeStampEntry, 72000 s, kept in the same registry entry) a roll of Guild_Daily_Loot_Table_01. The game files
-/// leave that table empty (its loot lives on the real servers), so spiraldb-extra/DropTables holds a stand-in.
+/// The daily reward wisps of the guild grounds (Beta, Sparr, Theena, Flip). They stand where the game's island Daily
+/// Reward chests unlock, and give what those chests give: once every 20 hours (the chest's ResTimeStampEntry, 72000
+/// s, kept in the same registry entry) a roll of Guild_Daily_Loot_Table_01. The game files leave that table empty
+/// (its loot lives on the real servers), so spiraldb-extra/DropTables holds a stand-in.
 /// </summary>
 internal sealed class GuildDailyRewardComponent(ZoneEntity entity) : ZoneEntityComponent(entity), IServiceComponent, IComponentFactory {
 

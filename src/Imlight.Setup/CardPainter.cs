@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -345,13 +345,11 @@ internal sealed class CardCanvas(int width, int height, int originX = 0, int ori
 
 
 /// <summary>
-/// Draws a spell's card the way the game does (Niduus, 2026-10-21: "previewing what the card looks like in game";
-/// 2026-10-22: "Improve Render of Spell Cards (Also including the x1 symbol)"): the card frame from GUI/Cards (the
-/// school's, or the treasure or item frame), the spell's art behind it, the name across the top in the game's card
-/// font, the pip cost in the triangle, the school icon in the round socket, the spell's own accuracy on the target,
-/// the type icon in the square, the "can't be enchanted" mark over the art, the Standard/Advanced restriction bar under it, an "x1" count on the
-/// right, and the description on the parchment with the game's own small icons. A piece that is not in the game files
-/// is drawn as a plain stand-in, so a card always comes out whole.
+/// Draws a spell's card the way the game does: the card frame from GUI/Cards (the school's, or the treasure or item frame), the spell's art
+/// behind it, the name across the top in the game's card font, the pip cost in the triangle, the school icon in the round socket, the spell's
+/// own accuracy on the target, the type icon in the square, the "can't be enchanted" mark over the art, the Standard/Advanced restriction bar
+/// under it, an "x1" count on the right, and the description on the parchment with the game's own small icons. A piece that is not in the game
+/// files is drawn as a plain stand-in, so a card always comes out whole.
 /// </summary>
 internal static class CardPainter {
 
@@ -556,10 +554,9 @@ internal static class CardPainter {
 
         /// <summary>
         /// The marks the game shows on the card: can't be enchanted over the art, and, since the Ahmarra update, the
-        /// "where it can be used" bar under the art (Niduus, 2026-11-12, with the update notes' "Card Frame Update: Spell
-        /// Restrictions"): the Standard icon when the spell works in Standard content, the level that content must be
-        /// where levels apply, and the Advanced icon (PvP and Challenge) when it works there. It replaced the old
-        /// "No PvP" and "No PvE" marks.
+        /// "where it can be used" bar under the art: the Standard icon when the spell works in Standard content, the
+        /// level that content must be where levels apply, and the Advanced icon (PvP and Challenge) when it works there.
+        /// It replaced the old "No PvP" and "No PvE" marks.
         /// </summary>
         private void Restrictions() {
             if (card.NoPvEEnchant || card.NoPvPEnchant) {
@@ -674,14 +671,11 @@ internal static class CardPainter {
                 return;
             }
 
-            // Pip cost in the triangle.
-            // Centred on the triangle's middle, a little right of and below its old spot (Niduus, 2026-11-20: "the top left
-            // where mana is (7) is not centered").
+            // Pip cost in the triangle. Centred on the triangle's middle, a little right of and below its old spot.
             Outlined(_normal, card.XPips ? "X" : card.Pips.ToString(CultureInfo.InvariantCulture), N(17.2f), N(28.5f), N(15), ACCURACY_COLOR,
                 center: true);
-            // School and shadow pips beside it, to the right of the triangle, big enough to tell apart, as the game draws them
-            // (Niduus, 2026-11-20: "school pips are displayed like this. In the EXE they are tiny" / "Shadow pips go in the
-            // same side as my in-game example").
+            // School and shadow pips beside it, to the right of the triangle, big enough to tell apart, as the game draws
+            // them.
             var pipX = 38f;
             foreach (var (pipSchool, pips) in card.SchoolPips) {
                 for (var i = 0; i < pips; i++, pipX += 16) {
@@ -701,7 +695,7 @@ internal static class CardPainter {
 
             // The spell's own accuracy, centred on the target in the bottom left, as the game shows it.
             var text = $"{card.Accuracy}%";
-            // Bigger, to fill the target (Niduus, 2026-11-20: "the accuracy font is a bit small to fit").
+            // Bigger, to fill the target.
             var height = N(14f);
             var room = N(27);
             if (_normal.Measure(text, height / _normal.CellHeight) > room) {
@@ -769,8 +763,7 @@ internal static class CardPainter {
 
         /// <summary>Draws a picture as big as fits in a square around a centre point.</summary>
         // The part of a picture that is not see-through, found once per picture: icons in the game files often have more empty
-        // room on one side, so centring the whole picture left them off centre in their round or square socket (Niduus,
-        // 2026-11-20: "these icons are not centered to their area").
+        // room on one side, so centring the whole picture left them off centre in their round or square socket.
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameImage, int[]> s_visible = new();
 
         private static int[] Visible(GameImage image) => s_visible.GetValue(image, img => {
@@ -839,7 +832,7 @@ internal static class CardPainter {
         // Small pictures in the description are this much of a line's height.
         private const float ICON = 0.86f;
         private const int GENERATED_ON_CARD = 600;
-        // A deep blue at full strength: the faded brown it was was hard to read on the parchment (Niduus, 2026-10-23).
+        // A deep blue at full strength: the faded brown it was was hard to read on the parchment.
         private const uint GENERATED_COLOR = 0xFF0A3696;
 
         private sealed record Piece(string Text, uint Color, GameImage? Icon, bool Space, bool Break, float Aspect);

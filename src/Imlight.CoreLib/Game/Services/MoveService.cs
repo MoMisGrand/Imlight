@@ -275,14 +275,14 @@ internal class MoveService : MessageService {
             SendMarkedLocation(wizard);
         }
         else if (TeleportRooms.Refusal(wizard.MarkedZone, wizard.Zone) is { } closed) {
-            // Game Rules > Teleport Rooms closed the marked room to teleporting (Niduus, 2026-11-04).
+            // Game Rules > Teleport Rooms closed the marked room to teleporting.
             InformGameClient(closed, true);
             SendToSocket(new GAME_5_PROTOCOL.MSG_MARK_LOCATION_RESPONSE { Result = 1, MarkType = "1" });
         }
         else {
-            // doTeleportEffects: false — effects already played during the 2s delay above.
-            // The fourth number is the way the wizard faces on landing: the facing saved with the mark. It was the
-            // mark's height, so a recall from another area or after a relog faced a random way (Niduus, 2026-11-19).
+            // DoTeleportEffects: false — effects already played during the 2s delay above. The fourth number is the
+            // way the wizard faces on landing: the facing saved with the mark. It was the mark's height, so a recall
+            // from another area or after a relog faced a random way.
             Teleport(
                 doTeleportEffects: false,
                 destinationZone: wizard.MarkedZone,
@@ -325,9 +325,8 @@ internal class MoveService : MessageService {
     }
 
     // Straight to the zone, which serves it before anything else (ZonePriorityMailbox). Through the session and the
-    // ZoneService it waited behind whatever those had queued, so a move reached the other players late (Niduus,
-    // 2026-10-26: "try to tighten the sync a bit more"). Only players draw it: sent to the whole zone, every move also
-    // went to each NPC, door and trigger there.
+    // ZoneService it waited behind whatever those had queued, so a move reached the other players late. Only players
+    // draw it: sent to the whole zone, every move also went to each NPC, door and trigger there.
     private void BroadcastMove(IMessage message, bool isSelfless = true) {
         var broadcast = new ZONE_102_PROTOCOL.MSG_ZONEBROADCAST {
             Message = message,

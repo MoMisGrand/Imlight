@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,14 +31,12 @@ using Imlight.CoreLib.WizardData.Collections;
 namespace Imlight.CoreLib.Game.Events;
 
 /// <summary>
-/// The game events the Imlight app runs (Niduus, 2026-10-24: "Have events be controlled by the manager with able to
-/// queue new ones up as old ones expire"). The app's Events card writes events.json next to the server: a queue of
-/// events, each with how long it lasts, and when the first one started. Events of different kinds run side by side;
-/// those of one kind (every Deckathalon is one kind, every Monthly Gauntlet another) run one after another, each starting
-/// as the one before it ends, and with Repeat each kind's line starts over when its last one ends. Every second the
-/// server works out which events are on; when that changes, everyone online is told, and a wizard logging in is told
-/// which events are on and how long they have left. An event that ended stays in the game's event window for a week,
-/// for its rewards (Ended).
+/// The game events the Imlight app runs. The app's Events card writes events.json next to the server: a queue of events,
+/// each with how long it lasts, and when the first one started. Events of different kinds run side by side; those of one
+/// kind (every Deckathalon is one kind, every Monthly Gauntlet another) run one after another, each starting as the one
+/// before it ends, and with Repeat each kind's line starts over when its last one ends. Every second the server works out
+/// which events are on; when that changes, everyone online is told, and a wizard logging in is told which events are on
+/// and how long they have left. An event that ended stays in the game's event window for a week, for its rewards (Ended).
 ///
 /// File:
 ///   Queue      the events in order: Kind (Deckathalon, or another game event: ClassProjects.Queueable), School (for a
@@ -105,13 +103,12 @@ internal static class GameEvents {
     /// </summary>
     internal static RunningEvent Current => s_running.FirstOrDefault(e => e.IsDeckathalon) ?? s_running.FirstOrDefault();
 
-    /// <summary>Every event on now: one of each kind at most (Niduus, 2026-10-25: "events can run side by side but 2
-    /// events of the same type can not").</summary>
+    /// <summary>Every event on now: one of each kind at most.</summary>
     internal static IReadOnlyList<RunningEvent> Running => s_running;
 
     /// <summary>
-    /// The events that ended in the last ENDED_DAYS days (Niduus, 2026-10-25: "Events that end stay in the list so
-    /// players can get their rewards for 7 days"), newest first. The server keeps them in events-ended.json.
+    /// The events that ended in the last ENDED_DAYS days, newest first. The server keeps them in
+    /// events-ended.json.
     /// </summary>
     internal static IReadOnlyList<RunningEvent> Ended {
         get {

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,8 +32,7 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// True Form's spellbook, deck and treasure cards (Niduus, 2026-11-19: "give him trained spells across the game"; his deck
-/// window showed 1 trained spell and an empty deck). In battle he picks from every spell anyway (TrueFormBattle), but now he
+/// True Form's spellbook, deck and treasure cards. In battle he picks from every spell anyway (TrueFormBattle), but now he
 /// owns them too, as a player would:
 /// <list type="bullet">
 /// <item>Trained: every spell of his pool a trainer or quest teaches (TrueFormPool, one per family, every school).</item>
@@ -70,7 +69,7 @@ internal static class TrueFormSpells {
             var treasure = pool.Where(e => e.Treasure && SpellFactory.GetSpell(e.Id) is not null).ToList();
             var book = wizard.SpellbookBehavior;
 
-            // Monster and boss versions he got before are taken away (Niduus, 2026-11-19: "Cards like this are a nono").
+            // Monster and boss versions he got before are taken away.
             var badLearned = (book.LearnedSpellTemplateIds ?? []).Where(TrueFormPool.NotForPlayers).ToHashSet();
             var badCards = (book.TreasureCardTemplateIds ?? []).Where(TrueFormPool.NotForPlayers).ToHashSet();
             if (badLearned.Count > 0 || badCards.Count > 0) {
@@ -141,7 +140,7 @@ internal static class TrueFormSpells {
             return most <= 0 || Rank(e.Id) <= most;
         }
 
-        // His own and his weave school's spells first (Niduus, 2026-11-20: "Able to take up 2 classes at once").
+        // His own and his weave school's spells first.
         int Order(TrueFormPool.Entry e) => e.School.Equals(school, StringComparison.OrdinalIgnoreCase)
                                            || (weave.Length > 0 && e.School.Equals(weave, StringComparison.OrdinalIgnoreCase)) ? 0 : s_astral.Contains(e.School, StringComparer.OrdinalIgnoreCase) ? 1 : 2;
 
@@ -243,15 +242,13 @@ internal static class TrueFormSpells {
             TrueFormDeckPlan.Any ? $" (deck plan: {TrueFormDeckPlan.Words()})" : ""));
     }
 
-    // Hits and utility mixed by his role (Niduus, 2026-11-19: "TF's decks are more consistent with hits rather than utility.
-    // Adjust this to add some Utility"): hits take their share (half for a hitter, less for backup, tank and healer), the
+    // Hits and utility mixed by his role: hits take their share (half for a hitter, less for backup, tank and healer), the
     // rest goes round the utility kinds in his role's order (blades, traps, shields, heals, weakness, charm removal, stun,
     // the rest: prisms, globals, auras, pips), the best of each first. Room left over is filled in the old order.
     private static List<uint> Mixed(List<TrueFormPool.Entry> ordered, int room, BotStyle style) {
         var focus = TrueForm.Focus;
         double hitShare = focus == TrueForm.DeckFocus.Heals ? 0 : focus == TrueForm.DeckFocus.Hits ? 0.8 : focus == TrueForm.DeckFocus.Shields ? 0.15 : style switch { BotStyle.GlassCannon => 0.6, BotStyle.Hitter or BotStyle.UniversalHitter => 0.5, BotStyle.Backup => 0.4, BotStyle.Tank => 0.3, BotStyle.FullTank or BotStyle.Immunity => 0.25, BotStyle.FullHealer => 0.15, BotStyle.Balanced => 0.45, BotStyle.Defensive => 0.3, _ => 0.25 };
-        // A heals-only deck (Niduus, 2026-11-20: "No damage spells", "your job is to only blade or heal me"): heals and blades
-        // for the team first, then what keeps it up; no hits.
+        // A heals-only deck: heals and blades for the team first, then what keeps it up; no hits.
         string[] kinds = focus == TrueForm.DeckFocus.Heals ? ["heal", "blade", "shield"]
             : focus == TrueForm.DeckFocus.Shields ? ["shield", "heal", "weakness", "stun", "charm removal", "other", "trap", "blade"]
             : style switch {

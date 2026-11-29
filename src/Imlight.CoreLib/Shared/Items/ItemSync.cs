@@ -72,7 +72,7 @@ internal static class ItemSync {
     // written with the plain serializer and property mask 7. Read from WizardGraphicalClient.exe: HatchmakingManager
     // loads PetData with SerializerBinary (mask 7) and DynamicCasts it to ClientPetItemBehavior. A whole item sent the
     // inventory way read as nothing (the hatch window never opened), and a whole item sent the plain way failed that
-    // cast and crashed the game (0.10.956, Niduus 2026-11-21).
+    // cast and crashed the game (0.10.956).
     private const uint KIOSK_PET_FLAGS =
         (uint) (PropertyFlags.Prop_Save | PropertyFlags.Prop_Copy | PropertyFlags.Prop_Public);
     private const uint WIZ_CLIENT_OBJECT_ITEM_HASH = 1653772158;

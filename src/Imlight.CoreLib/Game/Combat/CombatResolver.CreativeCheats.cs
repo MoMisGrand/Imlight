@@ -1,7 +1,5 @@
 /*
- * Creative cheats (Niduus, 2026-10-26: "expand more on conditions on the overall cheats blocks. Add new stuff that's
- * just spewing out creativity desires. I really want people to look at the system and be like 'WOW! You can legit do
- * anything'"). For players and creatures alike, as every cheat (BossCheats.cs).
+ * Creative cheats. For players and creatures alike, as every cheat (BossCheats.cs).
  *
  * Conditions (a cheat's "Conditions" list, each { "If": kind, ... }): every entry must hold, except that the entries of one
  * "Any" group (1, 2...) need only one of them to hold (OR); "Not": true turns an entry round (NOT). Who is a target word
@@ -33,8 +31,7 @@
  *
  * Dos:
  *   SetVar        Var (Scope) is Set to, Add, Subtract, Multiply by Amount, or Random from 0 to Amount. A message's {Var} shows it.
- *   Remember      Var (Scope) is set to a number read from the battle now (Niduus, 2026-10-28: "If universal trap is cast
- *                 on player, remove trap, gain blade that's the same value as trap"), From:
+ *   Remember      Var (Scope) is set to a number read from the battle now, From:
  *                   Spell    the size of the spell that set the cheat off: its first effect of Kind (Trap, Blade...; empty:
  *                            its first with a size), so a +30% trap is 30.
  *                   Newest, Biggest, Total   the size of Target's (Self) newest, biggest or all hanging effects of Kind
@@ -55,7 +52,7 @@
  *   CheatOnOff    its cheat number Cheat is turned Kind Off (or On again) for the rest of the battle.
  *   Silence       Target's spells fizzle for Rounds rounds (1).
  *
- * Hand tricks, extra turns, pips and school (Niduus, 2026-10-26: "if possible, add it"; CombatDuelSubCircle.Cheats.cs):
+ * Hand tricks, extra turns, pips and school:
  *   AddCard       Count (1) cards of Spell / SpellID go into Target's (Self) next hand, in place of random ones when it is full.
  *   Discard       Count (0: all that fit) cards of Spell (names or IDs, commas) and Kind (a category), or random ones, come
  *                 out of Target's (Caster) next hand, used up as a discard.
@@ -297,7 +294,7 @@ public partial class CombatResolver {
             "everyenemy" or "allenemies" => (enemies, 'e'),
             "everyally" or "allallies" => (allies, 'e'),
             "everyone" => (standing, 'e'),
-            // Niduus, 2026-10-27: every wizard (ALL PLAYERS), without whoever's cheat it is, or any one of them.
+            // every wizard (ALL PLAYERS), without whoever's cheat it is, or any one of them.
             "allplayers" => ([.. standing.Where(c => c.IsHumanPlayer)], 'e'),
             "allplayersbutself" => ([.. standing.Where(c => c.IsHumanPlayer && c != boss && c != _cheatOwner)], 'e'),
             "anyplayer" => ([.. standing.Where(c => c.IsHumanPlayer)], 'a'),
@@ -538,8 +535,7 @@ public partial class CombatResolver {
                                             && (c.Name.Trim().Length == 0 || FighterName(x).Contains(c.Name.Trim(), StringComparison.OrdinalIgnoreCase))
                                             && (c.Creature != 0 || c.Name.Trim().Length > 0));
             }
-            // Who has it (Niduus, 2026-10-28: "put them on other people"; PlayerCheats.cs): about anyone, for a creature's
-            // cheats too. A creature is never a wizard.
+            // Who has it: about anyone, for a creature's cheats too. A creature is never a wizard.
             case "wizard" or "wizardname" or "account" or "thispc" or "friend" or "grouped" or "rank" or "anywizard":
                 return IsTrueOf(boss, c, trigger, receiver, w => w.IsHumanPlayer && w._wizard is { } wizard
                     && PlayerCheats.WizardIs(c, wizard.CharId, wizard, boss._wizard?.CharId ?? 0) == true);
@@ -547,7 +543,7 @@ public partial class CombatResolver {
                 return PlayerCheats.IsOnline(c);
             case "roll" or "chance":
                 return Random.Shared.Next(100) < c.Value;
-            // Niduus, 2026-10-28 (the cheat ideas list; CombatResolver.ExtraCheats.cs).
+            // (the cheat ideas list; CombatResolver.ExtraCheats.cs).
             case "stat":
                 return Measured(boss, c, trigger, receiver, w => StatOf(w, c.Kind, c.School));
             case "status":
@@ -559,7 +555,7 @@ public partial class CombatResolver {
             case "minions":
                 return Measured(boss, c, trigger, receiver, w => MinionsOf(w).Count);
             case "lasthit":
-                // Percent: as a share of that one's most health (Niduus, 2026-11-03: "lose more than 33% of his HP in a single hit").
+                // Percent: as a share of that one's most health.
                 return Measured(boss, c, trigger, receiver, w => {
                     double hit = (c.Kind ?? "").Trim().Equals("Dealt", StringComparison.OrdinalIgnoreCase) ? w?.CheatLastHitDealt ?? 0 : w?.CheatLastHitTaken ?? 0;
 
@@ -573,7 +569,7 @@ public partial class CombatResolver {
                 return IsTrueOf(boss, c, trigger, receiver, w => w?._wizard is { } wizard
                     && Words(c.Name).Any(b => uint.TryParse(b, out var id) && wizard.BadgeBehavior?.Earned?.ContainsKey(id) == true));
             case "var":
-                // With Var2, against another variable (Niduus, 2026-10-28: "if a variable is bigger than another").
+                // With Var2, against another variable.
                 return Compare(GetVar(boss, c.Var, c.Scope), c.Op, (c.Var2 ?? "").Trim().Length > 0 ? GetVar(boss, c.Var2, c.Scope2) : c.Value);
             default:
                 Logger.Warning("Duel {0} | \"{1}\" is not an If a cheat knows; it does not hold.", Logger.Args(_duel.m_duelID.Full, c.If));
@@ -593,10 +589,10 @@ public partial class CombatResolver {
 
         switch (step.Do.ToLowerInvariant()) {
             case "lockcircle" or "unlockcircle": {
-                // Niduus, 2026-10-27 ("add a lock zones block so I can like lock the moon slot or gem in battle"): no one
-                // new takes the circle (no wizard or creature joining, no minion summoned) for Rounds rounds (0: the rest
-                // of the battle; from this one when the round is under way). Kind: the circle's symbol (Dagger, Key, Gem,
-                // Spiral on the creature side; Sun, Eye, Star, Moon on the wizards'), OwnSide, OtherSide or All.
+                // ("add a lock zones block so I can like lock the moon slot or gem in battle"): no one new takes the
+                // circle (no wizard or creature joining, no minion summoned) for Rounds rounds (0: the rest of the
+                // battle; from this one when the round is under way). Kind: the circle's symbol (Dagger, Key, Gem, Spiral
+                // on the creature side; Sun, Eye, Star, Moon on the wizards'), OwnSide, OtherSide or All.
                 var locking = step.Is("LockCircle");
                 var circles = CirclesNamed(boss, step.Kind);
                 foreach (var circle in circles) {
@@ -715,8 +711,7 @@ public partial class CombatResolver {
             case "stealeffects": {
                 var kinds = (step.Kind ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
                 foreach (var target in On("Caster").Where(t => t?._hangingEffects is not null && t != boss)) {
-                    // Who gets them: itself, or Onto (Niduus, 2026-11-10: "yourself/another ally/same ally"); each one when
-                    // many. No one there: nothing comes off this one.
+                    // Who gets them: itself, or Onto; each one when many. No one there: nothing comes off this one.
                     var onto = OntoTargets(boss, step, target, "Self", trigger, receiver).Where(o => o._hangingEffects is not null && o != target).ToList();
                     if (onto.Count == 0) {
                         continue;

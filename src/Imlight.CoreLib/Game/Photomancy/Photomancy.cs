@@ -13,10 +13,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Photomancy;
 
 /// <summary>
-/// Photomancy, the camera tome (Niduus, 2026-10-24). The game draws the tome, takes the picture and saves it on the
-/// player's computer; the server only opens the tome (MSG_PHOTOMANCYUSETOME), says which filters are unlocked
-/// (WizGameStats m_photoFilters and MSG_UPDATEPHOTOFILTERS) and, when a photo is taken (MSG_PHOTOTAKEN), runs the
-/// results of each photographed object (PhotographedObjectBehavior), which is how the photo quests move on.
+/// Photomancy, the camera tome. The game draws the tome, takes the picture and saves it on the player's computer;
+/// the server only opens the tome (MSG_PHOTOMANCYUSETOME), says which filters are unlocked (WizGameStats
+/// m_photoFilters and MSG_UPDATEPHOTOFILTERS) and, when a photo is taken (MSG_PHOTOTAKEN), runs the results of each
+/// photographed object (PhotographedObjectBehavior), which is how the photo quests move on.
 /// </summary>
 internal static class Photomancy {
 

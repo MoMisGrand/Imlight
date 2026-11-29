@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -44,8 +44,7 @@ internal sealed partial class ManagerWindow {
     private DateTime _gameIconsTried = DateTime.MinValue;
 
     // Asks for the game's pictures; <paramref name="ready"/> runs once they are there (at once when they already are, read by
-    // any page). Not found or not readable: tried again a minute later, not never (Niduus, 2026-11-13: "broken views", every
-    // card of Ultimus's deck a blank tile, as the pictures were never read again after a first miss).
+    // any page). Not found or not readable: tried again a minute later, not never.
     private void EnsureGameIcons(Action ready) {
         if (_spellBook is not null) {
             ready();
@@ -195,13 +194,13 @@ internal sealed partial class ManagerWindow {
     private readonly Dictionary<string, string?> _slotPictureNames = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// A gear slot's round icon as the game's backpack tabs show it (Niduus, 2026-11-13: "use the actual icons for gear"),
-    /// read from the game's picture files; the app's own icon in a round frame until they are read or when none is found.
+    /// A gear slot's round icon as the game's backpack tabs show it, read from the game's picture files; the app's own
+    /// icon in a round frame until they are read or when none is found.
     /// </summary>
     private Control SlotIcon(string slot, double size) {
         var picture = GearPicture(SlotPictureName(slot));
         // The tab pictures hold the button's four looks in a 2 by 2 sheet (normal, pointed at, pressed, greyed); only the
-        // top-left one shows (Niduus, 2026-11-13: "too many icons. Use the one in the top left across the board").
+        // top-left one shows.
         Control icon = picture is not null
             ? new Image {
                 Source = new CroppedBitmap(picture, new PixelRect(0, 0, Math.Max(1, picture.PixelSize.Width / 2), Math.Max(1, picture.PixelSize.Height / 2))),

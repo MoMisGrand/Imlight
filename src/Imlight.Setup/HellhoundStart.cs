@@ -11,9 +11,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Hellhound, the bots' own app (Niduus, 2026-11-22: "Everything bot related goes in this"; card "Built from Ahziael's own bot
-/// pages"): Ahziael's bot pages in a window of its own, drawn by the app itself (no browser, nothing from Microsoft), with
-/// the kill switch, a live Watch page and its own updates. It reads the server Ahziael installed and never starts or stops it.
+/// Hellhound, the bots' own app: Ahziael's bot pages in a window of its own, drawn by the app itself (no browser, nothing from
+/// Microsoft), with the kill switch, a live Watch page and its own updates. It reads the server Ahziael installed and never
+/// starts or stops it.
 /// <para>
 /// Hellhound.exe                  opens the window
 /// Hellhound.exe --dir "D:\Ahz"   another Ahziael install folder than %LOCALAPPDATA%\ImlightManager
@@ -26,9 +26,9 @@ internal static class HellhoundStart {
     /// <summary>Where Hellhound keeps its own things (its log and its GitHub key): %LOCALAPPDATA%\Hellhound.</summary>
     internal static string DataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Hellhound");
 
-    // The open window's name for "show yourself": a second start of Hellhound asks the open one to come to the front.
-    // (The web page Hellhound of v0.2 and v0.3 held a lock called Local\Hellhound and kept running hidden after its browser
-    // window closed, so v0.4 quietly closed at once on a PC that had run it: Niduus, 2026-11-22 "it's not loading".)
+    // The open window's name for "show yourself": a second start of Hellhound asks the open one to come to the front. (The
+    // web page Hellhound of v0.2 and v0.3 held a lock called Local\Hellhound and kept running hidden after its browser
+    // window closed)
     private const string LOCK = "Local\\Hellhound.App";
     private const string SHOW = "Local\\Hellhound.Show";
 

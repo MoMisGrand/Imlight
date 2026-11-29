@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,11 +26,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Commands.Protocols;
 
 /// <summary>
-/// `.help` (Niduus, 2026-11-04: "implement a majority of what ahziael can do as commands to help people execute them
-/// properly"): the commands this player may use, by topic, from <see cref="CommandGuide"/> (the same list Ahziael's
+/// `.help`: the commands this player may use, by topic, from <see cref="CommandGuide"/> (the same list Ahziael's
 /// Commands tab shows). `.help` lists the topics, `.help battles` a topic's commands, `.help joinme` how one command
 /// works, and any other words search every command. Commands the account may not use are left out. Every player can
-/// use it. Also .commands and .cmds.
+/// use it. Also.commands and.cmds.
 /// </summary>
 internal class CommandHelpProtocol : CommandProtocol {
 

@@ -1,8 +1,8 @@
 /*
- * Quest changes (Niduus, 2026-10-25: "add custom options to quests (In detail)"). Made in the Manager (Create page,
- * Quest Editor tab) and saved as spiraldb-extra/QuestOptions.json; read again within two seconds of a save, so a change
- * counts with no restart. The game's files are never touched: each changed quest is a copy of the server's own quest
- * with the changes put on it, and the server uses the copy in its place (SpiralDB.UseQuestTemplates).
+ * Quest changes. Made in the Manager (Create page, Quest Editor tab) and saved as spiraldb-extra/QuestOptions.json;
+ * read again within two seconds of a save, so a change counts with no restart. The game's files are never touched: each
+ * changed quest is a copy of the server's own quest with the changes put on it, and the server uses the copy in its
+ * place (SpiralDB.UseQuestTemplates).
  *
  * The file: { "Quests": [ change, ... ] }. A change:
  *   Quest           the quest's code (WC-MAIN-C01-011). With CopyOf it is the code of a NEW quest.

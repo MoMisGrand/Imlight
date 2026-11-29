@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -33,11 +33,10 @@ using Imlight.Setup.Blocks;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The Customs tab (Niduus, 2026-10-22: "a new Custom's tab in the manager for this custom area and the custom
-/// malistaire I plan to make"). Custom mobs: a game creature with its own number, name, stats, deck, cheats and drops,
-/// which count only when it is brought in as that custom (.joinme, or a room set to it); the base creature never
-/// changes. Custom areas: the server's added zones and objects (spiraldb-extra/ZoneObjects), and which boss each room
-/// spawns. Vendors and trainers: shopkeepers and trainers of your own (ManagerWindow.CustomNpcs.cs).
+/// The Customs tab. Custom mobs: a game creature with its own number, name, stats, deck, cheats and drops, which count
+/// only when it is brought in as that custom (.joinme, or a room set to it); the base creature never changes. Custom
+/// areas: the server's added zones and objects (spiraldb-extra/ZoneObjects), and which boss each room spawns. Vendors
+/// and trainers: shopkeepers and trainers of your own (ManagerWindow.CustomNpcs.cs).
 /// </summary>
 internal sealed partial class ManagerWindow {
 
@@ -47,7 +46,7 @@ internal sealed partial class ManagerWindow {
     private readonly TextBox _customBaseSearch = new() { Watermark = "Search the creature it is based on, such as Malistaire or 1336035" };
     private readonly StackPanel _customBaseResults = new() { Spacing = 2 };
     private readonly DispatcherTimer _customBaseDelay = new() { Interval = TimeSpan.FromMilliseconds(250) };
-    // Niduus, 2026-10-25: every search with filters like the Gear tab's, and a list when the box is empty.
+    // every search with filters like the Gear tab's, and a list when the box is empty.
     private readonly ComboBox _customBaseSchool = FilterCombo(new[] { ANY_FILTER }.Concat(BossCatalog.SCHOOLS), 120);
     private readonly NumericUpDown _customBaseLevelMin = FilterNumber(10);
     private readonly NumericUpDown _customBaseLevelMax = FilterNumber(10);
@@ -202,7 +201,7 @@ internal sealed partial class ManagerWindow {
     }
 
     // ---------------------------------------------------------------------
-    // New custom: a guided wizard (Niduus, 2026-10-22: "make making a custom mob/boss easier to understand")
+    // New custom: a guided wizard
     // ---------------------------------------------------------------------
 
     private readonly Border[] _customStepMarks = new Border[4];

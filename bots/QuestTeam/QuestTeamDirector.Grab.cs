@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,10 @@ using Imlight.CoreLib.Game.Zone.Components;
 namespace Imlight.CoreLib.Game.QuestTeam;
 
 /// <summary>
-/// Timing a grab, as Ultimus does (UltimusDirector.Grab.cs; Niduus, 2026-11-15: the team caught up on everything Ultimus
-/// can do). A quest thing to click with creatures walking about by it: the team waits out of their reach and goes for it
-/// when none of them can reach it before it is grabbed. Creatures the step needs are no reason to wait. After 2 minutes
-/// with no opening it goes anyway, as players would, and fights if it must.
+/// Timing a grab, as Ultimus does (UltimusDirector.Grab.cs). A quest thing to click with creatures walking about by it:
+/// the team waits out of their reach and goes for it when none of them can reach it before it is grabbed. Creatures the
+/// step needs are no reason to wait. After 2 minutes with no opening it goes anyway, as players would, and fights if it
+/// must.
 /// </summary>
 internal sealed partial class QuestTeamDirectorActor {
 

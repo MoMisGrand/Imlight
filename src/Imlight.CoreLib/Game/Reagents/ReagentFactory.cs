@@ -182,9 +182,8 @@ internal class ReagentFactory : RootDirectoryResourceSingleton<ReagentFactory>, 
 
     /// <summary>
     /// The reagent a reagent spot gives, for a spot whose name is not its reagent's: Ahmarra's AhmarricRelic spot gives
-    /// Eldritch Sign (Niduus, 2026-11-12: "Could not find reagent template by name AhmarricRelic"). The spot's file
-    /// (ObjectData/Reagent_Nodes) names its loot table, ReagentLT-Harvest-EldritchSign-01, which names the reagent.
-    /// Any other name comes back as it is.
+    /// Eldritch Sign. The spot's file (ObjectData/Reagent_Nodes) names its loot table,
+    /// ReagentLT-Harvest-EldritchSign-01, which names the reagent. Any other name comes back as it is.
     /// </summary>
     internal static string NodeReagentName(string nodeName) {
         if (string.IsNullOrEmpty(nodeName)) {

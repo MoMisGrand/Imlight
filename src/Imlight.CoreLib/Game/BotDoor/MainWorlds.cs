@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -23,11 +23,9 @@ using System.Linq;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The main worlds, in the order they are played (Niduus, 2026-11-15: "Make sure to mark main worlds: Wizard City,
-/// Krokotopia, Marlybone, Mooshu, Dragonspyre, Celestia, Zafaria, Avalon, Azteca, Khyrsalis, Polaris, Mirage, Empyrea,
-/// Karamelle, Lemuria, Novus, Wallaru, Darkmoor, Ahmarra (NEW, don't have the data for questing yet)"). The one list
-/// Ultimus, the Quest Team, their routes and the story progress use. Ahmarra is shown (World 19 of 19) but no bot quests
-/// there until it has questing data and it is taken off <see cref="s_noQuestingYet"/>.
+/// The main worlds, in the order they are played. The one list Ultimus, the Quest Team, their routes and the story
+/// progress use. Ahmarra is shown (World 19 of 19) but no bot quests there until it has questing data and it is taken
+/// off <see cref="s_noQuestingYet"/>.
 /// </summary>
 internal static class MainWorlds {
 

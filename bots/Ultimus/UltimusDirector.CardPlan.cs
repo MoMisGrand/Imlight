@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,9 +32,8 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.Ultimus;
 
 /// <summary>
-/// A treasure card plan for the fights ahead, and treasure cards bought at the Bazaar (Niduus, 2026-11-17: "Ultimus must
-/// make his deck better. Have him have better knowledge and planning of treasure cards. Also able to buy them from
-/// bazaar"). He lost to Meowiarty in Big Ben five times out of six with 76,000 gold and two treasure cards.
+/// A treasure card plan for the fights ahead, and treasure cards bought at the Bazaar. He lost to Meowiarty in Big Ben
+/// five times out of six with 76,000 gold and two treasure cards.
 /// <list type="bullet">
 /// <item>The plan (PlanCards): for the creatures ahead (their schools, from the game's data), the treasure cards a player
 /// would bring, by kind: the best hits (what they are weak to hits twice as hard), a blade and a trap for the big hit, a
@@ -114,12 +113,11 @@ internal sealed partial class UltimusDirectorActor {
     }
 
     // How many different cards of each kind the plan holds, and how many copies of each, in the order slots are filled.
-    // Support (Niduus, 2026-11-21: "primarily hits in main with support along with support in TC's"): shields against what
-    // the creatures ahead hit with, a heal stacked as a player stacks one for a boss, a blade and a trap for his big hit, a
-    // stop. His last Bazaar trip bought Heck Hound, Judgement, Dark Tribute and Feint: hits and a trap, no shield or heal,
-    // while the Sea Lord's one hit took 90% of his health. Blades and traps come first now (Niduus, 2026-11-21: "normal
-    // blades can stack with TC ones, traps too"; "Including Dark Tribute from Death that he can get TC's from"): a treasure
-    // Feint, Hex or Dark Tribute stacks on the one from his deck, so two of each kind, then the heal and one shield.
+    // Support: shields against what the creatures ahead hit with, a heal stacked as a player stacks one for a boss, a blade
+    // and a trap for his big hit, a stop. His last Bazaar trip bought Heck Hound, Judgement, Dark Tribute and Feint: hits
+    // and a trap, no shield or heal, while the Sea Lord's one hit took 90% of his health. Blades and traps come first now:
+    // a treasure Feint, Hex or Dark Tribute stacks on the one from his deck, so two of each kind, then the heal and one
+    // shield.
     private static readonly (string Kind, int Cards, int Copies)[] s_supportShape = [
         ("blade", 2, 3), ("trap", 2, 3), ("heal", 1, 4), ("shield", 1, 3), ("control", 1, 2), ("global", 1, 2),
     ];

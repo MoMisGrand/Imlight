@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,9 @@
  * NATURAL ATTACKS
  * ========================================================================
  *
- * PURPOSE:
- * Tells a creature's natural attack (the swing it makes with no card) from its other spells. The game names those
- * cards "NA <creature>" (a few "<creature> NA"), and the card the players see is called "Natural Attack". Both count.
- * Used by the creature AIs for the natural attack cooldown ([Combat] NaturalAttackCooldown, Niduus 2026-11-19:
- * "Have Enemies gain a 1 round cool down on Natural Attacks, this goes for SPELLS NAMED 'Natural Attack'").
+ * PURPOSE: Tells a creature's natural attack (the swing it makes with no card) from its other spells. The game names
+ * those cards "NA <creature>" (a few "<creature> NA"), and the card the players see is called "Natural Attack". Both
+ * count. Used by the creature AIs for the natural attack cooldown ([Combat] NaturalAttackCooldown).
  *
  * USAGE EXAMPLE:
  * if (NaturalAttacks.Is(spell)) { ... }

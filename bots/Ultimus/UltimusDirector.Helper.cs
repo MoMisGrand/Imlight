@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -44,7 +44,7 @@ internal static class UltimusHelp {
 }
 
 /// <summary>
-/// Group helper (Niduus, 2026-11-16: "he joins a real player's fight when asked and plays a role like healer or hitter").
+/// Group helper.
 /// [Ultimus] Helper (on by default, live). A player near him says "help me fight", "join my battle", "heal me" or "be my
 /// hitter": he walks to them and into their battle (as a player joins a fight, when there is room) and plays the role they
 /// asked for: as healer he keeps them up first (heals, then shields), as hitter he hits what they hit. "Help me" with no

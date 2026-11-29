@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,15 +27,13 @@ using System.Text.Json.Nodes;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Ahziael's own kill switch for the bots (Niduus, 2026-11-22: "Make sure that the next Ahziael update respects the killswitch
-/// too. Make a separate one for that though, so when the time comes, I can just flick it"; card: "Bots in Ahziael only").
-/// It is ahziael-killswitch.txt at the top of Niduus's private bots repo (Niduus/ahziael-bots), separate from the bots' own
-/// killswitch.txt. Every Bot Update round signs it into Server\bots\hive-mind.ahzhive (tools/hive-sign/sign.py), and Ahziael
-/// reads it from there, checked with Niduus's public key, each time it starts the server.
-/// When it says "on = true", Ahziael starts the server without any bots: it sends no Ahziael signal and tells the server
-/// (IMLIGHT_AHZIAEL_BOTS_OFF) not to load the bots at all. The game server itself runs for players as usual.
-/// When the file or the switch is missing, or the file is not signed by Niduus, this switch is simply not flicked (the bots'
-/// own kill switch and signed Hive Mind check still decide whether bots play).
+/// Ahziael's own kill switch for the bots. It is ahziael-killswitch.txt at the top of Niduus's private bots repo
+/// (Niduus/ahziael-bots), separate from the bots' own killswitch.txt. Every Bot Update round signs it into
+/// Server\bots\hive-mind.ahzhive (tools/hive-sign/sign.py), and Ahziael reads it from there, checked with Niduus's public key,
+/// each time it starts the server. When it says "on = true", Ahziael starts the server without any bots: it sends no Ahziael
+/// signal and tells the server (IMLIGHT_AHZIAEL_BOTS_OFF) not to load the bots at all. The game server itself runs for players
+/// as usual. When the file or the switch is missing, or the file is not signed by Niduus, this switch is simply not flicked
+/// (the bots' own kill switch and signed Hive Mind check still decide whether bots play).
 /// </summary>
 internal static class AhziaelKillSwitch {
 

@@ -65,17 +65,17 @@ internal static class PetRules {
 
     /// <summary>
     /// The ceiling on a pet stat's own maximum before talents and jewels: [Pets] MaxStrength, MaxIntellect, MaxAgility,
-    /// MaxWill and MaxPower (260 by default, Niduus 2026-10-20). A pet whose kind or parents give less keeps less; it
-    /// is not raised to this. 0 means no ceiling.
+    /// MaxWill and MaxPower (260 by default). A pet whose kind or parents give less keeps less; it is not raised to
+    /// this. 0 means no ceiling.
     /// </summary>
     internal static int MaxStat(string stat)
         => string.IsNullOrEmpty(stat) ? 0 : Math.Max(0, ConfigurationManager.GetValue($"Pets.Max{stat}", DefaultMaxStat));
 
     /// <summary>
     /// [Pets] StartAtMaxStats: when true, a new pet (bought, dropped, given or hatched) gets the server maximum
-    /// (MaxStrength and the others) as its maximum and starts with every stat at it. Off by default (Niduus,
-    /// 2026-10-22): a new pet gets its kind's own maximum, or its parents' from hatching, and starts at its kind's
-    /// starting stats; games and snacks train the stats up from there.
+    /// (MaxStrength and the others) as its maximum and starts with every stat at it. Off by default: a new pet
+    /// gets its kind's own maximum, or its parents' from hatching, and starts at its kind's starting stats; games
+    /// and snacks train the stats up from there.
     /// </summary>
     internal static bool StartAtMaxStats => ConfigurationManager.GetValue("Pets.StartAtMaxStats", false);
 
@@ -87,13 +87,13 @@ internal static class PetRules {
     /// <summary>
     /// When true (the real game), experience past a new age counts toward the next age (244/250 + 110 is the new age
     /// at 104). When false, the extra is lost and the pet starts the new age at 0. Replaces XpCarriesOver, whose old
-    /// false in Niduus's ini would otherwise stick (Niduus, 2026-10-19).
+    /// false in Niduus's ini would otherwise stick.
     /// </summary>
     internal static bool KeepExtraXp => ConfigurationManager.GetValue("Pets.KeepExtraXp", true);
 
     /// <summary>
     /// When true, a pet's XP is a running total that is not reset at a new age, so the 125 XP that made it a Teen
-    /// counts toward the 250 for Adult. Off by default; the real game starts each age over (Niduus, 2026-10-19).
+    /// counts toward the 250 for Adult. Off by default; the real game starts each age over.
     /// </summary>
     internal static bool RunningTotalXp => ConfigurationManager.GetValue("Pets.RunningTotalXp", false);
 
@@ -108,8 +108,8 @@ internal static class PetRules {
     internal static bool SkipShowsFeedWindow => ConfigurationManager.GetValue("Pets.SkipShowsFeedWindow", true);
 
     /// <summary>
-    /// When true, a skipped pet game gives its XP and the stats of a track like a win. Off by default (Niduus,
-    /// 2026-10-19): only the snack fed after the skip counts.
+    /// When true, a skipped pet game gives its XP and the stats of a track like a win. Off by default: only
+    /// the snack fed after the skip counts.
     /// </summary>
     internal static bool SkipGameRewards => ConfigurationManager.GetValue("Pets.SkipGameRewards", false);
 
@@ -125,7 +125,7 @@ internal static class PetRules {
     internal static int ItemFeedEnergyCost => Math.Max(0, ConfigurationManager.GetValue("Pets.ItemFeedEnergyCost", 1));
 
     /// <summary>
-    /// The pet XP the worn pet gets for each finished quest ([Pets] QuestXp, read live; Niduus 2026-10-27: 4).
+    /// The pet XP the worn pet gets for each finished quest ([Pets] QuestXp, read live).
     /// </summary>
     internal static int QuestXp => Math.Max(0, ConfigurationManager.GetValue("Pets.QuestXp", 4));
 

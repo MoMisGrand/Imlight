@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,9 +27,9 @@ using NVector3 = System.Numerics.Vector3;
 namespace Imlight.CoreLib.Game.BotPlayers;
 
 /// <summary>
-/// How many bots an area gets (Niduus, 2026-11-12): each real player in it brings 3 to 6, an area (one street) has at
-/// most 18 and the Commons at most 12. Only open areas of the world get them: not dungeons and other copies for one group,
-/// houses, guild areas or the arena. [BotPlayers] in Imlight.ini, read live.
+/// How many bots an area gets: each real player in it brings 3 to 6, an area (one street) has at most 18 and the Commons
+/// at most 12. Only open areas of the world get them: not dungeons and other copies for one group, houses, guild areas or
+/// the arena. [BotPlayers] in Imlight.ini, read live.
 /// </summary>
 internal static class BotPopulation {
 
@@ -60,10 +60,9 @@ internal static class BotPopulation {
     }
 
     /// <summary>
-    /// A place in the area for a bot to come in (Niduus, 2026-11-12: "bot placements are very random and don't seem
-    /// organic"): a point of the walk grid that is on a path and away from water, in sight of the player more often than
-    /// not, and among those the open places (squares, wide streets) where players gather. Without a walk grid, somewhere
-    /// around the player.
+    /// A place in the area for a bot to come in: a point of the walk grid that is on a path and away from water, in
+    /// sight of the player more often than not, and among those the open places (squares, wide streets) where players
+    /// gather. Without a walk grid, somewhere around the player.
     /// </summary>
     internal static Imcodec.Math.Vector3 SpotIn(string zonePath, Imcodec.Math.Vector3 player) {
         var points = ZoneNav.Points(zonePath);
@@ -105,8 +104,8 @@ internal static class BotPopulation {
         return player;
     }
 
-    // Each world's levels (Niduus, 2026-11-12: "what is a 177 and 181 doing in Azteca. It's level max is 90"): the level
-    // players reach it at and its level cap (each world raises the cap by about 10). Selenopolis lives in Krokotopia's folder.
+    // Each world's levels: the level players reach it at and its level cap (each world raises the cap by about 10).
+    // Selenopolis lives in Krokotopia's folder.
     private static readonly (string Folder, int From, int Cap)[] s_worldLevels = [
         ("KT_Selenopolis", 180, 190), ("WizardCity", 1, 15), ("Krokotopia", 10, 25), ("Marleybone", 20, 30), ("MooShu", 25, 35),
         ("Dragonspyre", 35, 50), ("Grizzleheim", 20, 50), ("Wysteria", 20, 50), ("Celestia", 50, 60), ("Zafaria", 60, 70),

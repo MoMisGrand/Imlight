@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -19,11 +19,10 @@
  * ITEM AUDIT
  * ========================================================================
  *
- * PURPOSE:
- * The item check at login (Niduus, 2026-10-28: items disappearing). Each time a wizard logs in or changes area the
- * server notes which items it holds (backpack, worn, bank) in ItemSnapshots/<char id>. An item that was there last
- * time, is gone now, has no item history record and is not held by someone else (shared bank, a trade) disappeared
- * without a reason: it gets a Missing record, with the item itself when it is still stored, so it can be given back.
+ * PURPOSE: The item check at login. Each time a wizard logs in or changes area the server notes which items it holds
+ * (backpack, worn, bank) in ItemSnapshots/<char id>. An item that was there last time, is gone now, has no item
+ * history record and is not held by someone else (shared bank, a trade) disappeared without a reason: it gets a
+ * Missing record, with the item itself when it is still stored, so it can be given back.
  *
  * NOTE:
  * The check runs in the background after the wizard's object is built, so it never holds up a login.

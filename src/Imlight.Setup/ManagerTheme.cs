@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,9 @@ using Avalonia.Styling;
 namespace Imlight.Setup;
 
 /// <summary>
-/// The look of the whole Manager in one place (Niduus, 2026-10-22: "make the whole manager nicer to compensate for the
-/// new design in the 'block'-like programming"): its colours, fonts, sizes, corner radius and icons, and the styles
-/// that give every tab's buttons, boxes and switches the same look as the block editor. AreaStyle (the Customs tab's
-/// areas) and BlockColors (the block editor) read their colours from here.
+/// The look of the whole Manager in one place: its colours, fonts, sizes, corner radius and icons, and the styles that
+/// give every tab's buttons, boxes and switches the same look as the block editor. AreaStyle (the Customs tab's areas)
+/// and BlockColors (the block editor) read their colours from here.
 /// </summary>
 internal static class ManagerTheme {
 
@@ -42,7 +41,7 @@ internal static class ManagerTheme {
     // Colours
     // ---------------------------------------------------------------------
 
-    // Ahziael's look (Niduus, 2026-10-25: "Change up the style to be more nicer"): deep night blues with a violet edge.
+    // Ahziael's look: deep night blues with a violet edge.
     internal static readonly Color BACKGROUND = Color.FromRgb(16, 18, 27);
     internal static readonly Color SIDEBAR = Color.FromRgb(11, 13, 20);
     internal static readonly Color SURFACE = Color.FromRgb(24, 27, 39);
@@ -81,7 +80,7 @@ internal static class ManagerTheme {
     internal static readonly Color BLOCK_IF_EDGE = Color.FromRgb(36, 104, 166);
     internal static readonly Color BLOCK_DO = Color.FromRgb(139, 92, 214);
     internal static readonly Color BLOCK_DO_EDGE = Color.FromRgb(101, 56, 168);
-    // Passive blocks (Niduus, 2026-10-24): always true of a combatant, with no When.
+    // Passive blocks: always true of a combatant, with no When.
     internal static readonly Color BLOCK_PASSIVE = Color.FromRgb(46, 166, 120);
     internal static readonly Color BLOCK_PASSIVE_EDGE = Color.FromRgb(28, 121, 86);
 
@@ -117,7 +116,7 @@ internal static class ManagerTheme {
         ["Quest Team"] = Color.FromRgb(120, 150, 235),
         ["Bots"] = Color.FromRgb(150, 125, 240),
         ["Street Bots"] = Color.FromRgb(120, 170, 220),
-        // Niduus, 2026-11-19: the Hive mind, honey gold.
+        // The Hive mind, honey gold.
         ["Hive mind"] = Color.FromRgb(232, 176, 44),
         // Tabs.
         ["Play"] = Color.FromRgb(46, 170, 98),
@@ -188,8 +187,8 @@ internal static class ManagerTheme {
 
     internal static readonly IBrush BACKGROUND_BRUSH = Brush(BACKGROUND);
 
-    // Glass and glow (Niduus, 2026-10-26: "Push glass and glow"): the panels are see-through white over the window's
-    // slowly drifting colours (ManagerWindow.Glass.cs), so the colours glow through them. Pop-ups keep solid colours.
+    // Glass and glow: the panels are see-through white over the window's slowly drifting colours
+    // (ManagerWindow.Glass.cs), so the colours glow through them. Pop-ups keep solid colours.
     internal static IBrush Glass(byte alpha) => Brush(Colors.White, alpha);
 
     internal static readonly IBrush SURFACE_BRUSH = Glass(13);
@@ -748,8 +747,8 @@ internal static class ManagerTheme {
                 new Setter(Border.BorderBrushProperty, Brush(ACCENT_LIGHT, 190)),
             },
         };
-        // The pages and their tabs are picked in the side bar (Niduus, 2026-11-09, mockup "Navigation 1"), so the
-        // TabControls' own strips are hidden; the TabControls still hold and switch the tabs.
+        // The pages and their tabs are picked in the side bar, so the TabControls' own strips are hidden; the
+        // TabControls still hold and switch the tabs.
         yield return new Style(x => x.OfType<TabControl>().Class("topnav").Template().OfType<ItemsPresenter>().Name("PART_ItemsPresenter")) {
             Setters = { new Setter(Visual.IsVisibleProperty, false) },
         };
@@ -780,8 +779,7 @@ internal static class ManagerTheme {
             Setters = { new Setter(Visual.IsVisibleProperty, false) },
         };
 
-        // The Database lists' rows (Niduus, 2026-10-28: "use up some more of the loose space"): less padding around each
-        // row, so a third more rows show at once.
+        // The Database lists' rows: less padding around each row, so a third more rows show at once.
         yield return new Style(x => x.OfType<ListBox>().Class("compact").Descendant().OfType<ListBoxItem>()) {
             Setters = {
                 new Setter(TemplatedControl.PaddingProperty, new Thickness(8, 4)),

@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -56,7 +56,7 @@ internal static class TrueFormBattle {
 
     internal const int HAND = 7;
 
-    // How much less a dev spell counts than a real one (Niduus: "Relying more on Vanilla spells").
+    // How much less a dev spell counts than a real one.
     private const double DEV_WEIGHT = 0.7;
 
     private sealed record Kinds(List<TrueFormPool.Entry> All, List<TrueFormPool.Entry> Hits, List<TrueFormPool.Entry> AllHits,
@@ -81,8 +81,7 @@ internal static class TrueFormBattle {
             or kEffectTarget.kFriendlyTeam or kEffectTarget.kFriendlyTeamAllAtOnce or kEffectTarget.kMultiTargetFriendly;
 
         bool IsEnchant(TrueFormPool.Entry e) => CoreObjectFactory.GetCoreTemplate(e.Id) is SpellTemplate t && CombatEnchantments.IsEnchantment(t);
-        // Enchantments from every version he may have, so the strongest comes up (Niduus, 2026-11-19: he used Monstrous, +275,
-        // at top level, where Epic is +315; a family read by name can hide a stronger one behind its first version).
+        // Enchantments from every version he may have, so the strongest comes up.
         var enchants = TrueFormPool.Versions(key.Level, key.Dev).Where(IsEnchant)
             // A dev enchantment far over the game's best (+315) would be a dev one-shot by the back door.
             .Where(e => !e.Dev || (BotEnchants.Of(e.Id)?.Amount ?? 0) <= 400)
@@ -160,9 +159,9 @@ internal static class TrueFormBattle {
 
         var mode = RoundMode(me, circles, round, out var why);
         var ids = Pick(me, circles, kinds, mode);
-        // His commander's deck plan rules his hand too (TrueFormDeckPlan; Niduus, 2026-11-20: a heals deck dealt him hits and
-        // minions): what it leaves out is never dealt (an order said in battle, below, still is), the spells it names come up
-        // when he has the pips, and room left is filled from the kinds it allows.
+        // His commander's deck plan rules his hand too (TrueFormDeckPlan): what it leaves out is never dealt (an order said
+        // in battle, below, still is), the spells it names come up when he has the pips, and room left is filled from the
+        // kinds it allows.
         if (TrueFormDeckPlan.Any) {
             ids.RemoveAll(id => !TrueFormDeckPlan.Allows(id));
             var pipsNow = RewrittenAI.PipsOf(me);
@@ -184,12 +183,11 @@ internal static class TrueFormBattle {
                 }
             }
         }
-        // Never a weaker aura or global over a stronger one already up (Niduus, 2026-11-19: he put a 100% aura for 4 rounds
-        // over a 666% one with 66 rounds left).
+        // Never a weaker aura or global over a stronger one already up.
         var weaker = ids.Where(id => WorseThanUp(me, id, out _)).ToList();
         ids.RemoveAll(weaker.Contains);
         // The group leader's orders waiting (UltimusOrders): a card for each goes in first, so "blade me" or "Legion Shield
-        // us" is in his hand to cast (Niduus, 2026-11-19: "BLADE ME" got "no blade card in his hand").
+        // us" is in his hand to cast.
         foreach (var wanted in ForOrders(me, circles, kinds).AsEnumerable().Reverse()) {
             ids.Remove(wanted);
             ids.Insert(0, wanted);
@@ -313,7 +311,7 @@ internal static class TrueFormBattle {
 
         switch (mode) {
             case TrueForm.Mode.Attack:
-                // Two hits and the rest utility (Niduus, 2026-11-19: "more consistent with hits rather than utility").
+                // Two hits and the rest utility.
                 Add(bestHit);
                 Add(bestAll);
                 Add(Best(k.Blades.Where(e => !e.Card.BladeOnlyTeammate && BotCore.Fits(e.Card.BladeSchool, hitSchool) && !RewrittenAI.HasEffectOfSpell(me, e.Id) && Now(e)),
@@ -368,8 +366,7 @@ internal static class TrueFormBattle {
             }
         }
 
-        // Room left: the best of what else helps, in this order.
-        // Utility before more hits (Niduus, 2026-11-19).
+        // Room left: the best of what else helps, in this order. Utility before more hits.
         var teamBlade = Best(k.Blades.Where(e => (e.Card.BladeWholeTeam || e.Card.BladeForTeammate) && Now(e)), e => e.Card.BladePercent);
         foreach (var more in new[] { teamShield, teamHeal, teamBlade, oneShield, oneHeal, bestHit, bestAll }) {
             Add(more);

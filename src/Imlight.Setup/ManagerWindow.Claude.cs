@@ -18,10 +18,9 @@ using Avalonia.Threading;
 namespace Imlight.Setup;
 
 /// <summary>
-/// Server > Ahziael > Claude (Niduus, 2026-11-24: "Is there any way to do MCP with Ahziael since it does hook into the client?"):
-/// Ahziael's own Claude connector (<see cref="ClaudeServer"/>, tools in <see cref="ClaudeTools"/>). Claude sees what
-/// Ahziael sees: the server, who is online and where, its logs, the game's own log, the game windows on this PC (and
-/// pictures of them) and what the overlay's minimap and Quest Tracker are told. Off by default, this PC only, and every
+/// Server > Ahziael > Claude: Ahziael's own Claude connector (<see cref="ClaudeServer"/>, tools in <see cref="ClaudeTools"/>).
+/// Claude sees what Ahziael sees: the server, who is online and where, its logs, the game's own log, the game windows on this PC
+/// (and pictures of them) and what the overlay's minimap and Quest Tracker are told. Off by default, this PC only, and every
 /// switch works at once. It never reads the game's memory or changes its files, and no key or password goes through it.
 /// </summary>
 internal sealed partial class ManagerWindow {

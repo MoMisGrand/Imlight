@@ -1,13 +1,11 @@
 /*
- * Player cheats (Niduus, 2026-10-22: "add PLAYER cheats for the local player to do. This is just a fun idea that uses
- * the C commands"). Cheats like a boss's, made in the Manager (Create page, Player Cheats tab) and saved as
+ * Player cheats. Cheats like a boss's, made in the Manager (Create page, Player Cheats tab) and saved as
  * spiraldb-extra/PlayerCheats.json, that go off for the wizard played on the server's own PC only (never a friend's
  * wizard, as with the Manager's command box: CommandService.IsThisPc).
  *
- * The file: { "Enabled": true, "Cheats": [ cheat, ... ] }. Enabled false turns every player cheat off. A cheat has the
- * fields of a boss cheat (BossCheats.cs), every one of them (Niduus, 2026-10-23: "ALL CHEATS are to be compatible for
- * PLAYERS and CREATURES"): they run through the boss cheats' own code, with the wizard as "it" and the creatures as
- * "the players". The ones first made for the player cheats:
+ * The file: { "Enabled": true, "Cheats": [ cheat,... ] }. Enabled false turns every player cheat off. A cheat has the
+ * fields of a boss cheat (BossCheats.cs), every one of them: they run through the boss cheats' own code, with the
+ * wizard as "it" and the creatures as "the players". The ones first made for the player cheats:
  *   When   BattleStart, RoundStart, RoundEnd, FromRound (Round, Every as for a boss; rounds of the battle), ICast (my
  *          spell, before it lands), ICrit (my spell was a critical hit), IPass (I pass), EnemyCasts (an enemy's
  *          spell, before it lands), MyHealthBelow (Percent or Health; once a battle), Pips (I have at least Pips).
@@ -27,9 +25,8 @@
  *     { "Do": "Say", "Line" }  a .ca banner over me;  "Text": words in my chat.
  * Each one that goes off writes "Custom cheat | ... player cheat ..." to the log.
  *
- * Whose they are (Niduus, 2026-10-28: "expand on cheats so I can put them on other people ... If wizard is ... If wizards
- * name is ... Get creative"): a cheat with a "who has it" If about "it" (Who left out) goes to every wizard those Ifs
- * pick, on any PC; one without such an If stays with the wizard played on the server's own PC, as before. The Ifs:
+ * Whose they are: a cheat with a "who has it" If about "it" (Who left out) goes to every wizard those Ifs pick, on any
+ * PC; one without such an If stays with the wizard played on the server's own PC, as before. The Ifs:
  *   Wizard       is this wizard: Wizard (character ids, commas between), else Name (the wizard's whole name).
  *   WizardName   the wizard's whole name is one of Name (commas between; not "has these words", as Name is).
  *   Account      the wizard is on one of Account (usernames, commas between; empty: on any account).

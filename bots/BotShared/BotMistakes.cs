@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -27,12 +27,10 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' shared book of mistakes (Niduus, 2026-11-13: "have Ultimus log it's mistakes for us to find and refine later.
-/// This way, other bots know what mistakes were made and what to do to prevent them", and "include his logic and reasoning
-/// as well to compare their own with his"). Each mistake is kept once by its kind and spot (or its creature): what went
-/// wrong, where, the step, what the bot was thinking when it happened, what prevents it, what was tried and what finally
-/// worked. Ultimus writes it; the Quest Team reads it when it gets stuck at the same spot. Kept in logs/bots/mistakes.json,
-/// with an easy-to-read copy in logs/bots/mistakes.txt (both survive restarts and updates).
+/// The bots' shared book of mistakes. Each mistake is kept once by its kind and spot (or its creature): what went wrong,
+/// where, the step, what the bot was thinking when it happened, what prevents it, what was tried and what finally worked.
+/// Ultimus writes it; the Quest Team reads it when it gets stuck at the same spot. Kept in logs/bots/mistakes.json, with an
+/// easy-to-read copy in logs/bots/mistakes.txt (both survive restarts and updates).
 /// </summary>
 internal static class BotMistakes {
 

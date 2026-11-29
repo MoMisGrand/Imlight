@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -28,9 +28,9 @@ using Avalonia.Media;
 namespace Imlight.Setup;
 
 /// <summary>
-/// What each game window's minimap shows (Niduus, 2026-11-12: "mini map that is very detailed"), as the server last sent
-/// it over the overlay link (<see cref="OverlayHost.Link"/>, op "map", about twice a second while a minimap shows). Kept by
-/// game window; the designers (no game window) get a made-up map so the look can be set up before playing.
+/// What each game window's minimap shows, as the server last sent it over the overlay link (<see cref="OverlayHost.Link"/>,
+/// op "map", about twice a second while a minimap shows). Kept by game window; the designers (no game window) get a made-up
+/// map so the look can be set up before playing.
 /// </summary>
 internal static class OverlayMinimapData {
 
@@ -46,10 +46,9 @@ internal static class OverlayMinimapData {
     }
 
     /// <summary>
-    /// An area's ground from above (Niduus, 2026-11-12: "I want the street actually mapped out in the minimap"). Either
-    /// its exact shapes (<see cref="Shapes"/>: the game's own ground triangles and walls, Niduus, 2026-11-12: "Make sure
-    /// they are fully accurate") or, from an older server, a grid of cells (0 nothing, 1 path, 2 grass, 3 water, 4 wall)
-    /// with its top left corner in the world and each cell's size. Left, Top, Width and Height bound it either way.
+    /// An area's ground from above. Either its exact shapes (<see cref="Shapes"/>: the game's own ground triangles and
+    /// walls) or, from an older server, a grid of cells (0 nothing, 1 path, 2 grass, 3 water, 4 wall) with its top left
+    /// corner in the world and each cell's size. Left, Top, Width and Height bound it either way.
     /// </summary>
     internal sealed record Ground(string Zone, double Left, double Top, double Cell, int Width, int Height, byte[] Cells, Shapes? Exact = null) {
 
@@ -96,9 +95,8 @@ internal static class OverlayMinimapData {
     }
 
     /// <summary>
-    /// A street's mob area (Niduus, 2026-11-13: "highlights of where mob spawns are on the street and where they end"):
-    /// its outline (loops of x, y pairs filled even-odd: the edge a mob can pull a wizard from), its creatures' walks (each How and x, y pairs),
-    /// who spawns there, their levels, how many at once, and whether one is a boss.
+    /// A street's mob area: its outline (loops of x, y pairs filled even-odd: the edge a mob can pull a wizard from), its creatures' walks (each
+    /// How and x, y pairs), who spawns there, their levels, how many at once, and whether one is a boss.
     /// </summary>
     internal sealed record Spawn(string Id, double[][] Outline, IReadOnlyList<(string How, double[] Points)> Walks, string Names, string Levels,
                                  int Count, bool Boss);
@@ -207,7 +205,7 @@ internal static class OverlayMinimapData {
 
     /// <summary>
     /// The map as it is drawn right now: the wizard glides from the last map's spot and facing to the newest over the
-    /// time between the two (Niduus, 2026-11-12: updates were "shotty"), so the map moves smoothly a little behind.
+    /// time between the two, so the map moves smoothly a little behind.
     /// </summary>
     internal static Snapshot? Shown(long window) {
         if (window == 0) {
@@ -225,8 +223,8 @@ internal static class OverlayMinimapData {
 
             var t = Math.Clamp((DateTime.UtcNow - now.At).TotalSeconds / gap, 0, 1);
             var turn = Math.IEEERemainder(now.Yaw - before.Yaw, 2 * Math.PI);
-            // Creatures, NPCs and other wizards glide too, each from where it was on the last map (Niduus, 2026-11-12:
-            // "choppy live updates of mobs. I want them smooth"). One that jumped far (a teleport) is just put there.
+            // Creatures, NPCs and other wizards glide too, each from where it was on the last map. One that jumped far
+            // (a teleport) is just put there.
             var was = new Dictionary<string, Mark>(before.Marks.Count);
             foreach (var mark in before.Marks) {
                 if (mark.Id.Length > 0) {
@@ -259,7 +257,7 @@ internal static class OverlayMinimapData {
         }
     }
 
-    // The game windows whose map is full screen, with how far it reaches (Niduus, 2026-11-12: "Allow a full screen button").
+    // The game windows whose map is full screen, with how far it reaches.
     private static readonly Dictionary<long, double> s_full = [];
 
     /// <summary>How far (game units) this window's full screen map reaches from the wizard to its nearer edge, or null when it isn't full screen.</summary>
@@ -587,9 +585,9 @@ internal static class OverlayMinimapData {
 
 /// <summary>
 /// Draws one minimap: the map (round or square, turning with the wizard or north up), its icons and the place's name.
-/// Only drawing: everything comes from the <see cref="OverlayMap"/> choices and the server. Quests are not shown here
-/// (Niduus, 2026-11-12: "Do not track quests. That will be a different plugin"). Full screen (<paramref name="full"/>),
-/// it fills the space it is given, square and north up, reaching as far as the window's full screen zoom.
+/// Only drawing: everything comes from the <see cref="OverlayMap"/> choices and the server. Quests are not shown here.
+/// Full screen (<paramref name="full"/>), it fills the space it is given, square and north up, reaching as far as the
+/// window's full screen zoom.
 /// </summary>
 internal sealed class MinimapView : Control {
 
@@ -646,8 +644,7 @@ internal sealed class MinimapView : Control {
         // Full screen it covers the game, so it gets a solid dark background.
         var fill = _full ? Brush(_map.FullBackground)
             : OverlayRenderer.Brush(_element.Background) ?? new SolidColorBrush(Color.FromArgb(0xB4, 0x10, 0x14, 0x24));
-        // The Quest Team Spectator's map wears the watched member's school colour (Niduus, 2026-11-15), so who is shown is
-        // seen at a glance.
+        // The Quest Team Spectator's map wears the watched member's school colour, so who is shown is seen at a glance.
         var edge = _element.BorderWidth > 0 && ((_window is OverlayUltimusData.TEAM_KEY or OverlayUltimusData.ANYONE_KEY ? OverlayUltimusData.SchoolColor(_window) : null)
                                                 ?? OverlayRenderer.Parse(_element.BorderColor)) is { } edgeColor
             ? new Pen(new SolidColorBrush(edgeColor), _element.BorderWidth) : null;
@@ -691,8 +688,8 @@ internal sealed class MinimapView : Control {
             // The place's name at the bottom, under the icons (the N goes over it).
             if (data is { Note.Length: 0 } && _map.Place && data.Place.Length > 0) {
                 var top = _map.PlaceAt == "Top" ? (_map.ShowNorth ? _map.NameSize * 2.2 + 6 : 8) : _mapH - _map.NameSize - 12;
-                // The N marker comes round to the bottom as the map turns: the name moves up over it, not under it
-                // (Niduus, 2026-11-12: "Northguard" was covered by the N).
+                // The N marker comes round to the bottom as the map turns: the name moves up over it, not under
+                // it.
                 Projector(data, center, radiusX, radiusY, out var placeTurn);
                 if (_map.PlaceAt != "Top" && _map.ShowNorth && Math.Cos(placeTurn) < -0.6) {
                     top -= _map.NameSize * 2.4;
@@ -953,8 +950,8 @@ internal sealed class MinimapView : Control {
             }
 
             var own = size * SizeOf(mark);
-            // On another floor (above or below the wizard): faded, with a small up or down arrow beside it (Niduus,
-            // 2026-11-19: "minimap lacking detail"), so a mob one floor up isn't taken for one in the way.
+            // On another floor (above or below the wizard): faded, with a small up or down arrow beside it, so a
+            // mob one floor up isn't taken for one in the way.
             var floor = _map.Floors && Math.Abs(mark.Height) >= _map.FloorGap ? Math.Sign(mark.Height) : 0;
             using (floor != 0 ? context.PushOpacity(_map.FloorFade) : default(DrawingContext.PushedState?)) {
                 Icon(context, mark, at, own);
@@ -973,7 +970,7 @@ internal sealed class MinimapView : Control {
         }
 
         // Names last, the most important first; with Tidy names, one that would cover another is tried above its icon,
-        // then left out (Niduus, 2026-11-12: names piled on top of each other).
+        // then left out.
         var taken = new List<Rect>();
         foreach (var (words, at, _, nameBrush) in names.OrderByDescending(n => n.Rank)) {
             var text = Text(words, _map.NameSize, Brush(_map.TextColor), false);
@@ -1050,10 +1047,9 @@ internal sealed class MinimapView : Control {
         }
     }
 
-    // Each street's mob areas from the game's spawn data (Niduus, 2026-11-13: "highlights of where mob spawns are on the
-    // street and where they end", and his drawing of one line round the street's whole group): the area filled softly,
-    // its edge (where a mob can pull a wizard in) as a line, a boss's area in its own colour, the mobs' walks if wanted,
-    // and who spawns there over it. Drawn in the world's own units, turned and sized like the streets.
+    // Each street's mob areas from the game's spawn data: the area filled softly, its edge (where a mob can pull a
+    // wizard in) as a line, a boss's area in its own colour, the mobs' walks if wanted, and who spawns there over it.
+    // Drawn in the world's own units, turned and sized like the streets.
     private void DrawSpawnAreas(DrawingContext context, OverlayMinimapData.Snapshot data, Point center, double radiusX, double radiusY) {
         Projector(data, center, radiusX, radiusY, out var turn);
         var scale = Math.Min(radiusX, radiusY) / Zoom;
@@ -1168,7 +1164,7 @@ internal sealed class MinimapView : Control {
     private static readonly Dictionary<string, (double[][] Points, StreamGeometry Shape)> s_spawnShapes = [];
 
     // Where mobs are: a soft patch round every creature, patches that touch joined into one area, and how many are in
-    // each area (Niduus, 2026-11-12: "highlight areas of mobs").
+    // each area.
     private void DrawMobAreas(DrawingContext context, OverlayMinimapData.Snapshot data, Func<double, double, Point> project, Point center,
                               double radiusX, double radiusY, double unit) {
         var r = Math.Max(3, _map.MobAreaSize * unit);
@@ -1437,7 +1433,7 @@ internal sealed class MinimapView : Control {
     }
 
     // Words drawn as their letters' outlines, like the map's other shapes. Drawn as text they came out blank on the
-    // overlay over the game on Windows (Niduus, 2026-11-12: an empty dark bar where the note's words should be).
+    // overlay over the game on Windows.
     private static void Words(DrawingContext context, FormattedText text, Point at, IBrush brush) {
         if (text.BuildGeometry(at) is { } outline) {
             context.DrawGeometry(brush, null, outline);

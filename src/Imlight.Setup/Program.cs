@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -375,15 +375,15 @@ internal static class Program {
         using var steps = new SetupSteps(options);
         var exitCode = 0;
         try {
-            // Never a server built by another version (Niduus, 2026-11-13: two updates at once broke Ahziael). Nothing is
-            // changed; the app opens as it was and builds the right one.
+            // Never a server built by another version. Nothing is changed; the app opens as it was and builds the right
+            // one.
             if (steps.PendingServerBuiltBy() is { } builtBy && builtBy != SelfUpdate.CurrentVersion && SelfUpdate.CurrentVersion != new Version(0, 0, 0)) {
                 throw new SetupException($"The prepared server is Imlight {builtBy}, not {SelfUpdate.CurrentVersion}, so nothing was changed. " +
                     "Ahziael builds the right one again.");
             }
 
-            // The server keeps running whenever the update allows it (Niduus, 2026-10-28): only a change to its program
-            // needs a restart, and Ahziael does that when it is safe. An older app stopped the server before this runs.
+            // The server keeps running whenever the update allows it: only a change to its program needs a restart, and
+            // Ahziael does that when it is safe. An older app stopped the server before this runs.
             var running = InstalledCommands.IsServerRunning(options.InstallFolder);
             if (!running && SetupSteps.FinishInterruptedInstall(options.InstallFolder) is { } repaired) {
                 SetupLog.Info(repaired);

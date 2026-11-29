@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2026 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -32,12 +32,10 @@ using Imlight.CoreLib.WizardData.Models.Player;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// Works out whether a bot's quest step can be done at all, and what most likely stops it (Niduus, 2026-11-13: "add in
-/// detail character and quest detection to determine when/if a quest can/cannot be completed via server/player
-/// interactions ... to assume what is breaking it has its accuracy go up way higher than normal"). It reads the quest's
-/// data, the wizard's own quest and character state, the running zone (who is spawned, what is in battle) and what the
-/// server sent the wizard's game (NPC options, last text), checks each in turn, and ranks the failed checks into one
-/// likely cause with a confidence. Nothing here changes the game. Shared by Ultimus and the Quest Team.
+/// Works out whether a bot's quest step can be done at all, and what most likely stops it. It reads the quest's data,
+/// the wizard's own quest and character state, the running zone (who is spawned, what is in battle) and what the server
+/// sent the wizard's game (NPC options, last text), checks each in turn, and ranks the failed checks into one likely
+/// cause with a confidence. Nothing here changes the game. Shared by Ultimus and the Quest Team.
 /// </summary>
 internal static class BotQuestDiagnosis {
 

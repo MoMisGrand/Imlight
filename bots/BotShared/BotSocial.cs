@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -26,10 +26,9 @@ using Imlight.Common;
 namespace Imlight.CoreLib.Game.BotShared;
 
 /// <summary>
-/// The bots' shared social core (Niduus, 2026-11-14: "Improve the bots ability to socialize. Give it what you would for
-/// something like me and you talking"; "He is free to use text chat"). Any server-played wizard can use it; Ultimus is the
-/// first. It reads what a player said (typed or Menu Chat, said or whispered), works out what they mean, and answers the
-/// actual question with the bot's real data, in a voice of its own:
+/// The bots' shared social core. Any server-played wizard can use it; Ultimus is the first. It reads what a player said
+/// (typed or Menu Chat, said or whispered), works out what they mean, and answers the actual question with the bot's real
+/// data, in a voice of its own:
 ///   Memory          per player: name, when first met, how often talked, what they said last, their school and world,
 ///                   battles fought together. Brought up naturally ("Welcome back! Still in Krokotopia?").
 ///   Intent          greeting, "what quest", "where", level, school, a tip (where an NPC stands, how a creature fights),
@@ -143,8 +142,7 @@ internal static class BotSocial {
     private static bool Has(string text, params string[] words) => words.Any(w => MenuChatBook.Says(text, w));
 
     /// <summary>What a line means (the first intent that fits, most specific first).</summary>
-    // "Are you in combat?", "are you walking?", "are you questing?" (Niduus, 2026-11-14: "ARe you in combat?" got "Not sure what
-    // you mean"; he needs to know his own state): the state asked about, or null.
+    // "Are you in combat?", "are you walking?", "are you questing?": the state asked about, or null.
     private static readonly (string State, string[] Words)[] s_states = [
         ("battle", ["in combat", "in a battle", "in battle", "in a fight", "fighting", "battling", "in a duel"]),
         ("walking", ["walking", "moving", "running", "going somewhere", "on your way"]),
@@ -155,8 +153,8 @@ internal static class BotSocial {
 
     private static string StateWord(string text) {
         var t = (text ?? "").ToLowerInvariant();
-        // A short question on its own ("stuck?", "lost?", "fighting?") asks the same (Niduus, 2026-11-15: "stuck?" got the
-        // help line, not his real state). Not a player saying it of themselves ("i'm stuck?").
+        // A short question on its own ("stuck?", "lost?", "fighting?") asks the same. Not a player saying it of themselves
+        // ("i'm stuck?").
         var words = t.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var shortAsk = words.Length is > 0 and <= 2 && t.Contains('?') && !Has(t, "i", "im", "i'm", "me", "my");
         if (!(shortAsk || t.Contains("are you") || t.Contains("r u ") || t.StartsWith("you ", StringComparison.Ordinal) || t.Contains("u in "))) {
@@ -190,8 +188,8 @@ internal static class BotSocial {
     }
 
     // "walks to the door" reads "walking to the door", "Go to Krokotopia,Throne Room of Fire" reads "heading to Throne Room of
-    // Fire in Krokotopia", "Defeat 1 creatures" reads "defeating a creature" (Niduus, 2026-11-14: "I'm Go to Krokotopia,Throne
-    // Room of Fire" in his chat). Quest step words are commands; after "I'm" they need the -ing form, lower case.
+    // Fire in Krokotopia", "Defeat 1 creatures" reads "defeating a creature". Quest step words are commands; after "I'm" they
+    // need the -ing form, lower case.
     private static readonly Dictionary<string, string> s_ing = new(StringComparer.OrdinalIgnoreCase) {
         ["go"] = "heading", ["head"] = "heading", ["talk"] = "talking", ["speak"] = "speaking", ["defeat"] = "defeating",
         ["collect"] = "collecting", ["find"] = "finding", ["use"] = "using", ["explore"] = "exploring", ["visit"] = "visiting",
@@ -248,7 +246,7 @@ internal static class BotSocial {
         return t;
     }
 
-    // ---- Sensitive details: never said, whatever was asked (Niduus, 2026-11-14) ----
+    // --- Sensitive details: never said, whatever was asked ----
 
     private const string CANT_SHARE = "Sorry, I can't share that.";
     private static readonly System.Text.RegularExpressions.Regex s_sensitive = new(
@@ -323,9 +321,8 @@ internal static class BotSocial {
             return BOT;
         }
 
-        // Never shared, whatever the words (Niduus, 2026-11-14: "Permanently block out the sensitive details"): the server's
-        // address, any account's name or password, keys, files, real names, other players' details. Scrub() also holds every
-        // answer to this, whatever was asked.
+        // Never shared, whatever the words: the server's address, any account's name or password, keys, files, real names,
+        // other players' details. Scrub also holds every answer to this, whatever was asked.
         if (Has(t, "password", "passwords", "pass word", "passcode", "user and pass", "username", "user name", "login", "log in info", "login info",
                 "credentials", "account name", "account info", "your account", "ip", "server ip", "ip address", "port", "server address", "host name",
                 "hostname", "admin", "address", "where do you live", "phone", "email", "who owns", "who runs", "real name", "secret key", "api key",
@@ -333,7 +330,7 @@ internal static class BotSocial {
             return PRIVATE;
         }
 
-        // "Who made you?": Niduus (2026-11-14: "The honest answer is again, me, Niduus").
+        // "Who made you?": Niduus.
         if (Has(t, "who made you", "who created you", "who built you", "who coded you", "who programmed you", "your creator", "your maker", "your owner",
                 "who owns you", "who's your owner", "whos your owner")) {
             return MAKER;
@@ -359,8 +356,7 @@ internal static class BotSocial {
             return AGAIN;
         }
 
-        // Asked to do something: done when his rules allow, else he says why not (2026-11-14: "go get potions" got "Got it!"
-        // and nothing happened).
+        // Asked to do something: done when his rules allow, else he says why not.
         if (Has(t, "get potions", "go get potions", "buy potions", "get some potions", "refill", "fill your potions", "go heal", "heal up", "get healed",
                 "go back to your quest", "back to your quest", "keep questing", "go quest", "do your quest", "stop", "wait here", "stay here", "stay there",
                 "wait for me", "go away", "leave", "go do", "can you go", "could you go", "you should go")
@@ -393,8 +389,7 @@ internal static class BotSocial {
         }
 
         // "What's your (least) favorite school?", "Do you like Krokotopia?": his opinion. Before the plain "school" or "quest"
-        // questions, which hold the same words.
-        // "Do you remember...?", "what happened today?": his memory journal (Niduus, 2026-11-14: "allow him to have memories").
+        // questions, which hold the same words. "Do you remember...?", "what happened today?": his memory journal.
         if (Has(t, "do you remember", "remember when", "you remember", "what do you remember", "your memories", "a memory", "your best moment",
                 "your worst moment", "what happened today", "what did you do today", "what have you done", "your day", "how was your day",
                 "how's your day", "hows your day", "tell me about your adventures", "your adventures", "your story so far")
@@ -408,7 +403,7 @@ internal static class BotSocial {
             return LIKE;
         }
 
-        // About himself, from his real data (Niduus, 2026-11-14: "Make him able to give more responses to stuff").
+        // About himself, from his real data.
         if (Has(t, "what are you wearing", "your gear", "your robe", "your hat", "your boots", "your wand", "your outfit", "your stats", "your deck",
                 "what spells", "which spells", "your spells", "best spell", "how many quests", "how many battles", "how many fights", "how long have you",
                 "how long you been", "how long have u", "how much xp", "your xp", "next world", "which world next", "your pet", "your mount",
@@ -451,14 +446,14 @@ internal static class BotSocial {
             return SCHOOL;
         }
 
-        // About the one asking (Niduus, 2026-11-14: "what is my name" got "Not sure what you mean"): what he can see in game.
+        // About the one asking: what he can see in game.
         if (Has(t, "my name", "who am i", "my level", "what level am i", "my school", "what school am i", "where am i", "do you know me",
                 "remember me", "how long have we", "how long we've", "how long have you known", "how did we meet", "when did we meet",
                 "are we friends", "my wizard", "what world am i", "how many battles have we", "what am i")) {
             return ASKER;
         }
 
-        // Also why he has his name (Niduus, 2026-11-15: "Why are you called Ultimus?" got "Not sure what you mean").
+        // Also why he has his name.
         if (Has(t, "your name", "who are you", "whats your name", "what's your name", "why are you called", "why is your name", "why your name",
                 "why the name", "what does your name mean", "what does ultimus mean", "where does your name come from", "who named you", "who gave you your name")) {
             return NAME;
@@ -479,7 +474,7 @@ internal static class BotSocial {
             return TELEPORT;
         }
 
-                // "Can you fish?": an honest yes or no about what he can do (2026-11-14: "honest answer would be no").
+                // "Can you fish?": an honest yes or no about what he can do.
         if (Has(t, "can you", "do you", "are you able to", "can u", "do u", "could you", "will you", "would you", "you know how to")) {
             return ABILITY;
         }
@@ -510,7 +505,7 @@ internal static class BotSocial {
             return COMPLIMENT;
         }
 
-        // "Tell me a joke": a request for one, not a laugh (Niduus, 2026-11-14: it got "Haha!").
+        // "Tell me a joke": a request for one, not a laugh.
         if (Has(t, "tell me a joke", "tell a joke", "know any jokes", "know a joke", "got any jokes", "got a joke", "say something funny",
                 "make me laugh", "another joke", "one more joke", "joke please", "a joke?", "tell me something funny")) {
             return JOKE_ASK;
@@ -578,8 +573,8 @@ internal static class BotSocial {
                 return new Reply("", "spam", $"{friend.Name} sent the same thing again and again, so I mute them for 10 minutes and say nothing.");
             }
 
-            // His name alone ("ULTIMUS??") or with a hello ("hey Ultimus"): read without it (2026-11-14, "Not sure what you mean").
-            // Step and action words read as plain English in every answer ("Krokotopia,Throne Room" -> "Throne Room in Krokotopia").
+            // His name alone ("ULTIMUS??") or with a hello ("hey Ultimus"): read without it. Step and action words read as plain
+            // English in every answer ("Krokotopia,Throne Room" -> "Throne Room in Krokotopia").
             self = self with { Step = Tidy(self.Step), Doing = Tidy(self.Doing), Quest = self.Quest?.Trim() };
             var heard = WithoutName(text, self);
             heard = FollowUp(heard, friend);
@@ -593,7 +588,7 @@ internal static class BotSocial {
                     $"{friend.Name} asked why, so I say where my opinions come from.");
             }
 
-            // How they took his last answer (Niduus, 2026-11-14: "mark down successful actions for better detection").
+            // How they took his last answer.
             Feedback(self.Bot, friend, text);
             var intent = heard.Length == 0 && text.Trim().Length > 0 ? CALLED : Classify(heard, friend);
             // A line he couldn't place: what worked for the same words before, else written down for the coach.
@@ -640,7 +635,7 @@ internal static class BotSocial {
     }
 
     // "what about ice?", "how about Krokotopia?", "and Fire?" right after a like/favorite question is the same question about
-    // that (Niduus, 2026-11-14: "What about ice?" after "What's your favorite school?" got "Not sure what you mean").
+    // that.
     private static readonly System.Text.RegularExpressions.Regex s_followUp = new(
         @"^\s*(?:what about|how about|and|what of|wbu,?|how bout)\s+(?<x>[a-z][a-z' ]{1,30}?)\s*\??\s*$",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
@@ -676,7 +671,7 @@ internal static class BotSocial {
     /// has really been to.
     /// </summary>
     private static string Favorite(Self self, string text) {
-        // "least favorite", "worst", "hate": the other way round (2026-11-14: "least favorite school" got "I'm a Balance wizard").
+        // "least favorite", "worst", "hate": the other way round.
         var least = Has(text, "least", "worst", "hate", "dislike", "don't like", "dont like", "most annoying", "hardest", "scariest");
         var topic = Has(text, "world") ? "world" : Has(text, "school") ? "school" : Has(text, "spell", "card") ? "spell" : Has(text, "quest") ? "quest"
             : Has(text, "boss", "creature", "monster", "enemy", "mob", "mobs", "foe") ? "creature" : Has(text, "area", "zone", "place", "spot") ? "area"
@@ -686,7 +681,7 @@ internal static class BotSocial {
             return felt;
         }
 
-        // Nothing made up (Niduus, 2026-11-14: "Don't program that in"): no experience yet, he says so.
+        // Nothing made up: no experience yet, he says so.
         var what = topic.Length > 0 ? topic : "thing";
         return least
             ? $"I haven't seen enough yet to have a least favorite {what}. Ask me again later!"
@@ -752,7 +747,7 @@ internal static class BotSocial {
         var area = string.IsNullOrWhiteSpace(self.Area) ? "this area" : self.Area;
         var at = area + (string.IsNullOrWhiteSpace(self.World) || string.Equals(self.World, self.Area, StringComparison.OrdinalIgnoreCase) ? "" : $", {self.World}");
         var step = string.IsNullOrWhiteSpace(self.Step) ? null : self.Step.Trim();
-        // No quote marks round the quest: the game's chat hid the quoted words as "..." (Niduus, 2026-11-14).
+        // No quote marks round the quest: the game's chat hid the quoted words as "...".
         var doing = quest is null ? $"exploring {area}" : $"the quest {quest}";
         var stepLine = quest is null ? $"I'm between quests, looking for the next one in {area}."
             : step is null ? $"I'm on {quest} and heading to its next step now."
@@ -770,8 +765,8 @@ internal static class BotSocial {
                 $"{friend.Name} asked to help while I am in a battle, so I welcome them in.", "yes");
         }
 
-        // In a battle he still answers (Niduus, 2026-11-14: every line got "brb, fighting!", even "what is your name").
-        // He says he is fighting once a battle, on a goodbye or a thanks, and answers everything else as usual.
+        // In a battle he still answers. He says he is fighting once a battle, on a goodbye or a thanks, and answers
+        // everything else as usual.
         if (self.InBattle && intent is BYE or THANKS) {
             if (FirstBattleNote(self.Bot)) {
                 return new Reply(Pick(self.Bot, "battle-short", "brb, fighting!", "One sec, mid-battle!", "In a fight, back soon!"), intent,
@@ -1006,7 +1001,7 @@ internal static class BotSocial {
                     "I can't group up, but ask me where someone is and I'll tell you what I know!", "Solo questing for me, but happy to give tips!");
                 why = $"{friend.Name} asked for help. I quest alone, but I offer what I can: tips from my books.";
                 break;
-            // Ultimus's party mode (Niduus, 2026-11-14): he takes a player's group invitation and goes along with them.
+            // Ultimus's party mode: he takes a player's group invitation and goes along with them.
             case GROUP when self.Groups && !Has(text ?? "", "duel", "pvp"):
                 line = !string.IsNullOrEmpty(self.PartyWith)
                     ? (string.Equals(self.PartyWith, friend.Name, StringComparison.OrdinalIgnoreCase)

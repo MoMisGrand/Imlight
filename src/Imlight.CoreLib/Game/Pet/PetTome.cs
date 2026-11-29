@@ -1,6 +1,6 @@
 /*
  * Imlight
- * Copyright (C) 2025 Revive101
+ * Copyright (C) 2026 Niduus
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Affero General Public License as published by
@@ -91,8 +91,8 @@ internal static class PetTome {
 
     /// <summary>
     /// Tells the game that a pet the wizard just got is in the tome, when it is a new kind. The game asks for the tome
-    /// once a session, so without this a new kind showed only after a relog (Niduus, 2026-10-23). An egg is not a pet
-    /// yet; hatching it announces it.
+    /// once a session, so without this a new kind showed only after a relog. An egg is not a pet yet; hatching it
+    /// announces it.
     /// </summary>
     internal static void Announce(IActorRef session, Wizard wizard, WizClientObjectItem item) {
         try {
