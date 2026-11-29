@@ -38,6 +38,52 @@ internal static class CombatPolymorph {
     internal static ulong FormOf(CombatDuelSubCircle circle)
         => circle?.CombatParticipant is { m_nPolymorphTurnLength: not 0, m_polymorphEffect: { } effect } ? MobOf(effect.m_effectParam) : 0;
 
+    // Creatures turned into another for some rounds: that form's stats and the last round it lasts.
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CombatDuelSubCircle, Tuple<Imlight.CoreLib.Shared.Behaviors.ServerWizGameStats, int>> s_timedForms = new();
+
+    /// <summary>
+    /// The stats a creature takes hits with while a polymorph of some rounds lasts, or null. The Temple of Light's Bat
+    /// hides as a Bat Bot with 200% resist to everything; "The Bat" turns him into his own form (EM_Shadow_Bat_A_01) for
+    /// three rounds so he can be hurt, but the server kept the bot's resists and he could not be killed (EM-INNER-MAIN-010).
+    /// </summary>
+    internal static Imlight.CoreLib.Shared.Behaviors.ServerWizGameStats TimedForm(CombatDuelSubCircle circle) {
+        if (circle is null || !s_timedForms.TryGetValue(circle, out var form)) {
+            return null;
+        }
+
+        var round = (int) (circle._duelActor?.Duel?.m_roundNum ?? 0);
+        if (round > form.Item2) {
+            s_timedForms.Remove(circle);
+            return null;
+        }
+
+        return form.Item1;
+    }
+
+    private static void NoteTimedForm(CombatDuelSubCircle target, SpellEffect effect) {
+        var mobId = MobOf(effect.m_effectParam);
+        if (mobId == 0 || CoreObjectFactory.GetCoreTemplate(mobId) is not GameObjectTemplate mob
+            || mob.m_behaviors?.OfType<NPCBehaviorTemplate>().FirstOrDefault() is not { } npc) {
+            return;
+        }
+
+        if (!Enum.TryParse<Imlight.CoreLib.Shared.Behaviors.MagicSchool>((string) npc.m_schoolOfFocus, out var school)) {
+            school = Imlight.CoreLib.Shared.Behaviors.MagicSchool.Balance;
+        }
+
+        var stats = new Imlight.CoreLib.Shared.Behaviors.ServerWizGameStats(school, npc.m_nLevel);
+        foreach (var itemId in mob.m_behaviors.OfType<EquipmentBehaviorTemplate>().FirstOrDefault()?.m_itemList ?? []) {
+            if (CoreObjectFactory.GetCoreTemplate(itemId) is WizItemTemplate item) {
+                Imlight.CoreLib.Game.Effects.CharacterEffectHelper.AddEffectsToGameStats(stats, item);
+            }
+        }
+
+        var until = (int) (target._duelActor?.Duel?.m_roundNum ?? 0) + effect.m_numRounds;
+        s_timedForms.AddOrUpdate(target, Tuple.Create(stats, until));
+        Logger.Information("Slot {0} | Polymorphed into {1} ({2}) until round {3}: it takes hits as that creature (resist all {4:0}%).",
+            Logger.Args(target.SlotIndex, mobId, mob.m_objectName, until, stats.m_dmgReducePercentAll * 100));
+    }
+
     /// <summary>
     /// Turns a creature into the polymorph's creature until the battle ends: its health (the same share of the new
     /// most health), its deck and the participant's polymorph fields.
@@ -45,7 +91,17 @@ internal static class CombatPolymorph {
     /// <returns>Whether the server keeps the polymorph.</returns>
     internal static bool Apply(CombatDuelSubCircle target, SpellEffect effect, uint spellTemplateId) {
         if (target?.CombatParticipant is not { } participant || target.ParticipantGameStats is not { } stats
-            || target.IsHumanPlayer || !target.IsAlive || effect.m_numRounds >= 0) {
+            || target.IsHumanPlayer || !target.IsAlive) {
+            return false;
+        }
+
+        // A polymorph for some rounds: the new form takes hits with its own resists while it lasts (TimedForm).
+        if (effect.m_numRounds > 0) {
+            NoteTimedForm(target, effect);
+            return false;
+        }
+
+        if (effect.m_numRounds >= 0) {
             return false;
         }
 

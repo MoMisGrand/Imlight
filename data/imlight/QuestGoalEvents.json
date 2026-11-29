@@ -5,7 +5,7 @@
 [
   // Zanadu's Dance Hall: Khan's dance-off is a game KingsIsle's server runs after the invisible Alphoi is clicked (the
   // encounter's last step). Ours cannot run it, so the dance counts as won: the hall's "KhanDanceSuccess" script brings
-  // Alyvia and Khan back for EM-ZANA-MAIN-003's "talk to Alyvia" (MoMi, 2026-11-29).
+  // Alyvia and Khan back for EM-ZANA-MAIN-003's "talk to Alyvia".
   { "quest": "EM-ZANA-ENC-001", "goal": "Goal 3", "when": "complete", "events": [ "KhanDanceSuccess" ] },
   // Rematch: reaching the obelisk in the Jade Palace makes the palace script spawn the Jade Oni (trigger CheckObelisk).
   { "quest": "MS-MAIN-C07-001", "goal": "Goal", "when": "complete", "events": [ "GoSpawnOni" ] },

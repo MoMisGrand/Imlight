@@ -281,6 +281,35 @@ internal sealed class InteractQuestOfferComponent(ZoneEntity entity)
     internal bool HasOfferFor(Wizard wizard)
         => wizard is not null && GetServiceOptions(wizard).Any();
 
+    /// <summary>For the log: each quest this NPC gives and why it is not offered to the wizard now.</summary>
+    internal string WhyNoOffer(Wizard wizard) {
+        if (wizard is null) {
+            return "no wizard";
+        }
+
+        if (_givesVersion != QuestOptions.Version) {
+            CacheGivenQuests();
+        }
+
+        if (InteractPersonaGoalComponent.HasPendingGoalFor(Entity, wizard)) {
+            return "a talk step with this NPC is still open";
+        }
+
+        if (_givesQuests.Count == 0) {
+            return "gives no quests";
+        }
+
+        return string.Join("; ", _givesQuests.Take(8).Select(quest => {
+            string name = quest.m_questName;
+            if (QuestOptions.IsOff(name)) return $"{name}: turned off";
+            if (wizard.HasQuest(name)) return $"{name}: already has it";
+            if (wizard.HasCompletedQuest(name) && !QuestOptions.IsRepeatable(name)) return $"{name}: done";
+            var met = quest.m_requirements == null || RequirementDispatcher.EvaluateRequirements(quest.m_requirements,
+                new QuestRequirementContext(quest.m_requirements, null, null, wizard, name));
+            return met ? $"{name}: offerable" : $"{name}: needs {Imlight.CoreLib.Game.Sigils.SigilRequirements.Describe(quest.m_requirements)}";
+        }));
+    }
+
     private PlayerQuestOfferState GetOrUpdatePlayerState(Wizard wizard, bool forceUpdate = false) {
         if (_givesVersion != QuestOptions.Version) {
             CacheGivenQuests();

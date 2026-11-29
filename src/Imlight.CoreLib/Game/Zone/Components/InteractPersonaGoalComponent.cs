@@ -549,6 +549,10 @@ internal sealed class InteractPersonaGoalComponent(ZoneEntity entity)
         // Only go on to the next quest when this NPC has one for the wizard now. Asking the game to talk again with
         // nothing to offer held the camera on the NPC.
         if (Entity.GetComponentOfType<InteractQuestOfferComponent>() is not { } offers || !offers.HasOfferFor(playerCharacter)) {
+            // Said in the log, so a next quest that never came can be traced to its NPC and needs.
+            Logger.Information("Next quest: {0} has none to offer {1} after the talk ({2}).",
+                Logger.Args(Entity.Info?.m_zoneTag, playerCharacter?.CharId,
+                    Entity.GetComponentOfType<InteractQuestOfferComponent>() is { } o ? o.WhyNoOffer(playerCharacter) : "it gives no quests"));
             return;
         }
 

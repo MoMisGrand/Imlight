@@ -20,7 +20,11 @@ public static class QuestGoalEvents {
 
     internal const string FILE_NAME = "QuestGoalEvents.json";
 
-    private sealed record Entry(string Quest, string Goal, string When, List<string> Events);
+    // Teleport: where the live server sends the wizard at that point ("zone" and optional "loc"), for a ride the game's
+    // files leave to the server: the Temple of Light's Bat Wing flies the wizard to Outer Athanor's Great Hall
+    // (EM-INNER-MAIN-010), and did nothing.
+    private sealed record Place(string Zone, string Loc);
+    private sealed record Entry(string Quest, string Goal, string When, List<string> Events, Place Teleport = null);
 
     private static readonly JsonSerializerOptions s_options = new() {
         PropertyNameCaseInsensitive = true,
@@ -43,7 +47,8 @@ public static class QuestGoalEvents {
 
             var added = 0;
             foreach (var entry in entries) {
-                if (entry?.Quest is null || entry.Events is not { Count: > 0 } || !byName.TryGetValue(entry.Quest, out var quest)) {
+                if (entry?.Quest is null || (entry.Events is not { Count: > 0 } && string.IsNullOrEmpty(entry.Teleport?.Zone))
+                    || !byName.TryGetValue(entry.Quest, out var quest)) {
                     continue;
                 }
 
@@ -63,7 +68,13 @@ public static class QuestGoalEvents {
                 }
 
                 results.m_results ??= [];
-                foreach (var name in entry.Events.Where(e => !string.IsNullOrWhiteSpace(e))) {
+                if (!string.IsNullOrEmpty(entry.Teleport?.Zone)
+                    && !results.m_results.OfType<ResTeleport>().Any(r => r.m_destinationZone == entry.Teleport.Zone)) {
+                    results.m_results.Add(new ResTeleport { m_destinationZone = entry.Teleport.Zone, m_destinationLoc = entry.Teleport.Loc ?? "" });
+                    added++;
+                }
+
+                foreach (var name in (entry.Events ?? []).Where(e => !string.IsNullOrWhiteSpace(e))) {
                     if (results.m_results.OfType<ResPostEvent>().Any(r => r.m_eventName == name)) {
                         continue;
                     }

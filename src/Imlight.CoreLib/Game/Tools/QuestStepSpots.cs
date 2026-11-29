@@ -56,6 +56,12 @@ internal static class QuestStepSpots {
         }
 
         foreach (var (zone, spot) in Services.QuestArrowGoals.GetSpots(quest, goal)) {
+            // A step that only asks to go to a zone has its arrow at the zone's origin (0,0,0), no place at all: the
+            // Astral Plane of AR-PostEM-MAIN-001. Its zone's start is where to go.
+            if (Services.QuestArrowGoals.IsAtOrigin(spot)) {
+                continue;
+            }
+
             if (TeleportZone(zone) is { Length: > 0 } known) {
                 return new Spot(known, Location(spot), "where the game's quest arrow points");
             }

@@ -823,7 +823,11 @@ public sealed class ZonePath : ZoneEntity {
             case StartNodeType.SNT_LAST:
                 return _nodes.Last();
             case StartNodeType.SNT_SPECIFIC:
-                return _nodes.FirstOrDefault();
+                // The spawn's own node (by the node's id, else its place on the path). Every "specific" spawn of a path
+                // started at its first node, so the Vault's four Frost Spawn stood in one row (EM-OUTER-ENC-004).
+                var wanted = spawnInfo.m_startNode;
+                return _nodes.FirstOrDefault(n => (uint) n.m_id.Full == wanted || n.m_id.Full == wanted)
+                       ?? (wanted < _nodes.Count ? _nodes[(int) wanted] : _nodes.FirstOrDefault());
             default:
                 throw new ArgumentOutOfRangeException(nameof(spawnInfo.m_kStartNodeType),
                     spawnInfo.m_kStartNodeType,

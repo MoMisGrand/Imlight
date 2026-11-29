@@ -130,6 +130,17 @@ internal static class QuestLeftovers {
         return false;
     }
 
+    // Whether a "use" step of some quest names this placed object, by its tag or its template's name.
+    private static bool UsedByAStep(CoreObjectInfo placed) {
+        var usage = UsageGoals();
+        if (usage.ContainsKey(Norm((string?)placed?.m_zoneTag) ?? "")) {
+            return true;
+        }
+
+        return placed is not null && CoreObjectFactory.GetCoreTemplate(placed.m_templateID) is GameObjectTemplate template
+               && !template.m_objectName.IsEmpty && usage.ContainsKey(template.m_objectName.ToString());
+    }
+
     public static List<string> FinishedUsageBlockerTags(string zonePath, GoalTemplate goal) {
         var result = new List<string>();
         if (string.IsNullOrEmpty(zonePath) || goal is null || goal.m_goalType != GOAL_TYPE.GOAL_TYPE_USAGE) return result;
@@ -140,8 +151,12 @@ internal static class QuestLeftovers {
         var usageTags = new HashSet<string>(goal.m_clientTags?.Select(t => Norm((string)t)) ?? [], StringComparer.OrdinalIgnoreCase);
         foreach (var usage in zone.m_objectList) {
             if (!usageTags.Contains(Norm((string?)usage?.m_zoneTag))) continue;
+            // A thing some quest's "use" step names (by its placed tag or its template's name) is that step's to use, not a
+            // wall left over: Sepidious's EM-Blockage_01 went after the sulfur barrel of EM-SEPI-MAIN-001, and the next
+            // step, "Place Sulfur and Charcoal" at the blockage, had nothing to use.
             var blocker = zone.m_objectList
-                .Where(o => !string.IsNullOrEmpty((string?)o?.m_zoneTag) && LooksLikeBlocker((string)o.m_zoneTag))
+                .Where(o => !string.IsNullOrEmpty((string?)o?.m_zoneTag) && LooksLikeBlocker((string)o.m_zoneTag)
+                            && !UsedByAStep(o))
                 .Select(o => (Object: o, Distance: DistanceSquared(o.m_location, usage.m_location)))
                 .Where(x => x.Distance <= 400000000d)
                 .OrderBy(x => x.Distance)
@@ -411,8 +426,12 @@ internal static class QuestLeftovers {
         var tags = new HashSet<string>(goal.m_clientTags?.Select(t => Norm((string)t)) ?? [], StringComparer.OrdinalIgnoreCase);
         foreach (var usage in zone.m_objectList) {
             if (!tags.Contains(Norm((string?)usage?.m_zoneTag))) continue;
+            // A thing some quest's "use" step names (by its placed tag or its template's name) is that step's to use, not a
+            // wall left over: Sepidious's EM-Blockage_01 went after the sulfur barrel of EM-SEPI-MAIN-001, and the next
+            // step, "Place Sulfur and Charcoal" at the blockage, had nothing to use.
             var blocker = zone.m_objectList
-                .Where(o => !string.IsNullOrEmpty((string?)o?.m_zoneTag) && LooksLikeBlocker((string)o.m_zoneTag))
+                .Where(o => !string.IsNullOrEmpty((string?)o?.m_zoneTag) && LooksLikeBlocker((string)o.m_zoneTag)
+                            && !UsedByAStep(o))
                 .Select(o => (Object: o, Distance: DistanceSquared(o.m_location, usage.m_location)))
                 .Where(x => x.Distance <= 25000000d)
                 .OrderBy(x => x.Distance)

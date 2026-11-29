@@ -75,7 +75,11 @@ internal static class Level50Elixir {
             }
 
             var quests = SpiralDB.QuestTemplates
-                .Where(q => q?.m_mainline == true && s_elixirWorlds.Any(w => ((string) q.m_questName ?? "").StartsWith(w, StringComparison.OrdinalIgnoreCase)))
+                .Where(q => q?.m_mainline == true && s_elixirWorlds.Any(w => ((string) q.m_questName ?? "").StartsWith(w, StringComparison.OrdinalIgnoreCase))
+                            // Up to the elixir's level only: "WC-" also names Wizard City's later story quests, Moolinda's
+                            // WC-MidEM-MAIN-001 to 003 (level 114-115) and the pre-world quests (WC-PreZF..., 58 on), 47 in
+                            // all, which the elixir marked done unplayed.
+                            && q.m_questLevel <= ELIXIR_LEVEL)
                 .ToList();
 
             int completed = 0, spells = 0;

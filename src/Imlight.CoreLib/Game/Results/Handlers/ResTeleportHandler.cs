@@ -53,6 +53,31 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
         var destinationZone = Result.m_destinationZone;
         var destinationLocation = Result.m_destinationLoc;
 
+        // A teleport with no destination in a scene's script (its trigger fires on an event, not on walking into a
+        // volume) places the wizard for the scene, in this zone: never a way out. The Temple of Light's
+        // "Trigger-StartCinematic" ends with one; as a way out it threw the wizard out of the temple before Bat came.
+        if (string.IsNullOrEmpty(destinationZone) && string.IsNullOrEmpty(destinationLocation)
+            && context is GenericResultContext { TriggerName: { Length: > 0 } sceneTrigger }
+            && context.GetZonePath() is { Length: > 0 } sceneZone
+            && FiresOnlyOnEvents(sceneZone, sceneTrigger)) {
+            if (SceneSpot(sceneZone) is { } sceneSpot) {
+                Logger.Information("Teleport: scene trigger {0} in {1} names no destination; the wizard is placed at {2} for the scene.",
+                    Logger.Args(sceneTrigger, sceneZone, sceneSpot));
+                context.GetPlayerRef().Tell(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+                    DestinationZone = sceneZone,
+                    DestinationLocation = sceneSpot,
+                    SendToClient = true,
+                    OwnerCharId = playerObj.m_characterId,
+                });
+            }
+            else {
+                Logger.Information("Teleport: scene trigger {0} in {1} names no destination and the zone has no spot for the scene; the wizard stays.",
+                    Logger.Args(sceneTrigger, sceneZone));
+            }
+
+            return true;
+        }
+
         // Only a way that names no destination (neither here nor in the stored teleports) is sent on to the quest's room: a
         // door with its own destination goes there. Replacing real destinations sent every door of a building to the
         // wizard's quest zone: the Thieves' Vault's way out went to the Aggrobah palace (2026-11-28).
@@ -384,6 +409,58 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
                     && ((best.m_location.X - x) * (best.m_location.X - x)) + ((best.m_location.Y - y) * (best.m_location.Y - y)) <= 800f * 800f) {
                     return best.m_locName;
                 }
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: could not read the spots of {0}: {1}", Logger.Args(zone, e.Message));
+        }
+
+        return null;
+    }
+
+    // Zone path -> trigger name -> its fire events, read once.
+    private static readonly ConcurrentDictionary<string, Dictionary<string, List<string>>> s_fireEvents = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether the trigger plays a scene (a cinematic among its results) and fires only on posted events, never on a volume
+    /// being walked into, nor on entering the zone or a teleport volume: those are ways in and out.
+    /// </summary>
+    private static bool FiresOnlyOnEvents(string zone, string triggerName) {
+        var byTrigger = s_fireEvents.GetOrAdd(zone, z => {
+            var found = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+            try {
+                if (ResourceManager.TryLoadArchive(z, out var wad) && wad.OpenFile("triggers.xml")?.ToArray() is { } bytes
+                    && new BindSerializer().Deserialize<WizZoneTriggers>(bytes, 1, out var triggers) && triggers?.m_triggers is not null) {
+                    foreach (var trigger in triggers.m_triggers.Where(t => t is not null && !string.IsNullOrEmpty(t.m_triggerName))) {
+                        // Only a trigger that plays a scene itself: an event-fired way on (Xibalba's after the boss) stays one.
+                        if (trigger.m_results?.m_results?.Any(r => r is not null && r.GetType().Name.Contains("Cinematic", StringComparison.Ordinal)) != true) {
+                            continue;
+                        }
+
+                        found[(string) trigger.m_triggerName] = trigger.m_fireEvents?.Select(e => (string) e).Where(e => !string.IsNullOrEmpty(e)).ToList() ?? [];
+                    }
+                }
+            }
+            catch (Exception e) {
+                Logger.Debug("Teleport: could not read the trigger events of {0}: {1}", Logger.Args(z, e.Message));
+            }
+
+            return found;
+        });
+
+        return byTrigger.TryGetValue(triggerName, out var events) && events.Count > 0
+               && events.All(e => !e.StartsWith("Enter_", StringComparison.Ordinal) && !e.StartsWith("Exit_", StringComparison.Ordinal)
+                                  && e is not ("EnterZone" or "StartZone"));
+    }
+
+    // The zone's one spot for the player in a scene ("Location_PlayerCine"), or null.
+    private static string SceneSpot(string zone) {
+        try {
+            if (ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("gamedata.bin")?.ToArray() is { } bytes
+                && new BindSerializer().Deserialize<WizZoneData>(bytes, 1, out var data)) {
+                var spots = data?.m_locationList?.Where(l => l is not null && ((string) l.m_locName ?? "").Contains("Cine", StringComparison.OrdinalIgnoreCase))
+                    .Select(l => (string) l.m_locName).ToList() ?? [];
+                return spots.Count == 1 ? spots[0] : spots.FirstOrDefault(s => s.Contains("Player", StringComparison.OrdinalIgnoreCase));
             }
         }
         catch (Exception e) {

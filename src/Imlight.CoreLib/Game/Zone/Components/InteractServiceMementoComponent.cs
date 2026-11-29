@@ -322,6 +322,8 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
     // Savannah's Watering Hole of "Off the Boil" (ZF-BAOB-C14-001) sits in a basin with no floor, its nearest rim about 830
     // away: under the old 800 it was never offered and Zoom stood on the rim for hours (2026-11-25 19:43 on).
     private const float FLOOR_REACH_MAX = 1000f;
+    // The most a way in may stop short of an object on a floor (a blockage plugging a tunnel) and still reach it.
+    private const float BLOCKED_FLOOR_REACH_MAX = 600f;
 
     /// <summary>
     /// The reach of a quest object (not a character) that stands too far from any floor to be offered within the usual
@@ -339,8 +341,27 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
             }
 
             var at = Entity.ActiveGameObject.m_location;
-            if (Imlight.CoreLib.Game.Tools.OverlayQuestPath.OnFloor(zone, at.X, at.Y)
-                || Imlight.CoreLib.Game.Tools.OverlayQuestPath.NearestFloorWithin(zone, at.X, at.Y, FLOOR_REACH_MAX) is not { } floor) {
+            // On a floor, but maybe one the way in never gets to: Sepidious's EM-Blockage_01 plugs a tunnel whose floor
+            // goes on behind it, so its center counts as floor 400 past where a wizard stands at its planks, and
+            // "Place Sulfur and Charcoal" (EM-SEPI-MAIN-001) was never offered. The walk map from the zone's start says how
+            // close the way in comes.
+            if (Imlight.CoreLib.Game.Tools.OverlayQuestPath.OnFloor(zone, at.X, at.Y)) {
+                if (Imlight.CoreLib.Game.World.ArrivalSpots.Spots(zone).FirstOrDefault(s => s.Name == "Start") is { } entry
+                    && Imlight.CoreLib.Game.Zone.Core.ZoneNav.Route(zone, new System.Numerics.Vector3(entry.X, entry.Y, entry.Z),
+                        new System.Numerics.Vector3(at.X, at.Y, at.Z)) is { Count: > 1 } way) {
+                    var nearest = way.Take(way.Count - 1)
+                        .Select(p => MathF.Sqrt(((p.X - at.X) * (p.X - at.X)) + ((p.Y - at.Y) * (p.Y - at.Y)))).Min();
+                    if (nearest + FLOOR_REACH_MARGIN > _interactionRadius && nearest <= BLOCKED_FLOOR_REACH_MAX) {
+                        Logger.Debug("Object reach: {0} stands on a floor the way in ends {1:0} short of; offered within {2:0} of its center.",
+                            Logger.Args(Entity.Info?.m_zoneTag, nearest, nearest + FLOOR_REACH_MARGIN));
+                        return nearest + FLOOR_REACH_MARGIN;
+                    }
+                }
+
+                return 0;
+            }
+
+            if (Imlight.CoreLib.Game.Tools.OverlayQuestPath.NearestFloorWithin(zone, at.X, at.Y, FLOOR_REACH_MAX) is not { } floor) {
                 return 0;
             }
 

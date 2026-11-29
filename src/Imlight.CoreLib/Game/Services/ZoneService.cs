@@ -257,6 +257,15 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             Messages = [new ZONE_102_PROTOCOL.MSG_ZONEEVENTFORQUESTS { EventName = message.EventName }],
             Targets = ZoneBroadcastTarget.Players,
         });
+
+        // The zone's scripts wait for it too, as "CLIENTEVENT.<event>" (the Temple of Light's "CLIENTEVENT.EVENT-CineDone"
+        // brings Bat out after its scene); it only ever reached the quests.
+        string clientEvent = message.EventName;
+        ZoneActor.Tell(new ZONE_102_PROTOCOL.MSG_POSTEVENT {
+            EventName = clientEvent.StartsWith("CLIENTEVENT.", StringComparison.OrdinalIgnoreCase) ? clientEvent : "CLIENTEVENT." + clientEvent,
+            PlayerActor = SessionActor.ActorRef,
+            PlayerGameObject = GetActiveGameObject(),
+        });
     }
 
     [MessageHandler(typeof(WIZARD_12_PROTOCOL.MSG_COMPLETEDIALOG))]
@@ -1185,6 +1194,26 @@ internal class ZoneService(SessionActor sessionActor) : MessageService(sessionAc
             };
 
             ZoneBroadcast(wizBangMsg, false);
+
+            return;
+        }
+
+        // A place a world's zone gate lists (ZoneGates): to its zone and landing spot, when the wizard's quests opened it.
+        if (ZoneGates.ByZone(message.World.ToString()) is { } gatePlace) {
+            if (!ZoneGates.IsOpen(GetActiveWizard(), gatePlace)) {
+                Logger.Warning("{0} asked a zone gate for {1}, which their quests have not opened ({2}).",
+                    Logger.Args(GetActiveWizard().CharId, gatePlace.Zone, gatePlace.Entry));
+
+                return;
+            }
+
+            Logger.Information("{0} goes through a zone gate to {1} ({2}).",
+                Logger.Args(GetActiveWizard().CharId, gatePlace.Zone, gatePlace.Spot));
+            ReceiveZoneTransferRequest(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
+                DestinationZone = gatePlace.Zone,
+                DestinationLocation = gatePlace.Spot ?? "",
+                SendToClient = true,
+            });
 
             return;
         }

@@ -205,6 +205,10 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         // zone). Grant BEFORE the waypoint check so a fresh quest's enter-the-dungeon goal completes on
         // this same attach.
         TryGrantDungeonQuests(wizard, reconcileWithInstance: true);
+        // A follow-on quest that starts by itself waited only for the quest before it to end: one that also needs a level
+        // (AR-MidEM-MAIN-001 "Of Note" needs 125) never started once the wizard got there. Looked at again on every
+        // zone entry, whatever changed (a level, an item, a badge).
+        TryAutoStartQuests(wizard);
         QuestLeftovers.ReleaseHidesBlockingActiveUsage(wizard);
         QuestLeftovers.ReleaseHidesBlockingActivePersonaGoals(wizard);
         QuestHiddenObjects.ReleaseFinishedHides(wizard);
@@ -2160,6 +2164,14 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             });
         }
 
+        // What the objects and NPCs around the wizard offer may change with the new step: those already in reach send
+        // their options again, as the game's ResReInteract does. Options were only sent on walking into reach, so a
+        // wizard standing at EM-INNER-MAIN-008's heating element when the repair step started got no "Repair" there.
+        SessionActor.GetZoneActor()?.Tell(new ZONE_102_PROTOCOL.MSG_ZONEBROADCAST {
+            Messages = [new ZONE_102_PROTOCOL.MSG_REFRESHSERVICEOPTIONS { PlayerActor = SessionActor.ActorRef }],
+            Targets = ZoneBroadcastTarget.Objects,
+        });
+
         // Play goal start dialogue if it exists.
         var goalId = questInstance.GoalProgress.First(g => g.GoalName == goalTemplate.m_goalName).ID;
         ShowGoalStartDialogue(goalTemplate, questInstance.ID, goalId);
@@ -2417,13 +2429,24 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         try {
             // A transport by its name ("TeleportTo...") or by the step's quest button picture: Ali Baboon's magic carpet in
             // The Roost (MR-AGGR-MAIN-015) is MR-MagicCarpet, and its step shows Art_Quest_CarpetTeleporter (2026-11-28).
-            if (quest?.m_goals is not { Count: > 0 } goals || used is not ScavengeGoalTemplate scavenge
-                || !((scavenge.m_clientTags ?? []).Any(t => ((string) t ?? "").Contains("TeleportTo", StringComparison.OrdinalIgnoreCase))
-                     || ((string) scavenge.m_displayImage1 ?? "").Contains("Teleport", StringComparison.OrdinalIgnoreCase))) {
+            // Or a ride by the things' names (a pod, a wing, a streamportal: InteractQuestSelectComponent.IsRideName), or a
+            // step whose next one is to go to another zone. The Brain's streamportal (EM-SEPI-MAIN-007) ends two steps in one
+            // use, and the second, not under way when it was pressed, was never looked at, so the wizard stayed in the Brain.
+            if (quest?.m_goals is not { Count: > 0 } goals || used is not ScavengeGoalTemplate scavenge) {
                 return;
             }
 
             var index = goals.FindIndex(g => g is not null && g.m_goalName == used.m_goalName);
+            var named = (scavenge.m_clientTags ?? []).Any(t => ((string) t ?? "").Contains("TeleportTo", StringComparison.OrdinalIgnoreCase)
+                                                           || Imlight.CoreLib.Game.Zone.Components.InteractQuestSelectComponent.IsRideName(t))
+                        || ((string) scavenge.m_displayImage1 ?? "").Contains("Teleport", StringComparison.OrdinalIgnoreCase);
+            var goesThere = index >= 0 && index + 1 < goals.Count
+                            && goals[index + 1] is WaypointGoalTemplate { m_zoneTag.IsEmpty: false } waypoint
+                            && string.IsNullOrEmpty((string) waypoint.m_proximityTag);
+            if (!named && !goesThere) {
+                return;
+            }
+
             var wizard = GetActiveWizard();
             if (index < 0 || index + 1 >= goals.Count || wizard is null
                 || Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(quest, index + 2) is not { } spot

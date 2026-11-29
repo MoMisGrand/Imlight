@@ -1007,8 +1007,10 @@ internal sealed partial class ZoneTriggerSupervisor(Core.Zone zone) : ZoneEntity
             .Where(x => x.Trigger?.m_fireEvents is not null)
             .SelectMany(x => x.Trigger.m_fireEvents)
             .Select(x => x.ToString())
-            .Where(x => x.Contains("Cinematic", StringComparison.OrdinalIgnoreCase)
-                && x.Contains("End", StringComparison.OrdinalIgnoreCase)
+            // Or an event the game itself raises at a scene's end ("CLIENTEVENT.EVENT-CineDone" in the Temple of Light,
+            // which brings Bat out for EM-INNER's "Confront Bat"): with no scene played, the game never raises it.
+            .Where(x => (x.Contains("Cinematic", StringComparison.OrdinalIgnoreCase) && x.Contains("End", StringComparison.OrdinalIgnoreCase)
+                    || x.StartsWith("CLIENTEVENT.", StringComparison.OrdinalIgnoreCase))
                 && !x.EndsWith(".EnterState", StringComparison.Ordinal)
                 && !x.StartsWith("Enter_", StringComparison.Ordinal)
                 && !x.StartsWith("Exit_", StringComparison.Ordinal)

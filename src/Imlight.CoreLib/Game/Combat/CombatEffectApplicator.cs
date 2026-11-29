@@ -1273,15 +1273,18 @@ internal static class CombatEffectApplicator {
         => resist > 0 ? Math.Max(0f, resist - pierce) : resist;
 
     private static float GetFlatDamageReduction(CombatDuelSubCircle target, string damageType) {
-        var damageReductionFlat = target.GetStatBySchool(target.ParticipantGameStats.m_dmgReduceFlat, damageType);
+        var stats = CombatPolymorph.TimedForm(target) ?? target.ParticipantGameStats;
+        var damageReductionFlat = target.GetStatBySchool(stats.m_dmgReduceFlat, damageType);
 
-        return damageReductionFlat + target.ParticipantGameStats.m_dmgReduceFlatAll;
+        return damageReductionFlat + stats.m_dmgReduceFlatAll;
     }
 
     private static float GetPercentDamageReduction(CombatDuelSubCircle target, string damageType) {
-        var damageReductionPercent = target.GetStatBySchool(target.ParticipantGameStats.m_dmgReducePercent, damageType);
+        // A creature in another form for some rounds takes hits with that form's resists (CombatPolymorph.TimedForm).
+        var stats = CombatPolymorph.TimedForm(target) ?? target.ParticipantGameStats;
+        var damageReductionPercent = target.GetStatBySchool(stats.m_dmgReducePercent, damageType);
 
-        return AsFraction(damageReductionPercent + target.ParticipantGameStats.m_dmgReducePercentAll);
+        return AsFraction(damageReductionPercent + stats.m_dmgReducePercentAll);
     }
 
     private static float GetPercentOutgoingHealIncrease(CombatDuelSubCircle caster)

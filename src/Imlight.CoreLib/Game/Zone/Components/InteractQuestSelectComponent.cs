@@ -299,18 +299,43 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
     internal static string PictureOf(GameObjectTemplate template)
         => template?.m_sIcon is { Length: > 0 } icon && InteractOptions(template).Any() ? (string) icon : "";
 
+    /// <summary>Whether a thing's name marks it as a ride or a way somewhere (a pod, a wing, a portal, a teleporter).</summary>
+    internal static bool IsRideName(string name)
+        => !string.IsNullOrEmpty(name) && s_travelWords.Any(w => name.Contains(w, StringComparison.OrdinalIgnoreCase));
+
+    // Words that mark a thing as a ride or a way somewhere.
+    private static readonly string[] s_travelWords =
+        ["Teleport", "Portal", "Pod", "Wing", "Ship", "Boat", "Balloon", "Glider", "Cannon", "Zeppelin", "Blimp", "Raft",
+         "Carriage", "Lift", "Elevator", "Gondola", "Catapult", "Launcher"];
+
+    /// <summary>
+    /// A ride the live server runs: a thing used for a step that does nothing itself (no state, no results of its own),
+    /// when the quest's next step is in another zone and either asks to go there (a step reached by entering that zone),
+    /// or the thing is a ride by name, or its name names that place. The wizard goes to the next step's spot, where the
+    /// game's quest arrow points. The game's files only end the step: the Ark's pod to Outer Athanor
+    /// (EM-ZANA-MAIN-012), the Temple of Light's Bat Wing (EM-INNER-MAIN-010) and the Aeriel hub's Disguised Pod
+    /// (EM-AERI-S-MAIN-015) all left the wizard standing.
+    /// </summary>
     private void TravelOnAfterUse(IActorRef playerActor, CoreObject playerObject,
                                   List<(QuestInstance Quest, GoalTemplate Goal, GoalInstance GoalProgress)> activeGoals) {
         var name = (Entity.Template as GameObjectTemplate)?.m_objectName.ToString() ?? "";
         var here = Entity.Zone?.ZonePath;
         if (string.IsNullOrEmpty(here) || Entity.GetComponentOfType<InteractDoorTeleportComponent>() is not null
-            || !(name.Contains("Teleport", StringComparison.OrdinalIgnoreCase) || name.Contains("Portal", StringComparison.OrdinalIgnoreCase))) {
+            || Entity.GetComponentOfType<InteractObjectStateComponent>() is not null) {
             return;
         }
 
+        var ride = s_travelWords.Any(w => name.Contains(w, StringComparison.OrdinalIgnoreCase));
         foreach (var (quest, goal, progress) in activeGoals) {
             if (progress.CurrentProgress + 1 < (goal.m_tallyCounter?.m_count ?? 1)
                 || QuestTemplateCollection.GetQuestByName(quest.QuestName) is not { m_goals: { } goals } template) {
+                continue;
+            }
+
+            // A "TeleportTo..." thing or a step with a teleport picture is QuestService.RideUsedTransport's: one trip, not two.
+            if (goal is ScavengeGoalTemplate scavenge
+                && ((scavenge.m_clientTags ?? []).Any(t => ((string) t ?? "").Contains("TeleportTo", StringComparison.OrdinalIgnoreCase))
+                    || ((string) scavenge.m_displayImage1 ?? "").Contains("Teleport", StringComparison.OrdinalIgnoreCase))) {
                 continue;
             }
 
@@ -319,17 +344,24 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
                 continue;
             }
 
-            var next = Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(template, index + 2)?.Zone;
-            if (string.IsNullOrEmpty(next) || string.Equals(next, here, StringComparison.OrdinalIgnoreCase)
-                || !Imlight.CoreLib.Game.Results.Handlers.ResTeleportHandler.NameNamesPlace(name, next)) {
+            var spot = Imlight.CoreLib.Game.Tools.QuestStepSpots.Find(template, index + 2);
+            var next = spot?.Zone;
+            if (string.IsNullOrEmpty(next) || string.Equals(next, here, StringComparison.OrdinalIgnoreCase)) {
                 continue;
             }
 
-            Imlight.Common.Logger.Information("Teleporter {0} in {1}: used for {2}, whose next step is in {3}, the place its name names; it goes there.",
-                Imlight.Common.Logger.Args(name, here, quest.QuestName, next));
+            var goesThere = goals[index + 1] is WaypointGoalTemplate { m_zoneTag.IsEmpty: false } waypoint
+                            && string.IsNullOrEmpty((string) waypoint.m_proximityTag)
+                            && string.Equals((string) waypoint.m_zoneTag, next, StringComparison.OrdinalIgnoreCase);
+            if (!goesThere && !ride && !Imlight.CoreLib.Game.Results.Handlers.ResTeleportHandler.NameNamesPlace(name, next)) {
+                continue;
+            }
+
+            Imlight.Common.Logger.Information("Ride {0} in {1}: used for {2}, whose next step is in {3}; it takes the wizard there ({4}).",
+                Imlight.Common.Logger.Args(name, here, quest.QuestName, next, spot.Location));
             playerActor.Tell(new ZONE_102_PROTOCOL.MSG_ZONETRANSFER {
                 DestinationZone = next,
-                DestinationLocation = "",
+                DestinationLocation = spot.Location ?? "",
                 SendToClient = true,
                 ByZoneDoor = true,
             });
@@ -367,7 +399,7 @@ internal sealed class InteractQuestSelectComponent(ZoneEntity entity)
         // A teleporter used for a step takes the wizard on to the quest's next place when its name names that place, as
         // the live server does: the Ark's pod "EM-TeleporterOuterAthanor" (EM-ZANA-MAIN-012) counted its step and left
         // the wizard standing, its pod gone.
-        TravelOnAfterUse(playerActor, playerObject, activeGoals);
+        // (The trip itself: QuestService.RideUsedTransport, run for every "use" step a use ends, chained ones too.)
 
         // The object's own options (a state such as "RedDown", posted events such as "InsertCrystalRed")
         // run when it is used for the goal.

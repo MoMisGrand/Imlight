@@ -44,12 +44,24 @@ internal static class Program {
 
         // "object <part of ObjectData path>": prints a template's interact options, to see why a door shows no Press X.
         if (args.Length == 2 && args[0] == "object") {
+            var byId = ulong.TryParse(args[1], out var wantedId);
             foreach (var (n, d) in WadEntries(Path.Combine(DEFAULT_GAME, "Root.wad"),
-                         n => n.StartsWith("ObjectData/") && n.Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
+                         n => n.StartsWith("ObjectData/") && (byId || n.Contains(args[1], StringComparison.OrdinalIgnoreCase)))) {
                 var t = Read<GameObjectTemplate>(d);
+                if (byId && (ulong) (t?.m_templateID ?? 0) != wantedId) continue;
                 Console.WriteLine($"== {n} id {t?.m_templateID} name {t?.m_objectName}");
                 foreach (var b in t?.m_behaviors ?? []) {
-                    Console.WriteLine($"  behavior {b?.GetType().Name}");
+                    Console.WriteLine($"  behavior {b?.GetType().Name} '{b?.m_behaviorName}'");
+                    if (b is ObjectStateBehaviorTemplate osb) {
+                        foreach (var pr in osb.GetType().GetProperties().Where(x => x.Name.StartsWith("m_"))) {
+                            Console.WriteLine($"    {pr.Name} = {pr.GetValue(osb)}");
+                        }
+                    }
+                    if (b is AnimationBehaviorTemplate ab) {
+                        foreach (var pr in ab.GetType().GetProperties().Where(x => x.Name.StartsWith("m_"))) {
+                            Console.WriteLine($"    {pr.Name} = {pr.GetValue(ab)}");
+                        }
+                    }
                     if (b is CollisionBehaviorTemplate cb) {
                         Console.WriteLine($"    collision clickable='{cb.m_clickableCollisionFilename}' solid='{cb.m_solidCollisionFilename}' disabled={cb.m_bDisableCollision}");
                     }
@@ -72,7 +84,13 @@ internal static class Program {
             foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad")
                          .Where(w => Path.GetFileName(w).Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
                 Console.WriteLine($"==== {Path.GetFileName(wad)}");
-                var parts = WadEntries(wad, n => n is "triggers.xml" or "gamedata.bin").ToDictionary(e => e.Name, e => e.Data);
+                var parts = WadEntries(wad, n => n is "triggers.xml" or "gamedata.bin" or "volumes.xml").ToDictionary(e => e.Name, e => e.Data);
+                if (parts.TryGetValue("volumes.xml", out var vx)) {
+                    foreach (var v in Read<WizZoneVolumes>(vx)?.m_volumes?.Where(x => x is not null) ?? []) {
+                        Console.WriteLine("volume " + string.Join(" ", v.GetType().GetProperties().Where(pr => pr.Name.StartsWith("m_"))
+                            .Select(pr => $"{pr.Name}={pr.GetValue(v)}")));
+                    }
+                }
                 if (parts.TryGetValue("triggers.xml", out var tx)) {
                     foreach (var t in Read<WizZoneTriggers>(tx)?.m_triggers?.Where(x => x is not null) ?? []) {
                         Console.WriteLine($"trigger {t.GetType().Name} '{t.m_triggerName}' max={t.m_triggerMax} activate=[{string.Join(",", t.m_activateEvents ?? [])}] deactivate=[{string.Join(",", t.m_deactivateEvents ?? [])}] fire=[{string.Join(",", t.m_fireEvents ?? [])}]");
@@ -158,6 +176,24 @@ internal static class Program {
             }
             Console.WriteLine($"{objects} placed objects have spawn requirements.");
             foreach (var (k, v) in kinds.OrderByDescending(kv => kv.Value)) Console.WriteLine($"{v,7}  {k}");
+            return 0;
+        }
+
+        // "spell <name part>": a spell file's effects (type, parameter), e.g. which creature a summon brings.
+        if (args.Length == 2 && args[0] == "spell") {
+            foreach (var (n, d) in WadEntries(Path.Combine(DEFAULT_GAME, "Root.wad"),
+                         n => n.StartsWith("Spells/") && n.Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
+                var sp = Read<SpellTemplate>(d);
+                Console.WriteLine($"== {n} name '{sp?.m_name}'");
+                void Dump(IEnumerable<SpellEffect> effects, string pad) {
+                    foreach (var e in effects ?? []) {
+                        Console.WriteLine($"{pad}{e?.GetType().Name} {e?.m_effectType} param={e?.m_effectParam} target={e?.m_effectTarget}");
+                        if (e is ConditionalSpellEffect c) foreach (var el in c.m_elements ?? []) Dump([el?.m_pEffect], pad + "  ");
+                        if (e is RandomSpellEffect r) Dump(r.m_effectList, pad + "  ");
+                    }
+                }
+                Dump(sp?.m_effects, "  ");
+            }
             return 0;
         }
 

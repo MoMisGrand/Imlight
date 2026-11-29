@@ -143,7 +143,13 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         // Any press-X object with no model (a ladder or zip-line such as KR-TyrianGorge-LadderD): the game shows its press-X
         // only for an object it was sent (2026-11-25).
         || template is GameObjectTemplate interactable
-            && interactable.m_behaviors?.Any(x => x is InteractableBehaviorTemplate) == true;
+            && interactable.m_behaviors?.Any(x => x is InteractableBehaviorTemplate) == true
+        // A thing whose model comes with its animations and states, not a render behavior: the World Tree's trap door to
+        // the Altar Chamber (WC-AltarChamber-TrapDoor, "ON") and its room stages (WC_Ravenwood_Teleporter_Stages,
+        // "Stage04"). Never sent, the quest's states had nothing to show on and the trap door's hole never opened.
+        || template is GameObjectTemplate animated
+            && animated.m_behaviors?.Any(x => x is AnimationBehaviorTemplate) == true
+            && animated.m_behaviors.Any(x => x is ObjectStateBehaviorTemplate);
 
     private const uint SOLO_HATCH_SIGIL_TEMPLATE_ID = 266075;
 
