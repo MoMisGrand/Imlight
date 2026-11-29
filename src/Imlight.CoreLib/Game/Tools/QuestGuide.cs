@@ -562,8 +562,8 @@ internal static class QuestGuide {
     private static bool IsMain(string name) => name.Contains("MAIN", StringComparison.OrdinalIgnoreCase);
 
     private static string TitleOf(QuestTemplate quest) {
-        string key = quest.m_questTitle;
-        var title = string.IsNullOrEmpty(key) ? "" : Locale.GetEnglishName(key);
+        // A game quest names a text key; a quest rebuilt from the game's files or a quest site may carry its title as words.
+        var title = English(quest.m_questTitle);
 
         return string.IsNullOrEmpty(title) ? (string) quest.m_questName : title;
     }
