@@ -20,7 +20,7 @@
       "m_proximityTag": "",
       "m_zoneExit": false,
       "m_goalName": "1_Find",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalTitle": "Find",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -55,10 +55,12 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.ScavengeGoalTemplate, Imcodec.ObjectProperty",
-      "m_itemAdjectives": [],
+      "m_itemAdjectives": [
+        "ME-AV-BlankObject.AdjRef"
+      ],
       "m_itemTotal": 1,
       "m_goalName": "2_Help",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "Help",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -79,7 +81,9 @@
       "m_displayImage1": "GUI/NpcPortraits/Art_Portrait_The_Professor.dds",
       "m_displayImage2": "",
       "m_clientTags": [],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "EVENT-DefeatMaestro"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Avalon/Interiors/AV_MaestroEvent/AZ_Z06_ArtOfWar",
@@ -96,7 +100,7 @@
       "m_personaName": "ME1-Professor-A_Persona",
       "m_usePatron": false,
       "m_goalName": "3_TalkTo",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalTitle": "Talk To",
       "m_goalUnderway": "",
       "m_hyperlink": "",

@@ -854,6 +854,20 @@
             "m_activate": true,
             "templateID": 0,
             "nodes": []
+          },
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResSpawn, Imcodec.ObjectProperty",
+            "m_spawnID": 920010,
+            "m_activate": true,
+            "templateID": 0,
+            "nodes": []
+          },
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResSpawn, Imcodec.ObjectProperty",
+            "m_spawnID": 920014,
+            "m_activate": true,
+            "templateID": 0,
+            "nodes": []
           }
         ]
       },

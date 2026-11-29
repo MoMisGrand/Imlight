@@ -18,7 +18,7 @@
       ],
       "m_itemTotal": 1,
       "m_goalName": "1_Board",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalTitle": "Board",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -41,7 +41,9 @@
       "m_clientTags": [
         "ZF_Sobakas_Boat"
       ],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "ZF-SobakaBoatStoneTown"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Zafaria/ZF_Z07_Stone_Town",
@@ -58,7 +60,7 @@
       "m_personaName": "ZF-WATER-NPC07_Persona",
       "m_usePatron": false,
       "m_goalName": "2_WizardQuestGoalsTalkNPC",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "WizardQuestGoals_TalkNPC",
       "m_goalUnderway": "",
       "m_hyperlink": "",

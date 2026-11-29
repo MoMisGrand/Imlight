@@ -20,7 +20,7 @@
       ],
       "m_itemTotal": 1,
       "m_goalName": "1_Trim",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalTitle": "Trim",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -45,7 +45,9 @@
         "PA-Topiary-Gobbler",
         "PA-Topiary-Piggle"
       ],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "PA-SIDE-C10-003Shrub"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Wysteria/PA_Z01_Pegasus",
@@ -62,7 +64,7 @@
       "m_personaName": "PA-HUB-NPC13_Persona",
       "m_usePatron": false,
       "m_goalName": "2_WizardQuestGoalsTalkNPC",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "WizardQuestGoals_TalkNPC",
       "m_goalUnderway": "",
       "m_hyperlink": "",

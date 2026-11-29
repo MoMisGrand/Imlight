@@ -15,10 +15,12 @@
   "m_goals": [
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.ScavengeGoalTemplate, Imcodec.ObjectProperty",
-      "m_itemAdjectives": [],
+      "m_itemAdjectives": [
+        "Teleporter-PageEvent-Life.AdjRef"
+      ],
       "m_itemTotal": 1,
       "m_goalName": "1_Use",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalTitle": "Use",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -38,8 +40,12 @@
       "m_locationName": "The Floating Land",
       "m_displayImage1": "GUI/QuestButtons/Art_Quest_MB_MirrorPortal.dds",
       "m_displayImage2": "",
-      "m_clientTags": [],
-      "m_genericEvents": [],
+      "m_clientTags": [
+        "Teleporter-PageEvent-Life"
+      ],
+      "m_genericEvents": [
+        "Teleporter-PageEvent-Life"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Celestia/CL_Z05_The_Floating_Land",
@@ -59,7 +65,7 @@
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",
       "m_goalName": "2_Defeat",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "Defeat",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -97,7 +103,7 @@
       "m_personaName": "WC-RAV-NPC09_Persona",
       "m_usePatron": false,
       "m_goalName": "3_TalkTo",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalTitle": "Talk To",
       "m_goalUnderway": "",
       "m_hyperlink": "",

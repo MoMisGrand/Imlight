@@ -210,7 +210,30 @@ internal sealed class InteractServiceMementoComponent(ZoneEntity entity)
             : _interactionRadius) * SizeFactor();
 
         return IsInHorizontalRadius(playerObj, interactionRadius) || ReachesShape(playerObj)
-               || (_floorReach > 0 && IsInHorizontalRadius(playerObj, _floorReach));
+               || (_floorReach > 0 && IsInHorizontalRadius(playerObj, _floorReach))
+               || ReachesShownSpot(playerObj, interactionRadius);
+    }
+
+    /// <summary>
+    /// An object placed at the zone's origin is a room-wide model that shows somewhere else: Zigi's House's
+    /// EM-SecretEntrance (EM-ZANA-MAIN-007) stands at 0,0,0, its hiding place 4,400 away, so "Activate" was never
+    /// offered. It is reached where the game's arrow points for the quest steps that use it.
+    /// </summary>
+    private bool ReachesShownSpot(CoreObject playerObj, float radius) {
+        if (Entity.ActiveGameObject is not { } self || !Imlight.CoreLib.Game.Services.QuestArrowGoals.IsAtOrigin(self.m_location)
+            || string.IsNullOrEmpty(Entity.Info?.m_zoneTag)) {
+            return false;
+        }
+
+        foreach (var spot in Imlight.CoreLib.Game.Services.QuestArrowGoals.ShownSpots(Entity.Zone?.ZonePath, Entity.Info.m_zoneTag)) {
+            var dx = playerObj.m_location.X - spot.X;
+            var dy = playerObj.m_location.Y - spot.Y;
+            if ((dx * dx) + (dy * dy) <= radius * radius) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Talk steps already opened by walking up to a big NPC, by player and goal: once each.

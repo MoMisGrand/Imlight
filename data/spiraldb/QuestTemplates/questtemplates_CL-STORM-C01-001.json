@@ -19,7 +19,7 @@
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",
       "m_goalName": "1_WizardQuestGoalsKillCollect",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalTitle": "WizardQuestGoals_KillCollect",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -61,7 +61,7 @@
       ],
       "m_itemTotal": 1,
       "m_goalName": "2_WizardQuestGoals00000058",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "WizardQuestGoals_00000058",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -86,7 +86,9 @@
         "CL_Waterbreathing_Artifact_Activate",
         "CL_Waterbreathing_Artifact_On_LP"
       ],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "CL-STORM-C01-001ArtifactGet"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Celestia/CL_Z07_Storm_Lord_Temple",
@@ -106,7 +108,7 @@
       "m_bountyTotal": 1,
       "m_bountyType": "BT_MOB_KILL",
       "m_goalName": "3_WizardQuestGoalsKillCollect",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalTitle": "WizardQuestGoals_KillCollect",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -148,7 +150,7 @@
       ],
       "m_itemTotal": 1,
       "m_goalName": "4_WizardQuestGoalsUseItem",
-      "m_goalNameID": 0,
+      "m_goalNameID": 640093639,
       "m_goalTitle": "WizardQuestGoals_UseItem",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -179,7 +181,9 @@
         "CL-PedestalForTranslation",
         "CL-RivenC02001PedistalEvent"
       ],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "CL-STORM-C01-001KrakenHeadUse"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Celestia/CL_Z07_Storm_Lord_Temple",
@@ -196,7 +200,7 @@
       "m_personaName": "CL-STORM-NPC01_Persona",
       "m_usePatron": false,
       "m_goalName": "5_WizardQuestGoalsTalkNPC",
-      "m_goalNameID": 0,
+      "m_goalNameID": 673648071,
       "m_goalTitle": "WizardQuestGoals_TalkNPC",
       "m_goalUnderway": "",
       "m_hyperlink": "",

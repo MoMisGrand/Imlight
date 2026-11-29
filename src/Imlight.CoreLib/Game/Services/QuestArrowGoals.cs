@@ -158,6 +158,45 @@ internal static class QuestArrowGoals {
             ? tag[..^" instance".Length]
             : tag;
 
+    /// <summary>Placed at the zone's origin: a room-wide model whose placement says nothing of where it shows.</summary>
+    internal static bool IsAtOrigin(Vector3 at) => MathF.Abs(at.X) < 1f && MathF.Abs(at.Y) < 1f;
+
+    /// <summary>
+    /// Where the game's arrow points for the "use" steps of any quest that name this object (its tag, " instance" or
+    /// not), in this zone. For objects placed at the origin, which are reached there instead.
+    /// </summary>
+    internal static List<Vector3> ShownSpots(string zone, string tag) {
+        var plain = NormalizeInstanceTag(tag);
+        if (string.IsNullOrEmpty(zone) || string.IsNullOrEmpty(plain)) {
+            return [];
+        }
+
+        return s_shownSpots.GetOrAdd($"{zone}|{plain}", _ => {
+            var found = new List<Vector3>();
+            try {
+                foreach (var quest in Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetAllQuests()) {
+                    foreach (var goal in quest?.m_goals?.OfType<ScavengeGoalTemplate>() ?? []) {
+                        if (goal.m_clientTags?.Any(t => string.Equals(NormalizeInstanceTag((string) t), plain, StringComparison.OrdinalIgnoreCase)) != true) {
+                            continue;
+                        }
+
+                        found.AddRange(GetSpots(quest, goal)
+                            .Where(s => string.Equals(s.Zone, zone, StringComparison.OrdinalIgnoreCase) && !IsAtOrigin(s.Spot))
+                            .Select(s => s.Spot));
+                    }
+                }
+            }
+            catch (Exception e) {
+                Logger.Debug("Quest arrow: no shown spots for {0}: {1}", Logger.Args(plain, e.Message));
+            }
+
+            return found;
+        });
+    }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, List<Vector3>> s_shownSpots =
+        new(StringComparer.OrdinalIgnoreCase);
+
     private static List<(string Zone, Vector3 Spot)> GetExactPlacedSpot(string zoneName, QuestTemplate quest, GoalTemplate goal) {
         var result = new List<(string Zone, Vector3 Spot)>();
         if (string.IsNullOrEmpty(zoneName) || quest is null || goal is null
@@ -189,6 +228,9 @@ internal static class QuestArrowGoals {
             }
             var objectTag = NormalizeInstanceTag((string?)placed.m_zoneTag);
             if (string.IsNullOrEmpty(objectTag)) continue;
+            // Placed at the zone's origin, a room-wide model (Zigi's House's EM-SecretEntrance) shows somewhere else
+            // entirely: its placement says nothing of where, so the arrow file says it.
+            if (IsAtOrigin(placed.m_location)) continue;
             if (tags.Any(tag => string.Equals(tag, objectTag, StringComparison.OrdinalIgnoreCase)
                                || objectTag.Contains(tag, StringComparison.OrdinalIgnoreCase)
                                || tag.Contains(objectTag, StringComparison.OrdinalIgnoreCase))) {
@@ -236,7 +278,7 @@ internal static class QuestArrowGoals {
                 }
 
                 var tags = scavenge.m_clientTags.Select(t => (string)t).ToHashSet(StringComparer.OrdinalIgnoreCase);
-                var exact = zoneData.m_objectList.FirstOrDefault(o => {
+                var matching = zoneData.m_objectList.Where(o => {
                     if (o is null) return false;
                     var objectTag = (string?)o.m_zoneTag;
                     if (string.IsNullOrEmpty(objectTag)) return false;
@@ -245,7 +287,11 @@ internal static class QuestArrowGoals {
                         string.Equals(NormalizeInstanceTag(tag), normalized, StringComparison.OrdinalIgnoreCase)
                         || normalized.Contains(tag, StringComparison.OrdinalIgnoreCase)
                         || tag.Contains(normalized, StringComparison.OrdinalIgnoreCase));
-                });
+                }).Take(2).ToList();
+                // Only one thing to use has one spot. A step with several (EM-ZANA-MAIN-009's wood piles, all tagged
+                // "EM-Wood instance") has none: the first one's spot moved every pile onto it. Each stays where the
+                // zone places it, as does a room-wide model placed at the origin.
+                var exact = matching.Count == 1 && !IsAtOrigin(matching[0].m_location) ? matching[0] : null;
                 if (exact is not null) {
                     return (wizard.Zone, exact.m_location, (string)exact.m_zoneTag);
                 }

@@ -712,12 +712,27 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
     private static int NameWordsIn(string triggerName, string zone, string own = null) {
         var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
         var ownPlace = own is null ? "" : new string([.. own[(own.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
-        return System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
+        return NameParts(triggerName)
+            .Where(w => ownPlace.Length == 0 || !ownPlace.Contains(w, StringComparison.Ordinal))
+            .Count(w => place.Contains(w, StringComparison.Ordinal));
+    }
+
+    // What of a way's name can name a place: its words of 5 letters or more (not "teleport", "location", "trigger"), by
+    // their first six letters, and its whole parts between "_", "-" and spaces when they are 5 letters or more, in full:
+    // "Teleport_To_BatCave" names EM_Z02_BatCave, though "Bat" and "Cave" are each too short.
+    private static IEnumerable<string> NameParts(string triggerName) {
+        static bool Plain(string w) => w.Length >= 5
+            && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume");
+
+        var words = System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
             .Select(m => m.Value.ToLowerInvariant())
-            .Where(w => w.Length >= 5 && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume"))
+            .Where(Plain)
             .Select(w => w.EndsWith('s') && w.Length > 5 ? w[..^1] : w)
-            .Where(w => ownPlace.Length == 0 || !ownPlace.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal))
-            .Count(w => place.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal));
+            .Select(w => w.Length > 6 ? w[..6] : w);
+        var parts = System.Text.RegularExpressions.Regex.Split(triggerName ?? "", "[^A-Za-z]+")
+            .Select(t => t.ToLowerInvariant())
+            .Where(t => Plain(t) && !t.StartsWith("teleport", StringComparison.Ordinal));
+        return words.Concat(parts).Distinct();
     }
 
     // The one connection of this zone that leads on to the target: a connection whose own connections hold it, else the
@@ -740,13 +755,9 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
 
     // Whether a way's name names a place: one of its words (5 letters or more, not "teleport", "location", "trigger") is in
     // the place's name, by its first six letters ("Scrollkeeper" and "HouseOfScrolls").
-    private static bool NameNamesPlace(string triggerName, string zone) {
+    internal static bool NameNamesPlace(string triggerName, string zone) {
         var place = new string([.. zone[(zone.LastIndexOf('/') + 1)..].Where(char.IsLetter).Select(char.ToLowerInvariant)]);
-        var words = System.Text.RegularExpressions.Regex.Matches(triggerName ?? "", "[A-Z]?[a-z]+|[A-Z]+(?![a-z])")
-            .Select(m => m.Value.ToLowerInvariant())
-            .Where(w => w.Length >= 5 && w is not ("teleport" or "teleporter" or "location" or "trigger" or "portal" or "instance" or "activator" or "volume"));
-
-        return words.Any(w => place.Contains(w.Length > 6 ? w[..6] : w, StringComparison.Ordinal));
+        return NameParts(triggerName).Any(w => place.Contains(w, StringComparison.Ordinal));
     }
 
     // Same world and same area by name ("Mirage/MR_Z09_ZruvanGrotto" and "Mirage/Interiors/MR_Z09_HouseOfScrolls"), whatever

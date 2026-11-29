@@ -23,7 +23,7 @@
       ],
       "m_itemTotal": 1,
       "m_goalName": "1_WizardQuestGoalsUseItem",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalTitle": "WizardQuestGoals_UseItem",
       "m_goalUnderway": "",
       "m_hyperlink": "",
@@ -139,7 +139,9 @@
         "CL-Pylon05",
         "CL-Pylon06"
       ],
-      "m_genericEvents": [],
+      "m_genericEvents": [
+        "CL-RIVEN-C06-001PylonUse"
+      ],
       "m_autoQualify": true,
       "m_autoComplete": false,
       "m_destinationZone": "Celestia/CL_Z06_StormHaven",
@@ -156,7 +158,7 @@
       "m_personaName": "CL-RIVEN-NPC02_Persona",
       "m_usePatron": false,
       "m_goalName": "2_WizardQuestGoalsTalkNPC",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalTitle": "WizardQuestGoals_TalkNPC",
       "m_goalUnderway": "",
       "m_hyperlink": "",

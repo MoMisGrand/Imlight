@@ -1102,6 +1102,15 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
             && string.Equals(Entity.Info.m_zoneTag, exact.Tag, System.StringComparison.OrdinalIgnoreCase)) {
             spot = exact.Spot;
         }
+
+        // A spot where the object already stands is no move. Zigi's House's EM-SecretEntrance stands at 0,0,0 and its step's
+        // spot was its own placement: the server took it away and sent it again for nothing, right after the wizard
+        // opened it, and the passage showed shut again.
+        if (spot is { } wanted && Entity.ActiveGameObject is { } self
+            && System.MathF.Abs(wanted.X - self.m_location.X) < 1f && System.MathF.Abs(wanted.Y - self.m_location.Y) < 1f) {
+            spot = null;
+        }
+
         var fullId = seen.Object?.m_globalID.Full;
         if (fullId is not null && spot.HasValue) Entity.PlayerSpots[fullId.Value] = spot.Value;
         else if (fullId is not null) Entity.PlayerSpots.TryRemove(fullId.Value, out _);

@@ -22,7 +22,20 @@
       "m_hyperlink": "",
       "m_completeText": "",
       "m_completeResults": {
-        "m_results": []
+        "m_results": [
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResModifyEntry, Imcodec.ObjectProperty",
+            "m_questName": "WC-ST07-C04-002",
+            "m_entryName": "QT-WC-ST07-Gate3",
+            "m_isQuestRegistry": true,
+            "m_value": 1
+          },
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResPostEvent, Imcodec.ObjectProperty",
+            "m_eventName": "ThirdGate",
+            "m_subEventName": ""
+          }
+        ]
       },
       "m_tallyCounter": {
         "m_percentChance": 1,

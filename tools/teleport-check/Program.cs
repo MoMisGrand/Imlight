@@ -97,6 +97,70 @@ internal static class Program {
             return 0;
         }
 
+        // "copies": objects of one template placed within 15 of each other that carry spawn requirements, and whether the
+        // copies' requirements differ (one copy per quest stage). The server kept only the first such copy.
+        if (args.Length == 1 && args[0] == "copies") {
+            static string Needs(RequirementList r) => r?.m_requirements is null ? "" : string.Join(" ", r.m_requirements.Select(x =>
+                x is ReqHasGoal g ? $"goal({g.m_questName}/{g.m_goalName} {g.m_requiredStatus} not={g.m_applyNOT})"
+                : x is ReqHasQuest q ? $"quest({q.m_questName} not={q.m_applyNOT})"
+                : x is ReqHasEntry e ? $"entry({e.m_questName} not={e.m_applyNOT})"
+                : x is RequirementList l ? $"[{Needs(l)}]" : x?.GetType().Name)) + $" {r.m_operator}";
+            int pairs = 0, differing = 0, zonesHit = 0;
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad").Where(w => Path.GetFileNameWithoutExtension(w).Contains('-'))) {
+                try {
+                    var gd = WadEntries(wad, n => n == "gamedata.bin").FirstOrDefault().Data;
+                    var objs = Read<WizZoneData>(gd)?.m_objectList?.Where(o => o is not null).ToList() ?? [];
+                    var kept = new List<CoreObjectInfo>();
+                    var hit = false;
+                    foreach (var o in objs) {
+                        var twin = o.m_spawnRequirements is null ? null : kept.FirstOrDefault(p => p.m_templateID.Full == o.m_templateID.Full
+                            && MathF.Sqrt(MathF.Pow(p.m_location.X - o.m_location.X, 2) + MathF.Pow(p.m_location.Y - o.m_location.Y, 2) + MathF.Pow(p.m_location.Z - o.m_location.Z, 2)) < 15f);
+                        if (twin is null) { kept.Add(o); continue; }
+                        pairs++;
+                        if (Needs(twin.m_spawnRequirements) != Needs(o.m_spawnRequirements)) {
+                            differing++; hit = true;
+                            if (differing <= 12) {
+                                Console.WriteLine($"{Path.GetFileNameWithoutExtension(wad)}  {twin.m_zoneTag} | {Needs(twin.m_spawnRequirements)}  ||  {o.m_zoneTag} | {Needs(o.m_spawnRequirements)}");
+                            }
+                        }
+                    }
+                    if (hit) zonesHit++;
+                }
+                catch {
+                }
+            }
+
+            Console.WriteLine($"{pairs} second copies; {differing} with other requirements than the kept copy, in {zonesHit} zones.");
+            return 0;
+        }
+
+        // "reqkinds": the requirement kinds placed objects' spawn requirements use, with counts.
+        if (args.Length == 1 && args[0] == "reqkinds") {
+            var kinds = new Dictionary<string, int>();
+            void Walk(RequirementList r) {
+                foreach (var x in r?.m_requirements ?? []) {
+                    var n = x?.GetType().Name ?? "null";
+                    kinds[n] = kinds.GetValueOrDefault(n) + 1;
+                    if (x is RequirementList l) Walk(l);
+                }
+            }
+            int objects = 0;
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad").Where(w => Path.GetFileNameWithoutExtension(w).Contains('-'))) {
+                try {
+                    var gd = WadEntries(wad, n => n == "gamedata.bin").FirstOrDefault().Data;
+                    foreach (var o in Read<WizZoneData>(gd)?.m_objectList?.Where(o => o?.m_spawnRequirements is not null) ?? []) {
+                        objects++;
+                        Walk(o.m_spawnRequirements);
+                    }
+                }
+                catch {
+                }
+            }
+            Console.WriteLine($"{objects} placed objects have spawn requirements.");
+            foreach (var (k, v) in kinds.OrderByDescending(kv => kv.Value)) Console.WriteLine($"{v,7}  {k}");
+            return 0;
+        }
+
         // "later": stored dungeon teleports (DungeonTeleports/*.json) of triggers the zone turns on only partway through.
         if (args.Length == 1 && args[0] == "later") {
             var later = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);

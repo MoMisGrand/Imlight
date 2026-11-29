@@ -460,6 +460,22 @@ internal static class Program {
             seen++;
             var notes = new List<string>();
 
+            // The same scene twice in one result list (left by earlier runs, which re-added scenes they could not
+            // recognize): the copies after the first go.
+            foreach (var list in new[] { ours.m_startResults, ours.m_endResults }
+                         .Concat((ours.m_goals ?? []).Where(g => g is not null).SelectMany(g => new[] { g.m_activateResults, g.m_completeResults }))) {
+                if (list?.m_results is not { Count: > 1 } results) {
+                    continue;
+                }
+
+                var seenScenes = new HashSet<string>();
+                var dropped = results.RemoveAll(r => r is ResActorDialog && !seenScenes.Add(Describe(r)));
+                if (dropped > 0) {
+                    notes.Add($"{dropped} repeated scene(s) removed");
+                    Count("repeated scenes removed");
+                }
+            }
+
             // Dialog lines: the game's dialog events and actions, matched by the line's sound file.
             var events = new Dictionary<string, (string Event, string Action)>(StringComparer.OrdinalIgnoreCase);
             foreach (var entry in Entries(theirs)) {
@@ -500,6 +516,20 @@ internal static class Program {
                 // (AZ-COMET-C01-001) has the game's shard steps between its own, so by place alone its ice stone got
                 // the storm stone's event (2026-11-28).
                 var b = i < theirGoals.Count && SamePlaceStep(a, theirGoals[i]) ? theirGoals[i] : null;
+                // The step carries the game's own ID for it (the hash of the game's step name): that step, whatever the
+                // title. Else a step of the same kind at the same place, with the steps on both sides matching the game's:
+                // the same step under another title or object. EM-ZANA-MAIN-007's "Activate" is the game's "Goal 4" (the
+                // estate button), and was left without its results.
+                if (b is null && a is not null && i < theirGoals.Count && theirGoals[i] is { } atSamePlace && atSamePlace.GetType() == a.GetType()) {
+                    var byId = a.m_goalNameID != 0 && a.m_goalNameID == Imcodec.Cryptography.StringHash.Compute(S(atSamePlace.m_goalName));
+                    bool Matches(int j) => j >= 0 && j < ourGoals.Count && j < theirGoals.Count && SamePlaceStep(ourGoals[j], theirGoals[j]);
+                    var before = i == 0 || Matches(i - 1);
+                    var after = (i + 1 == ourGoals.Count && i + 1 == theirGoals.Count) || Matches(i + 1);
+                    if (byId || (a.m_goalNameID == 0 && before && after)) {
+                        b = atSamePlace;
+                        notes.Add($"step {i + 1} ({S(a.m_goalName)}): the game's step {S(b.m_goalName)} {(byId ? "by its ID" : "between matching steps")}");
+                    }
+                }
                 if (b is null && a is not null) {
                     var same = theirGoals.Where(g => g is not null && g.GetType() == a.GetType() && HasTarget(a) && SameTarget(a, g)).ToList();
                     b = same.Count == 1 ? same[0] : null;
@@ -715,6 +745,10 @@ internal static class Program {
         ResAddDynaMod d => $"{nameof(ResAddDynaMod)} {S(d.m_dynaModClientTag)} {S(d.m_dynaModState)}{(d.m_dynaModRemove ? " remove" : "")}",
         ResRemoveDynaMod d => $"{nameof(ResRemoveDynaMod)} {S(d.m_dynaModClientTag)}",
         ResPostEvent p => $"{nameof(ResPostEvent)} {S(p.m_eventName)}",
+        // A scene by its lines (sound, else text key): the copy read back from the server's file never serialized the
+        // same as the game's, so every run added the scene again (AQ-GARD-C02-001 played one line three times).
+        ResActorDialog a when a.m_dialog?.m_dialogEntries is { Count: > 0 } entries => nameof(ResActorDialog) + " "
+            + string.Join("|", entries.OfType<NPCDialogEntry>().Select(e => SoundKey(S(e.m_soundFile)) is { Length: > 0 } k ? k : S(e.m_dialog))),
         _ => r.GetType().Name + " " + JsonSerializer.Serialize<Result>(r, SpiralJsonOptions.Options).GetHashCode().ToString("x"),
     };
 
