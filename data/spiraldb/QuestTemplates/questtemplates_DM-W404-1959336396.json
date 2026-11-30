@@ -7,9 +7,231 @@
   "m_questUnderway": null,
   "m_questComplete": null,
   "m_startGoals": [
-    "1_WizardQuestGoalsTalkNPC"
+    "Step 80679948"
   ],
   "m_goals": [
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 80679948,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": [
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResWait, Imcodec.ObjectProperty",
+            "m_secondsToWait": 1
+          },
+          {
+            "$type": "Imcodec.ObjectProperty.TypeCache.ResActorDialog, Imcodec.ObjectProperty",
+            "m_dialogPrefix": "",
+            "m_activePersona": "",
+            "m_registryEntry": "",
+            "m_dialog": {
+              "m_dialogTag": "Hyperlink",
+              "m_dialogEntries": [
+                {
+                  "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
+                  "m_personaName": "",
+                  "m_nameOverride": "",
+                  "m_nameSTKey": "",
+                  "m_guiDisplay": "",
+                  "m_maxTimeSeconds": -1,
+                  "m_invisible": false,
+                  "m_dialog": "WizQst19F0B1_00000019",
+                  "m_picture": "|_Shared|WorldData|GUI/QuestButtons/Quest_LM_MusicPlays.dds",
+                  "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/SFX_DM-BLACK_010.mp3",
+                  "m_action": "",
+                  "m_dialogEvent": "",
+                  "m_actorTemplateID": 0,
+                  "m_cameraName": "",
+                  "m_interpolationDuration": 2,
+                  "m_cameraOffsetX": 0,
+                  "m_cameraOffsetY": 0,
+                  "m_cameraOffsetZ": 0,
+                  "m_pitch": 0,
+                  "m_yaw": 0,
+                  "m_roll": 0,
+                  "m_cameraShakeType": "",
+                  "m_cameraShakeDuration": 0,
+                  "m_cameraShakeAmplitude": 0,
+                  "m_bypassCameraOnReview": true,
+                  "m_cameraZoneName": "Darkmoor/Interiors/DM_Z04I16_Music2",
+                  "m_duration": 0,
+                  "m_delay": 0,
+                  "m_cameraHidePlayers": 3,
+                  "m_walkAwayNpcTemplateID": 0,
+                  "m_walkAwayExitDirectionInDegrees": 0,
+                  "m_walkAwayFadeTime": 0,
+                  "m_walkAwayUseCurrentFacing": false,
+                  "m_standInPlayerTag": "",
+                  "m_fadeOutCamera": false,
+                  "m_snapCameraToPlayerAtExit": false,
+                  "m_secondaryCameraName": "",
+                  "m_secondaryInterpolationDuration": 0,
+                  "m_npcStandInList": [],
+                  "m_dialogAnimationList": [],
+                  "m_dialogTurningList": [],
+                  "m_npcYawOffsetInDegrees": 0,
+                  "m_allowPlayerToMove": false,
+                  "m_soundEffectFile": "",
+                  "m_musicFile": "",
+                  "m_nonStackableMusic": false,
+                  "m_nonRepeatableMusic": false,
+                  "m_playMusicAtSFXVolume": false,
+                  "m_soundEffectDelay": 0,
+                  "m_musicDelay": 0,
+                  "m_musicFadeTime": 3,
+                  "m_dontReleaseCameraAtExit": false,
+                  "m_disableBackButton": false,
+                  "m_enableExitButton": false,
+                  "m_cameraFadeType": "",
+                  "m_cameraFadeTime": 0.5,
+                  "m_idleAnimation": "",
+                  "m_spamTime": 1,
+                  "m_playSoundIfSpamming": true,
+                  "m_playMusicIfSpamming": true,
+                  "m_stopMusicFadeTime": 0,
+                  "m_restartMusicFadeTime": 0,
+                  "m_meetsRequirements": true,
+                  "m_secondaryCameraInitalDelay": 0,
+                  "m_displayButtonsOnTimedDialog": false
+                },
+                {
+                  "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
+                  "m_personaName": "",
+                  "m_nameOverride": "NPCs_01748506",
+                  "m_nameSTKey": "",
+                  "m_guiDisplay": "",
+                  "m_maxTimeSeconds": -1,
+                  "m_invisible": false,
+                  "m_dialog": "WizQst19F0B1_00000020",
+                  "m_picture": "GUI/NpcPortraits/Portrait_VampireHunterF_A_NPC.dds",
+                  "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_153.mp3",
+                  "m_action": "",
+                  "m_dialogEvent": "",
+                  "m_actorTemplateID": 0,
+                  "m_cameraName": "",
+                  "m_interpolationDuration": 2,
+                  "m_cameraOffsetX": 0,
+                  "m_cameraOffsetY": 0,
+                  "m_cameraOffsetZ": 0,
+                  "m_pitch": 0,
+                  "m_yaw": 0,
+                  "m_roll": 0,
+                  "m_cameraShakeType": "",
+                  "m_cameraShakeDuration": 0,
+                  "m_cameraShakeAmplitude": 0,
+                  "m_bypassCameraOnReview": true,
+                  "m_cameraZoneName": "Darkmoor/Interiors/DM_Z04I16_Music2",
+                  "m_duration": 0,
+                  "m_delay": 0,
+                  "m_cameraHidePlayers": 3,
+                  "m_walkAwayNpcTemplateID": 0,
+                  "m_walkAwayExitDirectionInDegrees": 0,
+                  "m_walkAwayFadeTime": 0,
+                  "m_walkAwayUseCurrentFacing": false,
+                  "m_standInPlayerTag": "",
+                  "m_fadeOutCamera": false,
+                  "m_snapCameraToPlayerAtExit": false,
+                  "m_secondaryCameraName": "",
+                  "m_secondaryInterpolationDuration": 0,
+                  "m_npcStandInList": [],
+                  "m_dialogAnimationList": [],
+                  "m_dialogTurningList": [],
+                  "m_npcYawOffsetInDegrees": 0,
+                  "m_allowPlayerToMove": false,
+                  "m_soundEffectFile": "",
+                  "m_musicFile": "",
+                  "m_nonStackableMusic": false,
+                  "m_nonRepeatableMusic": false,
+                  "m_playMusicAtSFXVolume": false,
+                  "m_soundEffectDelay": 0,
+                  "m_musicDelay": 0,
+                  "m_musicFadeTime": 3,
+                  "m_dontReleaseCameraAtExit": false,
+                  "m_disableBackButton": false,
+                  "m_enableExitButton": false,
+                  "m_cameraFadeType": "",
+                  "m_cameraFadeTime": 0.5,
+                  "m_idleAnimation": "",
+                  "m_spamTime": 1,
+                  "m_playSoundIfSpamming": true,
+                  "m_playMusicIfSpamming": true,
+                  "m_stopMusicFadeTime": 0,
+                  "m_restartMusicFadeTime": 0,
+                  "m_meetsRequirements": true,
+                  "m_secondaryCameraInitalDelay": 0,
+                  "m_displayButtonsOnTimedDialog": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/Interiors/DM_Z04I16_Music2",
+      "m_locationName": "DM_Z04I16_Music2",
+      "m_goalName": "Step 80679948",
+      "m_goalTitle": "WizardQuestGoals_Explore",
+      "m_goalType": "GOAL_TYPE_WAYPOINT",
+      "m_zoneEntry": true,
+      "m_zoneTag": "Darkmoor/Interiors/DM_Z04I16_Music2",
+      "m_proximityTag": "",
+      "m_zoneExit": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "DM_Z04I16_Music2",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 235124055,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_locationName": "DM_Z04_BlackLagoon",
+      "m_goalName": "Step 235124055",
+      "m_goalTitle": "WizardQuestGoals_TalkNPC",
+      "m_goalType": "GOAL_TYPE_PERSONA",
+      "m_personaName": "DM-BLACK-NPC-008_Persona",
+      "m_usePatron": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "Apprentice Wraithbile",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
       "m_goalNameID": 0,
@@ -52,7 +274,7 @@
                 "m_requirements": null,
                 "m_dialog": "WizQst19F0B1_00000009",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Player_ScholomariF_B_NPC.dds",
-                "m_soundFile": "Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_004.mp3",
+                "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_004.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1675595,
@@ -69,7 +291,7 @@
                 "m_requirements": null,
                 "m_dialog": "WizQst19F0B1_00000010",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Player_ScholomariF_B_NPC.dds",
-                "m_soundFile": "Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_005.mp3",
+                "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_005.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1675595,
@@ -86,7 +308,7 @@
                 "m_requirements": null,
                 "m_dialog": "WizQst19F0B1_00000011",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Player_ScholomariF_B_NPC.dds",
-                "m_soundFile": "Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_006.mp3",
+                "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_006.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1675595,
@@ -103,7 +325,7 @@
                 "m_requirements": null,
                 "m_dialog": "WizQst19F0B1_00000012",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Player_ScholomariF_B_NPC.dds",
-                "m_soundFile": "Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_007.mp3",
+                "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Apprentice_Baukclaw_DM-BLACK_007.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1675595,
@@ -121,6 +343,150 @@
       "m_goalType": "GOAL_TYPE_PERSONA",
       "m_personaName": "DM-CAMP-NPC18",
       "m_usePatron": false
+    },
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 972648099,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_locationName": "DM_Z04_BlackLagoon",
+      "m_goalName": "Step 972648099",
+      "m_goalTitle": "WizardQuestGoals_TalkNPC",
+      "m_goalType": "GOAL_TYPE_PERSONA",
+      "m_personaName": "DM-BLACK-NPC-004_Persona",
+      "m_usePatron": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "Keziah",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 1417097959,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_locationName": "DM_Z04_BlackLagoon",
+      "m_goalName": "Step 1417097959",
+      "m_goalTitle": "WizardQuestGoals_Explore",
+      "m_goalType": "GOAL_TYPE_WAYPOINT",
+      "m_zoneEntry": true,
+      "m_zoneTag": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_proximityTag": "",
+      "m_zoneExit": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "DM_Z04_BlackLagoon",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 1862454780,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_locationName": "DM_Z04_BlackLagoon",
+      "m_goalName": "Step 1862454780",
+      "m_goalTitle": "WizardQuestGoals_TalkNPC",
+      "m_goalType": "GOAL_TYPE_PERSONA",
+      "m_personaName": "DM-BLACK-NPC-001-B_Persona",
+      "m_usePatron": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "Velma von Venkman",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 2094488390,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_locationName": "DM_Z04_BlackLagoon",
+      "m_goalName": "Step 2094488390",
+      "m_goalTitle": "WizardQuestGoals_Explore",
+      "m_goalType": "GOAL_TYPE_WAYPOINT",
+      "m_zoneEntry": true,
+      "m_zoneTag": "Darkmoor/DM_Z04_BlackLagoon",
+      "m_proximityTag": "",
+      "m_zoneExit": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "DM_Z04_BlackLagoon",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
     }
   ],
   "m_startResults": {
@@ -156,7 +522,73 @@
   "m_goalLogic": [
     {
       "m_goalsAND": [
+        "Step 80679948"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "Step 235124055"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "Step 235124055"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
         "1_WizardQuestGoalsTalkNPC"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "1_WizardQuestGoalsTalkNPC"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "Step 972648099"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "Step 972648099"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "Step 1417097959"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "Step 1417097959"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "Step 1862454780"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "Step 1862454780"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "Step 2094488390"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
+    {
+      "m_goalsAND": [
+        "Step 2094488390"
       ],
       "m_goalsOR": [],
       "m_goalsToAdd": [],
@@ -185,7 +617,7 @@
             "m_requirements": null,
             "m_dialog": "WizQst19F0B1_00000000",
             "m_picture": "GUI/NpcPortraits/Portrait_VampireHunterF_A_NPC.dds",
-            "m_soundFile": "Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_150.mp3",
+            "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_150.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1675533,
@@ -202,7 +634,7 @@
             "m_requirements": null,
             "m_dialog": "WizQst19F0B1_00000001",
             "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Scholomari_FortuneF_A_NPC.dds",
-            "m_soundFile": "Sound/Dialogue/DM_1.590/Keziah_DM-BLACK_090.mp3",
+            "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Keziah_DM-BLACK_090.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1634706,
@@ -219,7 +651,7 @@
             "m_requirements": null,
             "m_dialog": "WizQst19F0B1_00000002",
             "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Scholomari_FortuneF_A_NPC.dds",
-            "m_soundFile": "Sound/Dialogue/DM_1.590/Keziah_DM-BLACK_091.mp3",
+            "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Keziah_DM-BLACK_091.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1634706,
@@ -236,7 +668,7 @@
             "m_requirements": null,
             "m_dialog": "WizQst19F0B1_00000003",
             "m_picture": "GUI/NpcPortraits/Portrait_VampireHunterF_A_NPC.dds",
-            "m_soundFile": "Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_151.mp3",
+            "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_151.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1675533,
@@ -253,7 +685,7 @@
             "m_requirements": null,
             "m_dialog": "WizQst19F0B1_00000004",
             "m_picture": "GUI/NpcPortraits/Portrait_VampireHunterF_A_NPC.dds",
-            "m_soundFile": "Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_152.mp3",
+            "m_soundFile": "|Sound_Dialogue_DM|WorldData|Sound/Dialogue/DM_1.590/Velma_von_Venkman_DM-BLACK_152.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1675533,

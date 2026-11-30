@@ -149,6 +149,17 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
             // "Teleport location-ToScrollkeeper" is the House of Scrolls' door, the Chronocle Chamber's
             // "...-ToTimelessTower" its way back to the Timeless Tower. Only when exactly one place of the area fits
             // (2026-11-28).
+            // A way whose zone has its landing spot under the same name ("Teleport_Up_5thFloor (1)" lands on the Beacon of
+            // Hope's "Target_Up_5thFloor") goes to that spot in this zone. The stored teleports pair most such ways, but not
+            // one with a copy number, which then went to the zone its name seemed to name.
+            if (string.IsNullOrEmpty(destinationZone)
+                && context is GenericResultContext { TriggerName: { Length: > 0 } spotTrigger }
+                && LandingSpotNamedFor(context.GetZonePath(), spotTrigger) is { } landing) {
+                Logger.Information("Teleport: trigger {0} in {1} names no destination; it lands on {2} in the same zone.",
+                    Logger.Args(spotTrigger, context.GetZonePath(), landing));
+                return RaidResult.MoveTo(context, landing);
+            }
+
             if (string.IsNullOrEmpty(destinationZone)
                 && context is GenericResultContext { TriggerName: { Length: > 0 } namedTrigger }
                 && NamedPlaceInArea(context.GetZonePath(), namedTrigger) is { } namedZone) {
@@ -391,6 +402,37 @@ internal sealed class ResTeleportHandler : BaseResultHandler<ResTeleport> {
     }
 
     // The zone's named spot within 800 of the given coordinates ("x,y,z,..."), or null.
+    /// <summary>
+    /// The spot of the zone named "Target_" and the way's own name, its "Trigger_"/"Teleport_" start and copy number left
+    /// out: "Teleport_Up_5thFloor (1)" lands on "Target_Up_5thFloor". Null when the zone has no such spot.
+    /// </summary>
+    private static string LandingSpotNamedFor(string zone, string triggerName) {
+        var name = System.Text.RegularExpressions.Regex.Replace(triggerName ?? "", @"\s*\(\d+\)\s*$", "");
+        foreach (var prefix in new[] { "Trigger_", "Trigger ", "Teleport_", "Teleport " }) {
+            if (name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) {
+                name = name[prefix.Length..];
+            }
+        }
+
+        if (name.Length < 4) {
+            return null;
+        }
+
+        try {
+            if (ResourceManager.TryLoadArchive(zone, out var wad) && wad.OpenFile("gamedata.bin")?.ToArray() is { } bytes
+                && new BindSerializer().Deserialize<WizZoneData>(bytes, 1, out var data)) {
+                return data?.m_locationList?
+                    .Select(l => (string) l?.m_locName)
+                    .FirstOrDefault(n => n is not null && string.Equals(n, "Target_" + name, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+        catch (Exception e) {
+            Logger.Debug("Teleport: could not read the spots of {0}: {1}", Logger.Args(zone, e.Message));
+        }
+
+        return null;
+    }
+
     private static string NamedSpotNear(string zone, string location) {
         var parts = (location ?? "").Split(',');
         if (parts.Length < 2 || !float.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var x)

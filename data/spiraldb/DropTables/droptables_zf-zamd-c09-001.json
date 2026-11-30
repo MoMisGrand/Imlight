@@ -1,0 +1,13 @@
+{
+  "Name": "ZF-ZAMD-C09-001",
+  "Description": "ZF-ZAMD-C09-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 930,
+  "MaxGold": 930,
+  "ExperienceAmount": 25740,
+  "TrainingPoints": 0,
+  "Items": []
+}

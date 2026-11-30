@@ -1,0 +1,13 @@
+{
+  "Name": "MB-YARD3-C01-002",
+  "Description": "MB-YARD3-C01-002 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 75,
+  "MaxGold": 75,
+  "ExperienceAmount": 1480,
+  "TrainingPoints": 0,
+  "Items": []
+}

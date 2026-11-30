@@ -1,13 +1,13 @@
 {
   "Name": "WC-ST07-C02-001",
-  "Description": "WizardCity quest Finding A Way (from Wizard404)",
-  "RollChance": 1.0,
+  "Description": "WC-ST07-C02-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
   "Weight": 100,
-  "NoneChance": 0.0,
-  "PityCounter": 0.0,
+  "NoneChance": 0,
+  "PityCounter": 0,
   "MinGold": 23,
   "MaxGold": 23,
-  "ExperienceAmount": 37,
+  "ExperienceAmount": 75,
   "TrainingPoints": 0,
   "Items": []
 }

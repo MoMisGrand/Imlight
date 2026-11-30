@@ -1,0 +1,13 @@
+{
+  "Name": "AZ-COMET-C01-001",
+  "Description": "AZ-COMET-C01-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 3570,
+  "MaxGold": 3570,
+  "ExperienceAmount": 272140,
+  "TrainingPoints": 0,
+  "Items": []
+}

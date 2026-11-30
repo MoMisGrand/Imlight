@@ -1,0 +1,180 @@
+# Rebuilt quests with no dialog (or no text file found): code<TAB>title
+AH-BALE-SIDE-001	Brand New Creature Feature
+AH-BALE-SIDE-003	Photos For Pictures
+AH-BLUE-SIDE-003	Facts Concerning Calaro and His Family
+AH-DARK-ENC-006	Poe & Foe
+AH-DARK-ENC-007	The Beast Below
+AH-DARK-ENC-008	Kapden Crunch
+AH-DARK-MAIN-001	In the Dark, They Wait
+AH-DARK-SIDE-001	Dead Monk's Chests
+AH-DARK-SIDE-002	Super Fiends!
+AH-EAST-ENC-001	Untangling Nauts
+AH-FLOOD-ENC-001	Eep From the Deep
+AH-FLOOD-ENC-002	Wrath of the Deep
+AH-PRIM-SIDE-002	Birds Are Prey
+AH-WHITE-SIDE-002	The Whispers of the Fish
+AH-YELLOW-ENC-002	The Rats in the Waves
+AH-YELLOW-SIDE-001	The Traitor in the Dark
+AR-PreLM-ENC-101	Broken Things
+AR-PreLM-ENC-103	The Downer King
+AR-PreLM-ENC-104	Sticks and Stone
+AR-SPELL-LIFE-170	Time Out for Taweret
+DM-BLACK-MAIN-006	Third, It Devours
+DM-BLACK-MAIN-010	The Vile Cup
+DM-BLACK-SIDE-002	The Great Escapery
+DM-GRAVE-MAIN-002	Dog Days
+DM-GRAVE-SIDE-001	City of Angel
+DM-GRAVE-SIDE-003	Dworgyn and Goliath
+DM-GRAVE-SIDE-005	Gravedancers
+DM-GRAVE-SIDE-008	House of Wands
+DM-HOWL-ENC-001	Were-Bear Picnic
+DM-HOWL-SIDE-001	Alpha Slog
+DM-MORT-ENC-002	Mayoral Dejection
+DM-MORT-SIDE-001	Eye-Catching
+DM-MORT-SIDE-002	Creatures of the Night
+DM-OUT-EXPLORE-001	Mellon Collie's Infinite Sadness
+DM-OUT-EXPLORE-002	Flower of Darkness
+DM-OUT-SIDE-002	Who We Leave Behind
+DM-OUT-SIDE-003	Doll of the Wild
+DM-SCHOL-ENC-001	The Way Things Weren't
+DM-W404-1016193	Gray Robber
+DM-W404-1018241	Breaking Branch
+DM-W404-1020289	Diurnal Visitations
+DM-W404-1106055668	Dreadtime Story
+DM-W404-1393920463	Scholhouse Rock
+DM-W404-1393922511	The Way Things Weren't
+DM-W404-1626296384	Mayoral Dejection
+DM-W404-1626296768	Task of the Red Death
+DM-W404-1793970310	Were-Bear Picnic
+DM-W404-1959139788	Third, It Devours
+DM-W404-2066422296	Life & Lumies
+DM-W404-891328953	Dog Days
+DM-W404-891656633	Scholomari Parley
+EM-W404-561065532	Fair-Weather Friends
+GU-GUILD-RAID-001	Raid Island
+KM-GOBB-ENC-002	Please Pass the Jelly
+KM-GOBB-ENC-003	The King is in the Building
+KM-KCITY-ENC-004	Lair of the Spirit Eater
+KM-KCITY-ENC-006	...And They is Us!
+KM-MINES-ENC-001	Shaking Hans
+KM-SWEET-ENC-001	Pow-Pow-Power Room
+KM-W404-1078418835	How Shellfish
+KT-GARD-MAIN-001	Tick, Tick, Lune
+KT-GARD-MAIN-003	Come On, Chameleons!
+KT-SELE-SIDE-006	Sour Grapes of Wrath
+KT-SELE-SIDE-007	It's Unmorphing Time!
+KT-SELE-SIDE-009	Deep Pull 9
+KT-SELE-SIDE-010	Something Simple with Ceren
+KT-TOMBS-MAIN-001	Chamele-Off!
+KT-TOMBS-MAIN-009	Puzzles & Pathways
+KT-WEAVE-DEATH-001	Deadworld
+KT-WEAVE-STORM-001	Life After Undeath
+LM-HEAP-SIDE-002	Colors of the Windbags
+LM-HEAP-SIDE-004	Villain For Hire
+LM-MAND-ENC-007	Barbarian Paranoia
+LM-MAND-MAIN-001	The Lost Realm of Mandoria
+LM-NIGHT-SIDE-003	The Jaunt of Fear
+LM-SKY-ENC-001	A Warm Welcome?
+LM-SKY-MAIN-003	To the Rescue!
+LM-SKY-SIDE-002	Sugar is Bad for You
+LM-TELOS-EXPLORE-001	Heroes Don't Grow on Trees
+LM-TELOS-EXPLORE-002	Night Flight In the Light
+LM-TELOS-SIDE-002	Power Plant
+LM-W404-1179504649	The Dark is Eyeing
+LM-W404-1179504713	Lock-Up, Up and Away!
+LM-W404-1179504777	Prune's Day
+LM-W404-1197598402	Apothecary NOW
+LM-W404-1308889134	Metaphor All
+LM-W404-1308889587	The Mountain of Badness
+LM-W404-1308889634	The Lost Word
+LM-W404-1477398540	The Dungeons of Moth-Amon
+LM-W404-1477398604	Palace of Malice
+LM-W404-1477398668	Meet the Manders
+LM-W404-1477398860	The Final Test
+LM-W404-1477398924	Boarish Hospitality
+LM-W404-1477398988	The Sword of He-Mander
+LM-W404-1534460223	To Forgive, Dasein
+LM-W404-1534462271	Treble Alliance
+LM-W404-1534464319	Buck, Bantam, Bass
+LM-W404-1717161779	The Lost Realm of Mandoria
+LM-W404-1917120250	Super Ghosts and Ghouls
+LM-W404-469331476	Real Lies
+LM-W404-469335572	Killawhat Now?
+LM-W404-915715334	To the Rescue!
+LM-W404-949616256	There Goes the Neighborhood... Watch
+LM-W404-949616258	Mongonium Heist
+LM-W404-949616260	A Warm Welcome?
+LM-W404-949616270	Morg Showdown!
+NV-CONA-EXPLORE-001	This Must Be The Place
+NV-CONA-EXPLORE-002	A Ribbit By Any Other Name
+NV-CONA-SIDE-005	Cuckoo Clocks
+NV-GALL-ENC-003	Manticore's Madness
+NV-NEWV-ENC-003	The Truth of Cats and Dogs
+NV-NEWV-MAIN-005	All's Well that Cleanses Wells
+NV-NEWV-MAIN-011	Naval Razing
+NV-PUERT-ENC-002	Ponce Upon a Time
+NV-PUERT-SIDE-001	Rough Waiters
+NV-ROSE-MAIN-001	One Fish, Shoe Fish
+NV-ROSE-MAIN-003	Secrets of the Fish
+NV-ROSE-SIDE-004	Tracked in Ice Country
+NV-W404-141820514	Brigands and Beasties
+NV-W404-141822562	Ponce Upon a Time
+NV-W404-141832802	Battle of the Three Armies
+NV-W404-1544180524	The Folly of Manticore
+NV-W404-1544180588	Manticore's Madness
+NV-W404-1544180716	Wowzer
+NV-W404-363932822	The Truth of Cats and Dogs
+NV-W404-363933014	Once More into the Breach
+NV-W404-476416749	Horse Tower
+NV-W404-476418797	Moo Bu and You Too
+NV-W404-481709137	One Fish, Shoe Fish
+NV-W404-573701443	Ba-Zheng-A
+NV-W404-573701445	Gold Meddlers
+NV-W404-585159470	REVENGE!
+NV-W404-585159534	Dupli-Qhat
+NV-W404-736605163	Naval Razing
+NV-W404-742176519	A Hello to Arms
+QT-ACAD1-C05-003	Trial of Wisdom
+QT-SPH5-C02-002	Trial of Wisdom
+QT-YARD1-C07-002	Trial of Wisdom
+SL-W404-1154999787	Arcanum101
+SL-W404-1583139862	Tick, Tick, Lune
+SL-W404-1583143958	Come On, Chameleons!
+SL-W404-1583148054	The Mean Tree
+SL-W404-1638274025	Tawarest in Peace
+SL-W404-1638280169	Ra is War
+SL-W404-754063907	Puzzles & Pathways
+SL-W404-754522659	Are You My Mummy?
+WL-BILLA-MAIN-001	Thrills and Bills
+WL-EUC-SIDE-001	The Uncanny Rally
+WL-HOPE-EXPLORER-001	Earning the Midnight Oil
+WL-HOPE-EXPLORER-002	Wattle You Talkin' About
+WL-HOPE-MAIN-002	Woop Woop Workaround
+WL-HOPE-SIDE-003	Previously on Wizard101...
+WL-HOPE-SIDE-004	The Case of the Dastardly Dingo
+WL-HOPE-SIDE-009	No News is Good News
+WL-OUT-MAIN-004	What a Crock... Hunter
+WL-OUT-MAIN-009	The Way of the Wombat
+WL-RANCH-MAIN-007	Next at Wombat
+WL-W404-1058910026	What Dreams May Bun
+WL-W404-1366222420	Thrills and Bills
+WL-W404-1597309407	War, What is He Good for?
+WL-W404-1597311455	Dirty Judges
+WL-W404-1597313503	Wild West Pasture
+WL-W404-1597323743	You Can Go Home Again
+WL-W404-1735634761	Two Rivals, One Mine
+WL-W404-1780423143	Next at Wombat
+WL-W404-225640127	Dreampunk
+WL-W404-448485130	Woop Woop Workaround
+WL-W404-451662636	Wailers on the Moon
+WL-W404-451662700	Doom Moon 101
+WL-W404-451662828	The Man on the Moon is the Engineer
+WL-W404-595066553	Ridgy-Didge
+WL-W404-595066559	Little Big Man
+WL-W404-619565175	Bank Run
+WL-W404-763016445	What a Crock... Hunter
+WL-W404-763017149	The Way of the Wombat
+WL-W404-938601993	A New Nightmare
+WL-W404-938604041	The Dream Warriors
+WL-W404-938606089	The Final Nightmare
+WL-WOBB-SIDE-002	Yara-Ma-Yha-Who-Dunnit

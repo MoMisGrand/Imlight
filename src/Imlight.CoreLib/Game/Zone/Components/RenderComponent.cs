@@ -248,7 +248,7 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
                 return;
             }
 
-            if (!mod.ModState.Equals(SPAWN_STATE_NAME, System.StringComparison.OrdinalIgnoreCase)) {
+            if (HasStates || !mod.ModState.Equals(SPAWN_STATE_NAME, System.StringComparison.OrdinalIgnoreCase)) {
                 persistedState = mod.ModState;
             }
         }
@@ -728,6 +728,11 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
 
                 // The player's own quest turns it on for them: that wins over the zone having it off.
                 CreateObjectForPlayer(player, evenIfOff: true);
+
+                // "On" may also be a state of the object's own (a teleporter's "ON" look), so it plays that as well.
+                if (HasStates) {
+                    Entity.ChangeStateExclusiveSender(msg.StateName, player);
+                }
             }
         }
     }
@@ -1036,6 +1041,11 @@ internal sealed class RenderComponent(ZoneEntity entity) : ZoneEntityComponent(e
         Logger.Debug("Zone {0}: {1} turned off for the whole zone; taken from every game, collision and all.",
             Logger.Args(Entity.Zone?.ZonePath, Entity.Info?.m_zoneTag));
     }
+
+    // An object with a state set (ObjectStateBehavior) has states of its own, and "On" may be one of them, in any case: the
+    // World Tree's teleporter to the Altar Chamber is placed "Off" and a quest turns it "ON". Taken only as "show it",
+    // the object was sent in its placed look and never drawn.
+    private bool HasStates => Entity.Template?.m_behaviors?.Any(b => b is ObjectStateBehaviorTemplate) == true;
 
     private static bool IsDespawnState(string stateName) {
         // A dynamod with no state hides its object for the player, as "Off" does (client triggers use both).

@@ -1,0 +1,13 @@
+{
+  "Name": "DS-LIB4-C01-001",
+  "Description": "DS-LIB4-C01-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 108,
+  "MaxGold": 108,
+  "ExperienceAmount": 715,
+  "TrainingPoints": 0,
+  "Items": []
+}

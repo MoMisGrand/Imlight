@@ -205,6 +205,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         // zone). Grant BEFORE the waypoint check so a fresh quest's enter-the-dungeon goal completes on
         // this same attach.
         TryGrantDungeonQuests(wizard, reconcileWithInstance: true);
+        StartZoneEncounters(wizard);
         // A follow-on quest that starts by itself waited only for the quest before it to end: one that also needs a level
         // (AR-MidEM-MAIN-001 "Of Note" needs 125) never started once the wizard got there. Looked at again on every
         // zone entry, whatever changed (a level, an item, a badge).
@@ -2666,6 +2667,12 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         }
     }
 
+    // The game's encounters, and the ones rebuilt as plain quests: named "-ENC-" or named by a zone as its own.
+    private static bool IsEncounter(QuestTemplate quest)
+        => quest is EncounterTemplate
+        || ((string) quest.m_questName ?? "").Contains("-ENC-", StringComparison.OrdinalIgnoreCase)
+        || Imlight.CoreLib.Game.World.ZoneEncounters.IsEncounter(quest.m_questName);
+
     private void TryAutoStartQuests(Wizard wizard) {
         // Listed again after the Manager's Quest Editor changed quests (one may now start by itself).
         var autoStart = s_autoStartQuests;
@@ -2675,7 +2682,11 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             // and here nobody offered them, so players had to give them to themselves (2026-11-28).
             s_autoStartQuests = autoStart = Tuple.Create(QuestOptions.Version, QuestTemplateCollection.GetAllQuests()
                 .Where(q => q?.m_requirements is not null
-                    && (q.m_clientTags?.Any(t => (string) t == AUTO_START_TAG) == true || IsGiverlessChainQuest(q)))
+                    && (q.m_clientTags?.Any(t => (string) t == AUTO_START_TAG) == true || IsGiverlessChainQuest(q))
+                    // An encounter starts in its dungeon (StartZoneEncounters, its volume), never on the quest before it
+                    // ending: the Wizard404 rebuilds tag every quest with no giver to start by itself, and Gumdrop's
+                    // KM-GUM-ENC-002 was given the moment KM-GUM-ENC-001 was done.
+                    && !IsEncounter(q))
                 .ToList());
             Logger.Information("Quests that start by themselves: {0}.", Logger.Args(autoStart.Item2.Count));
         }
@@ -3275,6 +3286,44 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
 
         return template?.m_goals?.Any(g => g is not null && !string.IsNullOrEmpty(g.m_destinationZone)
             && here.Contains((string) g.m_destinationZone, StringComparer.OrdinalIgnoreCase)) == true;
+    }
+
+    /// <summary>
+    /// The encounters the zone names as its own (ZoneEncounters) whose first step is the zone itself: they start as the
+    /// wizard comes in. One that starts at a volume starts there (VolumeComponent). Karamelle's dungeon encounters
+    /// (KM-KCITY-ENC-001 in the Glockenspiel) and Nimbus' Training Grounds (EM-NIMB-ENC-001) never started. In an instance an encounter runs once
+    /// per run; outside one, once.
+    /// </summary>
+    private void StartZoneEncounters(Wizard wizard) {
+        var names = Imlight.CoreLib.Game.World.ZoneEncounters.Of(wizard?.Zone);
+        if (names.Count == 0) {
+            return;
+        }
+
+        var progress = QueryInstanceProgress();
+        var inInstance = progress?.IsInstance == true;
+        foreach (var name in names) {
+            // Any quest the zone names counts, the encounters rebuilt from Wizard404 as plain quests too (Karamelle's).
+            if (QuestTemplateCollection.GetQuestByName(name) is not { } template || wizard.HasQuest(template.m_questName)) {
+                continue;
+            }
+
+            var starts = template.m_goals?.Where(g => template.m_startGoals?.Any(s => (string) s == (string) g.m_goalName) == true).ToList() ?? [];
+            if (starts.Count == 0 || starts.Any(g => g is WaypointGoalTemplate w && !string.IsNullOrEmpty(w.m_proximityTag))) {
+                continue;
+            }
+
+            var done = inInstance
+                ? (progress.CompletedQuests ?? []).Any(q => string.Equals(q, template.m_questName, StringComparison.OrdinalIgnoreCase))
+                : wizard.HasQuestRegistryValue(template.m_questName, QUEST_COMPLETED_ENTRY);
+            if (done) {
+                continue;
+            }
+
+            Logger.Information("Zone {0} names encounter {1} as its own; it starts as {2} comes in.",
+                Logger.Args(wizard.Zone, template.m_questName, wizard.CharId));
+            StartEncounter(wizard, template.m_questName);
+        }
     }
 
     private void TryGrantDungeonQuests(Wizard wizard, bool reconcileWithInstance = false) {

@@ -9,6 +9,7 @@
  *   repair   For each quest in spiraldb-extra\QuestTemplates that the game has: fills in only what the rebuilt copy lacks,
  *            and keeps its step names, so progress players already have still matches. Writes changed files to out\repair.
  *   missing  Writes the quests the server lacks (those whose code matches --only, a regex) to out\missing\QuestTemplates,
+ *            or, with --replace, also those it has (an encounter rebuilt from Wizard404 as a plain quest is replaced whole),
  *            with their gold and experience as a reward table in out\missing\DropTables.
  *
  * Usage: dotnet run -c Release -- repair|missing [--csr <CSR.wad>] [--server <Server folder>] [--only <regex>]
@@ -92,7 +93,7 @@ internal static class Program {
         Console.WriteLine($"{game.Count} quests read from {csr}.");
 
         var result = args[0] == "repair" ? Repair(game, server, Path.Combine(outDir, "repair"))
-            : Missing(game, server, only, Path.Combine(outDir, "missing"));
+            : Missing(game, server, only, Path.Combine(outDir, "missing"), args.Contains("--replace"));
 
         if (Unknown.Count > 0) {
             Report.Add("");
@@ -808,7 +809,7 @@ internal static class Program {
 
     // ---------------------------------------------------------------- missing
 
-    private static string Missing(Dictionary<string, QuestTemplate> game, string server, Regex only, string outDir) {
+    private static string Missing(Dictionary<string, QuestTemplate> game, string server, Regex only, string outDir, bool replace = false) {
         var have = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var dir in Directory.GetDirectories(server, "spiraldb-*")) {
             var q = Path.Combine(dir, "QuestTemplates");
@@ -824,7 +825,7 @@ internal static class Program {
         Directory.CreateDirectory(tables);
         var written = 0;
         foreach (var (name, quest) in game.OrderBy(p => p.Key, StringComparer.OrdinalIgnoreCase)) {
-            if (have.Contains(name) || !only.IsMatch(name)) {
+            if ((have.Contains(name) && !replace) || !only.IsMatch(name)) {
                 continue;
             }
 
@@ -877,7 +878,7 @@ internal static class Program {
             Report.Add($"{name}: {quest.GetType().Name}, {quest.m_goals?.Count ?? 0} steps, {gold} gold, {xp} experience, {items.Count} items");
         }
 
-        Report.Insert(0, $"{written} quests the server lacks written (matching {only}).");
+        Report.Insert(0, $"{written} quests {(replace ? "" : "the server lacks ")}written (matching {only}).");
         Report.Insert(1, "");
         return Report[0];
     }

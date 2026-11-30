@@ -1,0 +1,13 @@
+{
+  "Name": "ZF-SAVA-C14-001",
+  "Description": "ZF-SAVA-C14-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 850,
+  "MaxGold": 850,
+  "ExperienceAmount": 24025,
+  "TrainingPoints": 0,
+  "Items": []
+}

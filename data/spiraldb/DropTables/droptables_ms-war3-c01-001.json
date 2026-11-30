@@ -1,0 +1,13 @@
+{
+  "Name": "MS-WAR3-C01-001",
+  "Description": "MS-WAR3-C01-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 0,
+  "MaxGold": 0,
+  "ExperienceAmount": 335,
+  "TrainingPoints": 0,
+  "Items": []
+}

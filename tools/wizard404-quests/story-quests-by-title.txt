@@ -1,0 +1,83 @@
+# Quests Wizard404 did not find by code: code<TAB>title
+AR-PostLM-MAIN-001	The Next Thing
+AR-PreKARA-MAIN-001	Better Recognize
+AR-PreKARA-MAIN-003	Mole Problems
+AR-PreLM-MAIN-001	Old is New Again
+AR-PreLM-MAIN-002	Say the Magic Words
+AR-PreLM-MAIN-003	Small World After All
+KM-BLACK-MAIN-001	WITCH Way
+KM-BLACK-MAIN-002	Sugar Plum Rotten
+KM-BLACK-MAIN-003	The Power of Sour
+KM-BLACK-MAIN-004	Screams in the Witch-House
+KM-BLACK-MAIN-005	Down, Down to Gobbler Town
+KM-FARM-MAIN-001	What's the Farm?
+KM-FARM-MAIN-002	Moose Spit
+KM-FARM-MAIN-003	Corporate Espiomancy
+KM-FARM-MAIN-004	Words of Power
+KM-FARM-MAIN-005	Something Wonky This Way Comes
+KM-FARM-MAIN-006	The WITCH in the Woods
+KM-FARM-SIDE-002	We all Goat Down Here
+KM-FARM-SIDE-003	Local Color Out of Space
+KM-GOBB-MAIN-001	Get to Gobblering
+KM-GOBB-MAIN-002	You Are What You Gobble
+KM-GOBB-MAIN-003	King Sized Conundrum
+KM-GOBB-MAIN-004	Hit the Gym
+KM-GOBB-MAIN-005	Work WITCH
+KM-GOBB-MAIN-006	Mmmmm, Knowledge
+KM-GOBB-MAIN-007	Gobbsmacked!
+KM-GOBB-MAIN-008	Nothingburger Extra Cheese
+KM-GOBB-MAIN-009	The Good Kind of Crop Dusting
+KM-GOBB-MAIN-010	Just What They Kneaded
+KM-GOBB-MAIN-011	Gobb-u-ler Mechanics
+KM-GUM-MAIN-001	A Job from the Gnome Ranger
+KM-GUM-MAIN-002	Sweetzburg Right Ahead!
+KM-GUM-MAIN-003	Time to Nibbleheim
+KM-GUM-SIDE-001	Mug vs. Nature
+KM-GUTEN-MAIN-001	Copy Waste-Ya!
+KM-GUTEN-MAIN-002	Candy Barred
+KM-GUTEN-MAIN-003	High-Fructose Action
+KM-GUTEN-MAIN-004	The Guten Escape
+KM-GUTEN-MAIN-005	Mage Against the Machine
+KM-GUTEN-SIDE-001	Guten-Free
+KM-GUTEN-SIDE-002	Heidi Intensity
+KM-KCITY-MAIN-001	Willkommen!
+KM-KCITY-MAIN-002	Monsters Cabal
+KM-KCITY-MAIN-003	Nana Nana Nana Nana Pet Man!
+KM-KCITY-MAIN-004	Sweets-n-Stuff
+KM-KCITY-MAIN-005	World of Spycraft
+KM-KCITY-MAIN-006	What IS Your Function?
+KM-KCITY-MAIN-007	Familiar Ground
+KM-KCITY-MAIN-008	Worm Notice
+KM-KCITY-MAIN-009	Supervillain Team-Up
+KM-KCITY-MAIN-010	Into the Unknown
+KM-KCITY-MAIN-011	The Ultimate Mystery
+KM-KCITY-MAIN-012	Everything and Nothing
+KM-KCITY-SIDE-001	Good Will Stunting
+KM-KCITY-SIDE-002	My Stars and Gobblers!
+KM-KCITY-SIDE-003	Sturm und Ratings
+KM-MINE-MAIN-001	There's a Hole in Your Mine
+KM-MINE-MAIN-002	Cursed-Case Scenario
+KM-MINE-SIDE-001	Hightails from the Crypt
+KM-MOUNT-MAIN-001	Candy Crushing
+KM-NIBB-MAIN-001	Nibbleheim Stinks!
+KM-NIBB-MAIN-002	Trouble with Nibbles
+KM-NIBB-MAIN-003	A Foundry Most Foul
+KM-NIBB-MAIN-004	Forever Mines
+KM-NIBB-MAIN-005	Better Choco-Late Than Never
+KM-NIBB-MAIN-006	Overtasking
+KM-NIBB-MAIN-007	The Proofing is in the Pudding
+KM-NIBB-MAIN-008	Oh Me, Oh Mine
+KM-NIBB-MAIN-009	Under the Candy Coating
+KM-NIBB-SIDE-001	Coming Down in the World
+KM-NIBB-SIDE-003	The Case of Charlene Ward
+KM-NIBB-SIDE-004	Karma Karamellion
+KM-SWEET-MAIN-002	The Witching Scour
+KM-SWEET-MAIN-003	Quaky-Quaky
+KM-SWEET-MAIN-004	Holey Factory Floor!
+KM-SWEET-SIDE-001	The Show You Know
+KM-SWEET-SIDE-002	The Wizardful 101
+KM-SWEET-SIDE-003	Robber, Robber
+KR-PreKARA-MAIN-001	Prawn to King's Fourth
+WC-CYCLOPS-MAIN-003	The Cave Escape
+WC-LIFE-C11-001	The Green Mile
+WC-PreLM-MAIN-001	La Mort et Lemuria

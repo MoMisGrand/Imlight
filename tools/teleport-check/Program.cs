@@ -80,6 +80,92 @@ internal static class Program {
         }
 
         // "zone <wad name part>": prints a zone's triggers (events, needs, teleports) and spots.
+        // "encounters <out.json>": every zone's own list of its encounters (WizZoneData.m_encounterNames), for the server.
+        if (args.Length is 2 or 3 && args[0] == "encounters") {
+            var map = new SortedDictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            // A 3rd argument names another game folder (a patch folder holding the dungeons this PC never downloaded).
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad").Concat(args.Length == 3 ? Directory.GetFiles(args[2], "*.wad") : [])) {
+                try {
+                    var gd = WadEntries(wad, n => n is "gamedata.bin" or "gamedata.xml").Select(e => e.Data).FirstOrDefault();
+                    if (gd is null) continue;
+                    var z = Read<WizZoneData>(gd);
+                    var names = z?.m_encounterNames?.Select(n => n.ToString()).Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().ToList();
+                    if (names is { Count: > 0 } && !string.IsNullOrEmpty(z.m_zoneName)) map[z.m_zoneName] = names;
+                }
+                catch { }
+            }
+            File.WriteAllText(args[1], System.Text.Json.JsonSerializer.Serialize(map, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            Console.WriteLine($"{map.Count} zones, {map.Values.Sum(v => v.Count)} encounters");
+            return 0;
+        }
+
+        // "zonevolumes <zone-encounters.json> <out.json>": the volume names of each zone that names an encounter.
+        if (args.Length == 3 && args[0] == "zonevolumes") {
+            var encZones = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<string>>>(File.ReadAllText(args[1]));
+            var wanted = new HashSet<string>(encZones.Keys.Select(z => z.Replace('/', '-')), StringComparer.OrdinalIgnoreCase);
+            var map = new SortedDictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad").Where(w => wanted.Contains(Path.GetFileNameWithoutExtension(w)))) {
+                var vx = WadEntries(wad, n => n is "volumes.xml").Select(e => e.Data).FirstOrDefault();
+                var names = vx is null ? [] : (Read<WizZoneVolumes>(vx)?.m_volumes?.Where(v => v is not null).Select(v => v.m_volumeName.ToString()).ToList() ?? []);
+                map[Path.GetFileNameWithoutExtension(wad)] = names;
+            }
+            File.WriteAllText(args[2], System.Text.Json.JsonSerializer.Serialize(map));
+            Console.WriteLine($"{map.Count} zones");
+            return 0;
+        }
+
+        // "standins <zone-encounters.json> <out.json>": each zone's spots and editor stand-ins (name, template, x, y, z),
+        // which the game's scenes frame; for tools\quest-scenes.
+        if (args.Length is 3 or 4 && args[0] == "standins") {
+            var standZones = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<string>>>(File.ReadAllText(args[1]));
+            // Filed under the zone path asked for: the name inside a zone file can differ from its path.
+            var zoneOfWad = standZones.Keys.GroupBy(z => z.Replace('/', '-'), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+            var wantedWads = new HashSet<string>(zoneOfWad.Keys, StringComparer.OrdinalIgnoreCase);
+            var outMap = new SortedDictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+            // A 4th argument names another game folder (a patch folder holding the dungeons this PC never downloaded).
+            var standWads = Directory.GetFiles(DEFAULT_GAME, "*.wad")
+                .Concat(args.Length == 4 ? Directory.GetFiles(args[3], "*.wad") : [])
+                .Where(w => wantedWads.Contains(Path.GetFileNameWithoutExtension(w)));
+            foreach (var wad in standWads) {
+                var gd = WadEntries(wad, n => n is "gamedata.bin" or "gamedata.xml").Select(e => e.Data).FirstOrDefault();
+                var z = gd is null ? null : Read<WizZoneData>(gd);
+                var zonePath = zoneOfWad[Path.GetFileNameWithoutExtension(wad)];
+                if (z is null || outMap.ContainsKey(zonePath)) continue;
+                if (z is null) continue;
+                outMap[zonePath] = new {
+                    Spots = z.m_locationList?.Where(l => l is not null).Select(l => new { Name = l.m_locName.ToString(), l.m_location.X, l.m_location.Y, l.m_location.Z }).ToList(),
+                    StandIns = z.m_objectList?.Where(o => o is not null && o.m_zoneTag.ToString().Contains("StandIn", StringComparison.OrdinalIgnoreCase))
+                        .Select(o => new { Name = o.m_zoneTag.ToString(), Template = o.m_templateID.Full, o.m_location.X, o.m_location.Y, o.m_location.Z }).ToList(),
+                    // The combat circles: where the fights' creatures stand.
+                    Circles = z.m_objectList?.Where(o => o is CombatSigilObjectInfo)
+                        .Select(o => new { Name = o.m_zoneTag.ToString(), o.m_location.X, o.m_location.Y, o.m_location.Z }).ToList(),
+                    // Gates (fences, doors, bridges) and the walls that keep them shut: what a fight's end opens.
+                    Ways = z.m_objectList?.Where(o => o is not null && o is not CombatSigilObjectInfo
+                            && System.Text.RegularExpressions.Regex.IsMatch(o.m_zoneTag.ToString(), "fence|gate|door|bridge|portcullis|barrier|blocker|collision", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                        .Select(o => new { Name = o.m_zoneTag.ToString(), Template = o.m_templateID.Full, Start = o.m_startState.ToString(), o.m_location.X, o.m_location.Y, o.m_location.Z }).ToList(),
+                };
+            }
+            File.WriteAllText(args[2], System.Text.Json.JsonSerializer.Serialize(outMap, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            Console.WriteLine($"{outMap.Count} zones");
+            return 0;
+        }
+
+        if (args.Length == 2 && args[0] == "zonedata") {
+            foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad")
+                         .Where(w => Path.GetFileName(w).Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
+                var parts = WadEntries(wad, n => n is "gamedata.bin" or "gamedata.xml").ToDictionary(e => e.Name, e => e.Data);
+                if (!parts.TryGetValue("gamedata.bin", out var gd)) continue;
+                var z = Read<WizZoneData>(gd);
+                foreach (var pr in z.GetType().GetProperties().Where(x => x.Name.StartsWith("m_"))) {
+                    var v = pr.GetValue(z);
+                    var text = v is System.Collections.IEnumerable e && v is not string ? $"[{string.Join(", ", e.Cast<object>().Take(12))}]" : v?.ToString();
+                    Console.WriteLine($"{pr.Name} = {text}");
+                }
+            }
+            return 0;
+        }
+
         if (args.Length == 2 && args[0] == "zone") {
             foreach (var wad in Directory.GetFiles(DEFAULT_GAME, "*.wad")
                          .Where(w => Path.GetFileName(w).Contains(args[1], StringComparison.OrdinalIgnoreCase))) {
@@ -96,7 +182,10 @@ internal static class Program {
                         Console.WriteLine($"trigger {t.GetType().Name} '{t.m_triggerName}' max={t.m_triggerMax} activate=[{string.Join(",", t.m_activateEvents ?? [])}] deactivate=[{string.Join(",", t.m_deactivateEvents ?? [])}] fire=[{string.Join(",", t.m_fireEvents ?? [])}]");
                         Console.WriteLine($"   needs: {string.Join(" ", t.m_requirements?.m_requirements?.Select(r => r is ReqHasGoal g ? $"ReqHasGoal({g.m_questName}/{g.m_goalName} {g.m_requiredStatus} not={g.m_applyNOT})" : r is ReqHasQuest hq ? $"ReqHasQuest({hq.m_questName} not={hq.m_applyNOT})" : r?.GetType().Name) ?? [])} op={t.m_requirements?.m_operator}");
                         foreach (var r in t.m_results?.m_results ?? []) {
-                            Console.WriteLine(r is ResTeleport tp ? $"   teleport zone='{tp.m_destinationZone}' loc='{tp.m_destinationLoc}'" : $"   result {r?.GetType().Name}");
+                            Console.WriteLine(r is ResTeleport tp ? $"   teleport zone='{tp.m_destinationZone}' loc='{tp.m_destinationLoc}'"
+                                : $"   result {r?.GetType().Name} " + string.Join(" ", r?.GetType().GetProperties().Where(pr => pr.Name.StartsWith("m_"))
+                                    .Select(pr => (pr.Name, V: pr.GetValue(r))).Where(x => x.V is not null && x.V.ToString() is { Length: > 0 } t && t != "0" && t != "False")
+                                    .Select(x => $"{x.Name}={x.V}") ?? []));
                         }
                     }
                 }
@@ -107,7 +196,7 @@ internal static class Program {
                     }
 
                     foreach (var o in Read<WizZoneData>(gd)?.m_objectList?.Where(o => o is not null) ?? []) {
-                        Console.WriteLine($"object '{o.m_zoneTag}' template {o.m_templateID.Full} {o.m_location.X:0},{o.m_location.Y:0},{o.m_location.Z:0}");
+                        Console.WriteLine($"object '{o.m_zoneTag}' template {o.m_templateID.Full} {o.m_location.X:0},{o.m_location.Y:0},{o.m_location.Z:0} start='{o.m_startState}' needs: {(o.m_spawnRequirements is null ? "-" : string.Join(" ", o.m_spawnRequirements.m_requirements?.Select(r => r is ReqHasGoal g ? $"ReqHasGoal({g.m_questName}/{g.m_goalName} {g.m_requiredStatus} not={g.m_applyNOT})" : r is ReqHasQuest hq ? $"ReqHasQuest({hq.m_questName} not={hq.m_applyNOT})" : r?.GetType().Name) ?? []))}");
                     }
                 }
             }

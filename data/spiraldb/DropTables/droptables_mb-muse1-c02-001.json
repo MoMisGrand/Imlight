@@ -1,0 +1,13 @@
+{
+  "Name": "MB-MUSE1-C02-001",
+  "Description": "MB-MUSE1-C02-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 75,
+  "MaxGold": 75,
+  "ExperienceAmount": 1480,
+  "TrainingPoints": 0,
+  "Items": []
+}

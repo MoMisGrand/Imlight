@@ -1,0 +1,13 @@
+{
+  "Name": "KT-PYM4-C01-001",
+  "Description": "KT-PYM4-C01-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 0,
+  "MaxGold": 0,
+  "ExperienceAmount": 600,
+  "TrainingPoints": 0,
+  "Items": []
+}

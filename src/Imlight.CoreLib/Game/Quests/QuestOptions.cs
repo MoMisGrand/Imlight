@@ -105,7 +105,51 @@ internal static class QuestOptions {
         => questName is not null && s_changes.TryGetValue(questName, out var change) ? change : null;
 
     /// <summary>Never offered nor started by itself: turned off, or skipped (a skipped quest counts as done instead).</summary>
-    internal static bool IsOff(string questName) => ChangeOf(questName) is { } c && (c.Off || c.Skip);
+    internal static bool IsOff(string questName) => ChangeOf(questName) is { } c && (c.Off || c.Skip) || IsWizard404Twin(questName);
+
+    /// <summary>
+    /// A quest rebuilt from Wizard404 ("-W404-") under a title the game's own quest of that kind has: the same quest twice.
+    /// The rebuilt one went to the NPC Wizard404 named, often in another dungeon, while the game's own starts in its place
+    /// (Training Grounds' EM-NIMB-ENC-001 was also EM-W404-561065852, offered by Pork in the Citadel).
+    /// </summary>
+    internal static bool IsWizard404Twin(string questName) {
+        if (questName is null || questName.IndexOf("-W404-", StringComparison.OrdinalIgnoreCase) < 0) {
+            return false;
+        }
+
+        var twins = s_wizard404Twins;
+        if (twins is null) {
+            var gameTitles = new HashSet<string>(StringComparer.Ordinal);
+            var all = Imlight.CoreLib.WizardData.Collections.QuestTemplateCollection.GetAllQuests();
+            foreach (var q in all) {
+                var name = (string) q?.m_questName;
+                var title = q?.m_questTitle.ToString();
+                if (name is not null && !string.IsNullOrEmpty(title) && name.IndexOf("-W404-", StringComparison.OrdinalIgnoreCase) < 0) {
+                    gameTitles.Add(title);
+                }
+            }
+
+            twins = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var q in all) {
+                var name = (string) q?.m_questName;
+                var title = q?.m_questTitle.ToString();
+                if (name is not null && name.IndexOf("-W404-", StringComparison.OrdinalIgnoreCase) >= 0
+                    && !string.IsNullOrEmpty(title) && gameTitles.Contains(title)) {
+                    twins.Add(name);
+                }
+            }
+
+            if (all.Count > 0) {
+                s_wizard404Twins = twins;
+                Imlight.Common.Logger.Information("Quests: {0} Wizard404 rebuilds are twins of the game's own quests and are never offered.",
+                    Imlight.Common.Logger.Args(twins.Count));
+            }
+        }
+
+        return twins.Contains(questName);
+    }
+
+    private static HashSet<string> s_wizard404Twins;
 
     /// <summary>Counts as done for everything that waits for it (ReqHasEntryHandler).</summary>
     internal static bool IsSkipped(string questName) => ChangeOf(questName)?.Skip == true;

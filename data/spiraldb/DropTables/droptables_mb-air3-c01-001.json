@@ -1,0 +1,13 @@
+{
+  "Name": "MB-AIR3-C01-001",
+  "Description": "MB-AIR3-C01-001 (from the game\u0027s own quest file)",
+  "RollChance": 1,
+  "Weight": 100,
+  "NoneChance": 0,
+  "PityCounter": 0,
+  "MinGold": 63,
+  "MaxGold": 63,
+  "ExperienceAmount": 1005,
+  "TrainingPoints": 0,
+  "Items": []
+}
