@@ -34,7 +34,7 @@ import struct
 import sys
 import zlib
 
-GAME = r"C:\ProgramData\KingsIsle Entertainment\Wizard101\Data\GameData"
+GAME = r"D:\Wizard101\Data\GameData"
 T = "Imcodec.ObjectProperty.TypeCache.{0}, Imcodec.ObjectProperty"
 # Back far enough to have the fight's creatures, which stand round its combat circle, in the shot.
 CAMERA_DISTANCE, CAMERA_HEIGHT, CAMERA_PITCH = 650.0, 260.0, 0.3
@@ -162,6 +162,23 @@ def align(lengths, want):
     return list(reversed(pick))
 
 
+def stage(e, stand, toward):
+    """Stage a line like the game's scenes: the speaker's stand-in shown for the line (m_npcStandInList), playing its talk
+    animation ("delay|actor|animation|times", as in Nimbus' EM_StandIn_Gannon), and a close-up camera on it: 280 out
+    towards <toward>, 160 up, turned to it, pitch 0.15."""
+    tx, ty, tz = stand["X"], stand["Y"], stand["Z"]
+    sx, sy = toward
+    d = math.hypot(sx - tx, sy - ty) or 1.0
+    if d < 1.0:
+        sx, sy, d = tx - 1.0, ty - 1.0, math.hypot(1.0, 1.0)
+    cx, cy = tx + (sx - tx) / d * 280, ty + (sy - ty) / d * 280
+    e.update({"m_npcStandInList": [stand["Name"]], "m_dialogAnimationList": [f"0|{stand['Name']}|Gen_Dial_01|4"],
+              "m_cameraName": "LOCATION", "m_cameraOffsetX": round(cx, 3), "m_cameraOffsetY": round(cy, 3),
+              "m_cameraOffsetZ": round(tz + 160, 3), "m_yaw": round(math.atan2(tx - cx, ty - cy), 6), "m_pitch": 0.15,
+              "m_roll": 0, "m_cameraHidePlayers": 1, "m_interpolationDuration": 2})
+    return e
+
+
 def voices():
     """Voice speaker ("HangryCaveGobbler1") -> its files in order, as dialog lines name them
     ("|Sound_Dialogue_003|WorldData|Sound/Dialogue/HangryCaveGobbler1_003_01.mp3")."""
@@ -184,9 +201,9 @@ def voices():
 
 
 def name_texts():
-    """Name keys (WizardMobs_00003665) -> text, from the game's name files."""
+    """Name keys (WizardMobs_00003665, NPCs_..., WizardNPC_00000891) -> text, from the game's name files."""
     out = {}
-    for n, d in wad_entries(os.path.join(GAME, "Root.wad"), lambda n: n in ("Locale/en-US/WizardMobs.lang", "Locale/en-US/NPCs.lang")):
+    for n, d in wad_entries(os.path.join(GAME, "Root.wad"), lambda n: n in ("Locale/en-US/WizardMobs.lang", "Locale/en-US/NPCs.lang", "Locale/en-US/WizardNPC.lang")):
         prefix = n.split("/")[-1][:-5]
         lines = d.decode("utf-16-le", errors="ignore").splitlines()
         for i, l in enumerate(lines):
@@ -475,6 +492,14 @@ def main():
                 voice_of[fight_no] = dict(zip(lines_of[fight_no], fit_voice(free[pick], [lines[k] for k in lines_of[fight_no]])))
                 used_sounds.update(voice_of[fight_no].values())
 
+            def staged(e, fight_no):
+                # The fight's own stand-in (the order the stand-ins are reached in), seen from the way in.
+                if stands and fight_no is not None:
+                    st = stands[min(fight_no, len(stands) - 1)]
+                    prev = stands[fight_no - 1] if 0 < fight_no <= len(stands) - 1 else None
+                    stage(e, st, (prev["X"], prev["Y"]) if prev else origin)
+                return e
+
             placed = 0
             for i, chunk in zip(slots, per):
                 if not chunk:
@@ -488,7 +513,7 @@ def main():
                     source = (prev["X"], prev["Y"]) if prev else origin
                 dialog = {"$type": T.format("ResActorDialog"), "m_dialogPrefix": "", "m_activePersona": "", "m_registryEntry": "",
                           "m_dialog": {"m_dialogTag": "Hyperlink",
-                                       "m_dialogEntries": [dict(entry(template, f"{best}_{k}", name_key, picture, zone, target, source),
+                                       "m_dialogEntries": [dict(staged(entry(template, f"{best}_{k}", name_key, picture, zone, target, source), fight_no),
                                                                 m_soundFile=voice_of.get(fight_no, {}).get(k, "")) for k, _ in chunk]}}
                 results = goals[i].setdefault("m_completeResults", {"m_results": []})
                 results.setdefault("m_results", []).extend([{"$type": T.format("ResWait"), "m_secondsToWait": 1}, dialog])

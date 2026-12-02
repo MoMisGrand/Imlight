@@ -1546,9 +1546,12 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
     }
 
     /// <summary>
-    /// An encounter a game result started (ResAddEncounter): it starts unless the wizard is on it, it is turned off, or its
-    /// requirements are not met. One done before starts over when it may be repeated (m_questRepeat, or the Quest Editor);
-    /// otherwise it stays done.
+    /// An encounter its start trigger started: the room it belongs to (StartZoneEncounters), its start volume
+    /// (VolumeComponent) or a game result (ResAddEncounter). The trigger is the gate, so the encounter's own requirements
+    /// are not asked: Karamelle's rebuilt dungeon encounters each need the one before (KM-KCITY-ENC-002 needs ENC-001), and
+    /// one skipped room kept every later room's encounter from starting. It starts unless the wizard is on it or it is
+    /// turned off. One done before starts over when it may be repeated (m_questRepeat, or the Quest Editor); otherwise it
+    /// stays done.
     /// </summary>
     private bool StartEncounter(Wizard wizard, string questName) {
         if (wizard is null || string.IsNullOrEmpty(questName)
@@ -1557,22 +1560,19 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             return false;
         }
 
-        if (wizard.HasQuest(template.m_questName) || QuestOptions.IsOff(template.m_questName)) {
+        if (wizard.HasQuest(template.m_questName)) {
             return false;
         }
 
-        if (template.m_requirements is not null
-            && !RequirementDispatcher.EvaluateRequirements(template.m_requirements,
-                new GenericRequirementContext(
-                    requirements: template.m_requirements,
-                    playerRef: SessionActor.ActorRef,
-                    playerObj: GetActiveGameObject(),
-                    wizard: wizard))) {
+        if (QuestOptions.IsOff(template.m_questName)) {
+            Logger.Information("Encounter {0} not started for {1}: it is turned off.", Logger.Args(template.m_questName, wizard.CharId));
             return false;
         }
 
         if (wizard.HasQuestRegistryValue(template.m_questName, QUEST_COMPLETED_ENTRY)) {
             if (template.m_questRepeat == 0 && !QuestOptions.IsRepeatable(template.m_questName)) {
+                Logger.Information("Encounter {0} not started for {1}: done before and not repeatable.",
+                    Logger.Args(template.m_questName, wizard.CharId));
                 return false;
             }
 
@@ -2059,7 +2059,8 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
                 if (gTemplate is not WaypointGoalTemplate waypointGoal) {
                     continue;
                 }
-                if (!QuestSpotGoals.MatchesZone(waypointGoal, currentZone)) {
+                if (!QuestSpotGoals.MatchesZoneOrArrow(CachedQuestTemplates.FirstOrDefault(q => q.m_questName == qInstance.QuestName),
+                        waypointGoal, currentZone)) {
                     // Player is not in the correct zone for this goal.
                     continue;
                 }
@@ -2201,10 +2202,10 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         if (goalTemplate is not WaypointGoalTemplate waypointGoal || !waypointGoal.m_zoneEntry) {
             return;
         }
-        if (!QuestSpotGoals.MatchesZone(waypointGoal, wizard.Zone)) {
+        var questTemplate = CachedQuestTemplates.FirstOrDefault(q => q.m_questName == questInstance.QuestName);
+        if (!QuestSpotGoals.MatchesZoneOrArrow(questTemplate, waypointGoal, wizard.Zone)) {
             return;
         }
-        var questTemplate = CachedQuestTemplates.FirstOrDefault(q => q.m_questName == questInstance.QuestName);
         var exactSpots = QuestSpotGoals.SpotsFor(questTemplate, goalTemplate, wizard.Zone);
         // A zone-entry goal with a place (its proximity tag names a volume in this zone) finishes at that place, as in
         // the game: the volume finishes it when the wizard walks in. Crystal Storage's "grab the crystal" step finished
@@ -2430,9 +2431,10 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
         try {
             // A transport by its name ("TeleportTo...") or by the step's quest button picture: Ali Baboon's magic carpet in
             // The Roost (MR-AGGR-MAIN-015) is MR-MagicCarpet, and its step shows Art_Quest_CarpetTeleporter (2026-11-28).
-            // Or a ride by the things' names (a pod, a wing, a streamportal: InteractQuestSelectComponent.IsRideName), or a
-            // step whose next one is to go to another zone. The Brain's streamportal (EM-SEPI-MAIN-007) ends two steps in one
-            // use, and the second, not under way when it was pressed, was never looked at, so the wizard stayed in the Brain.
+            // Or a ride by the things' names (a pod, a wing, a streamportal: InteractQuestSelectComponent.IsRideName). The
+            // Brain's streamportal (EM-SEPI-MAIN-007) ends two steps in one use, and the second, not under way when it was
+            // pressed, was never looked at, so the wizard stayed in the Brain. Not any thing whose next step is in another
+            // zone: Gutenstadt's jail cell door, Blackwater's cages and Nana's key took the wizard away from the step.
             if (quest?.m_goals is not { Count: > 0 } goals || used is not ScavengeGoalTemplate scavenge) {
                 return;
             }
@@ -2441,10 +2443,7 @@ internal partial class QuestService(SessionActor sessionActor) : MessageService(
             var named = (scavenge.m_clientTags ?? []).Any(t => ((string) t ?? "").Contains("TeleportTo", StringComparison.OrdinalIgnoreCase)
                                                            || Imlight.CoreLib.Game.Zone.Components.InteractQuestSelectComponent.IsRideName(t))
                         || ((string) scavenge.m_displayImage1 ?? "").Contains("Teleport", StringComparison.OrdinalIgnoreCase);
-            var goesThere = index >= 0 && index + 1 < goals.Count
-                            && goals[index + 1] is WaypointGoalTemplate { m_zoneTag.IsEmpty: false } waypoint
-                            && string.IsNullOrEmpty((string) waypoint.m_proximityTag);
-            if (!named && !goesThere) {
+            if (!named) {
                 return;
             }
 

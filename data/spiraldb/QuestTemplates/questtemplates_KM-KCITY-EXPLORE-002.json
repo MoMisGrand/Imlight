@@ -12,7 +12,7 @@
   "m_goals": [
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -49,7 +49,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -86,7 +86,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -123,7 +123,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 640093639,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -160,7 +160,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 673648071,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -197,7 +197,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 707202503,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -234,7 +234,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 740756935,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -271,7 +271,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 774311367,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -308,7 +308,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 807865799,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -345,7 +345,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 1646726595,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -382,7 +382,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 1574498877,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -419,7 +419,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984771,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -459,7 +459,7 @@
                 "m_requirements": null,
                 "m_dialog": "Oh, back so soon? Did you find any Peanut Buttercups?",
                 "m_picture": "GUI/NpcPortraits/Art_Portrait_ZekeWife.dds",
-                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_06.mp3",
+                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_04.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1510038,
@@ -696,7 +696,7 @@
             "m_requirements": null,
             "m_dialog": "Oh hello! Isn't Karamelle delightful? Of all the places Zeke has dragged me- um, I mean, that the Royal Museum has sent me, this is my favorite.",
             "m_picture": "GUI/NpcPortraits/Art_Portrait_ZekeWife.dds",
-            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_01.mp3",
+            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_05.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1510038,
@@ -713,7 +713,7 @@
             "m_requirements": null,
             "m_dialog": "The sights, the sounds, the SMELLS! Oh, everything is just so... sweet! Maybe I'm just excited to finally be in a place that isn't a warzone.",
             "m_picture": "GUI/NpcPortraits/Art_Portrait_ZekeWife.dds",
-            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_02.mp3",
+            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_06.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1510038,
@@ -747,7 +747,7 @@
             "m_requirements": null,
             "m_dialog": "Could you collect all the Peanut Buttercups you come across? It shouldn't take long. I'm sure you'll be done in a jiff. Thank you, friend!",
             "m_picture": "GUI/NpcPortraits/Art_Portrait_ZekeWife.dds",
-            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_04.mp3",
+            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_02.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1510038,
@@ -769,7 +769,7 @@
             "m_requirements": null,
             "m_dialog": "Ooof! With all these sweet treats and scenic views, it's a wonder anyone gets any work done around here. Oh, have you found any Peanut Buttercups?",
             "m_picture": "GUI/NpcPortraits/Art_Portrait_ZekeWife.dds",
-            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_05.mp3",
+            "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/EloisMerryweather_003_01.mp3",
             "m_action": "",
             "m_dialogEvent": "",
             "m_actorTemplateID": 1510038,

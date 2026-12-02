@@ -503,7 +503,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 20385223,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,

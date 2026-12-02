@@ -1,0 +1,43 @@
+AR-CRAFT-003-Balance: 2 lines
+AR-PreKARA-MAIN-002: 5 lines
+KM-FARM-MAIN-006: 4 lines
+KM-FARM-SIDE-002: 6 lines
+KM-GOBB-ENC-001: 7 lines
+KM-GOBB-MAIN-008: 16 lines
+KM-GOBB-MAIN-011: 8 lines
+KM-GUM-ENC-001: 1 lines
+KM-GUTEN-MAIN-003: 2 lines
+KM-GUTEN-SIDE-001: 4 lines
+KM-GUTEN-SIDE-002: 8 lines
+KM-KCITY-EXPLORE-001: 7 lines
+KM-KCITY-EXPLORE-002: 5 lines
+KM-KCITY-MAIN-003: 12 lines
+KM-KCITY-MAIN-006: 5 lines
+KM-KCITY-MAIN-009: 13 lines
+KM-KCITY-MAIN-012: 8 lines
+KM-KCITY-SIDE-001: 5 lines
+KM-KCITY-SIDE-002: 9 lines
+KM-KCITY-SIDE-003: 9 lines
+KM-MINE-SIDE-001: 11 lines
+KM-NIBB-MAIN-005: 2 lines
+KM-NIBB-MAIN-006: 8 lines
+KM-NIBB-SIDE-001: 5 lines
+KM-NIBB-SIDE-003: 6 lines
+KM-NIBB-SIDE-004: 5 lines
+KM-NIBB-SIDE-005: 9 lines
+KM-SWEET-MAIN-004: 11 lines
+KM-SWEET-MAIN-005: 9 lines
+KM-SWEET-SIDE-001: 7 lines
+KM-SWEET-SIDE-002: 4 lines
+KM-SWEET-SIDE-003: 12 lines
+PL-KATA-ENC-001: 9 lines
+AH-FLOOD-ENC-003: 10 lines moved to their stand-in's step
+DM-W404-1589241663: 16 lines moved to their stand-in's step
+DM-W404-891787705: left as it was (a stand-in has no step, or the lines would leave play order)
+KM-BLACK-MAIN-005: 1 lines moved to their stand-in's step
+KM-FARM-ENC-002: 3 lines moved to their stand-in's step
+KM-FARM-MAIN-003: 1 lines moved to their stand-in's step
+KM-FARM-MAIN-004: left as it was (a stand-in has no step, or the lines would leave play order)
+KM-GOBB-MAIN-004: 4 lines moved to their stand-in's step
+KM-MINE-MAIN-001: left as it was (a stand-in has no step, or the lines would leave play order)
+KM-SWEET-MAIN-002: 1 lines moved to their stand-in's step

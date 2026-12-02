@@ -382,3 +382,5 @@ tools/wizard404-quests/raw/
 tools/wizard404-quests/raw_zones/
 tools/quest-rebuild/cache/
 tools/quest-rebuild/out/
+tools/quest-scenes/out/
+tools/quest-scenes/out-story/

@@ -35,7 +35,7 @@ using Type = System.Type;
 
 internal static class Program {
 
-    private const string DEFAULT_CSR = @"C:\ProgramData\KingsIsle Entertainment\Wizard101\Data\GameData\CSR.wad";
+    private const string DEFAULT_CSR = @"D:\Wizard101\Data\GameData\CSR.wad";
     private static readonly string Here = AppContext.GetData("APP_CONTEXT_BASE_DIRECTORY") as string ?? ".";
     private static readonly List<string> Report = [];
     private static readonly Dictionary<string, int> Unknown = new(StringComparer.Ordinal);

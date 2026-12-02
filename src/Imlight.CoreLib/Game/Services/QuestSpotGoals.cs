@@ -18,6 +18,16 @@ internal static class QuestSpotGoals {
     private static readonly ConcurrentDictionary<(string Quest, string Goal, string Zone), (float X, float Y)[]> s_spots = new();
     private static readonly ConcurrentDictionary<IActorRef, long> s_lastCheck = new();
 
+    /// <summary>
+    /// The step's own zone, or the zone the game's arrow for it is in. A step rebuilt from Wizard404 can name another
+    /// zone than its arrow: Sweet Words' "go deeper" steps (KM-SWEET-ENC-002) say the Cupcake Factory while the game's
+    /// arrows put them in the BonBon, where the wizard is, so they never finished.
+    /// </summary>
+    internal static bool MatchesZoneOrArrow(QuestTemplate quest, WaypointGoalTemplate goal, string zone)
+        => MatchesZone(goal, zone)
+        || (quest is not null && !string.IsNullOrEmpty(zone)
+            && QuestArrowGoals.GetSpots(quest, goal).Any(s => string.Equals(s.Zone, zone, StringComparison.OrdinalIgnoreCase)));
+
     internal static bool MatchesZone(WaypointGoalTemplate goal, string zone) {
         if (goal is null || string.IsNullOrEmpty(zone)) return false;
         if (string.Equals(goal.m_zoneTag, zone, StringComparison.OrdinalIgnoreCase)) return true;
@@ -43,7 +53,7 @@ internal static class QuestSpotGoals {
             || (string.IsNullOrEmpty(waypoint.m_proximityTag)
                 ? !waypoint.m_zoneEntry
                 : Imlight.CoreLib.Game.Zone.Components.VolumeComponent.ZoneHasVolumeFor(zone, waypoint.m_proximityTag))
-            || !MatchesZone(waypoint, zone)) {
+            || !MatchesZoneOrArrow(quest, waypoint, zone)) {
             return [];
         }
 

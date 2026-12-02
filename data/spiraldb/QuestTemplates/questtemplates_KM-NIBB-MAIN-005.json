@@ -12,7 +12,7 @@
   "m_goals": [
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -73,7 +73,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 572984775,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -134,7 +134,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -174,7 +174,7 @@
                 "m_requirements": null,
                 "m_dialog": "What? I am awake! I'm working! Oh, sorry, Customer, sometimes the Treacle fumes make me sleepy. But you brought me chocolate?",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Portrait_Mole_Foundry_C_NPC.dds",
-                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/Treaclizer3_003_01.mp3",
+                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/Treaclizer3_003_02.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1506500,
@@ -191,7 +191,7 @@
                 "m_requirements": null,
                 "m_dialog": "Danke! Danke! Now I can go home and sleep. Please tell Mr. Orson I am departing, yah?",
                 "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Portrait_Mole_Foundry_C_NPC.dds",
-                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/Treaclizer3_003_02.mp3",
+                "m_soundFile": "|Sound_Dialogue_003|WorldData|Sound/Dialogue/Treaclizer3_003_01.mp3",
                 "m_action": "",
                 "m_dialogEvent": "",
                 "m_actorTemplateID": 1506500,
@@ -212,7 +212,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.PersonaGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 640093639,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,

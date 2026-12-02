@@ -24,7 +24,7 @@ import sys
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME = r"C:\ProgramData\KingsIsle Entertainment\Wizard101\Data\GameData"
+GAME = r"D:\Wizard101\Data\GameData"
 SERVER = os.path.normpath(os.path.join(HERE, "..", "..", "..", "Server"))
 CACHE = os.path.join(HERE, "cache")
 OUT = os.path.join(HERE, "out")

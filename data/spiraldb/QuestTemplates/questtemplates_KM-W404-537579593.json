@@ -12,7 +12,7 @@
   "m_goals": [
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 2559431,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -91,7 +91,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 146886248,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -167,7 +167,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 606539207,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -204,7 +204,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 767406168,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,
@@ -356,7 +356,7 @@
     },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
-      "m_goalNameID": 0,
+      "m_goalNameID": 841420231,
       "m_goalUnderway": null,
       "m_hyperlink": null,
       "m_completeText": null,

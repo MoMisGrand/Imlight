@@ -7,9 +7,46 @@
   "m_questUnderway": null,
   "m_questComplete": null,
   "m_startGoals": [
-    "1_WizardQuestGoalsKill"
+    "Goal 0"
   ],
   "m_goals": [
+    {
+      "$type": "Imcodec.ObjectProperty.TypeCache.WaypointGoalTemplate, Imcodec.ObjectProperty",
+      "m_goalNameID": 539430343,
+      "m_goalUnderway": null,
+      "m_hyperlink": null,
+      "m_completeText": null,
+      "m_completeResults": {
+        "m_results": []
+      },
+      "m_goalRequirements": null,
+      "m_displayImage1": "",
+      "m_displayImage2": "",
+      "m_clientTags": [],
+      "m_genericEvents": [],
+      "m_autoQualify": false,
+      "m_autoComplete": false,
+      "m_dialogList": null,
+      "m_noQuestHelper": false,
+      "m_destinationZone": "Novus/Interiors/NV_Z04_Splinter",
+      "m_locationName": "NV_Z04_Splinter",
+      "m_goalName": "Goal 0",
+      "m_goalTitle": "WizardQuestGoals_Explore",
+      "m_goalType": "GOAL_TYPE_WAYPOINT",
+      "m_zoneEntry": true,
+      "m_zoneTag": "Novus/Interiors/NV_Z04_Splinter",
+      "m_proximityTag": "",
+      "m_zoneExit": false,
+      "m_tallyCounter": {
+        "m_percentChance": 1.0,
+        "m_descriptor": "NV_Z04_Splinter",
+        "m_descriptor2": "",
+        "m_count": 0,
+        "m_tallyResults": {
+          "m_results": []
+        }
+      }
+    },
     {
       "$type": "Imcodec.ObjectProperty.TypeCache.BountyGoalTemplate, Imcodec.ObjectProperty",
       "m_goalNameID": 572984775,
@@ -33,13 +70,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004208",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000002",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -100,13 +137,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004208",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000004",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -219,13 +256,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004209",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000006",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -286,13 +323,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004209",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000008",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -406,13 +443,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004209",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000010",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -473,13 +510,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004209",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000012",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantDogOfWarF_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -592,13 +629,13 @@
                 {
                   "$type": "Imcodec.ObjectProperty.TypeCache.NPCDialogEntry, Imcodec.ObjectProperty",
                   "m_personaName": "",
-                  "m_nameOverride": "WizardMobs_00004208",
+                  "m_nameOverride": "",
                   "m_nameSTKey": "",
                   "m_guiDisplay": "",
                   "m_maxTimeSeconds": -1,
                   "m_invisible": false,
                   "m_dialog": "WizQst179865_00000014",
-                  "m_picture": "|_Shared|WorldData|GUI/NpcPortraits/Dog_AberrantNavy_A_MOB.dds",
+                  "m_picture": "",
                   "m_soundFile": "",
                   "m_action": "",
                   "m_dialogEvent": "",
@@ -759,6 +796,17 @@
     "ImlightAutoStart"
   ],
   "m_goalLogic": [
+    {
+      "m_goalsAND": [
+        "Goal 0"
+      ],
+      "m_goalsOR": [],
+      "m_goalsToAdd": [
+        "1_WizardQuestGoalsKill"
+      ],
+      "m_completeQuest": false,
+      "m_requiredORCount": 1
+    },
     {
       "m_goalsAND": [
         "1_WizardQuestGoalsKill"

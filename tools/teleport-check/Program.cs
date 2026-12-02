@@ -29,7 +29,7 @@ using Imcodec.ObjectProperty.TypeCache;
 
 internal static class Program {
 
-    private const string DEFAULT_GAME = @"C:\ProgramData\KingsIsle Entertainment\Wizard101\Data\GameData";
+    private const string DEFAULT_GAME = @"D:\Wizard101\Data\GameData";
     private const string DEFAULT_SERVER = @"C:\Users\samue\AppData\Local\ImlightManager\Server";
 
     private sealed record Spot(string Name, float X, float Y, float Z);
@@ -148,6 +148,78 @@ internal static class Program {
             }
             File.WriteAllText(args[2], System.Text.Json.JsonSerializer.Serialize(outMap, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
             Console.WriteLine($"{outMap.Count} zones");
+            return 0;
+        }
+
+        // "templates <zone-standins.json> <out.json>": each stand-in template's object name and display-name key, from the
+        // game's object files (Root.wad and the worlds' WorldData wads): who a scene's stand-in is.
+        if (args.Length == 3 && args[0] == "templates") {
+            var want = new HashSet<ulong>();
+            using (var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(args[1]))) {
+                foreach (var zone in doc.RootElement.EnumerateObject()) {
+                    if (zone.Value.TryGetProperty("StandIns", out var list) && list.ValueKind == System.Text.Json.JsonValueKind.Array) {
+                        foreach (var st in list.EnumerateArray()) want.Add(st.GetProperty("Template").GetUInt64());
+                    }
+                }
+            }
+            var found = new SortedDictionary<string, object>();
+            var wads = new[] { Path.Combine(DEFAULT_GAME, "Root.wad") }.Concat(Directory.GetFiles(DEFAULT_GAME, "*-WorldData.wad"));
+            foreach (var wad in wads) {
+                foreach (var (n, d) in WadEntries(wad, n => n.StartsWith("ObjectData/") && n.EndsWith(".xml"))) {
+                    GameObjectTemplate t;
+                    try { t = Read<GameObjectTemplate>(d); } catch { continue; }
+                    if (t is null || !want.Contains((ulong) t.m_templateID)) continue;
+                    found[((ulong) t.m_templateID).ToString()] = new { Object = t.m_objectName.ToString(), Display = t.m_displayName.ToString() };
+                }
+            }
+            File.WriteAllText(args[2], System.Text.Json.JsonSerializer.Serialize(found, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            Console.WriteLine($"{found.Count} of {want.Count} stand-in templates found");
+            return 0;
+        }
+
+        // "questrefs <out.json> [<more GameData folders>...]": every reference a zone file makes to a quest step (trigger and
+        // object-spawn requirements, volumes named "<QUEST>Goal<N>Volume"), with the events triggers answer. A later
+        // folder's copy of a wad wins (Aurorium's revisions, newest last). What the rebuilt quests must match.
+        if (args.Length >= 2 && args[0] == "questrefs") {
+            var byName = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var dir in new[] { DEFAULT_GAME }.Concat(args.Skip(2))) {
+                foreach (var w in Directory.GetFiles(dir, "*.wad")) byName[Path.GetFileName(w)] = w;
+            }
+            var refs = new List<object>();
+            void Reqs(string zone, string where, RequirementList list) {
+                foreach (var r in list?.m_requirements ?? []) {
+                    if (r is ReqHasGoal g) refs.Add(new { Zone = zone, Where = where, Kind = "goal", Quest = g.m_questName.ToString(), Goal = g.m_goalName.ToString(), Status = g.m_requiredStatus.ToString(), Not = g.m_applyNOT });
+                    else if (r is ReqHasQuest q) refs.Add(new { Zone = zone, Where = where, Kind = "quest", Quest = q.m_questName.ToString(), Goal = "", Status = "", Not = q.m_applyNOT });
+                    else if (r is RequirementList sub) Reqs(zone, where, sub);
+                }
+            }
+            foreach (var wad in byName.Values) {
+                Dictionary<string, byte[]> parts;
+                try { parts = WadEntries(wad, n => n is "triggers.xml" or "gamedata.bin" or "volumes.xml").ToDictionary(e => e.Name, e => e.Data); }
+                catch { continue; }
+                if (!parts.TryGetValue("gamedata.bin", out var gd)) continue;
+                WizZoneData z;
+                try { z = Read<WizZoneData>(gd); } catch { continue; }
+                var zone = z?.m_zoneName.ToString();
+                if (string.IsNullOrEmpty(zone)) continue;
+                foreach (var o in z.m_objectList?.Where(o => o is not null) ?? []) Reqs(zone, "object " + o.m_zoneTag, o.m_spawnRequirements);
+                try {
+                    if (parts.TryGetValue("triggers.xml", out var tx)) {
+                        foreach (var t in Read<WizZoneTriggers>(tx)?.m_triggers?.Where(x => x is not null) ?? []) {
+                            Reqs(zone, $"trigger {t.m_triggerName} on [{string.Join(",", t.m_activateEvents ?? [])}]", t.m_requirements);
+                        }
+                    }
+                    if (parts.TryGetValue("volumes.xml", out var vx)) {
+                        foreach (var v in Read<WizZoneVolumes>(vx)?.m_volumes?.Where(x => x is not null) ?? []) {
+                            var m = Regex.Match(v.m_volumeName.ToString(), @"^(.+?)Goal(\d+)Volume$");
+                            if (m.Success) refs.Add(new { Zone = zone, Where = "volume " + v.m_volumeName, Kind = "volume", Quest = m.Groups[1].Value, Goal = m.Groups[2].Value, Status = "", Not = false });
+                        }
+                    }
+                }
+                catch { }
+            }
+            File.WriteAllText(args[1], JsonSerializer.Serialize(refs, new JsonSerializerOptions { WriteIndented = true }));
+            Console.WriteLine($"{byName.Count} wads, {refs.Count} quest references");
             return 0;
         }
 

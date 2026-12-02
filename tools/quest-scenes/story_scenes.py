@@ -186,7 +186,39 @@ def type_first(node):
     return node
 
 
+def frame_standins(quest, standins, names):
+    """A scene line whose speaker is one of its zone's stand-ins (the Ice Cream Parlor's KM_StandIn_Samantha_01) is staged
+    like the game's scenes (make_scenes.stage): the stand-in shown and talking for the line, a close-up camera on it from
+    the zone's start side. Returns how many lines were staged."""
+    framed = 0
+    for g in quest.get("m_goals") or []:
+        for r in (g.get("m_completeResults") or {}).get("m_results") or []:
+            if "ResActorDialog" not in r.get("$type", ""):
+                continue
+            for e in r["m_dialog"]["m_dialogEntries"]:
+                zone = standins.get(e.get("m_cameraZoneName") or "") or {}
+                persona = (e.get("m_personaName") or "").removesuffix("_Persona")
+                said = names.get(e.get("m_nameOverride") or "", e.get("m_nameOverride") or "")
+                words = [w for w in re.findall(r"[A-Za-z]{4,}", said)]
+                stand = next((x for x in zone.get("StandIns") or []
+                              if persona and x["Name"].lower().startswith(persona.lower())
+                              or words and words[0].lower() in x["Name"].lower()), None)
+                if stand is None:
+                    continue
+                start = next((x for x in zone.get("Spots") or [] if x["Name"] == "Start"), None) or {"X": 0.0, "Y": 0.0}
+                M.stage(e, stand, (start["X"], start["Y"]))
+                framed += 1
+    return framed
+
+
 def self_check():
+    q = {"m_goals": [{"m_completeResults": {"m_results": [{"$type": "ResActorDialog", "m_dialog": {"m_dialogEntries": [
+        {"m_personaName": "KM_StandIn_Samantha_01_Persona", "m_nameOverride": "", "m_cameraZoneName": "z"}]}}]}}]}
+    z = {"z": {"StandIns": [{"Name": "KM_StandIn_Samantha_01", "X": 403.0, "Y": 240.0, "Z": -2.0}], "Spots": [{"Name": "Start", "X": 403.0, "Y": -760.0}]}}
+    assert frame_standins(q, z, {}) == 1
+    e = q["m_goals"][0]["m_completeResults"]["m_results"][0]["m_dialog"]["m_dialogEntries"][0]
+    assert (e["m_cameraOffsetX"], e["m_cameraOffsetY"]) == (403.0, -40.0) and abs(e["m_yaw"]) < 1e-6, e
+    assert e["m_npcStandInList"] == ["KM_StandIn_Samantha_01"] and e["m_dialogAnimationList"] == ["0|KM_StandIn_Samantha_01|Gen_Dial_01|4"]
     assert list(type_first({"a": 1, "$type": "t", "b": [{"c": 2, "$type": "u"}]})) == ["$type", "a", "b"]
     assert GOAL_NAMES[2559431] == "Goal" and GOAL_NAMES[572984775] == "Goal 1"
     line = lambda k, m=None, p="a": {"stage": "ambient", "persona_key": p, "mobile_id": m, "dialog_key": f"WizQst1_{k:08d}"}
@@ -220,6 +252,9 @@ def main():
 
     # A record fetched by its code's hash carries the display name where the code goes: known by that hash.
     by_hash = {code_hash(fn[15:-5]): fn[15:-5] for fn in os.listdir(qdir) if fn.startswith("questtemplates_")}
+    # Stand-ins of the zones the scenes play in (tools	eleport-check "standins" on story-zones.json), when there.
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "story-standins.json")
+    scene_standins = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     records = sorted(glob.glob(os.path.join(raw, "*.json")))
     os.makedirs(os.path.join(out, "QuestTemplates"), exist_ok=True)
     report, written = [], 0
@@ -356,6 +391,9 @@ def main():
                     {"$type": T.format("ResActorDialog"), "m_dialogPrefix": "", "m_activePersona": "", "m_registryEntry": "",
                      "m_dialog": {"m_dialogTag": "Hyperlink", "m_dialogEntries": entries}}])
                 lines_placed += len(entries)
+
+        if scene_standins:
+            frame_standins(quest, scene_standins, M.name_texts())
 
         # The quest's own lines get the voice prefix too.
         text = json.dumps(quest, ensure_ascii=False)
